@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Typography study · Prestige Group</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#specimens">Skip to specimens</a>
+  <header class="intro wrap">
+    <p class="identity">Prestige Group</p>
+    <h1>Typography study</h1>
+    <p>Compare the same headlines, service names and form controls with each typeface. Every specimen uses the same layout and settings.</p>
+  </header>
+  <main class="wrap">
+    <section class="settings" aria-label="Comparison settings">
+      <label>Headline
+        <select id="headline">
+          <option value="draft">We install it. We monitor it. We answer.</option>
+          <option value="security">Security systems &amp; installation</option>
+          <option value="answering">Telephone answering &amp; communications</option>
+        </select>
+      </label>
+      <label>Display weight and spacing
+        <select id="treatment">
+          <option value="baseline">600 weight · −0.035 em</option>
+          <option value="open">450 weight · 0 em</option>
+          <option value="strong">700 weight · −0.05 em</option>
+        </select>
+      </label>
+    </section>
+    <nav class="index" aria-label="Jump to typeface" id="face-index"></nav>
+    <div class="specimens" id="specimens" tabindex="-1"></div>
+    <noscript><p>This study uses JavaScript to display the same specimen for each font.</p></noscript>
+  </main>
+  <footer class="wrap">Typeface review for the private website concept. The form controls use sample data.</footer>
+  <template id="specimen">
+    <article class="specimen">
+      <header class="specimen-header">
+        <h2 class="face-name"></h2>
+        <span class="face-weight">Variable sans</span>
+      </header>
+      <ul class="nav-sample" aria-label="Navigation label specimen">
+        <li>Services</li><li>Locations</li><li>Customer support</li>
+      </ul>
+      <p class="display"></p>
+      <p class="body-copy">Security systems, alarm monitoring, live answering and worker safety services for businesses and their teams.</p>
+      <ul class="service-sample" aria-label="Service name specimen">
+        <li>Security systems &amp; installation</li>
+        <li>Alarm &amp; video monitoring</li>
+        <li>Live answering &amp; call management</li>
+        <li>Workforce safety</li>
+      </ul>
+      <div class="numbers"><span>250 555 0142</span><span>0123456789</span></div>
+      <div class="form-sample">
+        <label>Work email
+          <input type="email" placeholder="name@example.com" autocomplete="off">
+        </label>
+        <button type="button">Request a quote</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </article>
+  </template>
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "family": "Archivo",
+    "file": "archivo.woff2",
+    "stylesheet": "https://fonts.googleapis.com/css2?family=Archivo%3Awght%40300..800&display=swap",
+    "binary": "https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/OFL.txt",
+    "licenseFile": "archivo-OFL.txt",
+    "bytes": 34928,
+    "sha256": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967"
+  },
+  {
+    "family": "Manrope",
+    "file": "manrope.woff2",
+    "stylesheet": "https://fonts.googleapis.com/css2?family=Manrope%3Awght%40300..800&display=swap",
+    "binary": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/OFL.txt",
+    "licenseFile": "manrope-OFL.txt",
+    "bytes": 24532,
+    "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+  },
+  {
+    "family": "Inter",
+    "file": "inter.woff2",
+    "stylesheet": "https://fonts.googleapis.com/css2?family=Inter%3Awght%40300..800&display=swap",
+    "binary": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+    "licenseFile": "inter-OFL.txt",
+    "bytes": 48256,
+    "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+  },
+  {
+    "family": "Public Sans",
+    "file": "public-sans.woff2",
+    "stylesheet": "https://fonts.googleapis.com/css2?family=Public+Sans%3Awght%40300..800&display=swap",
+    "binary": "https://fonts.gstatic.com/s/publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/publicsans/OFL.txt",
+    "licenseFile": "public-sans-OFL.txt",
+    "bytes": 26832,
+    "sha256": "5ed4d31c988e73b258894244f209069ebe77dc7e564861954b21198b6de90d68"
+  },
+  {
+    "family": "Space Grotesk",
+    "file": "space-grotesk.woff2",
+    "stylesheet": "https://fonts.googleapis.com/css2?family=Space+Grotesk%3Awght%40300..700&display=swap",
+    "binary": "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt",
+    "licenseFile": "space-grotesk-OFL.txt",
+    "bytes": 22288,
+    "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "file": "ibm-plex-sans.woff2",
+    "stylesheet": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans%3Awght%40300..700&display=swap",
+    "binary": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsans/OFL.txt",
+    "licenseFile": "ibm-plex-sans-OFL.txt",
+    "bytes": 45712,
+    "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470"
+  }
+]

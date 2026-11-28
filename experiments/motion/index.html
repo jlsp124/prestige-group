@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photograph transition timing study</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(16px, 4vw, 40px); background: #f6f6f4; color: #171c1d; font: 16px/1.45 system-ui, sans-serif; }
+    main { max-width: 860px; margin: auto; }
+    h1 { margin: 0 0 .35em; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+    p { margin: 0 0 1rem; }
+    fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+    legend { font-weight: 650; }
+    label { display: inline-flex; align-items: center; padding-inline: .6rem; min-height: 44px; cursor: pointer; }
+    label:has(:focus-visible) { outline: 2px solid #1b3c67; outline-offset: -2px; }
+    input { margin: 0 .4rem 0 0; accent-color: #1b3c67; }
+    .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    figure { margin: 0; }
+    figcaption { margin: .4rem 0 0; }
+    .stage { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #182325; }
+    .sample { position: absolute; inset: 0; }
+    .first { background: repeating-linear-gradient(135deg, #24505f 0 22px, #16303c 22px 65px); }
+    .second { background: repeating-linear-gradient(50deg, #ad8054 0 22px, #694721 22px 65px); }
+    .third { background: repeating-linear-gradient(115deg, #426b57 0 22px, #234336 22px 65px); }
+    .fade .sample { opacity: 0; transition: opacity 400ms cubic-bezier(.2,.8,.2,1); }
+    .wipe .sample { clip-path: inset(0 100% 0 0); transition: clip-path 400ms cubic-bezier(.2,.8,.2,1); }
+    fieldset:has(#a:checked) .fade .first,
+    fieldset:has(#b:checked) .fade .second,
+    fieldset:has(#c:checked) .fade .third { opacity: 1; transition-duration: 600ms; }
+    fieldset:has(#a:checked) .wipe .first,
+    fieldset:has(#b:checked) .wipe .second,
+    fieldset:has(#c:checked) .wipe .third { clip-path: inset(0); transition-duration: 600ms; }
+    @media (prefers-reduced-motion: reduce) { .sample, .fade .sample, .wipe .sample { transition-property: none; } }
+    @media (max-width: 580px) { .examples { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Photograph transition timing</h1>
+    <p>Switch samples to compare a crossfade with a clipped reveal. The patterns make overlap visible.</p>
+    <fieldset>
+      <legend>Sample</legend>
+      <label><input id="a" type="radio" name="sample" checked> Blue</label>
+      <label><input id="b" type="radio" name="sample"> Brown</label>
+      <label><input id="c" type="radio" name="sample"> Green</label>
+      <div class="examples">
+        <figure>
+          <div class="stage fade" aria-hidden="true"><div class="sample first"></div><div class="sample second"></div><div class="sample third"></div></div>
+          <figcaption>Crossfade</figcaption>
+        </figure>
+        <figure>
+          <div class="stage wipe" aria-hidden="true"><div class="sample first"></div><div class="sample second"></div><div class="sample third"></div></div>
+          <figcaption>Clipped reveal</figcaption>
+        </figure>
+      </div>
+    </fieldset>
+  </main>
+</body>
+</html>

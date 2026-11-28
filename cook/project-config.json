@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "mode": "professional",
+  "minutes": 240.0,
+  "max_rounds": 4,
+  "judges": 3,
+  "target": 9.5,
+  "category_floor": 9.0,
+  "mockups": "yes",
+  "exclude_motion": false,
+  "created": "2026-11-28T04:49:34.265036+00:00",
+  "running_since": null,
+  "spent_seconds": 627.5518145561218,
+  "pause_reason": "Awaiting approval of overall creative direction and implementation limits",
+  "stop": null,
+  "approval": null,
+  "review_token_limit": 60000,
+  "judge_token_estimate": 4500
+}
