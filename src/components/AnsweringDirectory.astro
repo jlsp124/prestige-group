@@ -1,0 +1,32 @@
+---
+import Arrow from './Arrow.astro';
+import { answeringMarkets } from '../content/answering';
+
+const provinces = ['British Columbia', 'Alberta', 'Saskatchewan', 'Ontario'];
+---
+<section class="directory" aria-labelledby="markets-heading">
+  <div class="wrap">
+    <h2 id="markets-heading">Answering markets</h2>
+    <p class="directory__lead">Find your city to review the service and the provider name associated with it.</p>
+    <div class="directory__grid">
+      {provinces.map((province) =>
+        <section class="directory__province">
+          <h3>{province}</h3>
+          <ul>
+            {answeringMarkets.filter((market) => market.province === province).map((market) =>
+              <li>
+                <a href={`/answering/locations/${market.slug}/`}>
+                  <span>
+                    <span>{market.city}</span>
+                    {market.legacyName && <small>{market.legacyName}</small>}
+                  </span>
+                  <Arrow size={17} />
+                </a>
+              </li>
+            )}
+          </ul>
+        </section>
+      )}
+    </div>
+  </div>
+</section>

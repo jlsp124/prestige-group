@@ -7,6 +7,7 @@
 /experiments/direction/media/
 /cook/checkpoints/local/
 /.taste-skill/
+/.astro/
 /node_modules/
 /dist/
 /playwright-report/

@@ -1,0 +1,419 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
+import { expectedRoutes, sourceRoutes } from "./route-inventory.ts";
+
+const directory = "/answering/locations/";
+const divisions = ["/security/", "/monitoring/", "/answering/", "/worker-safety/"];
+const viewportWidths = [320, 375, 390, 402, 430, 768, 1024, 1440, 1920];
+
+function localPath(pathname: string) {
+  return pathname.endsWith("/") ? pathname : `${pathname}/`;
+}
+
+async function measureLayout(page: Page) {
+  return page.evaluate(() => ({
+    documentWidth: document.documentElement.scrollWidth,
+    viewportWidth: window.innerWidth,
+    scrollTargets: Array.from(document.querySelectorAll("body *")).filter((element) => {
+      const box = element.getBoundingClientRect();
+      const styles = window.getComputedStyle(element);
+      return styles.position !== "fixed" && styles.visibility !== "hidden" &&
+        box.width > 0 && box.right > innerWidth + 1;
+    }).slice(0, 6).map((element) => `${element.tagName}.${element.className}`),
+  }));
+}
+
+async function blockOffSite(context: BrowserContext, baseURL?: string) {
+  const host = new URL(baseURL ?? "http://127.0.0.1").host;
+  await context.route("**/*", async (route) => {
+    if (new URL(route.request().url()).host === host) {
+      await route.continue();
+    } else {
+      await route.abort();
+    }
+  });
+}
+
+test.beforeEach(async ({ context, baseURL }) => {
+  await blockOffSite(context, baseURL);
+});
+
+test("all 30 pages render with descriptive metadata, one h1 and valid internal links", async ({ page }) => {
+  test.setTimeout(75_000);
+  const titleToPath = new Map<string, string>();
+  const idsByPath = new Map<string, Set<string>>();
+  const references: { from: string; pathname: string; hash: string }[] = [];
+  const responsiveImages = new Set<string>();
+  const pageErrors: string[] = [];
+  const failedAssets: string[] = [];
+
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("response", (response) => {
+    if (response.status() >= 400) failedAssets.push(`${response.status()} ${response.url()}`);
+  });
+
+  for (const path of expectedRoutes) {
+    const response = await page.goto(path, { waitUntil: "load" });
+    expect(response?.status(), path).toBe(200);
+
+    const current = await page.evaluate(() => ({
+      title: document.title.trim(),
+      description: document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content.trim(),
+      robots: document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content.toLowerCase().split(/\s*,\s*/),
+      lang: document.documentElement.lang,
+      ids: Array.from(document.querySelectorAll("[id]"), (element) => element.id),
+      localLinks: Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href]"), (element) => new URL(element.href))
+        .filter((url) => url.origin === location.origin)
+        .map((url) => ({ pathname: url.pathname, hash: url.hash })),
+      imageMissingAlt: Array.from(document.images).filter((image) => !image.hasAttribute("alt")).length,
+      responsiveImages: [document, ...Array.from(document.querySelectorAll("template")).map((template) => template.content)]
+        .flatMap((area) => Array.from(area.querySelectorAll("img[src], picture > source[srcset]")))
+        .flatMap((element) => {
+          const src = element.getAttribute("src");
+          return src ? [src] : (element.getAttribute("srcset") ?? "").split(",").map((entry) => entry.trim().split(/\s+/)[0]);
+        })
+        .filter((src) => src && !src.startsWith("data:"))
+        .map((src) => new URL(src, location.href).href),
+      failedEagerImages: Array.from(document.images).filter((image) =>
+        image.loading !== "lazy" && (!image.complete || image.naturalWidth === 0)
+      ).map((image) => image.currentSrc),
+    }));
+
+    expect(current.title.length, path).toBeGreaterThan(7);
+    expect(titleToPath.has(current.title), `${path} shares ${current.title} with ${titleToPath.get(current.title)}`).toBe(false);
+    titleToPath.set(current.title, path);
+    expect(current.description?.length, path).toBeGreaterThan(28);
+    expect(current.lang, path).toMatch(/^en(?:-[A-Z]{2})?$/);
+    expect(current.robots, path).toContain("noindex");
+    await expect(page.getByRole("heading", { level: 1 }), path).toHaveCount(1);
+    await expect(page.getByRole("main"), path).toHaveCount(1);
+    expect(new Set(current.ids).size, `Duplicate id at ${path}`).toBe(current.ids.length);
+    expect(current.imageMissingAlt, path).toBe(0);
+    expect(current.failedEagerImages, path).toEqual([]);
+    idsByPath.set(path, new Set(current.ids));
+    current.responsiveImages.forEach((url) => responsiveImages.add(url));
+    references.push(...current.localLinks.map((link) => ({ from: path, ...link })));
+  }
+
+  for (const link of references) {
+    const path = localPath(link.pathname);
+    const target = idsByPath.get(path);
+    expect(target, `Missing destination ${link.pathname} at ${link.from}`).toBeDefined();
+    if (link.hash.length > 1) {
+      expect(target?.has(decodeURIComponent(link.hash.slice(1))), `Missing fragment ${link.hash} at ${path} from ${link.from}`).toBe(true);
+    }
+  }
+  const previewOrigin = new URL(page.url()).origin;
+  for (const url of responsiveImages) {
+    expect(new URL(url).origin, `Off-site image request ${url}`).toBe(previewOrigin);
+    const image = await page.request.head(url);
+    expect(image.ok(), url).toBe(true);
+    expect(image.headers()["content-type"], url).toMatch(/^image\//);
+  }
+  expect(pageErrors).toEqual([]);
+  expect(failedAssets).toEqual([]);
+});
+
+test("answering directory exposes every named regional market as a working route", async ({ page }) => {
+  await page.goto(directory);
+  const markets = sourceRoutes.filter((path) => path.startsWith(directory) && path !== directory);
+  expect(markets).toHaveLength(12);
+  for (const path of markets) {
+    const link = page.getByRole("main").locator(`a[href="${path}"]`).first();
+    await expect(link, path).toBeVisible();
+    await expect(link, path).toHaveAccessibleName(/\p{L}+/u);
+  }
+  await page.getByRole("main").locator(`a[href="${directory}kamloops/"]`).first().click();
+  await expect(page).toHaveURL(/\/answering\/locations\/kamloops\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/kamloops/i);
+});
+
+test("home preserves a clear service action at every requested width in reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of viewportWidths) {
+    await page.setViewportSize({ width, height: width >= 1024 ? 900 : 844 });
+    await page.goto("/");
+    const action = page.getByRole("link", { name: /find a service/i }).first();
+    await expect(action, `CTA at ${width}px`).toBeInViewport();
+    const box = await action.boundingBox();
+    expect(box?.height ?? 0, `CTA height at ${width}px`).toBeGreaterThanOrEqual(44);
+    const layout = await measureLayout(page);
+    expect(layout.documentWidth, `${width}px: ${layout.scrollTargets.join(", ")}`).toBeLessThanOrEqual(layout.viewportWidth + 1);
+  }
+});
+
+test("narrow service, directory, support and quote layouts fit their content", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/security/alarm-systems/", directory, "/support/", "/quote/"]) {
+    await page.goto(path);
+    const layout = await measureLayout(page);
+    expect(layout.documentWidth, `${path}: ${layout.scrollTargets.join(", ")}`).toBeLessThanOrEqual(layout.viewportWidth + 1);
+    await expect(page.getByRole("banner").getByRole("link", { name: "Support", exact: true })).toBeInViewport();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Get a quote", exact: true })).toBeInViewport();
+  }
+});
+
+test("mobile navigation supports the skip link and Escape before opening a service", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: /skip to/i });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+
+  const details = page.locator("details.mobile-menu");
+  const menu = details.locator("summary");
+  await expect(menu).toBeVisible();
+  await expect(menu).toHaveAccessibleName(/menu/i);
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  await expect(details).toHaveJSProperty("open", true);
+  await page.keyboard.press("Escape");
+  await expect(details).toHaveJSProperty("open", false);
+  await expect(menu).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await details.getByRole("link").last().focus();
+  await page.keyboard.press("Tab");
+  const serviceAction = page.getByRole("main").getByRole("link", { name: /find a service/i }).first();
+  await expect(serviceAction).toBeFocused();
+  await expect(details).toHaveJSProperty("open", false);
+  expect(await serviceAction.evaluate((link) => {
+    const rect = link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+  })).toBe(true);
+
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  const serviceLink = page.getByRole("banner").locator('a[href="/security/"]').filter({ visible: true }).first();
+  await expect(serviceLink).toBeVisible();
+  await serviceLink.click();
+  await expect(page).toHaveURL(/\/security\/$/);
+});
+
+test("the mobile menu opens by touch and closes on an outside press", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({
+    baseURL,
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  try {
+    await blockOffSite(context, baseURL);
+    const page = await context.newPage();
+    await page.goto("/");
+    const menu = page.locator("details.mobile-menu");
+    await menu.locator("summary").tap();
+    await expect(menu).toHaveJSProperty("open", true);
+    await page.touchscreen.tap(6, 820);
+    await expect(menu).toHaveJSProperty("open", false);
+    await menu.locator("summary").tap();
+    await menu.locator('a[href="/worker-safety/"]').tap();
+    await expect(page).toHaveURL(/\/worker-safety\/$/);
+  } finally {
+    await context.close();
+  }
+});
+
+test("desktop navigation reaches the service index and quote directly", async ({ page }) => {
+  await page.goto("/");
+  const banner = page.getByRole("banner");
+  const services = banner.getByRole("link", { name: "Services", exact: true });
+  await expect(services).toBeVisible();
+  await services.click();
+  await expect(page).toHaveURL(/#services$/);
+  await expect(page.getByRole("main").locator("#services")).toBeVisible();
+  await banner.getByRole("link", { name: "Get a quote", exact: true }).click();
+  await expect(page).toHaveURL(/\/quote\/$/);
+
+  const brand = page.getByRole("banner").getByRole("link", { name: "Prestige Group", exact: true });
+  await expect(brand).toHaveAttribute("href", "/");
+  await expect(brand.locator('img[src="/review-mark.svg"]')).toHaveAttribute("alt", "");
+  await brand.click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("the homepage gives direct access to all four divisions without client scripting", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    await blockOffSite(context, baseURL);
+    const page = await context.newPage();
+    await page.goto("/");
+    for (const path of divisions) {
+      const link = page.getByRole("main").locator(`a[href="${path}"]`).first();
+      await expect(link, path).toBeVisible();
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test("division preview updates through the keyboard with reduced motion enabled", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const stage = page.locator("[data-division-stage]");
+  const openSafety = page.getByRole("button", { name: /preview workforce safety/i });
+  const backToSecurity = page.getByRole("button", { name: /preview security systems and installation/i });
+  await openSafety.focus();
+  await page.keyboard.press("Enter");
+  await expect(stage).toHaveAttribute("data-division-active", "safety");
+  await expect(openSafety).toHaveAttribute("aria-pressed", "true");
+  await expect(backToSecurity).toHaveAttribute("aria-pressed", "false");
+  await expect(openSafety).toBeFocused();
+  expect(await stage.evaluate((element) =>
+    element.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length
+  )).toBe(0);
+  await backToSecurity.focus();
+  await page.keyboard.press("Space");
+  await expect(stage).toHaveAttribute("data-division-active", "security");
+});
+
+test("a failed division photograph leaves the prior image and service links usable", async ({ page }) => {
+  await page.route(/\/images\/night-(?:wide|compact)\.webp$/, (route) => route.abort());
+  await page.goto("/");
+  const stage = page.locator("[data-division-stage]");
+  await page.getByRole("button", { name: /preview alarm and video monitoring/i }).click();
+  await expect(page.locator("[data-division-status]")).toContainText(/photo is unavailable/i);
+  await expect(stage).toHaveAttribute("data-division-active", "security");
+  await expect(stage.locator("img")).toHaveCount(1);
+  await expect(stage.locator("img")).toHaveJSProperty("complete", true);
+  expect(await stage.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole("main").locator('a[href="/monitoring/"]').first().click();
+  await expect(page).toHaveURL(/\/monitoring\/$/);
+});
+
+test("customer support links to the documented client portal and local market directory", async ({ page }) => {
+  await page.goto("/support/");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { level: 1 })).toContainText(/customer support/i);
+  await expect(main.getByRole("link", { name: "Open client login", exact: true })).toHaveAttribute(
+    "href", "https://login.fourstarcommunications.com/infinityweb/",
+  );
+  const directoryLink = main.locator(`a[href="${directory}"]`).first();
+  await expect(directoryLink).toBeVisible();
+  await directoryLink.click();
+  await expect(page).toHaveURL(/\/answering\/locations\/$/);
+});
+
+test("quote demonstration validates fields and makes no request or persistence", async ({ page }) => {
+  await page.goto("/quote/?service=safety");
+  await page.evaluate(() => document.fonts.ready);
+  const form = page.locator("form[data-quote-demo]");
+  const submit = form.getByRole("button", { name: /preview quote request/i });
+  const name = form.getByLabel("Full name");
+  await expect(submit).toBeEnabled();
+  await expect(form.getByLabel("Service", { exact: true })).toHaveValue("safety");
+  await submit.click();
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAttribute("aria-invalid", "true");
+
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(`${request.method()} ${request.url()}`));
+  const urlBefore = page.url();
+  await name.fill("QA Visitor");
+  await form.getByLabel("Email address").fill("visitor@example.test");
+  await form.getByLabel("Service", { exact: true }).selectOption({ index: 1 });
+  await form.getByLabel("City", { exact: true }).fill("Kamloops");
+  await form.getByLabel(/project details/i).fill("Local evaluation only.");
+  await submit.click();
+
+  await expect(page.getByRole("status")).toContainText(/no request was sent/i);
+  await expect(name).toHaveValue("");
+  await expect(page).toHaveURL(urlBefore);
+  const state = await page.evaluate(async () => ({
+    localStorage: localStorage.length,
+    sessionStorage: sessionStorage.length,
+    databases: (await indexedDB.databases()).length,
+  }));
+  expect(state).toEqual({ localStorage: 0, sessionStorage: 0, databases: 0 });
+  expect(await page.context().cookies()).toEqual([]);
+  expect(requests).toEqual([]);
+});
+
+test("quote fields cannot submit without JavaScript", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    await blockOffSite(context, baseURL);
+    const page = await context.newPage();
+    await page.goto("/quote/");
+    const form = page.locator("form[data-quote-demo]");
+    for (const field of await form.locator("input, select, textarea, button").all()) {
+      await expect(field).toBeDisabled();
+    }
+    await expect(page).toHaveURL(/\/quote\/$/);
+  } finally {
+    await context.close();
+  }
+});
+
+test("robots and sitemap handle the private preview with the implemented URLs", async ({ page, request }) => {
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBe(true);
+  expect(await robots.text()).toMatch(/User-agent:\s*\*\s*\r?\nDisallow:\s*\/\s*(?:\r?\n|$)/i);
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBe(true);
+  expect(sitemap.headers()["content-type"]).toMatch(/xml/);
+  await page.goto("/");
+  const sitemapInfo = await page.evaluate((xml) => {
+    const content = new DOMParser().parseFromString(xml, "application/xml");
+    const urls = Array.from(content.querySelectorAll("url > loc"), (node) => new URL(node.textContent?.trim() ?? ""));
+    return {
+      valid: !content.querySelector("parsererror"),
+      pathname: urls.map((url) => url.pathname),
+      origins: [...new Set(urls.map((url) => url.origin))],
+      params: urls.filter((url) => url.search || url.hash).map((url) => url.href),
+    };
+  }, await sitemap.text());
+
+  expect(sitemapInfo.valid).toBe(true);
+  expect(sitemapInfo.origins).toHaveLength(1);
+  expect(sitemapInfo.params).toEqual([]);
+  expect(sitemapInfo.pathname.sort()).toEqual([...expectedRoutes].sort());
+});
+
+test("representative layouts pass automated WCAG A and AA rules", async ({ page }) => {
+  test.setTimeout(70_000);
+  const cases: { path: string; width: number; state?: "open menu" | "quote errors" }[] = [
+    { path: "/", width: 1440 },
+    { path: "/", width: 390, state: "open menu" },
+    { path: "/support/", width: 390 },
+    { path: "/quote/", width: 390 },
+    { path: "/quote/", width: 390, state: "quote errors" },
+    { path: `${directory}kamloops/`, width: 768 },
+  ];
+  const findings = [];
+  for (const { path, width, state } of cases) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(path);
+    if (state === "open menu") {
+      await page.locator("details.mobile-menu > summary").click();
+    } else if (state === "quote errors") {
+      await page.getByRole("button", { name: /preview quote request/i }).click();
+    }
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    findings.push(...violations.map(({ id, nodes }) => ({
+      path,
+      width,
+      state,
+      id,
+      targets: nodes.map(({ target }) => target),
+    })));
+  }
+  expect(findings).toEqual([]);
+});
+
+test("unknown routes return a recoverable 404 with a link to the service index", async ({ page, baseURL }) => {
+  const response = await page.goto("/page-that-is-not-in-prestige/");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/not found|missing/i);
+  const services = page.getByRole("main").getByRole("link", { name: /find a service/i });
+  await expect(services).toBeVisible();
+  await services.click();
+  await expect(page).toHaveURL(new URL("/#services", baseURL).href);
+});

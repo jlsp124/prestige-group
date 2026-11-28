@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import UtilityHeading from '../components/utility/UtilityHeading.astro';
+
+const contactRoutes = [
+  {
+    title: 'New service enquiries',
+    description: 'Tell us what you need for a property, a phone line or a team working in the field.',
+    action: 'Get a quote',
+    href: '/quote/',
+  },
+  {
+    title: 'Existing accounts and systems',
+    description: 'Find your current provider’s contact details or open your client login.',
+    action: 'Find customer support',
+    href: '/support/',
+  },
+  {
+    title: 'Regional answering teams',
+    description: 'Browse the city and province directory for local telephone answering services.',
+    action: 'Find an answering location',
+    href: '/answering/locations/',
+  },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Find the right contact for a new Prestige Group enquiry, an existing service or a regional answering team."
+>
+  <UtilityHeading
+    title="Contact Prestige Group"
+    introduction="Find the right place to talk about a new project or get help with a service you already use."
+  />
+
+  <section class="contact-routes" aria-labelledby="contact-paths-title">
+    <div class="wrap contact-routes__inner">
+      <h2 id="contact-paths-title">Contact options</h2>
+      <ul>
+        {contactRoutes.map(route => (
+          <li>
+            <h3>{route.title}</h3>
+            <p>{route.description}</p>
+            <a class="text-link" href={route.href}>{route.action} <Arrow size={16} /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-routes {
+    padding-block: clamp(3rem, 8vw, 7rem);
+    background: var(--panel);
+  }
+
+  .contact-routes__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 1.5rem clamp(2rem, 8vw, 8rem);
+  }
+
+  h2, h3, p { margin: 0; }
+
+  h2 {
+    font-size: clamp(2.6rem, 5.4vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.048em;
+  }
+
+  ul {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--line);
+  }
+
+  li {
+    padding-block: clamp(1.25rem, 3vw, 2.5rem);
+    border-block-end: 1px solid var(--line);
+  }
+
+  h3 {
+    font-size: clamp(1.55rem, 3vw, 2.65rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+
+  p { margin-block-start: 0.65rem; color: var(--muted); max-inline-size: 48ch; }
+  a { margin-block-start: 0.55rem; }
+
+  @media (max-width: 680px) {
+    .contact-routes__inner { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

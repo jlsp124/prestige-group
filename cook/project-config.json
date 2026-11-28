@@ -9,11 +9,15 @@
   "mockups": "yes",
   "exclude_motion": false,
   "created": "2026-11-28T04:49:34.265036+00:00",
-  "running_since": null,
+  "running_since": 1795846200.206809,
   "spent_seconds": 627.5518145561218,
-  "pause_reason": "Awaiting approval of overall creative direction and implementation limits",
+  "pause_reason": null,
   "stop": null,
-  "approval": null,
+  "approval": {
+    "note": "User approved daylight and limits in chat, with optional Blender work inside the agreed cap. Proceed with the complete local website concept.",
+    "date": "2026-11-28T06:10:00.205808+00:00",
+    "brief_sha256": "80a6192ff10c8da17e0ff7e0a05e27c14a9481b71d37053a23d5b08010a530e8"
+  },
   "review_token_limit": 60000,
   "judge_token_estimate": 4500
 }

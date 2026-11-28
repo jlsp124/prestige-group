@@ -2,7 +2,7 @@
 
 Creative Engine clock opened November 27, 2026 at 8:49 p.m. Pacific. Local discovery began around 8:45 p.m.
 
-Proposed cap is 240 minutes, four rounds and three judges per round with 60,000 estimated panel tokens. Target 9.5/10 on the [client-weighted rubric](../docs/review-rubric.md). Use project-config.json and Creative Engine status for the timer and approval record. The rubric here governs the project score if a helper also generates its default score.
+Approved cap is 240 active minutes, up to four rounds and three judges per round with 60,000 estimated panel tokens. Target 9.5/10 on the [client-weighted rubric](../docs/review-rubric.md). Use project-config.json and Creative Engine status for the timer and approval record. The project panel wrapper uses the client weights directly.
 
 ## Decisions
 
@@ -11,7 +11,7 @@ Proposed cap is 240 minutes, four rounds and three judges per round with 60,000 
 
 ## User feedback inbox
 
-Awaiting approval of the overall direction and cap.
+- November 27, 10:10 p.m. Pacific. The user approved the daylight direction and proposed limits, with optional Blender work inside the cap. Creative Engine resumed. Builder targeted a local functional concept and evaluated a prepared camera render against an installation photograph.
 
 ## Rounds
 

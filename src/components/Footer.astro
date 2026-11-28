@@ -1,0 +1,41 @@
+---
+import Brand from './Brand.astro';
+
+const groups = [
+  { title: 'Services', links: [
+    { label: 'Security systems and installation', href: '/security/' },
+    { label: 'Alarm and video monitoring', href: '/monitoring/' },
+    { label: 'Telephone answering', href: '/answering/' },
+    { label: 'Workforce safety', href: '/worker-safety/' },
+  ] },
+  { title: 'Prestige Group', links: [
+    { label: 'Our companies', href: '/our-companies/' },
+    { label: 'Answering locations', href: '/answering/locations/' },
+    { label: 'Contact', href: '/contact/' },
+  ] },
+  { title: 'Customer enquiries', links: [
+    { label: 'Customer support', href: '/support/' },
+    { label: 'Get a quote', href: '/quote/' },
+  ] },
+];
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <Brand />
+      <p>Security systems, monitoring and live communications.</p>
+    </div>
+    {groups.map((group) =>
+      <nav class="site-footer__nav" aria-label={group.title}>
+        <h2>{group.title}</h2>
+        {group.links.map((link) => <a class="foot-link" href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>)}
+      </nav>
+    )}
+  </div>
+  <div class="site-footer__foot">
+    <div class="wrap">
+      <span>Prestige Group</span>
+      <a class="foot-link" href="https://www.pexels.com/">Photography via Pexels</a>
+    </div>
+  </div>
+</footer>

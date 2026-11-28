@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+---
+<BaseLayout title="Page not found" description="Return to Prestige Group services or find customer support.">
+  <section class="wrap missing-page">
+    <h1>Page not found</h1>
+    <p class="interior-lead">The address may have changed. Start with a service or find help for an existing account.</p>
+    <div class="action-row">
+      <a class="action" href="/#services">Find a service <Arrow size={17} /></a>
+      <a class="action action--secondary" href="/support/">Find support <Arrow size={17} /></a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .missing-page { display: grid; align-content: center; gap: 1.45rem; min-height: 56vh; padding-block: 3.2rem; }
+</style>

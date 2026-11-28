@@ -39,7 +39,7 @@ Paths in the first column are literal paths on the named legacy host. Where indi
 | `/contact-us/` | `/contact/` if published, otherwise `/support/` with a quote link | Distinguish onboarding/sales and existing customer support. |
 | `/our-locations/` | `/answering/locations/` | Regional directory and coverage labels. |
 | `/our-locations/spot-monitoring/` | `/worker-safety/` | Collect check-ins and device escalation into the working-alone section. |
-| `/our-locations/cph-communications/` | `/answering/locations/cobourg-port-hope/` | Preserve CPH name and present Cobourg plus Port Hope answering intent. |
+| `/our-locations/cph-communications/` | `/answering/locations/cobourg/` | Preserve CPH name and present Cobourg plus Port Hope answering intent. |
 | `/our-locations/replay-message-centre/` | `/answering/locations/prince-george/` | Keep Replay name and Prince George contact. |
 | `/our-locations/pro-answering-service-fsj/` | `/answering/locations/fort-st-john/` | Keep Pro Answering Service name and Fort St. John intent. |
 | `/our-locations/vernon-answering-service/` | `/answering/locations/vernon/` | Preserve answering interest separately from Hewberry installation. |

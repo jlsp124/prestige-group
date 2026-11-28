@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import UtilityHeading from '../components/utility/UtilityHeading.astro';
+import { clientLogin, legacyContacts } from '../components/utility/legacyContacts';
+---
+
+<BaseLayout
+  title="Customer support"
+  description="Find the public contact or client login for your current security, monitoring, answering or workforce safety provider."
+>
+  <UtilityHeading
+    title="Customer support"
+    introduction="Use the provider name on your bill or service agreement to find the right contact."
+  >
+    <div class="support-quick-links">
+      <a class="action" href="#provider-contacts">Find your provider <span aria-hidden="true">↓</span></a>
+      <a class="text-link" href="#client-login">Client login <span aria-hidden="true">↓</span></a>
+    </div>
+  </UtilityHeading>
+
+  <section class="support-contacts" id="provider-contacts" aria-labelledby="contacts-title">
+    <div class="wrap">
+      <header class="support-header">
+        <h2 id="contacts-title">Provider contacts</h2>
+        <a class="text-link" href="/answering/locations/">Find an answering location <Arrow size={16} /></a>
+      </header>
+      <ul class="support-rows">
+        {legacyContacts.map(provider => (
+          <li id={provider.id}>
+            <div class="support-rows__service">
+              <h3>{provider.name}</h3>
+              <p>{provider.work} · {provider.location}</p>
+            </div>
+            <div class="support-rows__actions">
+              <a class="support-rows__call" href={`tel:${provider.telephone}`}>
+                <span class="visually-hidden">Call {provider.name} at </span>{provider.phone}
+              </a>
+              <a class="text-link" href={provider.providerUrl}>{provider.providerLabel} <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="support-login" id="client-login" aria-labelledby="portal-title">
+    <div class="wrap support-login__inner">
+      <div>
+        <h2 id="portal-title">Client login</h2>
+        <p>Existing Four Star and Amtrak Communications clients can open the current portal with their account credentials.</p>
+      </div>
+      <a class="action" href={clientLogin}>Open client login <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="support-sales" aria-labelledby="support-sales-title">
+    <div class="wrap support-login__inner">
+      <div>
+        <h2 id="support-sales-title">New service enquiries</h2>
+        <p>Tell us what you’d like to install, monitor or have answered.</p>
+      </div>
+      <a class="text-link" href="/quote/">Get a quote <Arrow size={16} /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .support-contacts,
+  .support-login,
+  .support-sales {
+    padding-block: clamp(3rem, 7.5vw, 6.5rem);
+  }
+
+  .support-contacts {
+    background: var(--panel);
+  }
+
+  .support-contacts,
+  .support-login {
+    scroll-margin-block: 5rem;
+  }
+
+  .support-quick-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem 1.3rem;
+  }
+
+  .support-header,
+  .support-login__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.25rem 3rem;
+  }
+
+  .support-header a,
+  .support-login__inner > a {
+    justify-self: start;
+  }
+
+  h2, h3, p { margin: 0; }
+
+  h2 {
+    font-size: clamp(2.4rem, 5.2vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.047em;
+  }
+
+  .support-rows {
+    list-style: none;
+    margin: clamp(2rem, 4.75vw, 4.25rem) 0 0;
+    padding: 0;
+    border-block-start: 1px solid var(--line);
+  }
+
+  .support-rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0.75rem 3rem;
+    padding-block: clamp(1.25rem, 3vw, 2.45rem);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .support-rows h3 {
+    font-size: clamp(1.6rem, 3vw, 2.7rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .support-rows p,
+  .support-login__inner p {
+    margin-block-start: 0.8rem;
+    color: var(--muted);
+    max-inline-size: 52ch;
+  }
+
+  .support-rows__actions {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 0.25rem;
+  }
+
+  .support-rows__call {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.15rem, 2.2vw, 1.7rem);
+    font-weight: 620;
+    text-underline-offset: 0.16em;
+  }
+
+  .support-rows__call:hover { color: var(--accent); }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .support-sales { border-block-start: 1px solid var(--line); }
+
+  @media (max-width: 680px) {
+    .support-header,
+    .support-rows li,
+    .support-login__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .support-rows__actions { gap: 0; }
+  }
+</style>

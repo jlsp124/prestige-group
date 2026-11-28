@@ -1,0 +1,75 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import AnsweringDirectory from '../components/AnsweringDirectory.astro';
+import Photo from '../components/Photo.astro';
+import { divisions } from '../content/site';
+import type { DetailPage } from '../content/schema';
+import '../styles/detail.css';
+
+interface Props { page: DetailPage; }
+const { page } = Astro.props;
+const division = divisions[page.division];
+const market = page.path.startsWith('/answering/locations/') && page.path !== '/answering/locations/';
+const parent = market ? { label: 'Answering locations', href: '/answering/locations/' } : division;
+const isOverview = page.path === division.href;
+---
+<BaseLayout title={page.title} description={page.description} shareImage={`/images/${page.image}-wide.webp`}>
+  <section class="hero detail-hero" data-enter>
+    <div class="wrap detail-hero__inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        {isOverview ? <span aria-current="page">{division.label}</span> : <a href={parent.href}>{parent.label}</a>}
+      </nav>
+      <div class="hero-text detail-hero__text">
+        <h1 data-enter-whole>{page.title}</h1>
+        <p class="hero__lead interior-lead">{page.lead}</p>
+        <a class="action btn" href="/quote/">Get a quote <Arrow class="m-arrow" size={17} /></a>
+      </div>
+      <Photo class="detail-hero__photo" image={page.image} eager />
+    </div>
+  </section>
+
+  {page.path === '/answering/locations/' && <AnsweringDirectory />}
+
+  <section class="detail-body" aria-label="Service information">
+    <div class="wrap">
+      {page.sections.map((section) =>
+        <div class="detail-body__row">
+          <h2>{section.heading}</h2>
+          <div>
+            <p>{section.body}</p>
+            {section.points && <ul>{section.points.map((point) => <li>{point}</li>)}</ul>}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {page.questions?.length && (
+    <section class="detail-faq">
+      <div class="wrap detail-faq__inner">
+        <h2>Common questions</h2>
+        <div class="detail-faq__list">
+          {page.questions.map(({ question, answer }) =>
+            <details>
+              <summary>{question}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="m4 7 5 5 5-5" stroke="currentColor" stroke-width="1.55" /></svg></summary>
+              <p>{answer}</p>
+            </details>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.related?.length && (
+    <section class="detail-related">
+      <div class="wrap detail-related__inner">
+        <h2>Related services and help</h2>
+        <ul>
+          {page.related.map((item) => <li><a href={item.href}>{item.label}<Arrow size={18} /></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,32 @@
+export type Division = 'security' | 'monitoring' | 'answering' | 'safety';
+
+export type ImageKey =
+  | 'day' | 'equipment' | 'night' | 'answering' | 'field'
+  | 'worksite' | 'roofs' | 'bench' | 'operator' | 'region';
+
+export interface SiteLink {
+  label: string;
+  href: string;
+}
+
+export interface DetailPage {
+  path: string;
+  title: string;
+  description: string;
+  lead: string;
+  division: Division;
+  image: ImageKey;
+  sections: { heading: string; body: string; points?: string[] }[];
+  questions?: { question: string; answer: string }[];
+  related?: SiteLink[];
+  sourceIds?: string[];
+}
+
+export interface AnsweringMarket {
+  city: string;
+  province: string;
+  provinceCode: string;
+  slug: string;
+  legacyName?: string;
+  legacyUrl?: string;
+}

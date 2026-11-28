@@ -1,0 +1,54 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  className?: string;
+  shareImage?: string;
+}
+
+const { title, description, className, shareImage = '/images/day-wide.webp' } = Astro.props;
+const fullTitle = title === 'Prestige Group' ? title + ' | Security and live response' : title + ' | Prestige Group';
+const publicOrigin = Astro.site && !['localhost', '127.0.0.1'].includes(Astro.site.hostname);
+const canonical = publicOrigin ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
+---
+<!doctype html>
+<html lang="en-CA" data-type="service" data-radius="sharp" data-buttons="solid" data-motion="quiet">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f5f3ec" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/review-mark.svg" />
+    <link rel="stylesheet" href="/taste/motion/motion.css" />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('m-enter');
+        setTimeout(() => document.documentElement.classList.add('m-enter-done'), 450);
+      }
+    </script>
+  </head>
+  <body class={className}>
+    <a class="skip skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline type="module" src="/taste/motion/motion.js"></script>
+  </body>
+</html>
