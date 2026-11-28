@@ -70,18 +70,24 @@ const applications: { title: string; image: ImageKey; uses: { title: string; det
 
   <MarketFinder />
 
-  <section class="heritage">
+  <section class="heritage" aria-labelledby="heritage-heading">
     <div class="wrap heritage__inner">
-      <h2>Our companies</h2>
-      <p class="heritage__lead">Start with the name on your system or account to find its services and contact details.</p>
+      <header class="heritage__heading">
+        <h2 id="heritage-heading">Our companies</h2>
+        <p>Start with the name on your system or account to find its services and contact details.</p>
+      </header>
+      <p class="heritage__portal">
+        Four Star and Amtrak clients use a shared portal.
+        <a class="text-link" href="/support/#client-login">Find client login <Arrow size={16} /></a>
+      </p>
       <ul class="heritage__list">
         {legacyContacts.map((company) =>
           <li>
             <a href={`/our-companies/#${company.id}`}>
               <span class="heritage__company">{company.name}</span>
-                <span class="heritage__place">{company.location}</span>
-                <span class="heritage__work">{company.work}</span>
-                <Arrow size={19} />
+              <span class="heritage__place">{company.location}</span>
+              <span class="heritage__work">{company.work}</span>
+              <Arrow size={19} />
             </a>
           </li>
         )}

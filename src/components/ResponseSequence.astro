@@ -99,7 +99,7 @@ const opening = chapters[2];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let current = first;
     let pending: { picture: HTMLPictureElement; button: HTMLButtonElement } | undefined;
-    let transition: { outgoing: HTMLPictureElement; image: Animation; edge: Animation } | undefined;
+    let transition: { outgoing: HTMLPictureElement; image: Animation; edge: Animation; announce?: () => void } | undefined;
     let activeIndex = steps.findIndex((button) => button.dataset.responseStep === stage.dataset.responseActive);
     let stageWidth = stage.clientWidth;
 
@@ -107,6 +107,7 @@ const opening = chapters[2];
       if (!transition || !seam) return;
       const previous = transition;
       transition = undefined;
+      previous.announce?.();
       previous.outgoing.remove();
       previous.image.cancel();
       previous.edge.cancel();
@@ -155,19 +156,23 @@ const opening = chapters[2];
 
       const outgoing = current;
       const forward = index > activeIndex;
-      activeIndex = index;
       current = incoming;
       pending = undefined;
-      button.removeAttribute('data-loading');
-      button.removeAttribute('aria-busy');
-      stage.dataset.responseActive = key;
-      for (const step of steps) step.setAttribute('aria-pressed', String(step === button));
-      for (const panel of panels) panel.hidden = panel.dataset.responsePanel !== key;
       incoming.style.visibility = '';
-      status.textContent = panels[index].querySelector('h3')?.textContent ?? '';
+
+      const announce = () => {
+        activeIndex = index;
+        button.removeAttribute('data-loading');
+        button.removeAttribute('aria-busy');
+        stage.dataset.responseActive = key;
+        for (const step of steps) step.setAttribute('aria-pressed', String(step === button));
+        for (const panel of panels) panel.hidden = panel.dataset.responsePanel !== key;
+        status.textContent = panels[index].querySelector('h3')?.textContent ?? '';
+      };
 
       if (reducedMotion.matches || !incoming.animate) {
         outgoing.remove();
+        announce();
         return;
       }
       const settings = { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' } as const;
@@ -181,7 +186,17 @@ const opening = chapters[2];
         { transform: `translateX(${forward ? 0 : width}px)` },
         { transform: `translateX(${forward ? width : 0}px)` },
       ], settings);
-      transition = { outgoing, image: swipe, edge };
+      transition = { outgoing, image: swipe, edge, announce };
+      const followImage = () => {
+        if (transition?.image !== swipe) return;
+        if (typeof swipe.currentTime === 'number' && swipe.currentTime >= 60) {
+          transition.announce?.();
+          transition.announce = undefined;
+        } else {
+          requestAnimationFrame(followImage);
+        }
+      };
+      requestAnimationFrame(followImage);
       swipe.onfinish = () => {
         if (transition?.image === swipe) settleTransition();
       };
@@ -297,11 +312,15 @@ const opening = chapters[2];
     pointer-events: none;
   }
   .response-reel__seam[hidden] { display: none; }
-  .response-reel__caption { min-height: 100px; }
-  .response-reel__panel:not([hidden]) {
+  .response-reel__caption { display: grid; min-height: 100px; }
+  .response-reel__caption > [data-response-panel] { grid-area: 1 / 1; }
+  /* Reserve the tallest caption without offering its inactive link. */
+  .response-reel__panel[hidden] { visibility: hidden; }
+  .response-reel__panel {
     display: grid;
     grid-template-columns: minmax(0, .72fr) minmax(0, 1.03fr) minmax(0, .52fr);
     gap: 1.25rem;
+    align-content: start;
     align-items: start;
     padding-block: 22px;
     border-bottom: 1px solid var(--ink-line);
@@ -340,12 +359,12 @@ const opening = chapters[2];
     white-space: normal;
   }
   @media (max-width: 767px) {
-    .response-reel__head, .response-reel__panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .response-reel__head, .response-reel__panel { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
     .response-reel__stage { aspect-ratio: 1.35; }
     .response-reel__rail button { min-height: 50px; }
   }
   @media (min-width: 768px) and (max-width: 990px) {
-    .response-reel__panel:not([hidden]) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .response-reel__panel { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
     .response-reel__panel a { grid-column: 2; white-space: nowrap; }
   }
 </style>

@@ -323,6 +323,25 @@ test("the normal-motion response crop opens around a stationary frame", async ({
   expect(arriving.percent).toBeGreaterThan(8);
   expect(settled.percent).toBe(0);
   expect([arriving.x, arriving.width]).toEqual([settled.x, settled.width]);
+
+  const [handoff] = await Promise.all([
+    stage.evaluate((element) => new Promise<{ remaining: number; caption: boolean }>((resolve) => {
+      const track = new MutationObserver(() => {
+        if (element.getAttribute("data-response-active") !== "signals") return;
+        track.disconnect();
+        const photo = element.querySelector("picture:last-of-type");
+        const clip = photo ? getComputedStyle(photo).clipPath : "";
+        resolve({
+          remaining: Number(clip.match(/([\d.]+)%/)?.[1] ?? 0),
+          caption: Boolean(element.closest("[data-response]")?.querySelector('[data-response-panel="signals"]:not([hidden])')),
+        });
+      });
+      track.observe(element, { attributes: true, attributeFilter: ["data-response-active"] });
+    })),
+    page.locator('[data-response-step="signals"]').click(),
+  ]);
+  expect(handoff.caption).toBe(true);
+  expect(handoff.remaining).toBeLessThanOrEqual(40);
 });
 
 test("a failed response photograph leaves the prior image and service links usable", async ({ page }) => {
@@ -360,9 +379,15 @@ test("the latest phone chapter wins when an earlier photo is still loading", asy
       markTransferFinished();
     });
     await page.goto("/");
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const stage = page.locator("[data-response-stage]");
+    const industry = page.locator(".applications");
+    const industryTop = () => industry.evaluate((section) => section.getBoundingClientRect().top + scrollY);
+    const startingTop = await industryTop();
     await page.locator('[data-response-step="setup"]').tap();
     await expect(stage).toHaveAttribute("data-response-active", "setup");
+    await expect(page.getByRole("link", { name: "See alarm monitoring", exact: true })).toHaveCount(0);
+    expect(await industryTop()).toBeCloseTo(startingTop, 1);
     const verify = page.locator('[data-response-step="signals"]');
     const respond = page.locator('[data-response-step="contact"]');
     await verify.tap();
@@ -379,6 +404,7 @@ test("the latest phone chapter wins when an earlier photo is still loading", asy
     await expect(stage.locator("picture")).toHaveCount(1);
     await expect(stage).toHaveAttribute("data-response-active", "contact");
     await expect(page.getByRole("link", { name: "See alarm monitoring", exact: true })).toBeVisible();
+    expect(await industryTop()).toBeCloseTo(startingTop, 1);
   } finally {
     releaseVerification();
     await context.close();
@@ -441,7 +467,10 @@ test("quote demonstration validates fields and makes no request or persistence",
 
   await expect(page.getByRole("status")).toContainText(/no request was sent/i);
   await expect(name).toHaveValue("QA Visitor");
-  await expect(form.getByRole("region", { name: "Request details" })).toContainText(/security systems and installation.*Kamloops/i);
+  await expect(form.locator('[data-quote-value="quote-service"]')).toHaveText("Security systems and installation");
+  await expect(form.locator('[data-quote-value="quote-city"]')).toHaveText("Kamloops");
+  await expect(form.locator('[data-quote-value="quote-email"]')).toHaveText("visitor@example.test");
+  await expect(form.locator('[data-quote-value="quote-details"]')).toHaveText("Local evaluation only.");
   await expect(page).toHaveURL(urlBefore);
   const state = await page.evaluate(async () => ({
     localStorage: localStorage.length,
