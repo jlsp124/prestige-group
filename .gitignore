@@ -1,0 +1,16 @@
+/client-brief/original/
+/client-brief/extracted/
+/client-brief/internal/
+/references/captures/
+/references/working/
+/experiments/direction/media/
+/cook/checkpoints/local/
+/.taste-skill/
+/node_modules/
+/dist/
+/playwright-report/
+/test-results/
+**/__pycache__/
+.env
+.env.*
+!.env.example
