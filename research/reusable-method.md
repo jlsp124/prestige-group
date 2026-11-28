@@ -13,3 +13,9 @@ Separately test headline, body and controls on the same copy sample with fonts l
 Capture the inactive state, the first frame after activation and the settled state. At keyboard focus, test the trigger's activation and whether the user can move on immediately. On a phone, confirm placement within the view. With reduced motion, compare the last state directly against the default. Cover retry or rapid switching. If new media has a load time, keep the current image opaque until the incoming frame has decoded, so the surrounding colour never flashes through. Preserve normal links and complete static content regardless of animation.
 
 This entry is a local extraction candidate. It uses original instructions and observations. It omits third-party screenshots, code, transcripts and client material.
+
+## Find what drives the transition
+
+Record the motion at the source video cadence and log the input sequence. Compare scenes reached by known scroll increments. Pause the input and capture the same feature twice. A boundary that holds during a stationary pause can be tied to position even when another response on the page has a time-driven animation. Record the affected edge, static anchors, input, finished state and what becomes easier to read. Keep elapsed footage time and implementation duration separate. [Independent example](video-close-read.md) · [Measured frame studies](reanimate-workflow.md)
+
+Ask an independent reviewer to assess the first viewport with the logo hidden by an inspection-only rule that preserves geometry. Then look at two different task pages and confirm that the same style can support different content hierarchies. Treat author or agent scans as design checks and record unknown first-time-user recognition separately. [Chip and AI LABS close read](video-close-read.md)

@@ -53,3 +53,21 @@ A clean tracked-file archive installed the locked packages, type-checked 27 file
 The 280ms chapter reveal was observed at normal speed, on touch, in reverse, and in reduced motion. An emulated cold phone request took about 1,070ms from input to decoding the new photo. The outgoing photo stayed present. The subsequent swap settled in about 293ms. The browser reported 20 sampled frame callbacks and its longest interval was 40ms under the profile. A portrait-to-landscape probe left a single complete photo in the new aperture with no horizontal spill. The effect is not a server or network delay.
 
 A Chrome accessibility-tree probe exposed the menu's expanded state and returned its focus on Escape. It exposed the default Respond pressed state, focus held on Verify after a keyboard choice, and Saskatchewan expanded with the named Regina provider link. An invalid quote described its focused field and the validated case exposed the no-send result. Keyboard activation of the home, market and support jump links started the next Tab inside the destination content. These are browser semantics and focus checks. Apple-device Safari, a hardware assistive-technology session and live field metrics remain unmeasured.
+
+## Delivery verification
+
+The final build type-checked 27 Astro files and generated 31 HTML files. The three static tests passed, as did 20 Chrome scenarios and 19 selected Windows WebKit scenarios. The dedicated mobile skip-link and full Tab-order test ran in Chrome. The final build passed the 540-case route and viewport matrix in both engines. Another 120 cases checked all 30 routes in both engines at 320 and 390px with the root text size set to 200%. An initial WebKit probe sampled too soon and saw the original font size. The repeated run waited for the computed 32px font and confirmed the viewport and heading bounds. The new homepage company notice reached the internal Four Star and Amtrak client-login section. The live third-party portal stayed unopened during this check.
+
+At 390 × 844, an earlier full-page screenshot skipped three unloaded pictures below the fold. A fresh Chromium context with 4× CPU slowdown and simulated 100,000 B/s download scrolled down in 175 CSS-pixel increments. The operator, keypad and worker photos were all decoded before their first sampled intersection. The worker photo, the last ready, was decoded at about 2.09 seconds and first observed in view at about 3.44 seconds. The delivery stills scroll to and decode all four homepage photos before capturing. [Desktop full-page](../cook/stills/delivery/desktop.png) · [Phone full-page](../cook/stills/delivery/mobile.png)
+
+The synchronized chapter check watches the actual browser clip at the first caption change. A separate phone check found a stable next-section position across loaded, pending and settled photo states. It also asserted that the past chapter's link is absent from the accessible role query. The quote result shows service, city, name, email and optional details as text, keeps inputs editable, and clears the form and result when requested. The automated check verified no submission or browser storage and the disabled no-script fallback. A clean archive of `accbc42` independently installed, type-checked, built and passed the static and Chrome suites.
+
+### Delivery lab sample
+
+Chrome 158 ran three clean loads per case against the Astro preview. The simulated phone used 4× CPU slowdown, 150ms latency and 200 kB/s download. The case timings describe this machine and the sampled interactions. Field metrics are still unknown.
+
+| Scenario | Median LCP | LCP range | Maximum recorded CLS | Median transferred bytes | Sampled interaction duration |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Desktop homepage | 204ms | 204–616ms | 0.000331 | 324,359 | 24ms |
+| Simulated phone homepage | 1,204ms | 1,192–1,208ms | 0 | 170,943 | 32ms |
+| Simulated phone quote | 780ms | 780–820ms | 0 | 79,033 | 32–48ms |

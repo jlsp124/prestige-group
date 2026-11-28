@@ -28,6 +28,7 @@ See [test setup and evidence](tests/README.md) for the Windows Chrome and WebKit
 
 ## Review the design
 
+- [Final screenshots, walkthroughs and independent review](cook/final-report.md)
 - [Client source handling](client-brief/README.md) and [23-page coverage plan](docs/page-coverage.md)
 - [Creative direction and approval checkpoint](cook/BRIEF.md)
 - [Open the direction studies](experiments/direction/index.html) and [compare the typefaces](experiments/type/index.html)

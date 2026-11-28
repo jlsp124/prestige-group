@@ -4,6 +4,8 @@ compare/
 recordings/
 reviews/
 audits/**/*.png
+audits/**/*.json
+audits/**/requirements.md
 mockups/rendered/
 checkpoints/
 *.tmp

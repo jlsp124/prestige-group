@@ -47,3 +47,11 @@ Status complete. Weighted score 8.03. Independent reviewers 3/3. Quality target 
 [Scorecards and evidence](reviews/r03/report.json)
 
 Status complete. Weighted score 8.365. Independent reviewers 3/3. Quality target met False.
+
+## Fourth independent review
+
+Three calibrated reviewers returned 8.34/10 against the 9.5 target. Their rendered evidence noted the camera and paper edge, an ambiguous phone capture, the late caption-to-photo crossover, and the incomplete quote summary. Subsequent corrections and the remaining gaps are in the [fourth panel findings](audits/r04/panel-findings.md).
+
+The raw role scorecards remain under `reviews/r04` locally. [Private delivery and review](final-report.md)
+
+The active work logged through November 28 at 12:55 a.m. Pacific was 3 hours and 1 minute including setup. The approval wait is excluded. Creative Engine was paused with all four approved reviews used.

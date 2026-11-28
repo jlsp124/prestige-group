@@ -9,9 +9,9 @@
   "mockups": "yes",
   "exclude_motion": false,
   "created": "2026-11-28T04:49:34.265036+00:00",
-  "running_since": 1795846200.206809,
-  "spent_seconds": 627.5518145561218,
-  "pause_reason": null,
+  "running_since": null,
+  "spent_seconds": 10572.365672111511,
+  "pause_reason": "Four approved reviews finished and the local delivery was verified.",
   "stop": null,
   "approval": {
     "note": "The user approved daylight and then asked for the award-winner-calibrated recut, Reanimate capture and expanded experimentation. Prior scores are kept in the ledger outside the reviewer brief.",
