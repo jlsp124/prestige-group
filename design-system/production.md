@@ -2,7 +2,7 @@
 
 ## Identity
 
-Daylight ties the services to real working environments. The opening title and location fact occupy a solid paper inset against a sunlit camera and its shadow. On a phone the photo gets the full display width below the action. A typographic service index then gives each route one clear target. The navy response sequence follows the jobs of setting up a site, checking a signal and reaching the right person. Industry photography, a native city finder and a plain company index use different layouts. The existing review-file mark stays small in the shared shell.
+Daylight ties the services to real working environments. The opening title and location fact occupy a solid paper inset against a sunlit camera and its shadow. On a phone the photo gets the full display width below the action and retains a shallower paper step. A typographic service index gives each route one clear target. The navy response sequence introduces the operator and offers distinct views of setting up a site, checking a signal and reaching the right person. Industry photography, a native city finder and a plain company index use different layouts. The existing review-file mark stays small in the shared shell.
 
 | Token | Value | Placement |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Daylight ties the services to real working environments. The opening title and l
 | Line | `#C7C7BF` | Decorative list rules and divisions on paper |
 | Adjusted ink | `#C9CFDB` | Supporting type on navy |
 | Dark line | `#4E576C` | Decorative rules on navy |
+| Division surfaces | `#EEE8DC`, `#E3E8EC`, `#E7E9E3`, `#EAE6D9` | The security, monitoring, answering and safety question bands share ink and use quieter photographic hues |
 
 ## Typography and geometry
 

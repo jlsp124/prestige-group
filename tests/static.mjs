@@ -47,6 +47,7 @@ test("the built hero has local responsive photo variants within the preview imag
   const photographs = [
     ["images/equipment-wide.webp", 180],
     ["images/equipment-compact.webp", 100],
+    ["images/equipment-compact.avif", 100],
   ];
 
   for (const [path, budgetKiB] of photographs) {

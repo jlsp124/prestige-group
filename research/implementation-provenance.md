@@ -30,6 +30,10 @@ The website uses its own code, asset crops and wording. Original external record
 
 The logo-masked wording trial compared “Security and live response,” “Security systems. A person answers,” and “Security, monitoring and answering” on the existing production composition. The preferred human-response wording originally wrapped its first line at 320px. It was resized and retested. The third variant wrapped at every tested width and pushed the service action farther down the screen. The current line makes the photograph's category and the human job visible immediately.
 
+The default chapter study compared an installation-first opening with an operator-led opening at desktop, tablet and phone widths. Starting with the operator lets a visitor see the human response without touching a control. The three chronological labels remain reachable in the same order. The photographed plane now meets a visible paper step on narrower screens, and the step reappears where the response chapter starts. The industry scene follows with a photograph-first property spread and an action-first team spread. [Annual reference recordings](award-winner-motion.md)
+
+The route transition trial bridged the Security division and Access Control with a moving photographic snapshot. It kept the words readable, but the new quote action could fail hit testing for hundreds of milliseconds. The immediate page cut keeps the action available as soon as the destination renders. The mobile image format trial retained the camera's composition and added a smaller typed AVIF, with the wide and fallback WebP crops retained. [Route-motion experiment](route-motion-experiment.md) · [Image format trial](asset-options.md)
+
 ## Practical controls
 
 - The brand lock-up returns home. Services goes directly to the four-link index. Locations goes to the dedicated answering directory. Our companies goes to the public legacy profiles. Support and Get a quote go directly to their own pages across desktop and phone. This order takes the direct task separation from the comparative Ruby, Canary and Linear studies. [Service navigation research](service-references.md)

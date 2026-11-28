@@ -70,6 +70,11 @@ try {
     await settle();
     await home();
 
+    await activate(page.locator('[data-response-step="setup"]'));
+    await page.locator('[data-response-stage][data-response-active="setup"]').waitFor();
+    addMarker('Installation chapter selected');
+    await settle();
+
     await activate(page.locator('[data-response-step="signals"]'));
     await page.locator('[data-response-stage][data-response-active="signals"]').waitFor();
     addMarker('Signal verification chapter selected');

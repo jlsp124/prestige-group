@@ -32,20 +32,21 @@ const chapters: { key: string; control: string; title: string; description: stri
     link: 'See alarm monitoring',
   },
 ];
+const opening = chapters[2];
 ---
 <section class="response-reel" aria-labelledby="response-heading" data-response>
   <div class="wrap">
     <div class="response-reel__head">
       <h2 id="response-heading">From installation<br /> to response.</h2>
-      <p>Here’s how an alarm goes from a door on site to a person on your call list.</p>
+      <p>Follow an alarm from the site to a person on your call list.</p>
     </div>
 
     <div class="response-reel__rail" role="group" aria-label="Steps in an alarm response" hidden data-response-rail>
-      {chapters.map((chapter, index) =>
+      {chapters.map((chapter) =>
         <button
           type="button"
           aria-label={chapter.control}
-          aria-pressed={index === 0 ? 'true' : 'false'}
+          aria-pressed={chapter === opening ? 'true' : 'false'}
           aria-controls="response-view"
           data-response-step={chapter.key}
         >
@@ -54,22 +55,22 @@ const chapters: { key: string; control: string; title: string; description: stri
       )}
     </div>
 
-    <div class="response-reel__stage" id="response-view" data-response-stage data-response-active="setup">
-      <Photo image={chapters[0].image} />
+    <div class="response-reel__stage" id="response-view" data-response-stage data-response-active={opening.key}>
+      <Photo image={opening.image} priority="low" />
       <span class="response-reel__seam" data-response-seam aria-hidden="true" hidden></span>
       <p class="response-reel__status" role="status" data-response-status></p>
     </div>
 
     <div class="response-reel__caption">
-      {chapters.map((chapter, index) =>
-        <div class="response-reel__panel" data-response-panel={chapter.key} hidden={index !== 0}>
+      {chapters.map((chapter) =>
+        <div class="response-reel__panel" data-response-panel={chapter.key} hidden={chapter !== opening}>
           <h3>{chapter.title}</h3>
           <p>{chapter.description}</p>
           <a href={chapter.href}>{chapter.link}<Arrow size={17} /></a>
         </div>
       )}
       <noscript>
-        {chapters.slice(1).map((chapter) =>
+        {chapters.filter((chapter) => chapter !== opening).map((chapter) =>
           <div class="response-reel__panel">
             <h3>{chapter.title}</h3>
             <p>{chapter.description}</p>
@@ -99,7 +100,7 @@ const chapters: { key: string; control: string; title: string; description: stri
     let current = first;
     let pending: { picture: HTMLPictureElement; button: HTMLButtonElement } | undefined;
     let transition: { outgoing: HTMLPictureElement; image: Animation; edge: Animation } | undefined;
-    let activeIndex = 0;
+    let activeIndex = steps.findIndex((button) => button.dataset.responseStep === stage.dataset.responseActive);
     let stageWidth = stage.clientWidth;
 
     function settleTransition() {
@@ -169,7 +170,7 @@ const chapters: { key: string; control: string; title: string; description: stri
         outgoing.remove();
         return;
       }
-      const settings = { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' } as const;
+      const settings = { duration: 280, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' } as const;
       const swipe = incoming.animate([
         { clipPath: forward ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
         { clipPath: 'inset(0)' },
@@ -202,9 +203,18 @@ const chapters: { key: string; control: string; title: string; description: stri
 
 <style>
   .response-reel {
+    position: relative;
     padding-block: var(--section-space);
     background: var(--ink);
     color: var(--on-ink);
+  }
+  .response-reel::before {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 36%;
+    height: clamp(13px, 2vw, 25px);
+    background: var(--paper);
+    content: "";
   }
   .response-reel :is(button, a):focus-visible { outline-color: var(--on-ink); }
   .response-reel__head {

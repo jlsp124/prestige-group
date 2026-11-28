@@ -11,12 +11,12 @@ import Arrow from '../components/Arrow.astro';
     <div class="wrap quote-request__layout">
       <header class="quote-request__intro">
         <h1 id="quote-title">Get a quote</h1>
-        <p>Tell us what you need to install, monitor or have answered.</p>
+        <p>This local quote preview shows your request details without sending them.</p>
         <a class="text-link quote-request__support" href="/support/">Find customer support <Arrow size={16} /></a>
       </header>
 
       <form action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode">
-        <p id="quote-mode" class="paper-step">This is a local preview. Use example information. Nothing leaves this page or is saved by the site.</p>
+        <p id="quote-mode" class="paper-step">Use example information. Nothing leaves this page or is saved by the site.</p>
         <noscript><p class="quote-noscript">Enable JavaScript to try the form in this tab, or <a href="/contact/">find another contact route</a>.</p></noscript>
         <fieldset disabled data-quote-fields>
           <legend class="visually-hidden">Quote request details</legend>

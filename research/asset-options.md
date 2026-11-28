@@ -59,3 +59,9 @@ The amber facade, concrete dock and answer desk achieve useful contrast without 
 Poly Haven states that assets are CC0, with commercial reuse and no required attribution. Website copy and asset example renders have separate terms. For provenance, credit the artists when the model, lighting or texture contributes to an original render. No model or HDRI was downloaded or rendered in this research pass. [Poly Haven license and terms](https://polyhaven.com/license)
 
 For production, the best targeted client assets would be a horizontal and vertical pair of exterior site photos with permission, a focused answering-desk profile with consent, an installer and equipment detail, and a field worker's check-in workflow. Capture both wide and portrait framings during the same session so the mobile composition has a distinct frame. Ask for signage and a high-quality vector of the existing mark before exploring any logo refinements.
+
+## Late image format trial
+
+The current camera crop was tested as 4:4:4 and 4:2:0 AVIF against its WebP at identical dimensions. Some desktop AVIF settings increased the weight for no visible advantage. The 4:2:0 compact quality-57 candidate kept the camera, shadow and visible wall pattern at 390px with 43,216 bytes, compared with 61,784 bytes for the same WebP crop.
+
+In three cold Chrome 158 samples per format at 390 × 844, 4× CPU slowdown, 150ms latency and 100,000 B/s downstream, median LCP was 2,124ms with AVIF and 2,880ms with WebP. Windows WebKit 27.2 selected and decoded the WebP fallback when the AVIF alternative had an explicit type. The wide WebP was retained. The local A/B is in `references/captures/recut-assets/format-trial/`. The results are lab observations from this machine. [Picture source selection](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/picture) · [AVIF encoding options](https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html#avif)

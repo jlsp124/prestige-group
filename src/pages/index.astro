@@ -10,7 +10,7 @@ import type { ImageKey } from '../content/schema';
 import '../styles/home.css';
 
 const applications: { title: string; image: ImageKey; uses: { title: string; detail: string; href: string }[] }[] = [
-  { title: 'Buildings and jobsites', image: 'day', uses: [
+  { title: 'Buildings and jobsites', image: 'access', uses: [
     { title: 'Property operations', detail: 'Manage entry, monitor alarms and plan for elevator emergency calls.', href: '/security/access-control/' },
     { title: 'Construction and trades', detail: 'Plan prewiring during a build and video monitoring for an active site.', href: '/security/alarm-systems/' },
   ] },
@@ -33,11 +33,11 @@ const applications: { title: string; image: ImageKey; uses: { title: string; det
         <p class="place-fact">Monitoring in Kamloops, B.C.</p>
         <h1>Security systems.<br /> <span>A person answers.</span></h1>
         <div class="home-hero__details">
-          <p class="lead hero__lead">Installation, alarm and video monitoring, telephone answering and worker check-ins.</p>
+          <p class="lead hero__lead">Installation, alarm and video monitoring, telephone answering and worker <span class="check-ins">check-ins.</span></p>
           <a class="action btn" href="#services">Find a service <Arrow class="m-arrow" size={17} /></a>
         </div>
       </div>
-      <Photo class="home-hero__photo hero__media" image="equipment" eager />
+      <Photo class="home-hero__photo hero__media" image="equipment" priority="high" />
     </div>
   </section>
 
@@ -49,10 +49,10 @@ const applications: { title: string; image: ImageKey; uses: { title: string; det
     <div class="wrap applications__inner">
       <h2>Services by industry</h2>
       <div class="applications__chapters">
-        {applications.map((chapter) =>
+        {applications.map((chapter, index) =>
           <article class="applications__chapter">
             <h3>{chapter.title}</h3>
-            <Photo class="applications__photo" image={chapter.image} />
+            {index === 0 && <Photo class="applications__photo" image={chapter.image} />}
             <ul role="list">
               {chapter.uses.map((use) =>
                 <li>
@@ -61,6 +61,7 @@ const applications: { title: string; image: ImageKey; uses: { title: string; det
                 </li>
               )}
             </ul>
+            {index === 1 && <Photo class="applications__photo" image={chapter.image} />}
           </article>
         )}
       </div>

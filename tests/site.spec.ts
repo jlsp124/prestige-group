@@ -280,6 +280,8 @@ test("response chapters update through the keyboard with reduced motion enabled"
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const stage = page.locator("[data-response-stage]");
+  await expect(stage).toHaveAttribute("data-response-active", "contact");
+  await expect(page.locator('[data-response-step="contact"]')).toHaveAttribute("aria-pressed", "true");
   const openSignals = page.locator('[data-response-step="signals"]');
   const backToSetup = page.locator('[data-response-step="setup"]');
   await openSignals.focus();
@@ -328,7 +330,7 @@ test("a failed response photograph leaves the prior image and service links usab
   await expect(feedback).toContainText(/unavailable|could not load|couldn.t load/i);
   await expect(feedback).toHaveAttribute("data-error", "");
   await expect(feedback).toBeVisible();
-  await expect(stage).toHaveAttribute("data-response-active", "setup");
+  await expect(stage).toHaveAttribute("data-response-active", "contact");
   await expect(stage.locator("img")).toHaveCount(1);
   await expect(stage.locator("img")).toHaveJSProperty("complete", true);
   expect(await stage.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -355,6 +357,8 @@ test("the latest phone chapter wins when an earlier photo is still loading", asy
     });
     await page.goto("/");
     const stage = page.locator("[data-response-stage]");
+    await page.locator('[data-response-step="setup"]').tap();
+    await expect(stage).toHaveAttribute("data-response-active", "setup");
     const verify = page.locator('[data-response-step="signals"]');
     const respond = page.locator('[data-response-step="contact"]');
     await verify.tap();
@@ -397,7 +401,7 @@ test("customer support links to the documented client portal and local market di
   await page.goto("/support/");
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toContainText(/customer support/i);
-  await expect(main.getByRole("link", { name: "Open client login", exact: true })).toHaveAttribute(
+  await expect(main.getByRole("link", { name: "Open Four Star client portal", exact: true })).toHaveAttribute(
     "href", "https://login.fourstarcommunications.com/infinityweb/",
   );
   await page.locator("#amtrak").getByRole("link", { name: "Shared client login", exact: true }).click();

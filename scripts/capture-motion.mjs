@@ -43,6 +43,13 @@ try {
       observations.push({ state: name, entry });
     }
     await stage.scrollIntoViewIfNeeded();
+    const setup = page.locator('[data-response-step="setup"]');
+    await setup.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => {
+      const frame = document.querySelector('[data-response-stage]');
+      return frame?.dataset.responseActive === 'setup' && frame.querySelectorAll('picture').length === 1;
+    });
     await stage.locator('img').evaluate((image) => image.decode());
     await stage.screenshot({ path: resolve(destination, name + '-initial.png') });
     await choice.focus();
@@ -50,7 +57,7 @@ try {
     await page.waitForFunction(() => document.querySelector('[data-response-stage]')?.dataset.responseActive === 'signals');
 
     if (state.reducedMotion === 'no-preference') {
-      for (const time of [40, 105, 220, 370]) {
+      for (const time of [30, 70, 140, 245]) {
         const frame = await stage.evaluate((section, progress) => {
           const animations = section.getAnimations({ subtree: true }).filter(({ effect }) => (
             effect instanceof KeyframeEffect && effect.target?.matches('picture, [data-response-seam]')

@@ -265,7 +265,7 @@ summary::-webkit-details-marker { display: none; }
   .masthead__inner, .masthead__actions, .quick-nav { gap: 6px; }
   .masthead .brand { gap: 4px; }
   .masthead .brand__text { display: grid; }
-  .masthead .brand__text span { line-height: .96; }
+  .masthead .brand__text span { line-height: 1.02; }
   .quick-nav .nav-link { min-width: 44px; justify-content: center; font-size: .79rem; }
   .quick-nav .action { padding-inline: 6px; }
 }

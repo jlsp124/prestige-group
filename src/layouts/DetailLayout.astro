@@ -49,7 +49,7 @@ const related = page.related?.filter((link) => !childLinks.includes(link)) ?? []
             <a href="/support/">See customer support <Arrow size={17} /></a>
           </div>
         </aside>
-      ) : !isDirectory && <Photo class="detail-hero__photo" image={page.image} eager />}
+      ) : !isDirectory && <Photo class="detail-hero__photo" image={page.image} priority="high" />}
     </div>
   </section>
 

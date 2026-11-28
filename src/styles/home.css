@@ -31,7 +31,8 @@
 .home-hero h1 { font-size: clamp(3.05rem, 6.1vw, 7.75rem); line-height: .99; }
 .home-hero h1 span { font-size: .81em; }
 .home-hero__details { display: grid; justify-items: start; gap: 21px; }
-.home-hero__details .lead { max-width: 32ch; }
+.home-hero__details .lead { max-width: 38ch; }
+.check-ins { white-space: nowrap; }
 .place-fact { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .92rem; }
 .place-fact::before { flex: none; width: 8px; height: 8px; background: var(--accent); content: ""; }
 .home-hero__photo {
@@ -76,8 +77,17 @@
   font-size: clamp(1.48rem, 3vw, 3.1rem);
 }
 .applications__photo { aspect-ratio: 1.8; overflow: hidden; background: var(--panel); }
-.applications__chapter:nth-child(2) .applications__photo { aspect-ratio: 1.35; }
+.applications__chapter:nth-child(2) .applications__photo { aspect-ratio: 1.35; margin-top: clamp(17px, 3vw, 44px); }
 .applications__photo img { height: 100%; object-fit: cover; }
+.applications__chapter:first-child .applications__photo { position: relative; }
+.applications__chapter:first-child .applications__photo::after {
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 34%;
+  height: 13px;
+  background: var(--paper);
+  content: "";
+}
 .applications__chapter ul { margin: 1.15rem 0 0; padding: 0; list-style: none; }
 .applications__chapter li { padding-block: .56rem .85rem; border-bottom: 1px solid var(--line); }
 .applications__chapter a {
@@ -162,6 +172,15 @@
     min-height: 228px;
     margin-inline: calc(-1 * var(--edge));
   }
+  .home-hero__photo::before {
+    position: absolute;
+    inset: 0 0 auto auto;
+    z-index: 1;
+    width: 43%;
+    height: clamp(13px, 2.15vw, 19px);
+    background: var(--paper);
+    content: "";
+  }
   .home-hero__photo img { object-position: center 50%; }
 }
 
@@ -178,4 +197,10 @@
   .heritage__list { margin-top: .4rem; }
   .applications__chapters { row-gap: 2.9rem; }
   .home-close__inner .action { width: 100%; }
+}
+
+@media (max-width: 540px) {
+  .home-hero, .home-hero__inner { min-height: 0; }
+  .home-hero__photo { height: clamp(245px, 85vw, 420px); }
+  .home-hero__photo img { object-position: center 56%; }
 }

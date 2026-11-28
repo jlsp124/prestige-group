@@ -34,5 +34,6 @@ See [test setup and evidence](tests/README.md) for the Windows Chrome and WebKit
 - [Section and control provenance](research/implementation-provenance.md) and [Reanimate frame evidence](research/reanimate-workflow.md)
 - [Discovery checkpoint](docs/checkpoint.md)
 - [Provisional SEO migration](docs/seo-migration.md)
+- [Items for client review](docs/client-review.md)
 
 The original client review, raw extracts, and third-party browser captures are kept locally outside Git. The app build uses typed editorial content and a fixed public asset directory. The HTML studies have separate local asset setup instructions.

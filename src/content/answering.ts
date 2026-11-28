@@ -330,7 +330,7 @@ export const answeringPages: DetailPage[] = [
     division: 'answering',
     image: 'answering',
     sections: [
-      { heading: market.legacyName ?? `${market.city} answering service`, body: market.localContext },
+      { heading: 'Local answering services', body: market.localContext },
       { heading: market.planningHeading, body: market.planningDetail },
     ],
     questions: [{ question: market.question, answer: market.answer }],
