@@ -167,14 +167,18 @@ test("the entrance keeps core headings and actions available during early paint"
   }
 });
 
-test("narrow service, directory, support and quote layouts fit their content", async ({ page }) => {
+test("narrow layouts fit their content at normal and enlarged text sizes", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  for (const path of ["/security/alarm-systems/", directory, "/support/", "/quote/"]) {
+  for (const path of ["/", "/security/alarm-systems/", directory, directory + "regina/", "/support/", "/quote/"]) {
     await page.goto(path);
     const layout = await measureLayout(page);
     expect(layout.documentWidth, `${path}: ${layout.scrollTargets.join(", ")}`).toBeLessThanOrEqual(layout.viewportWidth + 1);
     await expect(page.getByRole("banner").getByRole("link", { name: "Support", exact: true })).toBeInViewport();
     await expect(page.getByRole("banner").getByRole("link", { name: "Get a quote", exact: true })).toBeInViewport();
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    await page.evaluate(() => document.fonts.ready);
+    const enlarged = await measureLayout(page);
+    expect(enlarged.documentWidth, `${path} enlarged: ${enlarged.scrollTargets.join(", ")}`).toBeLessThanOrEqual(enlarged.viewportWidth + 1);
   }
 });
 

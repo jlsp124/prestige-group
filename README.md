@@ -24,6 +24,8 @@ npm test
 
 See [test setup and evidence](tests/README.md) for the Windows Chrome and WebKit options. GitHub Actions is configured for manual verification. The public website and customer-facing integrations have a separate readiness checklist in [deployment](docs/deployment.md).
 
+[Architecture and route model](docs/architecture.md)
+
 ## Review the design
 
 - [Client source handling](client-brief/README.md) and [23-page coverage plan](docs/page-coverage.md)

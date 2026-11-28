@@ -43,3 +43,13 @@ The recut timing sample used three cold contexts per case, against native Astro 
 | Simulated 390px quote | 784ms | 0 | 78,288 | 32–40ms |
 
 Chrome selected the 162,374-byte wide camera photograph on desktop and the 61,784-byte compact photograph on phone. The frame audit measured the automatic crop entering from 11.08% side inset to 4.61% and then 0 with its overall width held. A reduced-motion phone rendered the whole photograph at every sampled position. The triggered photo and seam use separate animations, which settle with a single photo and leave focus on the chosen control.
+
+## Final interactions and checks
+
+The final asset trial added the 43,216-byte mobile AVIF. Chrome 158 decoded that source in the true-site build. Windows WebKit 27.2 selected the 61,784-byte WebP alternative when offered both with the correct media types. The 162,374-byte wide WebP is retained for desktop. The controlled 100 kB/s laboratory subset measured a 2,124ms median LCP with AVIF and 2,880ms with WebP. [Format trial](../research/asset-options.md)
+
+A clean tracked-file archive installed the locked packages, type-checked 27 files, built all 31 generated HTML files and passed the three static tests without the private client bundle. A separate SEO check found all 21 distinct local path candidates in 34 migration rows. Those paths remain planning records.
+
+The 280ms chapter reveal was observed at normal speed, on touch, in reverse, and in reduced motion. An emulated cold phone request took about 1,070ms from input to decoding the new photo. The outgoing photo stayed present. The subsequent swap settled in about 293ms. The browser reported 20 sampled frame callbacks and its longest interval was 40ms under the profile. A portrait-to-landscape probe left a single complete photo in the new aperture with no horizontal spill. The effect is not a server or network delay.
+
+A Chrome accessibility-tree probe exposed the menu's expanded state and returned its focus on Escape. It exposed the default Respond pressed state, focus held on Verify after a keyboard choice, and Saskatchewan expanded with the named Regina provider link. An invalid quote described its focused field and the validated case exposed the no-send result. Keyboard activation of the home, market and support jump links started the next Tab inside the destination content. These are browser semantics and focus checks. Apple-device Safari, a hardware assistive-technology session and live field metrics remain unmeasured.

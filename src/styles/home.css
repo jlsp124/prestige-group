@@ -51,6 +51,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 39% center;
+  transform-origin: right center;
 }
 @media (prefers-reduced-motion: no-preference) {
   .home-hero__photo { animation: daylight-reveal 740ms cubic-bezier(.19, 1, .22, 1) both; }
@@ -61,7 +62,7 @@
   to { clip-path: inset(0); }
 }
 @keyframes daylight-settle {
-  from { transform: translateX(1.8%) scale(1.055); }
+  from { transform: scale(1.055); }
   to { transform: none; }
 }
 
@@ -134,7 +135,7 @@
   padding-block: 1.1rem;
   text-decoration: none;
 }
-.heritage__company { font: 650 clamp(1.44rem, 3vw, 3rem)/1.05 var(--display); letter-spacing: -.047em; }
+.heritage__company { font: 650 clamp(1.44rem, 3vw, 3rem)/1.05 var(--display); letter-spacing: -.047em; overflow-wrap: anywhere; }
 .heritage__work, .heritage__place { color: var(--muted); }
 .heritage__place { grid-column: 1; font-size: .91rem; font-weight: 660; }
 .heritage__work { grid-column: 1; max-width: 36ch; }
