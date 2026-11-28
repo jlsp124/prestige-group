@@ -7,7 +7,7 @@ export const servicePages: DetailPage[] = [
     description: 'Plan alarm systems, construction prewiring, camera coverage and controlled entry for a home or business.',
     lead: 'Plan your alarm, cameras and doors around how people actually use the property. Start with a new build, a new tenant or the equipment already in place.',
     division: 'security',
-    image: 'day',
+    image: 'equipment',
     sections: [
       {
         heading: 'Alarm systems and prewiring',
@@ -45,7 +45,7 @@ export const servicePages: DetailPage[] = [
     description: 'Scope a new alarm system, construction prewiring or an upgrade to an existing alarm panel.',
     lead: 'Set up an alarm for the property as it is used today. Plan the wiring early for a new build, or review the panel and sensors before upgrading an existing system.',
     division: 'security',
-    image: 'bench',
+    image: 'wiring',
     sourceIds: ['prestige-alarm-systems.html'],
     sections: [
       {
@@ -75,6 +75,7 @@ export const servicePages: DetailPage[] = [
       { label: 'Alarm monitoring', href: '/monitoring/alarm-monitoring/' },
       { label: 'Fire and water detection', href: '/monitoring/fire-flood/' },
       { label: 'Access control', href: '/security/access-control/' },
+      { label: 'Help with an existing alarm', href: '/support/' },
     ],
   },
   {
@@ -121,12 +122,12 @@ export const servicePages: DetailPage[] = [
     description: 'Plan electronic door access, credentials, schedules and permissions for one entrance or a larger property.',
     lead: 'Give staff, tenants and contractors access to the doors they need at the times they need them. Start with one entrance or plan permissions across a building.',
     division: 'security',
-    image: 'day',
+    image: 'access',
     sourceIds: ['prestige-access-control.html'],
     sections: [
       {
         heading: 'Doors and credentials',
-        body: 'Map the doors with different access needs. Then consider how people should unlock each door, whether that means a card, a fob or a keypad.',
+        body: 'Map the doors with different access needs. Then decide what people should use at each door, such as a card, a fob or a keypad.',
       },
       {
         heading: 'Permissions and schedules',
@@ -235,7 +236,7 @@ export const servicePages: DetailPage[] = [
     description: 'Find out how operators review compatible site cameras when an alarm is received, and how to prepare the right camera views.',
     lead: 'Give operators a view of the property when an alarm comes in. With compatible cameras, they can check the scene and use what they see to guide the response.',
     division: 'monitoring',
-    image: 'equipment',
+    image: 'verification',
     sourceIds: ['prestige-remote-video-monitoring.html'],
     sections: [
       {
@@ -260,6 +261,10 @@ export const servicePages: DetailPage[] = [
         question: 'Can you use cameras already on site?',
         answer: 'Have the camera and recorder models ready, along with a list of the areas they cover. The team can assess whether the equipment can connect and whether each image will be useful during an alert.',
       },
+      {
+        question: 'Can we discuss scheduled site coverage?',
+        answer: 'Describe which areas and hours are important. Ask whether checking a camera on an alarm or a separately arranged monitoring plan fits your site.',
+      },
     ],
     related: [
       { label: 'Video surveillance installation', href: '/security/video-surveillance/' },
@@ -273,7 +278,7 @@ export const servicePages: DetailPage[] = [
     description: 'Explore monitoring for fire detectors, water sensors and temperature conditions at homes, businesses and seasonal properties.',
     lead: 'A fire, leak or drop in temperature can start when a property is empty. Monitored detectors can report an alert and give the operator an agreed contact plan to follow.',
     division: 'monitoring',
-    image: 'day',
+    image: 'fire',
     sourceIds: ['prestige-fire-flood.html'],
     sections: [
       {
@@ -319,7 +324,7 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'Crews beyond cellular coverage',
-        body: 'Phone, text and connected devices can serve different work sites. For remote crews, discuss satellite-device options and confirm what the equipment can deliver on the planned route.',
+        body: 'Four Star Communications and Amtrak Communications list SPOT satellite device monitoring. Confirm the supported equipment, coverage and escalation instructions for the work site or route.',
       },
       {
         heading: 'Equipment and elevator events',
@@ -357,7 +362,7 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'Building and equipment alerts',
-        body: 'List the signals each site needs to report, such as a temperature condition or an equipment fault. Confirm which alerts the installed hardware can send and have an on-call contact for each critical event.',
+        body: 'List the signals each site needs to report, such as an equipment fault, a temperature condition or an alert from well-site equipment. Confirm what the hardware can send and who needs each alert.',
       },
       {
         heading: 'A response plan for each site',

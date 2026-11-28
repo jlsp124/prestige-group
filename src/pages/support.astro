@@ -37,6 +37,7 @@ import { clientLogin, legacyContacts } from '../components/utility/legacyContact
                 <span class="visually-hidden">Call {provider.name} at </span>{provider.phone}
               </a>
               <a class="text-link" href={provider.providerUrl}>{provider.providerLabel} <span aria-hidden="true">↗</span></a>
+              {['four-star', 'amtrak'].includes(provider.id) && <a class="text-link" href="#client-login">Shared client login <Arrow size={16} /></a>}
             </div>
           </li>
         ))}
@@ -49,6 +50,7 @@ import { clientLogin, legacyContacts } from '../components/utility/legacyContact
       <div>
         <h2 id="portal-title">Client login</h2>
         <p>Existing Four Star and Amtrak Communications clients can open the current portal with their account credentials.</p>
+        <p>The sign-in opens on Four Star’s client portal.</p>
       </div>
       <a class="action" href={clientLogin}>Open client login <span aria-hidden="true">↗</span></a>
     </div>

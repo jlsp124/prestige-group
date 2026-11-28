@@ -2,7 +2,8 @@ export type Division = 'security' | 'monitoring' | 'answering' | 'safety';
 
 export type ImageKey =
   | 'day' | 'equipment' | 'night' | 'answering' | 'field'
-  | 'worksite' | 'roofs' | 'bench' | 'operator' | 'region';
+  | 'worksite' | 'operator' | 'region' | 'setup' | 'verification'
+  | 'access' | 'wiring' | 'fire';
 
 export interface SiteLink {
   label: string;
@@ -29,4 +30,5 @@ export interface AnsweringMarket {
   slug: string;
   legacyName?: string;
   legacyUrl?: string;
+  publishedPhone?: { label: string; href: string };
 }

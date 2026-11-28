@@ -1,0 +1,341 @@
+---
+import Arrow from './Arrow.astro';
+import Photo from './Photo.astro';
+import type { ImageKey } from '../content/schema';
+
+const chapters: { key: string; control: string; title: string; description: string; image: ImageKey; href: string; link: string }[] = [
+  {
+    key: 'setup',
+    control: 'Install',
+    title: 'Set up the site',
+    description: 'Choose which doors need protection and where an alarm sensor or camera can help cover them.',
+    image: 'setup',
+    href: '/security/',
+    link: 'See security installation',
+  },
+  {
+    key: 'signals',
+    control: 'Verify',
+    title: 'Check the signal',
+    description: 'If an alarm comes in, a monitoring operator can review linked footage where video verification is set up.',
+    image: 'verification',
+    href: '/monitoring/remote-video-monitoring/',
+    link: 'See video monitoring',
+  },
+  {
+    key: 'contact',
+    control: 'Respond',
+    title: 'Reach the right person',
+    description: 'The operator follows the call list and response instructions agreed for the site.',
+    image: 'operator',
+    href: '/monitoring/alarm-monitoring/',
+    link: 'See alarm monitoring',
+  },
+];
+---
+<section class="response-reel" aria-labelledby="response-heading" data-response>
+  <div class="wrap">
+    <div class="response-reel__head">
+      <h2 id="response-heading">From installation<br /> to response.</h2>
+      <p>Here’s how an alarm goes from a door on site to a person on your call list.</p>
+    </div>
+
+    <div class="response-reel__rail" role="group" aria-label="Steps in an alarm response" hidden data-response-rail>
+      {chapters.map((chapter, index) =>
+        <button
+          type="button"
+          aria-label={chapter.control}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          aria-controls="response-view"
+          data-response-step={chapter.key}
+        >
+          {chapter.control}
+        </button>
+      )}
+    </div>
+
+    <div class="response-reel__stage" id="response-view" data-response-stage data-response-active="setup">
+      <Photo image={chapters[0].image} />
+      <span class="response-reel__seam" data-response-seam aria-hidden="true" hidden></span>
+      <p class="response-reel__status" role="status" data-response-status></p>
+    </div>
+
+    <div class="response-reel__caption">
+      {chapters.map((chapter, index) =>
+        <div class="response-reel__panel" data-response-panel={chapter.key} hidden={index !== 0}>
+          <h3>{chapter.title}</h3>
+          <p>{chapter.description}</p>
+          <a href={chapter.href}>{chapter.link}<Arrow size={17} /></a>
+        </div>
+      )}
+      <noscript>
+        {chapters.slice(1).map((chapter) =>
+          <div class="response-reel__panel">
+            <h3>{chapter.title}</h3>
+            <p>{chapter.description}</p>
+            <a href={chapter.href}>{chapter.link}<Arrow size={17} /></a>
+          </div>
+        )}
+      </noscript>
+    </div>
+  </div>
+  {chapters.map((chapter) =>
+    <template data-response-source={chapter.key}><Photo image={chapter.image} /></template>
+  )}
+</section>
+
+<script>
+  const response = document.querySelector<HTMLElement>('[data-response]');
+  const stage = response?.querySelector<HTMLElement>('[data-response-stage]');
+  const seam = response?.querySelector<HTMLElement>('[data-response-seam]');
+  const rail = response?.querySelector<HTMLElement>('[data-response-rail]');
+  const status = response?.querySelector<HTMLElement>('[data-response-status]');
+  const first = stage?.querySelector('picture');
+
+  if (response && stage && seam && rail && status && first) {
+    const panels = Array.from(response.querySelectorAll<HTMLElement>('[data-response-panel]'));
+    const steps = Array.from(rail.querySelectorAll<HTMLButtonElement>('[data-response-step]'));
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = first;
+    let pending: { picture: HTMLPictureElement; button: HTMLButtonElement } | undefined;
+    let transition: { outgoing: HTMLPictureElement; image: Animation; edge: Animation } | undefined;
+    let activeIndex = 0;
+    let stageWidth = stage.clientWidth;
+
+    function settleTransition() {
+      if (!transition || !seam) return;
+      const previous = transition;
+      transition = undefined;
+      previous.outgoing.remove();
+      previous.image.cancel();
+      previous.edge.cancel();
+      seam.hidden = true;
+    }
+
+    async function displayChapter(button: HTMLButtonElement, index: number) {
+      if (!response || !stage || !status || !seam) return;
+      const key = button.dataset.responseStep;
+      const source = response.querySelector<HTMLTemplateElement>(`template[data-response-source="${key}"]`);
+      const picture = source?.content.querySelector('picture');
+      if (!key || !picture) return;
+      pending?.picture.remove();
+      pending?.button.removeAttribute('data-loading');
+      pending?.button.removeAttribute('aria-busy');
+      pending = undefined;
+      settleTransition();
+      status.textContent = '';
+      status.removeAttribute('data-error');
+      if (index === activeIndex) return;
+
+      const incoming = picture.cloneNode(true) as HTMLPictureElement;
+      const image = incoming.querySelector('img');
+      if (!image) return;
+      image.loading = 'eager';
+      incoming.style.visibility = 'hidden';
+      pending = { picture: incoming, button };
+      button.setAttribute('data-loading', '');
+      button.setAttribute('aria-busy', 'true');
+      stage.append(incoming);
+
+      try {
+        await image.decode();
+      } catch {
+        if (pending?.picture === incoming) {
+          incoming.remove();
+          pending = undefined;
+          button.removeAttribute('data-loading');
+          button.removeAttribute('aria-busy');
+          status.textContent = 'That response photo is unavailable.';
+          status.setAttribute('data-error', '');
+        }
+        return;
+      }
+      if (pending?.picture !== incoming) return;
+
+      const outgoing = current;
+      const forward = index > activeIndex;
+      activeIndex = index;
+      current = incoming;
+      pending = undefined;
+      button.removeAttribute('data-loading');
+      button.removeAttribute('aria-busy');
+      stage.dataset.responseActive = key;
+      for (const step of steps) step.setAttribute('aria-pressed', String(step === button));
+      for (const panel of panels) panel.hidden = panel.dataset.responsePanel !== key;
+      incoming.style.visibility = '';
+      status.textContent = panels[index].querySelector('h3')?.textContent ?? '';
+
+      if (reducedMotion.matches || !incoming.animate) {
+        outgoing.remove();
+        return;
+      }
+      const settings = { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' } as const;
+      const swipe = incoming.animate([
+        { clipPath: forward ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
+        { clipPath: 'inset(0)' },
+      ], settings);
+      seam.hidden = false;
+      const width = stage.clientWidth;
+      const edge = seam.animate([
+        { transform: `translateX(${forward ? 0 : width}px)` },
+        { transform: `translateX(${forward ? width : 0}px)` },
+      ], settings);
+      transition = { outgoing, image: swipe, edge };
+      swipe.onfinish = () => {
+        if (transition?.image === swipe) settleTransition();
+      };
+    }
+
+    seam.hidden = true;
+    reducedMotion.addEventListener('change', settleTransition);
+    const frameResize = new ResizeObserver(() => {
+      if (stage.clientWidth !== stageWidth) {
+        stageWidth = stage.clientWidth;
+        settleTransition();
+      }
+    });
+    frameResize.observe(stage);
+    steps.forEach((button, index) => button.addEventListener('click', () => void displayChapter(button, index)));
+    rail.hidden = false;
+  }
+</script>
+
+<style>
+  .response-reel {
+    padding-block: var(--section-space);
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .response-reel :is(button, a):focus-visible { outline-color: var(--on-ink); }
+  .response-reel__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr);
+    align-items: end;
+    gap: clamp(20px, 5vw, 84px);
+    margin-bottom: clamp(1.7rem, 4vw, 4rem);
+  }
+  .response-reel__head p {
+    max-width: 34ch;
+    color: var(--ink-muted);
+    font-size: clamp(1.04rem, 1.55vw, 1.4rem);
+  }
+  .response-reel__rail:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(31.5%, 5.75rem)), 1fr));
+  }
+  .response-reel__rail button {
+    min-width: 0;
+    min-height: 55px;
+    padding: .65rem .35rem;
+    border: 0;
+    border-block: 1px solid var(--ink-line);
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: clamp(1rem, 1.4vw, 1.22rem);
+    font-weight: 660;
+    text-align: start;
+    transition: color var(--quick) var(--ease), border-color var(--quick) var(--ease);
+  }
+  .response-reel__rail button[aria-pressed="true"] {
+    border-bottom-color: #ee8d93;
+    color: var(--on-ink);
+    font-weight: 760;
+    text-decoration: underline 2px;
+    text-underline-offset: 5px;
+  }
+  .response-reel__rail button[data-loading] {
+    border-top-color: #ee8d93;
+    color: var(--on-ink);
+  }
+  .response-reel__rail button[data-loading]::after { content: "…"; margin-inline-start: .3em; }
+  .response-reel__rail button:hover { color: var(--on-ink); }
+  .response-reel__stage {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 2.45;
+    overflow: hidden;
+    background: #222c42;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) and (animation-range: entry 5% entry 70%) {
+      .response-reel__stage {
+        animation: response-window linear both;
+      }
+      .response-reel__stage[data-response-stage] {
+        animation-timeline: view(block);
+        animation-range: entry 5% entry 70%;
+      }
+    }
+  }
+  @keyframes response-window {
+    from { clip-path: inset(0 12%); }
+    to { clip-path: inset(0); }
+  }
+  .response-reel__stage :global(picture) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .response-reel__stage :global(img) { height: 100%; object-fit: cover; object-position: center 54%; }
+  .response-reel__seam {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 1;
+    width: 2px;
+    background: #ee8d93;
+    pointer-events: none;
+  }
+  .response-reel__seam[hidden] { display: none; }
+  .response-reel__caption { min-height: 100px; }
+  .response-reel__panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, .72fr) minmax(0, 1.03fr) minmax(0, .52fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding-block: 22px;
+    border-bottom: 1px solid var(--ink-line);
+  }
+  .response-reel__panel h3 { font-size: clamp(1.42rem, 2.3vw, 2.3rem); }
+  .response-reel__panel p { max-width: 44ch; color: var(--ink-muted); }
+  .response-reel__panel a {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    gap: .55rem;
+    color: var(--on-ink);
+    text-underline-offset: 4px;
+    font-weight: 630;
+  }
+  .response-reel__panel svg { flex: none; }
+  .response-reel__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .response-reel__status[data-error] {
+    inset: 8px auto auto max(8px, 12%);
+    z-index: 2;
+    inline-size: max-content;
+    max-inline-size: 75%;
+    block-size: auto;
+    clip-path: none;
+    background: var(--ink);
+    padding: .65rem .8rem;
+    color: var(--on-ink);
+    white-space: normal;
+  }
+  @media (max-width: 767px) {
+    .response-reel__head, .response-reel__panel:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .response-reel__stage { aspect-ratio: 1.35; }
+    .response-reel__rail button { min-height: 50px; }
+  }
+  @media (min-width: 768px) and (max-width: 990px) {
+    .response-reel__panel:not([hidden]) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .response-reel__panel a { grid-column: 2; white-space: nowrap; }
+  }
+</style>

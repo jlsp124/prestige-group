@@ -20,3 +20,7 @@ The original review is a content brief. Its service menus, FAQs, hero copy and c
 - Group fire/flood, elevator and industrial equipment by what gets monitored. Connect related installation and worker-safety pages with regular links so overlapping services remain discoverable.
 - Hold claims with a named responsible reviewer and evidence. Apply the same approval level to card copy, metadata, schema, alt text and sitemap eligibility as to the visible page.
 - Keep a private citation list for every factual entity and check it again with Terry before release. A business need such as getting a quote can appear in concept navigation while offers, requirements and destinations await approval.
+
+## History included in the concept
+
+Four Star's CPH profile identifies its own name serving Cobourg and Port Hope since 1981. The profile also describes predecessor history, which the concept leaves in the source. Four Star's Vernon profile states that Vernon Answering Service joined Four Star in 2012. The concept uses those two tightly attributed details to explain familiar local names. Neither date is used to date the Prestige group transition. [CPH public profile](https://fourstarcommunications.com/our-locations/cph-communications/) · [Vernon Answering Service public profile](https://fourstarcommunications.com/our-locations/vernon-answering-service/)

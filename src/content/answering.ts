@@ -39,6 +39,7 @@ const regionalAnswering: RegionalAnswering[] = [
     slug: 'vernon',
     legacyName: 'Vernon Answering Service',
     legacyUrl: fourStarLocations + 'vernon-answering-service/',
+    publishedPhone: { label: '250-374-4584', href: 'tel:+12503744584' },
     description: 'Find live answering in Vernon and prepare an after-hours call plan. Route existing Vernon Answering Service and Hewberry enquiries by service.',
     lead: 'Keep the business line covered while your team is on a job, with instructions for messages and call transfers.',
     localContext: 'Four Star’s directory lists Vernon Answering Service. In the same city, Hewberry Alarms provides security installation. Use the name on your account when you need help.',
@@ -196,19 +197,20 @@ const regionalAnswering: RegionalAnswering[] = [
     slug: 'cobourg',
     legacyName: 'CPH Communications',
     legacyUrl: fourStarLocations + 'cph-communications/',
+    publishedPhone: { label: '1-905-372-2115', href: 'tel:+19053722115' },
     description: 'Find telephone answering for Cobourg and Port Hope on one page. Read about the CPH Communications name and plan your call coverage.',
     lead: 'Give callers a live contact when your office closes or staff are tied up.',
     localContext: 'Four Star’s CPH Communications profile lists Cobourg and Port Hope as the service area and gives an office location in Cobourg. Both communities share an entry in this answering directory.',
     planningHeading: 'Instructions for more than one community',
     planningDetail: 'If your business serves both Cobourg and Port Hope, decide whether all messages go to the same team or should be directed by community. Ask the caller for their location if it changes who will follow up.',
     question: 'Where do existing CPH Communications customers start?',
-    answer: 'Choose Customer support and use CPH Communications as the provider name shown on your account.',
+    answer: 'See the CPH contact details on this page and use the provider name shown on your account.',
   },
 ]
 
 export const answeringMarkets: AnsweringMarket[] = regionalAnswering.map(
-  ({ city, province, provinceCode, slug, legacyName, legacyUrl }) =>
-    ({ city, province, provinceCode, slug, legacyName, legacyUrl }),
+  ({ city, province, provinceCode, slug, legacyName, legacyUrl, publishedPhone }) =>
+    ({ city, province, provinceCode, slug, legacyName, legacyUrl, publishedPhone }),
 )
 
 const directoryLink = { label: 'Browse answering locations', href: '/answering/locations/' }
@@ -219,7 +221,7 @@ const quoteLink = { label: 'Get a quote', href: '/quote/' }
 export const answeringPages: DetailPage[] = [
   {
     path: '/answering/',
-    title: 'Telephone answering and communications',
+    title: 'Telephone answering',
     description: 'Live telephone answering, call transfers and messaging for businesses. Compare call coverage and browse regional answering services.',
     lead: 'A live operator can take a message, transfer a call or follow the instructions you set for the on-call team.',
     division: 'answering',
@@ -227,7 +229,7 @@ export const answeringPages: DetailPage[] = [
     sections: [
       {
         heading: 'Answering for busy lines and closed offices',
-        body: 'Choose when you need coverage and what the operator should do with each call. Four Star Communications and Amtrak Communications publish live answering and call routing among their services.',
+        body: 'Four Star Communications and Amtrak Communications offer 24/7 live answering. Choose when you need coverage and confirm how the operator should route calls for your plan.',
         points: [
           'Record the caller’s name, number and reason for calling.',
           'Transfer calls to the right department or designated staff member.',
@@ -266,7 +268,7 @@ export const answeringPages: DetailPage[] = [
     sections: [
       {
         heading: 'A plan for incoming calls',
-        body: 'Start with the hours when operators should answer and the greeting they should use. For each common type of call, decide what information to collect and whether to take a message or make a live transfer.',
+        body: 'Four Star and Amtrak offer 24/7 live answering. Agree on your coverage hours, greeting and what operators should collect before a message or transfer.',
         points: [
           'Use a short list of prompts for job locations, account names and callback details.',
           'Name an on-call contact and a backup for urgent enquiries.',

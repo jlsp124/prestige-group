@@ -1,0 +1,137 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { chromium } from '@playwright/test';
+
+const [address = 'http://127.0.0.1:4321/', folder = 'cook/recordings/surfaces'] = process.argv.slice(2);
+const origin = new URL(address);
+if (!['127.0.0.1', 'localhost', '[::1]'].includes(origin.hostname)) {
+  throw new Error('Record only the local Prestige website.');
+}
+
+const directory = resolve(folder);
+await mkdir(directory, { recursive: true });
+const browser = await chromium.launch({
+  channel: process.platform === 'win32' && !process.env.PRESTIGE_TEST_BROWSER ? 'chrome' : undefined,
+  executablePath: process.env.PRESTIGE_TEST_BROWSER,
+});
+const report = [];
+
+try {
+  for (const profile of [
+    { name: 'desktop', viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false },
+    { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  ]) {
+    const { name, ...options } = profile;
+    const context = await browser.newContext({ ...options, recordVideo: { dir: directory, size: profile.viewport } });
+    await context.route('**/*', (route) => (
+      new URL(route.request().url()).origin === origin.origin ? route.continue() : route.abort()
+    ));
+    const page = await context.newPage();
+    const video = page.video();
+    const started = Date.now();
+    const events = [];
+    const addMarker = (event) => events.push({ ms: Date.now() - started, event, path: new URL(page.url()).pathname });
+    const settle = () => new Promise((done) => setTimeout(done, 650));
+    const activate = (control) => profile.isMobile ? control.tap() : control.click();
+    const navigate = async (control, path) => {
+      await Promise.all([
+        page.waitForURL(new URL(path, origin).href, { waitUntil: 'domcontentloaded' }),
+        activate(control),
+      ]);
+    };
+    const home = () => navigate(page.getByRole('banner').getByRole('link', { name: 'Prestige Group', exact: true }), '/');
+
+    await page.goto(origin.href, { waitUntil: 'domcontentloaded' });
+    addMarker('Homepage available');
+    await settle();
+    if (profile.isMobile) {
+      await page.locator('.mobile-menu summary').tap();
+      addMarker('Mobile menu opened');
+      await settle();
+      await page.keyboard.press('Escape');
+      addMarker('Mobile menu closed');
+    } else {
+      await page.locator('.desktop-nav a[href="/quote/"]').hover();
+      addMarker('Quote action pointer feedback');
+      await settle();
+    }
+
+    await navigate(page.getByRole('main').getByRole('link', { name: 'Find a service' }), '/#services');
+    addMarker('Homepage service index reached');
+    if (!profile.isMobile) await page.locator('.service-index li a').first().hover();
+    await settle();
+    await navigate(page.locator('.service-index a[href="/security/"]'), '/security/');
+    addMarker('Security overview opened');
+    await settle();
+    await navigate(page.getByRole('main').locator('a[href="/security/alarm-systems/"]').first(), '/security/alarm-systems/');
+    addMarker('Alarm systems detail opened');
+    await activate(page.locator('.detail-faq summary').first());
+    addMarker('Service question opened');
+    await settle();
+    await home();
+
+    await activate(page.locator('[data-response-step="signals"]'));
+    await page.locator('[data-response-stage][data-response-active="signals"]').waitFor();
+    addMarker('Signal verification chapter selected');
+    await settle();
+    await activate(page.locator('[data-response-step="contact"]'));
+    await page.locator('[data-response-stage][data-response-active="contact"]').waitFor();
+    addMarker('Designated contact chapter selected');
+    await settle();
+
+    const chapter = page.locator('.applications__chapter').first();
+    await chapter.scrollIntoViewIfNeeded();
+    addMarker('Industry applications observed');
+    await settle();
+    const provider = page.locator('.heritage__list a').first();
+    await navigate(provider, await provider.getAttribute('href'));
+    addMarker('Legacy company profile reached');
+    await settle();
+    await home();
+    const finder = page.locator('.market-finder');
+    await activate(finder.locator('summary').filter({ hasText: 'Saskatchewan' }));
+    addMarker('Saskatchewan market list opened');
+    await settle();
+    await navigate(finder.getByRole('link', { name: 'See all answering locations' }), '/answering/locations/');
+    addMarker('Answering directory opened');
+    await navigate(page.getByRole('link', { name: 'Find your city' }), '/answering/locations/#markets-heading');
+    await navigate(page.getByRole('main').locator('a[href="/answering/locations/regina/"]').first(), '/answering/locations/regina/');
+    addMarker('Regina detail opened');
+    await settle();
+
+    await navigate(page.locator('header a[href="/support/"]:visible'), '/support/');
+    addMarker('Customer support opened');
+    await navigate(page.getByRole('link', { name: 'Find your provider', exact: true }), '/support/#provider-contacts');
+    addMarker('Provider contact directory reached');
+    await settle();
+    await navigate(page.locator('header a[href="/quote/"]:visible'), '/quote/');
+    addMarker('Quote demonstration opened');
+    const form = page.locator('form[data-quote-demo]');
+    await activate(form.getByRole('button'));
+    addMarker('Quote validation shown');
+    await settle();
+    await form.getByLabel('Full name').fill('Preview Visitor');
+    await form.getByLabel('Email address').fill('visitor@example.test');
+    await form.getByLabel('Service', { exact: true }).selectOption('security');
+    await form.getByLabel('City', { exact: true }).fill('Kamloops');
+    await activate(form.getByRole('button'));
+    addMarker('Quote demonstration result shown');
+    await settle();
+    await page.goto(new URL('/missing-preview-route/', origin).href);
+    addMarker('Custom 404 shown');
+    await settle();
+    await navigate(page.getByRole('main').getByRole('link', { name: 'Find a service' }), '/#services');
+    addMarker('Service index reached from 404');
+    await settle();
+
+    await context.close();
+    const file = resolve(directory, name + '.webm');
+    await video?.saveAs(file);
+    await video?.delete();
+    report.push({ profile, file: name + '.webm', events });
+  }
+} finally {
+  await browser.close();
+}
+
+await writeFile(resolve(directory, 'timeline.json'), JSON.stringify(report, null, 2) + '\n');

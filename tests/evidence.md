@@ -1,0 +1,45 @@
+# Browser verification
+
+## November 27, 2026
+
+The build from 22:31 Pacific passed 3 static checks and all 17 tests in Chrome 158 on Windows. The suite walked all 30 content routes, checked internal path and fragment targets and requested every local responsive image variant in the rendered markup. It verified the 12 regional links, desktop navigation, all nine requested homepage widths, and the service, answering-directory, support and quote layouts at 320px.
+
+Keyboard and touch checks covered the mobile drawer, including leaving its final link with Tab and closing it on an outside pointer press. Before the fix, Tab focused the first homepage action under the open drawer and hit testing found a menu link instead. The regression now requires the action to be focused and uncovered. The homepage routes work with scripting disabled. The service photo test verified the reduced-motion change and retained the previous decoded image when the new request failed.
+
+The quote workflow selected a known service from the URL, focused the first invalid field, and showed the no-send result after example input. The result left the URL unchanged and created no request, browser storage, databases or cookies. The form fields were disabled with scripting off. The support test checked the documented sign-in destination using its link target and followed the local answering directory. The portal was not opened or authenticated.
+
+The six automated axe states were the desktop homepage, mobile homepage with its menu open, mobile support, mobile quote before and after validation, and the Kamloops market page at 768px. Chrome and Windows WebKit reported zero axe violations on the 22:31 build. The first Windows WebKit pass reported intermittent contrast on the 768px market heading during the kit entrance. An independent probe measured the title's starting opacity at zero and its settled opacity near one. The revised site keeps text and actions opaque and passed the new 14-frame early-paint check on the home and Kamloops pages in both engines.
+
+Windows WebKit 27.2 passed all 16 selected tests on the 22:31 build. Chrome covered the dedicated Tab sequence from the skip link through the mobile menu and into the first action. The installed Windows WebKit build's default keyboard preferences skip some links, so that sequence was excluded there. Apple-device Safari and a screen reader were outside this test environment.
+
+## Actual Astro preview checks
+
+The direct Astro preview returned HTTP 404 with HTML, its “Page not found” heading, and a valid link to the service index for an unknown route. The header wordmark and review-mark image point back home. The logo request returned HTTP 200 and `image/svg+xml`. The approved study, public and built SVG files had matching SHA-256 `323c790c731e6afb18c6f1a9aae1e23581dd4949190b9b039d4f10a3d0eda3f8`.
+
+## Local timing sample
+
+Three cold browser contexts per scenario on the 22:21 build, measured with Chrome 158 against the local Astro preview through 850ms after load and font readiness. The phone scenario emulated a 390 × 844 handset at 2× device scale, with 4× CPU slowdown, 150ms latency and 200,000 B/s download throughput.
+
+| Scenario | Median LCP | Observed LCP range | Largest sampled CLS | Bytes transferred |
+| --- | ---: | ---: | ---: | ---: |
+| 1440px desktop home | 176ms | 164–708ms | 0.00534 | 400,400 |
+| Simulated mobile home | 1,032ms | 996–1,104ms | 0 | 250,722 |
+| Simulated mobile quote | 744ms | 700–764ms | 0 | 86,954 |
+
+Transfer counts cover the document and resources the browser loaded during the observation window. These lab measurements are specific to the tested machine, build and viewport simulation. The deployed origin and field metrics remain unmeasured. [Core Web Vitals methodology](https://web.dev/articles/vitals) · [CLS session window](https://web.dev/articles/cls)
+
+## Award-reference recut
+
+The recut at 23:07 Pacific passed all 18 Chromium scenarios and three static checks, including the native homepage city finder, reduced-motion response chapters, a blocked transition photo and a quote opened with a selected division.
+
+The first full matrix found the long answering heading running about one pixel past the right edge at 320px in both engines. The next build revised the mobile heading measure. It passed all 540 route-and-width combinations, 270 each in Chromium 158 and Windows WebKit 27.2. The matrix checks HTTP status, exactly one heading, its bounds, horizontal overflow, eager hero images and the home action's availability within the viewport. These are automated measurements of the supported layout, separate from interaction and screen-reader tests.
+
+The recut timing sample used three cold contexts per case, against native Astro preview. The phone profile simulates 4× CPU slowdown, 150ms latency and 200 kB/s down. Event Timing measured the chosen preview control's actual labelled interaction and a quote validation action. Field INP remains unmeasured.
+
+| Scenario | Median LCP | Maximum observed CLS | Median bytes transferred | Local interaction duration |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop homepage | 192ms | 0.000234 | 341,402 | 24–32ms |
+| Simulated 390px homepage | 1,124ms | 0 | 217,694 | 32ms |
+| Simulated 390px quote | 784ms | 0 | 78,288 | 32–40ms |
+
+Chrome selected the 162,374-byte wide camera photograph on desktop and the 61,784-byte compact photograph on phone. The frame audit measured the automatic crop entering from 11.08% side inset to 4.61% and then 0 with its overall width held. A reduced-motion phone rendered the whole photograph at every sampled position. The triggered photo and seam use separate animations, which settle with a single photo and leave focus on the chosen control.

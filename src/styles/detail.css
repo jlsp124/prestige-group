@@ -7,9 +7,42 @@
 }
 .detail-hero .breadcrumb { grid-column: 1 / -1; padding-top: 11px; margin-bottom: -.55rem; }
 .detail-hero__text { display: grid; justify-items: start; gap: clamp(18px, 2.1vw, 31px); padding-block: 1.5rem; }
-.detail-hero h1 { font-size: clamp(2.65rem, 5.75vw, 7.15rem); text-wrap: balance; }
+.detail-hero h1 { max-width: 100%; font-size: clamp(2.65rem, 5.75vw, 7.15rem); text-wrap: balance; overflow-wrap: anywhere; }
 .detail-hero__photo { position: relative; min-height: clamp(245px, 39vw, 588px); overflow: hidden; background: var(--panel); }
 .detail-hero__photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.detail-hero--directory .detail-hero__inner { display: block; padding-bottom: clamp(2.4rem, 5vw, 5rem); }
+.detail-hero--directory .detail-hero__text { padding-top: clamp(1.1rem, 3.7vw, 3rem); padding-bottom: 0; }
+.detail-hero--directory .detail-hero__text h1 { text-wrap: initial; }
+.market-sheet {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: clamp(13px, 2vw, 26px);
+  min-height: clamp(300px, 28vw, 435px);
+  padding: clamp(25px, 4vw, 62px);
+  --paper-step-fill: var(--division-panel, var(--panel));
+}
+.market-sheet h2 { font-size: clamp(1.9rem, 3.85vw, 4.5rem); overflow-wrap: anywhere; }
+.market-sheet p { color: var(--muted); max-width: 36ch; }
+.market-sheet .market-sheet__province { padding-inline-start: .75rem; border-inline-start: 2px solid var(--accent); font-weight: 610; }
+.market-sheet__links { display: grid; width: min(100%, 420px); border-top: 1px solid var(--line); }
+.market-sheet__links a, .detail-child-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.market-sheet__links svg, .detail-child-links svg { flex: none; }
+.market-sheet__links a:hover, .detail-child-links a:hover { color: var(--accent); }
+.detail-child-links {
+  display: grid;
+  width: min(100%, 430px);
+  border-top: 1px solid var(--line);
+}
+.detail-child-links a { border-bottom: 1px solid var(--line); }
 
 .detail-body { border-top: 1px solid var(--line); }
 .detail-body > .wrap { padding-block: clamp(16px, 4vw, 65px); }
@@ -28,7 +61,7 @@
 .detail-body__row li { padding-block: .19rem; padding-left: .19rem; }
 .detail-body__row li::marker { color: var(--accent); }
 
-.detail-faq { background: var(--panel); }
+.detail-faq { background: var(--division-panel, var(--panel)); }
 .detail-faq__inner, .detail-related__inner {
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -58,6 +91,7 @@
 
 .directory { background: var(--panel); }
 .directory > .wrap { padding-block: clamp(3.5rem, 8vw, 9rem); }
+.detail-hero--directory + .directory > .wrap { padding-top: clamp(2.1rem, 5vw, 5rem); }
 .directory__lead { max-width: 42ch; margin-top: 1rem; color: var(--muted); }
 .directory__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.6vw, 75px); margin-top: clamp(30px, 4.3vw, 68px); }
 .directory__province h3 { margin-bottom: .8rem; }
@@ -76,12 +110,25 @@
 .directory__province a:hover { color: var(--accent); }
 .directory__province small { display: block; color: var(--muted); font-size: .87rem; font-weight: 460; }
 .directory__province svg { flex: none; }
+.directory__help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem 1.35rem;
+  margin-top: clamp(24px, 4vw, 58px);
+}
 
 @media (max-width: 767px) {
   .detail-hero__inner, .detail-body__row, .detail-faq__inner, .detail-related__inner, .directory__grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .detail-hero__text { padding: 0; }
+  .detail-hero h1 { font-size: clamp(2.35rem, 8.6vw, 4.25rem); }
   .detail-hero__photo { min-height: clamp(220px, 76vw, 395px); }
+  .market-sheet { min-height: 0; }
   .detail-hero .breadcrumb { margin-bottom: 0; padding-top: 7px; }
 }
+.division-security { --division-panel: #eee8dc; }
+.division-monitoring { --division-panel: #e3e8ec; }
+.division-answering { --division-panel: #e7e9e3; }
+.division-safety { --division-panel: #eae6d9; }

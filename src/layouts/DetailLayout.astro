@@ -4,6 +4,7 @@ import Arrow from '../components/Arrow.astro';
 import AnsweringDirectory from '../components/AnsweringDirectory.astro';
 import Photo from '../components/Photo.astro';
 import { divisions } from '../content/site';
+import { answeringMarkets } from '../content/answering';
 import type { DetailPage } from '../content/schema';
 import '../styles/detail.css';
 
@@ -13,24 +14,46 @@ const division = divisions[page.division];
 const market = page.path.startsWith('/answering/locations/') && page.path !== '/answering/locations/';
 const parent = market ? { label: 'Answering locations', href: '/answering/locations/' } : division;
 const isOverview = page.path === division.href;
+const isDirectory = page.path === '/answering/locations/';
+const localProvider = market ? answeringMarkets.find((record) => page.path.endsWith('/' + record.slug + '/')) : undefined;
+const childLinks = isOverview ? page.related?.filter((link) => link.href !== page.path && link.href.startsWith(page.path)) ?? [] : [];
+const related = page.related?.filter((link) => !childLinks.includes(link)) ?? [];
 ---
-<BaseLayout title={page.title} description={page.description} shareImage={`/images/${page.image}-wide.webp`}>
-  <section class="hero detail-hero" data-enter>
+<BaseLayout title={page.title} description={page.description} shareImage={`/images/${page.image}-wide.webp`} className={`division-${page.division}`}>
+  <section class:list={['hero', 'detail-hero', { 'detail-hero--directory': isDirectory, 'detail-hero--market': !!localProvider }]}>
     <div class="wrap detail-hero__inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a><span aria-hidden="true">/</span>
         {isOverview ? <span aria-current="page">{division.label}</span> : <a href={parent.href}>{parent.label}</a>}
       </nav>
       <div class="hero-text detail-hero__text">
-        <h1 data-enter-whole>{page.title}</h1>
+        <h1>{page.title}</h1>
         <p class="hero__lead interior-lead">{page.lead}</p>
-        <a class="action btn" href="/quote/">Get a quote <Arrow class="m-arrow" size={17} /></a>
+        {isDirectory
+          ? <a class="action btn" href="#markets-heading">Find your city <Arrow class="m-arrow" size={17} /></a>
+          : <a class="action btn" href={`/quote/?service=${page.division}`}>Get a quote <Arrow class="m-arrow" size={17} /></a>}
+        {!!childLinks.length && (
+          <nav class="detail-child-links" aria-label={`${division.label} options`}>
+            {childLinks.map((link) => <a href={link.href}>{link.label}<Arrow size={16} /></a>)}
+          </nav>
+        )}
       </div>
-      <Photo class="detail-hero__photo" image={page.image} eager />
+      {localProvider ? (
+        <aside class="market-sheet paper-step" aria-labelledby="market-provider-heading">
+          <p class="market-sheet__province">{localProvider.province}</p>
+          <h2 id="market-provider-heading">{localProvider.legacyName ?? 'Local answering support'}</h2>
+          <p>Use the provider name on your account when you reach out.</p>
+          <div class="market-sheet__links">
+            {localProvider.publishedPhone && <a href={localProvider.publishedPhone.href}>Call {localProvider.publishedPhone.label} <Arrow size={17} /></a>}
+            {localProvider.legacyUrl && <a href={localProvider.legacyUrl}>Provider contact details <span aria-hidden="true">↗</span></a>}
+            <a href="/support/">See customer support <Arrow size={17} /></a>
+          </div>
+        </aside>
+      ) : !isDirectory && <Photo class="detail-hero__photo" image={page.image} eager />}
     </div>
   </section>
 
-  {page.path === '/answering/locations/' && <AnsweringDirectory />}
+  {isDirectory && <AnsweringDirectory />}
 
   <section class="detail-body" aria-label="Service information">
     <div class="wrap">
@@ -62,12 +85,12 @@ const isOverview = page.path === division.href;
     </section>
   )}
 
-  {page.related?.length && (
+  {!!related.length && (
     <section class="detail-related">
       <div class="wrap detail-related__inner">
         <h2>Related services and help</h2>
         <ul>
-          {page.related.map((item) => <li><a href={item.href}>{item.label}<Arrow size={18} /></a></li>)}
+          {related.map((item) => <li><a href={item.href}>{item.label}<Arrow size={18} /></a></li>)}
         </ul>
       </div>
     </section>

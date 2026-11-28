@@ -10,8 +10,11 @@ export const images: Record<ImageKey, SiteImage> = {
   answering: { wide: [1440, 900], compact: [720, 790], alt: 'A person answering a telephone at a desk' },
   field: { wide: [1440, 920], compact: [720, 800], alt: 'A worker with a hard hat speaking into a handheld radio' },
   worksite: { wide: [1440, 875], compact: [720, 800], alt: 'A hard-hatted worker seen from behind on an industrial site' },
-  roofs: { wide: [1440, 825], compact: [720, 760], alt: 'Industrial rooftops seen from directly above' },
-  bench: { wide: [1440, 920], compact: [720, 760], alt: 'Hands working with cable and electrical components on a bench' },
   operator: { wide: [1440, 940], compact: [720, 820], alt: 'An operator wearing a headset at a workstation' },
   region: { wide: [1440, 780], compact: [720, 760], alt: 'Vancouver waterfront with mountains beyond' },
+  setup: { wide: [1440, 640], compact: [720, 560], alt: 'A technician connecting a surveillance camera with a screwdriver' },
+  verification: { wide: [1440, 640], compact: [720, 560], alt: 'Operators in silhouette behind wide security-monitoring screens' },
+  access: { wide: [1440, 980], compact: [720, 780], alt: 'Hands using an access keypad on a wooden door' },
+  wiring: { wide: [1440, 980], compact: [720, 780], alt: 'A technician working with cables inside an open control cabinet' },
+  fire: { wide: [1440, 980], compact: [720, 780], alt: 'A red manual fire alarm mounted on a concrete wall' },
 };

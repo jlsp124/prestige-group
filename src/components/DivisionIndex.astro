@@ -1,419 +1,111 @@
 ---
-import { divisions as divisionRoutes } from "../content/site";
-import Photo from "./Photo.astro";
+import Arrow from './Arrow.astro';
+import { divisions } from '../content/site';
 
-const divisions = [
-  {
-    key: "security",
-    title: "Security systems and installation",
-    description: "Alarms, cameras and access control, installed on site.",
-    image: "equipment",
-  },
-  {
-    key: "monitoring",
-    title: "Alarm and video monitoring",
-    description: "Alarm response and operator video verification.",
-    image: "night",
-  },
-  {
-    key: "answering",
-    title: "Telephone answering",
-    description: "Live call handling, messages and dispatch.",
-    image: "answering",
-  },
-  {
-    key: "safety",
-    title: "Workforce safety",
-    description: "Worker check-ins and equipment monitoring.",
-    image: "field",
-  },
+const services = [
+  { key: 'security', title: 'Security systems and installation', detail: 'Alarms, security cameras and access control.' },
+  { key: 'monitoring', title: 'Alarm and video monitoring', detail: 'Alarm signals and operator video verification.' },
+  { key: 'answering', title: 'Telephone answering', detail: 'Live call handling, messages and dispatch.' },
+  { key: 'safety', title: 'Workforce safety', detail: 'Worker check-ins and equipment monitoring.' },
 ] as const;
-
-const firstDivision = divisions[0];
 ---
-
-<section class="division-index" id="services" aria-labelledby="division-index-title" data-division-index>
+<section class="service-index" id="services" aria-labelledby="services-heading">
   <div class="wrap">
-    <div class="division-index__intro">
-      <h2 id="division-index-title">Four services for the same site</h2>
-      <p>From the first cable to the overnight call, choose the work you need done.</p>
-    </div>
-
-    <div class="division-index__body">
-      <ul class="division-index__list">
-        {divisions.map((division, index) => (
-          <li class="division-index__row">
-            <a class="division-index__link" href={divisionRoutes[division.key].href}>
-              <span class="division-index__details">
-                <span class="division-index__name">{division.title}</span>
-                <span class="division-index__description">{division.description}</span>
-              </span>
-              <svg class="division-index__arrow" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none">
-                <path d="M3 12h17m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+    <h2 id="services-heading">Services</h2>
+    <nav aria-label="Service divisions">
+      <ul role="list">
+        {services.map(({ key, title, detail }) =>
+          <li>
+            <a href={divisions[key].href}>
+              <span class="service-index__title">{title}</span>
+              <span class="service-index__detail">{detail}</span>
+              <Arrow class="service-index__arrow" size={23} />
             </a>
-            <button
-              class="division-index__preview"
-              type="button"
-              hidden
-              aria-label={`Preview ${division.title}`}
-              aria-pressed={index === 0 ? "true" : "false"}
-              aria-controls="division-index-photos"
-              data-division-preview={division.key}
-            >
-              <svg aria-hidden="true" viewBox="0 0 20 20" width="19" height="19" fill="none">
-                <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1" stroke="currentColor" stroke-width="1.3" />
-                <path d="m3 13.5 4.2-4.2 3.25 3.25 1.8-1.8 4.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="13.2" cy="7.25" r="1" fill="currentColor" />
-              </svg>
-            </button>
           </li>
-        ))}
+        )}
       </ul>
-
-      <div
-        class="division-index__stage"
-        id="division-index-photos"
-        data-division-stage
-        data-division-active={firstDivision.key}
-      >
-        <Photo image={firstDivision.image} alt="" />
-      </div>
-    </div>
+    </nav>
   </div>
-
-  {divisions.map(({ key, image }) => (
-    <template data-division-source={key}>
-      <Photo image={image} alt="" />
-    </template>
-  ))}
-  <span class="division-index__status" role="status" data-division-status></span>
 </section>
 
-<script>
-  function enablePreviews(section: HTMLElement) {
-    const stage = section.querySelector<HTMLElement>("[data-division-stage]");
-    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>("[data-division-preview]"));
-    const status = section.querySelector<HTMLElement>("[data-division-status]");
-    if (!stage || !status) return;
-
-    const current = stage.querySelector<HTMLPictureElement>("picture");
-    if (!current) return;
-
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = current;
-    let pending: HTMLPictureElement | undefined;
-    let transition: { animation: Animation; outgoing: HTMLPictureElement } | undefined;
-
-    function finishTransition() {
-      if (!transition) return;
-      const { animation, outgoing } = transition;
-      transition = undefined;
-      outgoing.remove();
-      animation.cancel();
-    }
-
-    async function select(button: HTMLButtonElement) {
-      const key = button.dataset.divisionPreview;
-      if (!key || !stage || !status) return;
-      const source = section.querySelector<HTMLTemplateElement>(`template[data-division-source="${key}"]`);
-      const original = source?.content.querySelector<HTMLPictureElement>("picture");
-      if (!original) return;
-
-      pending?.remove();
-      pending = undefined;
-      finishTransition();
-      status.textContent = "";
-      if (stage.dataset.divisionActive === key) return;
-
-      const incoming = original.cloneNode(true) as HTMLPictureElement;
-      const image = incoming.querySelector("img");
-      if (!image) return;
-      image.loading = "eager";
-      incoming.style.visibility = "hidden";
-      pending = incoming;
-      stage.append(incoming);
-
-      try {
-        await image.decode();
-      } catch {
-        if (pending === incoming) {
-          incoming.remove();
-          pending = undefined;
-          status.textContent = "The service photo is unavailable.";
-        }
-        return;
-      }
-      if (pending !== incoming) return;
-
-      pending = undefined;
-      const outgoing = visible;
-      visible = incoming;
-      stage.dataset.divisionActive = key;
-      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      incoming.style.removeProperty("visibility");
-
-      if (reducedMotion.matches || typeof incoming.animate !== "function") {
-        outgoing.remove();
-        return;
-      }
-
-      // Only the incoming photo changes opacity. The outgoing photo covers the background.
-      const animation = incoming.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 380,
-        easing: "cubic-bezier(.21,.61,.35,1)",
-      });
-      transition = { animation, outgoing };
-      animation.onfinish = () => {
-        if (transition?.animation === animation) finishTransition();
-      };
-    }
-
-    reducedMotion.addEventListener("change", finishTransition);
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => void select(button));
-      button.hidden = false;
-    });
-  }
-
-  document.querySelectorAll<HTMLElement>("[data-division-index]").forEach(enablePreviews);
-</script>
-
 <style>
-  .division-index {
-    display: grid;
-    align-items: center;
-    min-block-size: 100svh;
-    padding-block: clamp(4rem, 8svh, 6rem);
-    background: var(--panel);
-    color: var(--ink);
+  .service-index {
+    padding-block: clamp(4rem, 8vw, 8.1rem);
+    border-top: 1px solid var(--line);
   }
 
-  .division-index__intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: end;
-    gap: clamp(1.75rem, 5.3vw, 6rem);
-    margin-block-end: clamp(2rem, 5svh, 3.75rem);
+  .service-index h2 {
+    margin-bottom: clamp(1.65rem, 4.5vw, 4.1rem);
   }
 
-  .division-index__intro h2 {
-    max-inline-size: 14ch;
+  .service-index ul {
     margin: 0;
-    font-size: clamp(2.75rem, 5.35vw, 5.875rem);
-    font-weight: 650;
-    line-height: .99;
-    letter-spacing: -.047em;
-  }
-
-  .division-index__intro p {
-    max-inline-size: 30ch;
-    margin: 0 0 .2em;
-    color: var(--muted);
-    font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
-    line-height: 1.45;
-  }
-
-  .division-index__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: stretch;
-    gap: clamp(1.75rem, 5.3vw, 6rem);
-  }
-
-  .division-index__stage {
-    position: relative;
-    grid-row: 1;
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: clamp(25rem, 48svh, 36rem);
-    overflow: hidden;
-    background: var(--line);
-  }
-
-  .division-index__stage :global(picture) {
-    position: absolute;
-    inset: 0;
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-  }
-
-  .division-index__stage :global(img) {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-
-  .division-index__list {
-    display: grid;
-    grid-column: 2;
-    grid-row: 1;
-    grid-template-rows: repeat(4, 1fr);
     padding: 0;
-    margin: 0;
-    border-block-start: 1px solid var(--line);
     list-style: none;
+    border-top: 1px solid var(--line);
   }
 
-  .division-index__row {
+  .service-index li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service-index a {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, .86fr) 28px;
     align-items: center;
-    min-block-size: 5.9rem;
-    border-block-end: 1px solid var(--line);
-  }
-
-  .division-index__link {
-    display: flex;
-    align-self: stretch;
-    align-items: center;
-    justify-content: space-between;
-    gap: .8rem;
-    padding: .9rem .875rem .9rem 0;
-    color: inherit;
+    column-gap: clamp(18px, 2.6vw, 40px);
+    min-height: clamp(78px, 7vw, 120px);
+    padding-block: 13px;
     text-decoration: none;
   }
 
-  .division-index__details {
-    min-inline-size: 0;
+  .service-index a::before {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--ease);
+    content: "";
   }
 
-  .division-index__name,
-  .division-index__description {
-    display: block;
+  .service-index__title {
+    font: 650 clamp(1.48rem, 3.25vw, 3.38rem)/1.04 var(--display);
+    letter-spacing: -.043em;
   }
 
-  .division-index__name {
-    font-family: var(--display, inherit);
-    font-size: clamp(1.15rem, 1.86vw, 1.75rem);
-    font-weight: 650;
-    line-height: 1.16;
-    letter-spacing: -.026em;
-  }
-
-  .division-index__description {
-    margin-block-start: .34rem;
+  .service-index__detail {
+    max-width: 31ch;
     color: var(--muted);
-    font-size: clamp(.875rem, 1.06vw, 1rem);
-    line-height: 1.35;
+    font-size: clamp(.98rem, 1.27vw, 1.2rem);
   }
 
-  .division-index__arrow {
-    flex: 0 0 auto;
-    inline-size: clamp(1.125rem, 1.8vw, 1.5rem);
-    transition: transform 150ms ease, color 150ms ease;
+  .service-index a :global(svg) {
+    justify-self: end;
+    transition: transform 180ms var(--ease);
   }
 
-  .division-index__link:focus-visible,
-  .division-index__preview:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .division-index__link:focus-visible .division-index__arrow {
+  .service-index a:focus-visible .service-index__title {
     color: var(--accent);
   }
 
-  .division-index__preview:not([hidden]) {
-    display: grid;
-    place-items: center;
-  }
-
-  .division-index__preview {
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    padding: 0;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-  }
-
-  .division-index__preview[aria-pressed="true"] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-  }
-
-  .division-index__status {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    .division-index__link:hover .division-index__arrow {
-      color: var(--accent);
-      transform: translateX(.2rem);
-    }
-
-    .division-index__preview:hover {
-      border-color: var(--ink);
-    }
-
-    .division-index__preview[aria-pressed="true"]:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
+    .service-index a:hover::before { transform: scaleX(1); }
+    .service-index a:hover .service-index__title { color: var(--accent); }
+    .service-index a:hover :global(svg) { transform: translateX(4px); }
   }
 
-  @media (max-width: 767px) {
-    .division-index {
-      min-block-size: auto;
-      padding-block: 3.75rem;
+  @media (max-width: 680px) {
+    .service-index a {
+      grid-template-columns: minmax(0, 1fr) 24px;
+      row-gap: .3rem;
+      padding-block: 1rem;
     }
 
-    .division-index__intro,
-    .division-index__body {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.375rem;
-    }
-
-    .division-index__intro {
-      margin-block-end: 1.625rem;
-    }
-
-    .division-index__intro p {
-      max-inline-size: 35ch;
-      margin: 0;
-    }
-
-    .division-index__list,
-    .division-index__stage {
-      grid-column: 1;
-      grid-row: auto;
-    }
-
-    .division-index__list {
-      grid-template-rows: none;
-    }
-
-    .division-index__row {
-      min-block-size: 5.25rem;
-    }
-
-    .division-index__link {
-      padding-inline-end: .65rem;
-      gap: .5rem;
-    }
-
-    .division-index__stage {
-      min-block-size: auto;
-      aspect-ratio: 5 / 3;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .division-index__arrow,
-    .division-index__preview {
-      transition: none;
-    }
+    .service-index__detail { grid-column: 1; }
+    .service-index__title { letter-spacing: -.026em; }
+    .service-index a :global(svg) { grid-column: 2; grid-row: 1 / span 2; }
   }
 </style>

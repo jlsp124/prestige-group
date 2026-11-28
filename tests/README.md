@@ -13,3 +13,5 @@ The static tests inspect `dist/`. Browser tests serve the same files from their 
 The quote test uses example data and checks the browser location, initiated requests, browser storage and cookies after submitting. The portal check inspects the href without opening the portal. The responsive and accessibility tests cover representative interactions and routes. Browser instrumentation comes from Playwright, and axe runs its WCAG A and AA rules in the tested render.
 
 The manual GitHub Actions workflow runs the same static and Chrome checks. It has read-only repository access and no deployment step. A local pass is sufficient to review the private concept without consuming Actions minutes.
+
+See [browser verification](evidence.md) for test scope, observed results and local timing measurements.

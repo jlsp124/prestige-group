@@ -14,10 +14,10 @@
   "pause_reason": null,
   "stop": null,
   "approval": {
-    "note": "User approved daylight and limits in chat, with optional Blender work inside the agreed cap. Proceed with the complete local website concept.",
-    "date": "2026-11-28T06:10:00.205808+00:00",
-    "brief_sha256": "80a6192ff10c8da17e0ff7e0a05e27c14a9481b71d37053a23d5b08010a530e8"
+    "note": "The user approved daylight and then asked for the award-winner-calibrated recut, Reanimate capture and expanded experimentation. Prior scores are kept in the ledger outside the reviewer brief.",
+    "date": "2026-11-28T07:00:07.975723+00:00",
+    "brief_sha256": "beddf1098db4eeb45f1551b51710acfc39cb202fc9bf90ece6fff31339aecd7b"
   },
-  "review_token_limit": 60000,
-  "judge_token_estimate": 4500
+  "review_token_limit": null,
+  "judge_token_estimate": 34500
 }

@@ -2,6 +2,8 @@ refs/
 stills/
 compare/
 recordings/
+reviews/
+audits/**/*.png
 mockups/rendered/
 checkpoints/
 *.tmp

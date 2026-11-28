@@ -45,8 +45,8 @@ test("the concept export has no client brief, source bundle or reference-capture
 
 test("the built hero has local responsive photo variants within the preview image budget", () => {
   const photographs = [
-    ["images/day-wide.webp", 180],
-    ["images/day-compact.webp", 100],
+    ["images/equipment-wide.webp", 180],
+    ["images/equipment-compact.webp", 100],
   ];
 
   for (const [path, budgetKiB] of photographs) {

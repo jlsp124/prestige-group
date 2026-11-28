@@ -35,12 +35,6 @@ const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/review-mark.svg" />
     <link rel="stylesheet" href="/taste/motion/motion.css" />
-    <script is:inline>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('m-enter');
-        setTimeout(() => document.documentElement.classList.add('m-enter-done'), 450);
-      }
-    </script>
   </head>
   <body class={className}>
     <a class="skip skip-link" href="#main">Skip to content</a>
@@ -49,6 +43,5 @@ const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
       <slot />
     </main>
     <Footer />
-    <script is:inline type="module" src="/taste/motion/motion.js"></script>
   </body>
 </html>

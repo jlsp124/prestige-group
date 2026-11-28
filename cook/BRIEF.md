@@ -10,6 +10,8 @@ Build a fully functioning private website concept that makes it easy to find a s
 
 The opening hierarchy is the business category, one short description with the four kinds of work, a Kamloops monitoring fact and a **Find a service** action. **Support** and **Get a quote** remain directly visible. The recommended opening best represents the whole group. The human-led alternative emphasizes answering, and the darker alternative emphasizes after-hours security.
 
+Use the actual annual award winners as the comparison standard. The homepage needs distinct compositions for the entrance, service index, operational story, industry applications, locations and customer exits. Keep the daylight architecture and the known service tasks. Treat first-paint visibility, clear actions and reduced-motion equivalence as functional requirements while adapting recorded motion techniques from real sites.
+
 ## Audience and routes
 
 - A site or property decision-maker can find installation, alarm and video monitoring, or worker safety without knowing the company structure.
@@ -42,7 +44,7 @@ Recommend static Astro and TypeScript, with one validated content model each for
 
 ## Approval and limits
 
-**Proposed for one explicit approval.** Aim for at least three hours of useful active discovery, design, implementation and refinement where the environment permits, with a four-hour active project cap, up to four implementation/review rounds and up to three independent judges per round. Proposed panel estimate cap is 60,000 tokens. Recheck visible account quota at phase and round boundaries and reserve at least 15% of the usage window. No new spend. No implementation or formal design review scoring before approval. Log time actually worked and each stop condition. Time waiting for approval is excluded.
+**Approved on November 27.** Aim for at least three hours of useful active discovery, design, implementation and refinement where the environment permits, with a four-hour active project cap, up to four implementation/review rounds and up to three independent judges per round. The user removed the proposed panel token cap during the redesign and requested direct independent design opinions. Recheck visible account quota at phase and round boundaries and reserve at least 15% of the usage window. No new spend. Log time actually worked and each stop condition. Time waiting for the original approval is excluded.
 
 Use the [project-weighted rubric](../docs/review-rubric.md). Target 9.5/10 with accessible, complete routes and truthful content as hard requirements. Score the rendered work at desktop and mobile, using independent judges and scoring evidence. A serious defect blocks passage even if the weighted mean is high.
 

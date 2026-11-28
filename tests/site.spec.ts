@@ -142,6 +142,31 @@ test("home preserves a clear service action at every requested width in reduced 
   }
 });
 
+test("the entrance keeps core headings and actions available during early paint", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  for (const path of ["/", `${directory}kamloops/`]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const samples = await page.evaluate(async () => {
+      const heading = document.querySelector("h1");
+      const primary = document.querySelector('main .hero a.action') ?? document.querySelector('header a[href="/quote/"]');
+      const observed = [];
+      for (let frame = 0; frame < 14; frame++) {
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        observed.push([heading, primary].every((element) => {
+          if (!element) return false;
+          for (let current: Element | null = element; current; current = current.parentElement) {
+            const styles = getComputedStyle(current);
+            if (styles.display === "none" || styles.visibility === "hidden" || Number(styles.opacity) < 0.99) return false;
+          }
+          return true;
+        }));
+      }
+      return observed;
+    });
+    expect(samples.every(Boolean), `Early paint at ${path}: ${samples.join(", ")}`).toBe(true);
+  }
+});
+
 test("narrow service, directory, support and quote layouts fit their content", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   for (const path of ["/security/alarm-systems/", directory, "/support/", "/quote/"]) {
@@ -251,38 +276,121 @@ test("the homepage gives direct access to all four divisions without client scri
   }
 });
 
-test("division preview updates through the keyboard with reduced motion enabled", async ({ page }) => {
+test("response chapters update through the keyboard with reduced motion enabled", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const stage = page.locator("[data-division-stage]");
-  const openSafety = page.getByRole("button", { name: /preview workforce safety/i });
-  const backToSecurity = page.getByRole("button", { name: /preview security systems and installation/i });
-  await openSafety.focus();
+  const stage = page.locator("[data-response-stage]");
+  const openSignals = page.locator('[data-response-step="signals"]');
+  const backToSetup = page.locator('[data-response-step="setup"]');
+  await openSignals.focus();
   await page.keyboard.press("Enter");
-  await expect(stage).toHaveAttribute("data-division-active", "safety");
-  await expect(openSafety).toHaveAttribute("aria-pressed", "true");
-  await expect(backToSecurity).toHaveAttribute("aria-pressed", "false");
-  await expect(openSafety).toBeFocused();
+  await expect(stage).toHaveAttribute("data-response-active", "signals");
+  await expect(openSignals).toHaveAttribute("aria-pressed", "true");
+  await expect(backToSetup).toHaveAttribute("aria-pressed", "false");
+  await expect(openSignals).toBeFocused();
   expect(await stage.evaluate((element) =>
     element.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length
   )).toBe(0);
-  await backToSecurity.focus();
+  await backToSetup.focus();
   await page.keyboard.press("Space");
-  await expect(stage).toHaveAttribute("data-division-active", "security");
+  await expect(stage).toHaveAttribute("data-response-active", "setup");
 });
 
-test("a failed division photograph leaves the prior image and service links usable", async ({ page }) => {
-  await page.route(/\/images\/night-(?:wide|compact)\.webp$/, (route) => route.abort());
+test("the normal-motion response crop opens around a stationary frame", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const stage = page.locator("[data-division-stage]");
-  await page.getByRole("button", { name: /preview alarm and video monitoring/i }).click();
-  await expect(page.locator("[data-division-status]")).toContainText(/photo is unavailable/i);
-  await expect(stage).toHaveAttribute("data-division-active", "security");
+  const supported = await page.evaluate(() => CSS.supports("animation-timeline", "view()") &&
+    CSS.supports("animation-range", "entry 5% entry 70%"));
+  test.skip(!supported, "This browser uses the complete still crop.");
+  const stage = page.locator("[data-response-stage]");
+  const peek = async (fraction: number) => stage.evaluate(async (element, entered) => {
+    const first = element.getBoundingClientRect();
+    scrollTo(0, scrollY + first.top - innerHeight + first.height * entered);
+    await new Promise<void>((complete) => requestAnimationFrame(() => requestAnimationFrame(() => complete())));
+    const after = element.getBoundingClientRect();
+    const clip = getComputedStyle(element).clipPath;
+    const percent = Number(clip.match(/([\d.]+)%/)?.[1]);
+    return { x: after.x, width: after.width, percent };
+  }, fraction);
+  const arriving = await peek(.12);
+  const settled = await peek(.85);
+  expect(arriving.percent).toBeGreaterThan(8);
+  expect(settled.percent).toBe(0);
+  expect([arriving.x, arriving.width]).toEqual([settled.x, settled.width]);
+});
+
+test("a failed response photograph leaves the prior image and service links usable", async ({ page }) => {
+  await page.route(/\/images\/verification-(?:wide|compact)\.webp$/, (route) => route.abort());
+  await page.goto("/");
+  const stage = page.locator("[data-response-stage]");
+  await page.locator('[data-response-step="signals"]').click();
+  const feedback = page.locator("[data-response-status]");
+  await expect(feedback).toContainText(/unavailable|could not load|couldn.t load/i);
+  await expect(feedback).toHaveAttribute("data-error", "");
+  await expect(feedback).toBeVisible();
+  await expect(stage).toHaveAttribute("data-response-active", "setup");
   await expect(stage.locator("img")).toHaveCount(1);
   await expect(stage.locator("img")).toHaveJSProperty("complete", true);
   expect(await stage.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.getByRole("main").locator('a[href="/monitoring/"]').first().click();
   await expect(page).toHaveURL(/\/monitoring\/$/);
+});
+
+test("the latest phone chapter wins when an earlier photo is still loading", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  let releaseVerification = () => {};
+  let markTransferStarted = () => {};
+  let markTransferFinished = () => {};
+  const blocked = new Promise<void>((release) => { releaseVerification = release; });
+  const transferStarted = new Promise<void>((release) => { markTransferStarted = release; });
+  const transferFinished = new Promise<void>((release) => { markTransferFinished = release; });
+
+  try {
+    const page = await context.newPage();
+    await page.route(/\/images\/verification-(?:wide|compact)\.webp$/, async (route) => {
+      markTransferStarted();
+      await blocked;
+      await route.continue().catch(() => {});
+      markTransferFinished();
+    });
+    await page.goto("/");
+    const stage = page.locator("[data-response-stage]");
+    const verify = page.locator('[data-response-step="signals"]');
+    const respond = page.locator('[data-response-step="contact"]');
+    await verify.tap();
+    await transferStarted;
+    await expect(verify).toHaveAttribute("data-loading", "");
+    await expect(verify).toHaveAttribute("aria-busy", "true");
+    await expect(stage).toHaveAttribute("data-response-active", "setup");
+    await respond.tap();
+    await expect(stage).toHaveAttribute("data-response-active", "contact");
+    await expect(verify).not.toHaveAttribute("aria-busy");
+    await expect(respond).toHaveAttribute("aria-pressed", "true");
+    releaseVerification();
+    await transferFinished;
+    await expect(stage.locator("picture")).toHaveCount(1);
+    await expect(stage).toHaveAttribute("data-response-active", "contact");
+    await expect(page.getByRole("link", { name: "See alarm monitoring", exact: true })).toBeVisible();
+  } finally {
+    releaseVerification();
+    await context.close();
+  }
+});
+
+test("the homepage province finder exposes city and provider routes without scripting", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto("/");
+    const finder = page.locator(".market-finder");
+    await expect(finder.getByRole("link", { name: /Kamloops.*Four Star/i })).toBeVisible();
+    await finder.locator("summary").filter({ hasText: "Saskatchewan" }).click();
+    await expect(finder.getByRole("link", { name: /Kamloops.*Four Star/i })).toBeHidden();
+    await finder.getByRole("link", { name: /Regina.*Amtrak/i }).click();
+    await expect(page).toHaveURL(/\/answering\/locations\/regina\/$/);
+  } finally {
+    await context.close();
+  }
 });
 
 test("customer support links to the documented client portal and local market directory", async ({ page }) => {
@@ -292,6 +400,8 @@ test("customer support links to the documented client portal and local market di
   await expect(main.getByRole("link", { name: "Open client login", exact: true })).toHaveAttribute(
     "href", "https://login.fourstarcommunications.com/infinityweb/",
   );
+  await page.locator("#amtrak").getByRole("link", { name: "Shared client login", exact: true }).click();
+  await expect(page).toHaveURL(/#client-login$/);
   const directoryLink = main.locator(`a[href="${directory}"]`).first();
   await expect(directoryLink).toBeVisible();
   await directoryLink.click();
@@ -299,7 +409,8 @@ test("customer support links to the documented client portal and local market di
 });
 
 test("quote demonstration validates fields and makes no request or persistence", async ({ page }) => {
-  await page.goto("/quote/?service=safety");
+  await page.goto("/worker-safety/");
+  await page.getByRole("main").getByRole("link", { name: "Get a quote", exact: true }).first().click();
   await page.evaluate(() => document.fonts.ready);
   const form = page.locator("form[data-quote-demo]");
   const submit = form.getByRole("button", { name: /preview quote request/i });
@@ -321,7 +432,8 @@ test("quote demonstration validates fields and makes no request or persistence",
   await submit.click();
 
   await expect(page.getByRole("status")).toContainText(/no request was sent/i);
-  await expect(name).toHaveValue("");
+  await expect(name).toHaveValue("QA Visitor");
+  await expect(form.getByRole("region", { name: "Request details" })).toContainText(/security systems and installation.*Kamloops/i);
   await expect(page).toHaveURL(urlBefore);
   const state = await page.evaluate(async () => ({
     localStorage: localStorage.length,
@@ -331,6 +443,16 @@ test("quote demonstration validates fields and makes no request or persistence",
   expect(state).toEqual({ localStorage: 0, sessionStorage: 0, databases: 0 });
   expect(await page.context().cookies()).toEqual([]);
   expect(requests).toEqual([]);
+  await form.getByLabel("City", { exact: true }).fill("Vernon");
+  await expect(form.getByRole("region", { name: "Request details" })).toBeHidden();
+  await submit.click();
+  await expect(form.getByRole("region", { name: "Request details" })).toContainText(/Vernon/i);
+  expect(requests).toEqual([]);
+  await form.getByRole("button", { name: "Clear the form" }).click();
+  await expect(name).toBeFocused();
+  await expect(name).toHaveValue("");
+  await expect(form.getByLabel("Service", { exact: true })).toHaveValue("safety");
+  await expect(form.getByRole("region", { name: "Request details" })).toBeHidden();
 });
 
 test("quote fields cannot submit without JavaScript", async ({ browser, baseURL }) => {

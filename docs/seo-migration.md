@@ -68,7 +68,7 @@ Also send the seven confirmed old `/our-services/` aliases for CPH, Kindersley, 
 | `/swift-current-telephone-answering-service/` | `/answering/locations/swift-current/` | Keep regional service and contact. |
 | `/request-a-quote/` | `/quote/` | Hold cutover until the production form sends through an approved route and receipt handling has been verified. |
 | `/privacy-policy/` | Approved replacement privacy URL or keep legacy page | Confirm equivalent approved policy text and operator before mapping. |
-| [Client Login](https://login.fourstarcommunications.com/) | Keep current portal route pending owner decision | Public navigation identifies a separate client portal. Preserve its host and access workflow while the marketing site moves. |
+| [Client Login](https://login.fourstarcommunications.com/infinityweb/) | Keep current portal route pending owner decision | Public Amtrak navigation identifies this path on the separate client portal. Preserve its host and access workflow while the marketing site moves. |
 
 For a proposed city service route absent from the approved content registry, preserve the legacy landing page pending client confirmation. A regional hub is a later fallback only when it answers the same need and contains the right brand and contact. URLs without an equivalent resource should return a helpful 404 or 410 at migration.
 

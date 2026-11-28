@@ -7,16 +7,13 @@ interface Props {
   class?: string;
   eager?: boolean;
   alt?: string;
-  develop?: boolean;
 }
-const { image, class: className, eager = false, alt, develop = false } = Astro.props;
+const { image, class: className, eager = false, alt } = Astro.props;
 const { wide, compact, alt: defaultAlt } = images[image];
 ---
 <picture
   class:list={['photo', className]}
   data-enter-media={eager ? '' : undefined}
-  data-moment={develop ? 'picture-develops' : undefined}
-  data-moment-opts={develop ? '{"look":"film","duration":820}' : undefined}
 >
   <source media="(max-width: 767px)" srcset={`/images/${image}-compact.webp`} width={compact[0]} height={compact[1]} />
   <img

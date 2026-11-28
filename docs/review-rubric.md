@@ -14,3 +14,16 @@ The client-weighted score below determines design quality. Reviewers inspect the
 | Accessibility and performance (`technical_performance`) | 10% | Keyboard, focus, semantics, contrast, reduced motion and measured loading and layout |
 
 Use the median of independently supported scores for each criterion and apply the listed weight. Record an unscored category as incomplete. Target 9.5/10 overall. Broken functionality, misleading information or inaccessible navigation fails regardless of aggregate. Attach device and browser details and identify tests that could not be run. Review limits are in [the brief](../cook/BRIEF.md).
+
+## Annual award comparison
+
+Score against the actual winners shown in the current packet. The highest marks require comparable craft with Prestige’s different content, constraints and user tasks. Industry convention and the broader internet are weak baselines here.
+
+| Score | Evidence |
+| --- | --- |
+| 4 | The page works and looks coherent, with familiar compositions or imagery that could move to a different company without much loss. |
+| 6 | A recognisable visual idea and meaningful progression connect several sections. Some decisions still feel interchangeable or underdeveloped. |
+| 8 | An authored visual system, imagery and interaction design sustain the story across major surfaces. The remaining gaps are specific and apparent next to the winners. |
+| 10 | The delivered work is competitive with the shown annual winners for precision, originality, progression and quality of execution. Simplicity is compatible with the highest mark. |
+
+Make the comparison in actual frames, crops or states. A complex effect earns credit through its purpose and execution. A flight of unnecessary effects degrades the result. No aesthetic scores offset a broken visitor path.
