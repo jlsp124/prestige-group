@@ -11,6 +11,7 @@ if (!['127.0.0.1', 'localhost', '[::1]'].includes(site.hostname)) {
 const cases = [
   { name: 'home-desktop', path: '/', viewport: { width: 1440, height: 900 }, mobile: false },
   { name: 'home-phone', path: '/', viewport: { width: 390, height: 844 }, mobile: true },
+  { name: 'monitoring-phone', path: '/monitoring/', viewport: { width: 390, height: 844 }, mobile: true },
   { name: 'quote-phone', path: '/quote/', viewport: { width: 390, height: 844 }, mobile: true },
 ];
 const browser = await chromium.launch({
@@ -46,7 +47,27 @@ try {
         }
 
         await page.addInitScript(() => {
-          window.prestigeTiming = { lcp: null, layoutShifts: [], events: [] };
+          window.prestigeTiming = { lcp: null, layoutShifts: [], events: [], entrance:{}, longFrames:[] };
+          const timing=window.prestigeTiming;
+          const observer=new MutationObserver(() => {
+            const root=document.documentElement;
+            if(!root)return;
+            if(root.dataset.exposing==='true') timing.entrance.start ??= performance.now();
+            if(root.dataset.exposing==='illuminate') timing.entrance.beam ??= performance.now();
+            if(!root.dataset.exposing && timing.entrance.start && !timing.entrance.finished) {
+              requestAnimationFrame(()=>requestAnimationFrame(()=>{
+                timing.entrance.finished ??= performance.now();
+                timing.entrance.webgl = document.querySelector('[data-optics]')?.hasAttribute('data-rendered');
+              }));
+            }
+          });
+          observer.observe(document,{subtree:true,attributes:true,attributeFilter:['data-exposing']});
+          new PerformanceObserver(list=>{
+            for (const entry of list.getEntries()) timing.longFrames.push({
+              start:entry.startTime,duration:entry.duration,blocking:entry.blockingDuration,
+              work:entry.scripts.map(s=>[s.invoker,s.sourceFunctionName,s.duration])
+            });
+          }).observe({type:'long-animation-frame',buffered:true});
           for (const type of ['largest-contentful-paint', 'layout-shift', 'event']) {
             const observer = new PerformanceObserver((list) => {
               for (const entry of list.getEntries()) {
@@ -55,7 +76,7 @@ try {
                 } else if (type === 'layout-shift' && !entry.hadRecentInput) {
                   window.prestigeTiming.layoutShifts.push({ time: entry.startTime, value: entry.value });
                 } else if (type === 'event' && entry.interactionId) {
-                  window.prestigeTiming.events.push({ event: entry.name, duration: entry.duration, id: entry.interactionId });
+                  window.prestigeTiming.events.push({ event: entry.name, start:entry.startTime, delay:entry.processingStart-entry.startTime, work:entry.processingEnd-entry.processingStart, duration: entry.duration, id: entry.interactionId, target:entry.target?.getAttribute('href') });
                 }
               }
             });
@@ -65,7 +86,7 @@ try {
 
         await page.goto(new URL(scenario.path, site).href, { waitUntil: 'load' });
         // Include font layout and the early settling period in the load snapshot.
-        await page.evaluate(() => new Promise((done) => setTimeout(done, 1650)));
+        await page.evaluate(() => new Promise((done) => setTimeout(done, 3450)));
         const load = await page.evaluate(() => {
           const resources = performance.getEntriesByType('resource');
           const hero = document.querySelector('[data-camera-image]');
@@ -86,7 +107,7 @@ try {
           }
           return {
             lcp: window.prestigeTiming.lcp,
-            cls: maximumShift,
+            cls: maximumShift, entrance: window.prestigeTiming.entrance,
             hero: selected && {
               path: new URL(selected.name).pathname,
               encodedBytes: selected.encodedBodySize,
@@ -103,15 +124,21 @@ try {
             await menu.click();
             await menu.click();
           }
-          await page.locator('.find-service').click();
-          await page.waitForURL('**/#services');
+          await page.locator('header [data-call]').click();
+          await page.getByRole('dialog').waitFor();
+          await page.keyboard.press('Escape');
+          await page.getByRole('dialog').waitFor({state:'hidden'});
+        } else if (scenario.path === '/monitoring/') {
+          await page.locator('main a[href="#response"]').click();
+          await page.locator('[data-station-nav] a[href="#alarm-review"]').click();
+          await page.waitForURL('**/#alarm-review');
         } else {
           await page.locator('main select').first().selectOption({ index: 1 });
           await page.getByRole('button', { name: /preview quote request/i }).click();
         }
-        await page.evaluate(() => new Promise((done) => setTimeout(done, 120)));
-        const interactions = await page.evaluate(() => window.prestigeTiming.events);
-        samples.push({ name: scenario.name, sample, viewport: scenario.viewport, load, interactions });
+        await page.evaluate(() => new Promise((done) => setTimeout(done, 500)));
+        const {events:interactions,longFrames} = await page.evaluate(() => window.prestigeTiming);
+        samples.push({ name: scenario.name, sample, viewport: scenario.viewport, load, interactions, longFrames });
       } finally {
         await context.close();
       }

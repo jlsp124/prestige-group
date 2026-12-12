@@ -39,7 +39,7 @@ for(const engine of [chromium,webkit]) {
         await page.evaluate(()=>document.fonts.ready);
         const result=await page.evaluate(()=>({
           spill:document.documentElement.scrollWidth-innerWidth,
-          clipped:Array.from(document.querySelectorAll('h1,h2,h3,p,summary,a,button')).filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+3 && !e.matches('.skip') && !e.closest('details:not([open])>nav')).map(e=>[e.tagName,e.textContent.trim().slice(0,32),e.scrollWidth-e.clientWidth])
+          clipped:Array.from(document.querySelectorAll('h1,h2,h3,p,summary,a,button')).filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+3 && !e.matches('.skip') && !(e.matches('.utility-sr') && e.clientWidth<=1 && getComputedStyle(e).clipPath==='inset(50%)') && !e.closest('details:not([open])>nav')).map(e=>[e.tagName,e.textContent.trim().slice(0,32),e.scrollWidth-e.clientWidth])
         }));
         report.checks.push({name,width,path,...result});
       }
@@ -52,7 +52,7 @@ for(const engine of [chromium,webkit]) {
       const p=await mobile.newPage();
       await p.goto('/');
       const menu=p.locator('details.mobile-menu');
-      const paths=await menu.locator('nav a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+      const paths=await menu.locator('.menu-list a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
       for (const path of paths) {
         await p.goto('/');
         await menu.locator('summary').tap();

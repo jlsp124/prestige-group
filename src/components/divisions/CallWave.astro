@@ -1,0 +1,72 @@
+---
+function makeWave(layer: number, urgent: boolean) {
+  const points = [];
+  const width = 860;
+  for (let x = 0; x <= width; x += 5) {
+    const p = x / width;
+    const envelope = Math.sin(Math.PI * p) ** 1.8;
+    const phases = urgent ? [32, 63, 112] : [19, 47, 87];
+    const oscillation =
+      Math.sin(p * phases[0] + layer * 0.18) * 41 +
+      Math.sin(p * phases[1] - layer * 0.075) * 20 +
+      Math.cos(p * phases[2] + layer * 0.12) * 10;
+    const burst = urgent ? 0.7 + 0.5 * Math.sin(p * Math.PI) : 0.64 + 0.32 * Math.cos((p - 0.38) * Math.PI);
+    const y = 151 + layer * 4.3 + oscillation * envelope * burst;
+    points.push((x + 20) + ' ' + y.toFixed(2));
+  }
+  return 'M' + points.join(' L');
+}
+const layers = Array.from({ length: 24 }, (_, index) => index - 11);
+const modes = [
+  { key: 'routine', urgent: false },
+  { key: 'urgent', urgent: true },
+];
+---
+<div class="call-wave" aria-hidden="true">
+  <svg viewBox="0 0 900 300" fill="none" focusable="false">
+    <defs>
+      <linearGradient id="call-wave-ink" x1="20" y1="150" x2="880" y2="150" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#54565b" stop-opacity=".1" />
+        <stop offset=".30" stop-color="#a0a3ae" stop-opacity=".74" />
+        <stop offset=".53" stop-color="#ece9ef" />
+        <stop offset=".75" stop-color="#c6c5cf" stop-opacity=".46" />
+        <stop offset="1" stop-color="#505258" stop-opacity=".16" />
+      </linearGradient>
+      <linearGradient id="call-wave-warm" x1="20" y1="150" x2="880" y2="150" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#818187" stop-opacity=".1" />
+        <stop offset=".24" stop-color="#a9a7ac" stop-opacity=".7" />
+        <stop offset=".48" stop-color="#ef9da2" />
+        <stop offset=".63" stop-color="#e5313e" />
+        <stop offset=".87" stop-color="#b7727b" stop-opacity=".3" />
+        <stop offset="1" stop-color="#66646c" stop-opacity=".13" />
+      </linearGradient>
+    </defs>
+    <g stroke="#929296" stroke-opacity=".19" stroke-width="1">
+      <path d="M20 150H880" />
+      <path d="M20 250H880" />
+      <path d="M20 144V250 M450 45V250 M880 144V250" stroke-dasharray="3 5" />
+    </g>
+    {modes.map(({ key, urgent }) => (
+      <g class={'call-wave__mode call-wave__mode--' + key}>
+        {layers.map((layer) => (
+          <path
+            d={makeWave(layer, urgent)}
+            stroke={urgent ? 'url(#call-wave-warm)' : 'url(#call-wave-ink)'}
+            stroke-opacity={layer === 0 ? 1 : 0.52 - Math.abs(layer) * 0.027}
+            stroke-width={layer === 0 ? 1.68 : 0.78}
+          />
+        ))}
+        <path d="M20 250H880" stroke="#ff7c80" pathLength="1" class="call-wave__trace" />
+      </g>
+    ))}
+    <g fill="#d1ccd0">
+      <circle cx="20" cy="250" r="3" />
+      <circle cx="450" cy="250" r="3" />
+      <circle cx="880" cy="250" r="3" />
+    </g>
+    <circle cx="450" cy="250" r="7" stroke="#eb3c47" stroke-opacity=".7" />
+  </svg>
+  <div class="call-wave__labels">
+    <span>Caller</span><span>Operator</span><span>Your team</span>
+  </div>
+</div>

@@ -25,14 +25,14 @@ try {
       });
       observer.observe({type:'long-animation-frame',buffered:true});
     });
-    await page.goto(base.href,{waitUntil:'load'});
+    await page.goto(new URL('/monitoring/',base).href,{waitUntil:'load'});
     await page.waitForTimeout(1200);
     for(let run=0;run<3;run++){
       await page.evaluate(()=>scrollTo(0,0));
       await page.waitForTimeout(400);
       const t0=await page.evaluate(()=>{window.samples=[];window.slowFrames=[];window.running=true;function sample(t){window.samples.push([t,scrollY]);if(window.running)requestAnimationFrame(sample)}requestAnimationFrame(sample);return performance.now()});
       const touch=async(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x:187,y}]:[]});
-      for(let k=0;k<2;k++){
+      for(let k=0;k<3;k++){
         await touch('touchStart',702);
         for(let i=1;i<=31;i++){
           await touch('touchMove',702-18*i);
@@ -45,7 +45,7 @@ try {
       const row=await page.evaluate((t0)=>{
         window.running=false;
         const ms=window.samples.slice(1).map(([t],i)=>t-window.samples[i][0]).sort((a,b)=>a-b);
-        return {t0,scroll:scrollY,count:ms.length,p50:ms[Math.floor(ms.length*.5)],p95:ms[Math.floor(ms.length*.95)],max:ms.at(-1),slowFrames:window.slowFrames,frames:window.samples};
+        return {t0,scroll:scrollY,scene:document.querySelector('[data-station-story]').dataset.stationActive,live:document.querySelector('[data-station-map]').hasAttribute('data-station-live'),count:ms.length,p50:ms[Math.floor(ms.length*.5)],p95:ms[Math.floor(ms.length*.95)],max:ms.at(-1),slowFrames:window.slowFrames,frames:window.samples};
       },t0);
       const {frames,slowFrames,...summary}=row;
       console.log(JSON.stringify({rate,run,...summary,slow:slowFrames.length}));

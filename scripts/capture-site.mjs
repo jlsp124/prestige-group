@@ -3,7 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {chromium} from '@playwright/test';
 
-const [address='http://127.0.0.1:4321/',folder='cook/stills/infrared'] = process.argv.slice(2);
+const [address='http://127.0.0.1:4321/',folder='cook/stills/glass'] = process.argv.slice(2);
 const base = new URL(address);
 if (!['127.0.0.1','localhost','[::1]'].includes(base.hostname)) throw Error('Loopback only');
 const out=resolve(folder);
@@ -23,28 +23,55 @@ try {
       if([768,320].includes(width)&&id!=='home') continue;
       const r=await page.goto(new URL(path,base).href,{waitUntil:'load'});
       await page.evaluate(async()=>{await document.fonts.ready; await Promise.all(Array.from(document.images,i=>{i.loading='eager';return i.decode().catch(()=>{});}));});
-      await page.waitForTimeout(id==='home'?940:100);
-      await page.evaluate(()=>document.getAnimations().forEach(a=>{if(a.timeline===document.timeline)a.finish()}));
+      if(id==='home') await page.locator('[data-optics][data-ready]').waitFor({state:'attached',timeout:6500});
+      else await page.waitForTimeout(170);
+      await page.evaluate(()=>document.getAnimations().forEach(a=>{if(a.timeline===document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime))a.finish()}));
       const state=await page.evaluate(()=>({h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth-innerWidth,missing:Array.from(document.images).filter(i=>!i.naturalWidth).map(i=>i.currentSrc)}));
       report.viewport.push({width,id,status:r.status(),...state});
       if(state.overflow || !state.h1 || state.missing.length || r.status()!==(id==='missing'?404:200)) report.major.push(width+' '+path);
       await shot(id);
       if(width>320)await shot(id+'-page',true);
       if(id==='home') {
-        if(width===390){
-          await page.locator('summary[aria-label="Menu"]').tap();
-          await page.waitForTimeout(250); await shot('menu'); await page.keyboard.press('Escape');
+        if(width===1440 || width===390) {
+          if(width===1440) {
+            await page.mouse.move(848,225,{steps:16});
+            for(const key of ['security','monitoring','answering','safety']){
+              await page.locator('[data-service='+key+']').hover();
+              await page.waitForTimeout(760);
+              await shot('over-'+key);
+            }
+            await page.mouse.move(670,115);
+            await page.waitForTimeout(470);
+          }
+          await page.locator('summary[aria-label="Menu"]').click();
+          await page.waitForTimeout(260);await shot('menu'); await page.keyboard.press('Escape');
+          await page.locator('header [data-call]').click();
+          await page.waitForTimeout(320);await shot('phones'); await page.keyboard.press('Escape');
+          await page.waitForTimeout(180);
         }
-        if(width===1440||width===390)for(const percent of [22,45,61,77,100,120]){
-          await page.evaluate(v=>scrollTo(0,innerHeight*v/100),percent);
-          await page.waitForTimeout(90);
-          await shot('lens-'+percent);
+      }
+      if(id==='monitoring') {
+        await page.locator('a[href="#response"]').first().click();
+        await page.waitForTimeout(640);
+        for(const key of ['alert','review','plan']) {
+          await page.locator('[data-station-nav] a[href="#alarm-'+key+'"]').click();
+          await page.waitForTimeout(780);
+          await shot('station-'+key);
         }
-        await page.locator('#services').evaluate(el=>el.scrollIntoView());
-        await page.waitForTimeout(100); await shot('services');
+      }
+      if(id==='support') {
+        await page.locator('[data-provider-input]').fill('Replay');await shot('provider-result');
+      }
+      if(id==='answering'){
+        await page.locator('.call-option').last().click();
+        await page.waitForTimeout(380);await shot('urgent');
+      }
+      if(id==='safety'){
+        await page.locator('.shift-example summary').click();
+        await page.waitForTimeout(640);await shot('missed');
       }
       if(id==='quote'){
-        await page.locator('button[type=submit]').click(); await shot('quote-errors');
+        await page.locator('main button[type=submit]').click(); await shot('quote-errors');
       }
     }
     console.log(width,'complete'); await context.close();

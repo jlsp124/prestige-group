@@ -45,10 +45,17 @@ test("the concept export has no client brief, source bundle or reference-capture
 
 test("the responsive camera, lens crops and installation photos stay within budget", () => {
   const photographs = [
-    ["images/infrared-640.webp", 60],
-    ["images/infrared-960.webp", 100],
-    ["images/infrared-1280.webp", 155],
-    ["images/infrared-1920.webp", 265],
+    ["optics/still-640.webp", 40],
+    ["optics/still-1024.webp", 80],
+    ["optics/still-1600.webp", 140],
+    ["optics/lens-640.webp", 32],
+    ["optics/lens-1024.webp", 65],
+    ["optics/lens-1600.webp", 110],
+    ["optics/light-640.webp", 32],
+    ["optics/light-1120.webp", 66],
+    ["station/signal-480.webp", 45],
+    ["station/signal-800.webp", 95],
+    ["station/signal-1200.webp", 180],
     ["images/glass-800.webp", 70],
     ["images/pupil-800.webp", 35],
     ["images/equipment-wide.webp", 180],

@@ -29,3 +29,9 @@ Checkpoint `8659d6e` changed the contact backdrop, call cue, portrait direction,
 The recorded walkthrough caught a premature empty search result as the first letters of Regina were typed. Checkpoint `156224c` corrected partial matching and extended regression coverage. The screenshot-based contrast check identified two bright spots beneath white type on the monitoring hero. Checkpoint `0834b54` deepened the lower shadow and added the six-width comparison script. [Inspection and exceptions](audits/r03/design-slop.md)
 
 The deliverable includes the original camera generator, source manifest, current design system, local setup, browser evidence, phone and desktop videos. Keep the raw scorecards, source materials and third-party frames local. [Handoff](final-report.md)
+
+## r03 independent review
+
+[Scorecards and evidence](reviews/r03/report.json)
+
+Status complete. Weighted score 8.84. Independent reviewers 3/3. Quality target met False.

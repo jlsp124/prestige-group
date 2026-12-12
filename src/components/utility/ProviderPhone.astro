@@ -1,12 +1,13 @@
-
 ---
 import type { LegacyContact } from './legacyContacts';
 
 interface Props {
   provider: LegacyContact;
+  class?: string;
 }
-const { provider } = Astro.props;
+const { provider, class: className } = Astro.props;
 ---
-<a class="utility-phone" href={`tel:${provider.telephone}`}>
+
+<a class:list={['utility-phone', className]} href={`tel:${provider.telephone}`}>
   <span class="utility-sr">Call {provider.name} at </span>{provider.phone}
 </a>

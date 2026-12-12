@@ -1,4 +1,3 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
@@ -11,91 +10,119 @@ const callReasons = [
   { id: 'hewberry', title: 'Security installation' },
   { id: 'prestige-monitoring', title: 'Alarm and video monitoring' },
   { id: 'four-star', title: 'Telephone answering' },
-  { id: 'amtrak', title: 'Workforce safety and equipment monitoring' },
-].map((reason) => {
-  const provider = legacyContacts.find(({ id }) => id === reason.id);
-  if (!provider) throw new Error(`Missing public provider record for ${reason.id}`);
-  return { ...reason, provider };
+  { id: 'amtrak', title: 'Worker safety and equipment monitoring' },
+].map(({ id, title }) => {
+  const provider = legacyContacts.find(contact => contact.id === id);
+  if (!provider) throw new Error(`Missing public phone for ${id}`);
+  return { title, provider };
 });
 ---
 
 <BaseLayout
   title="Contact"
-  description="Call the right provider for alarms, cameras, monitoring, answering or worker check-ins, or ask about a new service."
+  description="Find the phone number for security installation, monitoring, telephone answering or worker check-ins."
   className="utility-page contact-page"
 >
-  <UtilityHeading title="Contact Prestige Group" introduction="Call a service team about your project. For an existing account, use the company name on your bill.">
-    <div class="action-row">
-      <a class="action" href="/quote/">Get a quote <Arrow size={17} /></a>
-      <a class="text-link" href="/support/">Find customer support <Arrow size={17} /></a>
-    </div>
+  <UtilityHeading title="Contact Prestige Group" introduction="Call the service team for your project. If you have an account, start with the company on your bill.">
+    <a class="text-link" href="/support/">Find customer support <Arrow size={17} /></a>
   </UtilityHeading>
 
-  <section class="contact-lines" aria-labelledby="contact-paths-title">
-    <div class="wrap">
-      <div class="contact-lines__heading">
-        <h2 class="utility-heading-title" id="contact-paths-title">Service phone numbers</h2>
-        <a class="text-link" href="/answering/locations/">Find an answering location <Arrow size={17} /></a>
-      </div>
-
-      <ul class="contact-lines__list" role="list">
-        {callReasons.map(({ title, provider }) => (
-          <li id={provider.id}>
-            <h3>{title}</h3>
-            <p class="utility-note">{provider.name} <span aria-hidden="true">·</span> {provider.location}</p>
-            <ProviderPhone provider={provider} />
-          </li>
-        ))}
-      </ul>
-    </div>
+  <section class="wrap contact-lines" id="contact-lines" aria-labelledby="contact-paths-title">
+    <h2 class="utility-sr" id="contact-paths-title">Service phone numbers</h2>
+    <ul class="contact-lines__list" role="list">
+      {callReasons.map(({ title, provider }) => (
+        <li id={provider.id}>
+          <h3>{title}</h3>
+          <p><strong>{provider.name}</strong><span>{provider.location}</span></p>
+          <ProviderPhone class="contact-lines__number" provider={provider} />
+        </li>
+      ))}
+    </ul>
+    <nav class="utility-links contact-lines__options" aria-label="More contact options">
+      <a class="text-link" href="/answering/locations/">Find an answering location <Arrow size={17} /></a>
+      <a class="text-link" href="/quote/">Prepare for a quote <Arrow size={17} /></a>
+    </nav>
   </section>
 </BaseLayout>
 
 <style>
-  .contact-lines {
-    padding-bottom: var(--utility-space);
-  }
+  .contact-page :global(.utility-title) { max-inline-size: 13ch; }
 
-  .contact-lines__heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 0.45rem 1.5rem;
-    margin-block-end: 1.5rem;
-  }
+  .contact-lines { padding-block-end: var(--utility-space); }
 
   .contact-lines__list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
     margin: 0;
     padding: 0;
-    list-style: none;
-    border-block-start: 1px solid var(--utility-rule);
+    border-block-start: 1px solid var(--utility-edge-light);
   }
 
-  li {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: 0.45rem;
-    padding-block: clamp(1.4rem, 3vw, 2.75rem);
+  .contact-lines li {
+    align-items: center;
     border-block-end: 1px solid var(--utility-rule);
+    display: grid;
+    gap: .6rem clamp(1.3rem, 4vw, 4.6rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, .62fr) minmax(0, .53fr);
+    padding-block: clamp(1.1rem, 2.6vw, 2.4rem);
+    position: relative;
+    transition: border-color 180ms ease;
   }
 
-  li:nth-child(odd) {
-    padding-inline-end: 1rem;
-    border-inline-end: 1px solid var(--utility-rule);
+  .contact-lines li:is(:hover, :focus-within, :target) { border-color: #9f9fa4; }
+
+  .contact-lines li::before {
+    content: '';
+    position: absolute;
+    inset: auto auto -1px 0;
+    inline-size: 2.4rem;
+    block-size: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms var(--ease, ease-out);
   }
 
-  li:nth-child(even) { padding-inline-start: clamp(1.5rem, 4.15vw, 5rem); }
-  li h3 { font-size: clamp(1.24rem, 2.05vw, 2.15rem); }
-  li p { margin-block-end: 0.1rem; }
+  .contact-lines li:is(:hover, :focus-within, :target)::before { transform: scaleX(1); }
 
-  @media (max-width: 720px) {
-    .contact-lines__heading { display: block; margin-block-end: 0.8rem; }
-    .contact-lines__heading .text-link { margin-block-start: 0.5rem; }
-    .contact-lines__list { grid-template-columns: minmax(0, 1fr); }
-    li:nth-child(n) { padding-inline: 0; border-inline-end: 0; }
+  .contact-lines h3 {
+    font-size: clamp(1.8rem, 3.45vw, 4.15rem);
+    line-height: .98;
+    letter-spacing: -.026em;
+    text-wrap: initial;
+  }
+
+  .contact-lines p {
+    color: var(--muted);
+    font-size: clamp(1rem, 1.18vw, 1.16rem);
+    line-height: 1.38;
+    min-inline-size: 0;
+  }
+
+  .contact-lines p strong {
+    display: block;
+    font-weight: 560;
+    color: var(--ink);
+  }
+
+  .contact-lines__list :global(.contact-lines__number) {
+    font-size: clamp(1.18rem, 2.15vw, 2.22rem);
+    justify-self: end;
+  }
+
+  .contact-lines__options { margin-block-start: 1.2rem; }
+
+  @media (max-width: 740px) {
+    .contact-page :global(.utility-title) { max-inline-size: none; }
+    .contact-lines li { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); }
+    .contact-lines h3 { grid-column: 1 / -1; }
+    .contact-lines__list :global(.contact-lines__number) { justify-self: start; }
+  }
+
+  @media (max-width: 510px) {
+    .contact-lines li { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-lines li, .contact-lines li::before { transition: none; }
   }
 </style>

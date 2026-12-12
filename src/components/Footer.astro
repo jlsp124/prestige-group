@@ -1,42 +1,16 @@
 ---
-import Brand from './Brand.astro';
-
-const groups = [
-  { title: 'Services', links: [
-    { label: 'Security systems', href: '/security/' },
-    { label: 'Monitoring', href: '/monitoring/' },
-    { label: 'Telephone answering', href: '/answering/' },
-    { label: 'Workforce safety', href: '/worker-safety/' },
-  ] },
-  { title: 'Prestige Group', links: [
-    { label: 'Our companies', href: '/our-companies/' },
-    { label: 'Answering locations', href: '/answering/locations/' },
-    { label: 'Contact', href: '/contact/' },
-  ] },
-  { title: 'Customer enquiries', links: [
-    { label: 'Customer support', href: '/support/' },
-    { label: 'Client login', href: '/support/#client-login' },
-    { label: 'Get a quote', href: '/quote/' },
-  ] },
+const links = [
+  ['Services','/#services'], ['Our companies','/our-companies/'], ['Answering locations','/answering/locations/'],
+  ['Contact','/contact/'], ['Customer support','/support/'], ['Client login','/support/#client-login'],
 ];
 ---
 <footer class="site-footer">
-  <div class="wrap site-footer__grid">
-    <div class="site-footer__brand">
-      <Brand />
-      <p>Security, monitoring, answering and worker check-ins.</p>
-    </div>
-    {groups.map((group) =>
-      <nav class="site-footer__nav" aria-label={group.title}>
-        <h2>{group.title}</h2>
-        {group.links.map((link) => <a class="foot-link" href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>)}
-      </nav>
-    )}
-  </div>
-  <div class="site-footer__foot">
-    <div class="wrap">
-      <span>Photography via <a class="foot-link" href="https://www.pexels.com/">Pexels</a> and <a class="foot-link" href="https://unsplash.com/">Unsplash</a></span>
-      <a class="foot-link" href="#top">Back to top ↑</a>
-    </div>
+  <div class="wrap foot-inner">
+    <nav aria-label="Footer">
+      {links.map(([text,href]) => <a class="foot-link" tabindex="0" href={href} aria-current={Astro.url.pathname===href?'page':undefined}>{text}</a>)}
+    </nav>
+    <a href="/quote/" class="foot-quote text-link" tabindex="0">Get a quote <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M4 16 16 4 M4.5 4H16v11.5" stroke="currentColor" stroke-width="1.6"/>
+    </svg></a>
   </div>
 </footer>

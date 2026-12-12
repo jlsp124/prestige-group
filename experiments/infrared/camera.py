@@ -9,7 +9,7 @@ from mathutils import Vector
 
 p = argparse.ArgumentParser()
 p.add_argument("--output", type=Path, required=True)
-p.add_argument("--scheme", choices=["polar", "silver", "rim"], default="polar")
+p.add_argument("--scheme", choices=["polar", "silver", "rim", "noir", "strip"], default="polar")
 p.add_argument("--size", type=int, default=720)
 p.add_argument("--samples", type=int, default=6)
 p.add_argument("--frame", type=float, default=0)
@@ -192,6 +192,41 @@ scene.camera=eye
 cam.lens=82
 eye.location=(0,0,6.18/(2**args.frame))
 stem=args.scheme+'-'+str(args.size)+'-'+str(args.frame)
+if args.scheme in ('noir','strip'):
+    # Separate exposures on the very same physical camera. Leave the LEDs unlit
+    # so the web layer can illuminate each individual socket on asset readiness.
+    cam.lens = 126
+    scene.world.color = (.003,.0032,.0035)
+    def adjust(mat, **inputs):
+        for key, value in inputs.items():
+            mat.node_tree.nodes.get('Principled BSDF').inputs[key.replace('_',' ')].default_value = value
+    adjust(paint,Base_Color=(.008,.008,.009,1),Metallic=.9,Roughness=.25)
+    adjust(blue,Base_Color=(.052,.056,.059,1),Roughness=.064)
+    adjust(emitter,Base_Color=(.047,.006,.006,1),Emission_Strength=.004)
+    adjust(core,Base_Color=(.082,.002,.003,1),Emission_Strength=.009)
+    adjust(encap,Base_Color=(.43,.06,.075,1),Roughness=.063)
+    adjust(glass,Base_Color=(.945,.962,.977,1))
+    for lamp in bpy.data.lights: lamp.energy=0
+    for i in range(18):
+        t=2*pi*i/18
+        xy=(.631*cos(t),.631*sin(t))
+        ring('Optic collar',.060,.055,-.063,.01,.0015,alu,xy,64)
+    ring('Enamel',.49,.47,-.058,.025,.003,black)
+    for i in range(15):
+        ring('Microgroove',.744-i*.003,.741-i*.003,-.063,.004,.0009,black)
+    if args.scheme == 'noir':
+        light('Pearl',(-3.65,3.2,.22),2.5,.78,71,(.94,.965,1))
+        light('Flag',(-3.35,3.85,.21),1.55,.046,42,(1,1,1))
+        light('Edge', (3,-1.5,-.18),.55,3.24,47,(.78,.86,1))
+        light('Horizon', (-3.9,-2.7,-.34),.3,1.10,15,(.45,.46,.52))
+        light('Raking light', (1.22,2.75,3.65),2.6,.09,11,(1,1,1))
+        light('Glass return',(-.92,1.25,2.4),.71,.16,2.8,(.94,.96,1))
+        light('Rear kicker',(1.89,.9,-.5),.2,2,6,(1,.004,.008))
+    else:
+        light('Strip light',(-2.7,1.2,1.8),.26,3.5,95,(1,1,1))
+        light('Strip return',(-2.3,1.3,1.64),.012,3.44,16,(1,1,1))
+        light('Highlight',(-2.08,2.4,.68),.07,.51,78,(1,1,1))
+        light('Flare',(.43,-1.22,2.5),.31,.04,2.45,(1,.93,.85))
 if args.save: bpy.ops.wm.save_as_mainfile(filepath=str(args.output/(stem+'.blend')))
 scene.render.filepath=str(args.output/(stem+'.png'))
 bpy.ops.render.render(write_still=True)

@@ -128,17 +128,20 @@ test("answering directory exposes every named regional market as a working route
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/kamloops/i);
 });
 
-test("home preserves a clear service action at every requested width in reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("every primary choice is a first-screen tap target even with motion disabled", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion:"reduce" });
   for (const width of viewportWidths) {
-    await page.setViewportSize({ width, height: width >= 1024 ? 900 : 844 });
+    const height=width===320?568:width>=1024?768:844;
+    await page.setViewportSize({width,height});
     await page.goto("/");
-    const action = page.getByRole("link", { name: /find a service/i }).first();
-    await expect(action, `CTA at ${width}px`).toBeInViewport();
-    const box = await action.boundingBox();
-    expect(box?.height ?? 0, `CTA height at ${width}px`).toBeGreaterThanOrEqual(44);
-    const layout = await measureLayout(page);
-    expect(layout.documentWidth, `${width}px: ${layout.scrollTargets.join(", ")}`).toBeLessThanOrEqual(layout.viewportWidth + 1);
+    await page.evaluate(()=>document.fonts.ready);
+    for (const path of divisions) {
+      const link=page.locator('main a[href="'+path+'"]');
+      await expect(link, path+" at "+width).toBeInViewport({ratio:.99});
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
+    expect((await measureLayout(page)).documentWidth).toBeLessThanOrEqual(width+1);
+    await expect(page.locator('[data-optics] canvas')).toBeHidden();
   }
 });
 
@@ -148,7 +151,7 @@ test("the entrance keeps core headings and actions available during early paint"
     await page.goto(path, { waitUntil: "domcontentloaded" });
     const samples = await page.evaluate(async () => {
       const heading = document.querySelector("h1");
-      const primary = document.querySelector('main .hero a.action') ?? document.querySelector('header a[href="/quote/"]');
+      const primary = document.querySelector('main .hero a.action, main .hero [data-service]') ?? document.querySelector('header [data-call]');
       const observed = [];
       for (let frame = 0; frame < 14; frame++) {
         await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -174,7 +177,7 @@ test("narrow layouts fit their content at normal and enlarged text sizes", async
     const layout = await measureLayout(page);
     expect(layout.documentWidth, `${path}: ${layout.scrollTargets.join(", ")}`).toBeLessThanOrEqual(layout.viewportWidth + 1);
     await expect(page.getByRole("banner").getByRole("link", { name: "Support", exact: true })).toBeInViewport();
-    await expect(page.getByRole("banner").getByRole("link", { name: "Get a quote", exact: true })).toBeInViewport();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Call", exact: true })).toBeInViewport();
     await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
     await page.evaluate(() => document.fonts.ready);
     const enlarged = await measureLayout(page);
@@ -207,7 +210,7 @@ test("mobile navigation supports the skip link and Escape before opening a servi
   await page.keyboard.press("Enter");
   await details.getByRole("link").last().focus();
   await page.keyboard.press("Tab");
-  const serviceAction = page.getByRole("main").getByRole("link", { name: /find a service/i }).first();
+  const serviceAction = page.locator('[data-service="security"]');
   await expect(serviceAction).toBeFocused();
   await expect(details).toHaveJSProperty("open", false);
   expect(await serviceAction.evaluate((link) => {
@@ -247,22 +250,42 @@ test("the mobile menu opens by touch and closes on an outside press", async ({ b
   }
 });
 
-test("desktop navigation reaches the service index and quote directly", async ({ page }) => {
+test("desktop menu and shared brand preserve service and quote navigation", async ({page})=>{
   await page.goto("/");
-  const banner = page.getByRole("banner");
-  const services = banner.getByRole("link", { name: "Services", exact: true });
-  await expect(services).toBeVisible();
-  await services.click();
-  await expect(page).toHaveURL(/#services$/);
-  await expect(page.getByRole("main").locator("#services")).toBeVisible();
-  await banner.getByRole("link", { name: "Get a quote", exact: true }).click();
+  const head=page.getByRole('banner');
+  await expect(head.locator('a[href="/support/"]')).toBeVisible();
+  await head.locator('summary').click();
+  await head.getByRole('link',{name:"Get a quote",exact:true}).click();
   await expect(page).toHaveURL(/\/quote\/$/);
-
-  const brand = page.getByRole("banner").getByRole("link", { name: "Prestige Group", exact: true });
-  await expect(brand).toHaveAttribute("href", "/");
-  await expect(brand.locator('img[src="/review-mark.svg"]')).toHaveAttribute("alt", "");
+  const brand=head.getByRole('link',{name:"Prestige Group",exact:true});
+  await expect(brand).toHaveAttribute('href','/');
+  await expect(brand.locator('img[src="/prestige.svg"]')).toHaveAttribute('alt','');
   await brand.click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("call dialog has four named numbers, closes on Escape and restores history",async ({page})=>{
+  await page.goto("/monitoring/");
+  const open=page.locator('header [data-call]');
+  const dlg=page.getByRole('dialog');
+  await open.focus();await page.keyboard.press('Enter');
+  await expect(dlg).toHaveAccessibleName('Who do you need?');
+  await expect(dlg.locator('a[href^="tel:"]')).toHaveCount(4);
+  await expect(dlg.locator('li a').first()).toHaveAttribute("href","tel:+12503740916");
+  await expect(dlg.locator('a[href="tel:+17784754320"]')).toContainText('Hewberry');
+  await page.keyboard.press("Escape");
+  await expect(dlg).toBeHidden();
+  await expect(open).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>!!history.state?.prestigeCall)).toBe(false);
+  await open.click();
+  await expect(dlg).toBeVisible();
+  await page.goBack();
+  await expect(dlg).toBeHidden();
+  await expect(page).toHaveURL(/\/monitoring\/$/);
+  await page.goForward();
+  await expect(dlg).toBeVisible();
+  await dlg.locator('a[href="/support/"]').click();
+  await expect(page).toHaveURL(/\/support\/$/);
 });
 
 test("the homepage gives direct access to all four divisions without client scripting", async ({ browser, baseURL }) => {
@@ -280,151 +303,85 @@ test("the homepage gives direct access to all four divisions without client scri
   }
 });
 
-test("response chapters update through the keyboard with reduced motion enabled", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/monitoring/");
-  const stage = page.locator("[data-response-stage]");
-  await expect(stage).toHaveAttribute("data-response-active", "contact");
-  await expect(page.locator('[data-response-step="contact"]')).toHaveAttribute("aria-pressed", "true");
-  const openSignals = page.locator('[data-response-step="signals"]');
-  const backToSetup = page.locator('[data-response-step="setup"]');
-  await openSignals.focus();
-  await page.keyboard.press("Enter");
-  await expect(stage).toHaveAttribute("data-response-active", "signals");
-  await expect(openSignals).toHaveAttribute("aria-pressed", "true");
-  await expect(backToSetup).toHaveAttribute("aria-pressed", "false");
-  await expect(openSignals).toBeFocused();
-  expect(await stage.evaluate((element) =>
-    element.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length
-  )).toBe(0);
-  await backToSetup.focus();
-  await page.keyboard.press("Space");
-  await expect(stage).toHaveAttribute("data-response-active", "setup");
+test("station steps, deep links and native history work with a reduced-motion still", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/monitoring/#response");
+  const root=page.locator("[data-station-story]");
+  await expect(root.locator("[data-station-canvas]")).not.toBeVisible();
+  for (const key of ["alert","review","plan"]) {
+    const control=root.locator('a[href="#alarm-'+key+'"]');
+    await control.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator('#alarm-'+key)).toBeInViewport();
+    await expect(control).toHaveAttribute("aria-current","step");
+    await expect(root).toHaveAttribute("data-station-active",key);
+  }
+  await page.goBack();
+  await expect(root).toHaveAttribute("data-station-active","review");
 });
 
-test("the normal-motion response crop opens around a stationary frame", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+test("the Kamloops connection renders and keeps the native scroll reversible",async ({page})=>{
   await page.goto("/monitoring/");
-  const supported = await page.evaluate(() => CSS.supports("animation-timeline", "view()") &&
-    CSS.supports("animation-range", "entry 5% entry 70%"));
-  test.skip(!supported, "This browser uses the complete still crop.");
-  const stage = page.locator("[data-response-stage]");
-  const peek = async (fraction: number) => stage.evaluate(async (element, entered) => {
-    const first = element.getBoundingClientRect();
-    scrollTo(0, scrollY + first.top - innerHeight + first.height * entered);
-    await new Promise<void>((complete) => requestAnimationFrame(() => requestAnimationFrame(() => complete())));
-    const after = element.getBoundingClientRect();
-    const clip = getComputedStyle(element).clipPath;
-    const percent = Number(clip.match(/([\d.]+)%/)?.[1]);
-    return { x: after.x, width: after.width, percent };
-  }, fraction);
-  const arriving = await peek(.12);
-  const settled = await peek(.85);
-  expect(arriving.percent).toBeGreaterThan(8);
-  expect(settled.percent).toBe(0);
-  expect([arriving.x, arriving.width]).toEqual([settled.x, settled.width]);
-
-  const [handoff] = await Promise.all([
-    stage.evaluate((element) => new Promise<{ remaining: number; caption: boolean }>((resolve) => {
-      const track = new MutationObserver(() => {
-        if (element.getAttribute("data-response-active") !== "signals") return;
-        track.disconnect();
-        const photo = element.querySelector("picture:last-of-type");
-        const clip = photo ? getComputedStyle(photo).clipPath : "";
-        resolve({
-          remaining: Number(clip.match(/([\d.]+)%/)?.[1] ?? 0),
-          caption: Boolean(element.closest("[data-response]")?.querySelector('[data-response-panel="signals"]:not([hidden])')),
-        });
-      });
-      track.observe(element, { attributes: true, attributeFilter: ["data-response-active"] });
-    })),
-    page.locator('[data-response-step="signals"]').click(),
-  ]);
-  expect(handoff.caption).toBe(true);
-  expect(handoff.remaining).toBeLessThanOrEqual(40);
-});
-
-test("a failed response photograph leaves the prior image and service links usable", async ({ page }) => {
-  await page.route(/\/images\/verification-(?:wide|compact)\.webp$/, (route) => route.abort());
-  await page.goto("/monitoring/");
-  const stage = page.locator("[data-response-stage]");
-  await page.locator('[data-response-step="signals"]').click();
-  const feedback = page.locator("[data-response-status]");
-  await expect(feedback).toContainText(/unavailable|could not load|couldn.t load/i);
-  await expect(feedback).toHaveAttribute("data-error", "");
-  await expect(feedback).toBeVisible();
-  await expect(stage).toHaveAttribute("data-response-active", "contact");
-  await expect(stage.locator("img")).toHaveCount(1);
-  await expect(stage.locator("img")).toHaveJSProperty("complete", true);
-  expect(await stage.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  await page.getByRole("main").locator('a[href="/monitoring/alarm-monitoring/"]').first().click();
-  await expect(page).toHaveURL(/\/monitoring\/alarm-monitoring\/$/);
-});
-
-test("the latest phone chapter wins when an earlier photo is still loading", async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
-  let releaseVerification = () => {};
-  let markTransferStarted = () => {};
-  let markTransferFinished = () => {};
-  const blocked = new Promise<void>((release) => { releaseVerification = release; });
-  const transferStarted = new Promise<void>((release) => { markTransferStarted = release; });
-  const transferFinished = new Promise<void>((release) => { markTransferFinished = release; });
-
-  try {
-    const page = await context.newPage();
-    await page.route(/\/images\/verification-(?:wide|compact)\.webp$/, async (route) => {
-      markTransferStarted();
-      await blocked;
-      await route.continue().catch(() => {});
-      markTransferFinished();
-    });
-    await page.goto("/monitoring/");
-    await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    const stage = page.locator("[data-response-stage]");
-    const industry = page.locator(".detail-faq");
-    const industryTop = () => industry.evaluate((section) => section.getBoundingClientRect().top + scrollY);
-    const startingTop = await industryTop();
-    await page.locator('[data-response-step="setup"]').tap();
-    await expect(stage).toHaveAttribute("data-response-active", "setup");
-    await expect(page.getByRole("link", { name: "See alarm monitoring", exact: true })).toHaveCount(0);
-    expect(await industryTop()).toBeCloseTo(startingTop, 1);
-    const verify = page.locator('[data-response-step="signals"]');
-    const respond = page.locator('[data-response-step="contact"]');
-    await verify.tap();
-    await transferStarted;
-    await expect(verify).toHaveAttribute("data-loading", "");
-    await expect(verify).toHaveAttribute("aria-busy", "true");
-    await expect(stage).toHaveAttribute("data-response-active", "setup");
-    await respond.tap();
-    await expect(stage).toHaveAttribute("data-response-active", "contact");
-    await expect(verify).not.toHaveAttribute("aria-busy");
-    await expect(respond).toHaveAttribute("aria-pressed", "true");
-    releaseVerification();
-    await transferFinished;
-    await expect(stage.locator("picture")).toHaveCount(1);
-    await expect(stage).toHaveAttribute("data-response-active", "contact");
-    await expect(page.getByRole("link", { name: "See alarm monitoring", exact: true })).toBeVisible();
-    expect(await industryTop()).toBeCloseTo(startingTop, 1);
-  } finally {
-    releaseVerification();
-    await context.close();
+  await page.locator('main a[href="#response"]').click();
+  const root=page.locator('[data-station-story]');
+  await expect(root.locator('[data-station-map]')).toHaveAttribute('data-station-live','');
+  for (const key of ["alert","review","plan","alert"]) {
+    const link=root.locator('a[href="#alarm-'+key+'"]');
+    await link.click();
+    await expect(root).toHaveAttribute('data-station-active',key);
+    await expect(root.locator('[data-station-scene]')).toHaveAttribute('data-station-scene',key);
   }
 });
 
-test("the answering province finder exposes city and provider routes without scripting", async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+test("missing station data and failed footage preserve the poster and instructions", async ({page})=>{
+  await page.route("**/station/land-points.bin",r=>r.abort());
+  await page.route(/\/images\/verification-/,r=>r.abort());
+  await page.goto("/monitoring/#alarm-alert");
+  const root=page.locator('[data-station-story]');
+  await expect(root.locator('.station-scene__still')).toBeVisible();
+  await root.locator('a[href="#alarm-review"]').click();
+  await expect(root).toHaveAttribute("data-station-active","review");
+  await expect(root.locator('[data-station-scene]')).toHaveAttribute('data-station-scene','alert');
+  await page.locator('#alarm-review a').click();
+  await expect(page).toHaveURL(/\/monitoring\/remote-video-monitoring\/$/);
+});
+
+test("a stale preview cannot replace the most recent service choice",async({page})=>{
+  let release!:()=>void;
+  const gate=new Promise<void>(go=>{release=go;});
+  let mark!:()=>void;
+  const requested=new Promise<void>(go=>{mark=go});
+  await page.route("**/station/signal-480.webp",async r=>{ mark();await gate;await r.continue().catch(()=>{}) });
+  await page.goto('/');
   try {
-    const page = await context.newPage();
-    await page.goto("/answering/");
-    const finder = page.locator(".market-finder");
-    await expect(finder.getByRole("link", { name: /Kamloops.*Four Star/i })).toBeVisible();
-    await finder.locator("summary").filter({ hasText: "Saskatchewan" }).click();
-    await expect(finder.getByRole("link", { name: /Kamloops.*Four Star/i })).toBeHidden();
-    await finder.getByRole("link", { name: /Regina.*Amtrak/i }).click();
-    await expect(page).toHaveURL(/\/answering\/locations\/regina\/$/);
-  } finally {
-    await context.close();
-  }
+    await page.locator('[data-service=monitoring]').focus();
+    await requested;
+    await page.locator('[data-service=safety]').focus();
+    await expect(page.locator('.lens-preview.open img')).toHaveAttribute('src','/images/field-compact.webp');
+  } finally {release()}
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.lens-preview.open img')).toHaveAttribute('src','/images/field-compact.webp');
+});
+
+test("ordinary links and examples work with touch and no scripting", async ({browser,baseURL})=>{
+ const c=await browser.newContext({baseURL,viewport:{width:390,height:844},isMobile:true,hasTouch:true,javaScriptEnabled:false});
+ try{
+  await blockOffSite(c,baseURL);
+  const page=await c.newPage();
+  await page.goto('/');
+  await page.locator('header [data-call]').tap();
+  await expect(page).toHaveURL(/\/contact\/$/);
+  await page.goto('/answering/');
+  await page.getByText('Urgent call',{exact:true}).first().tap();
+  await expect(page.locator('.call-example__story--urgent')).toBeVisible();
+  await page.locator('#locations').tap();
+  await expect(page).toHaveURL(/\/answering\/locations\/$/);
+  await page.locator('main a[href="/answering/locations/regina/"]').first().tap();
+  await expect(page).toHaveURL(/\/regina\/$/);
+  await page.goto('/worker-safety/');
+  await page.locator('.shift-example summary').tap();
+  await expect(page.getByText('Call the on-duty contact')).toBeVisible();
+ }finally{await c.close()}
 });
 
 test("customer support offers verified login help and a local market directory", async ({ page }) => {
@@ -579,68 +536,76 @@ test("unknown routes return a recoverable 404 with a link to the service index",
   await expect(page).toHaveURL(new URL("/#services", baseURL).href);
 });
 
-test("the camera develops once and native scrolling travels into the lens", async ({page}) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const stage = page.locator("[data-optics]");
-  await expect(stage).toHaveAttribute("data-ready", "");
-  const light = stage.locator("[data-camera]");
-  await page.mouse.move(300, 400);
-  await expect.poll(() => light.evaluate(el => el.style.getPropertyValue("--light-x"))).not.toBe("");
-  await page.evaluate(() => scrollTo(0, innerHeight * .58));
-  await expect(stage.locator("canvas")).toBeVisible();
-  expect(await stage.locator("canvas").evaluate((el: HTMLCanvasElement) => el.width <= 1728)).toBe(true);
-  await page.evaluate(() => scrollTo(0,0));
-  await expect(stage.locator("canvas")).toBeHidden();
-  await page.locator(".find-service").click();
-  await expect(page.locator("#services")).toBeFocused();
-  await page.locator('#services a[href="/monitoring/"]').click();
-  await expect(page).toHaveURL(/\/monitoring\/$/);
+test("the entrance resolves once and reverse navigation preserves the home choices",async ({page})=>{
+  await page.goto('/');
+  const root=page.locator('html');
+  await expect(page.locator('[data-optics]')).toHaveAttribute('data-ready','',{timeout:7000});
+  await expect(root).not.toHaveAttribute('data-exposing',/.+/);
+  await expect(page.locator('.wordmark span')).toHaveCSS('opacity','1');
+  await page.locator('main a[href="/security/"]').click();
+  await expect(page).toHaveURL(/\/security\/$/);
   await page.goBack();
-  await expect(page).toHaveURL(/\/#services$/);
-  await expect(page.locator('#services a[href="/monitoring/"]')).toBeInViewport();
+  await expect(page.locator('[data-service=security]')).toBeInViewport();
   await page.goForward();
-  await expect(page).toHaveURL(/\/monitoring\/$/);
-  await page.locator("header .brand").click();
-  await expect(stage).not.toHaveAttribute("data-ready", "");
-  await expect(page.locator('.find-service')).toBeInViewport();
+  await expect(page).toHaveURL(/\/security\/$/);
+  await page.locator('header .brand').click();
+  await expect(root).not.toHaveAttribute('data-exposing',/.+/);
+  await expect(page.locator('[data-service=monitoring]')).toBeInViewport();
 });
 
-test("blocked camera media and an unavailable renderer leave the four direct choices", async ({page}) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {value: () => null});
+test("without WebGL, the camera remains visible and the directory works",async ({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:()=>null});
   });
-  await page.route(/\/images\/(?:infrared|glass|pupil)-/, route => route.abort());
-  await page.setViewportSize({width:390,height:844});
-  await page.goto("/");
-  await expect(page.locator("[data-optics]")).toHaveAttribute("data-failed", "");
-  await expect(page.locator('.install-call')).toHaveAttribute('href','tel:+17784754320');
-  await page.locator(".find-service").click();
-  await expect(page.locator("#services nav a")).toHaveCount(4);
-  await page.locator('#services a[href="/security/"]').click();
-  await expect(page.locator('main a[href="tel:+17784754320"]')).toBeVisible();
+  await page.goto('/#services');
+  await expect(page.locator('.optics-still')).toBeVisible();
+  expect(await page.locator('.optics-still').evaluate((el: HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('[data-optics] canvas')).toBeHidden();
+  await page.locator('[data-service=answering]').click();
+  await expect(page).toHaveURL(/\/answering\/$/);
 });
 
-test("slow camera loading cannot block support and reduced motion uses just the still", async ({page}) => {
-  await page.emulateMedia({reducedMotion:'reduce'});
-  let release!: () => void;
-  const gate = new Promise<void>(resolve => {release=resolve});
-  await page.route(/\/images\/infrared-/,async route => {
-    await gate;
-    await route.continue().catch(() => {});
-  });
-  const crops: string[] = [];
-  page.on('request',r=>{ if (/\/(glass|pupil)-/.test(r.url())) crops.push(r.url()); });
-  try {
-    await page.goto("/", {waitUntil:"domcontentloaded"});
-    await expect(page.locator(".find-service")).toBeInViewport();
-    await expect(page.locator("header .desktop-nav a[href='/support/']")).toBeInViewport();
-    await page.locator(".find-service").click({noWaitAfter:true});
-    await expect(page.locator("#services nav a").first()).toBeInViewport();
-  } finally { release(); }
+test("a loading or blocked lens never gates support, skip or service links",async({page})=>{
+  let release!:()=>void;
+  const delayed=new Promise<void>(resolve=>{release=resolve});
+  await page.route('**/optics/*.webp',async r=>{await delayed;await r.abort().catch(()=>{})});
+  try{
+    await page.goto('/',{waitUntil:'domcontentloaded'});
+    await expect(page.locator('header a[href="/support/"]')).toBeInViewport();
+    await expect(page.locator('[data-service=security]')).toBeInViewport();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('.skip')).toBeFocused();
+    await expect(page.locator('html')).not.toHaveAttribute('data-exposing',/.+/);
+  }finally{release()}
   await page.waitForLoadState('load');
-  await expect(page.locator("[data-optics] canvas")).toBeHidden();
-  expect(crops).toEqual([]);
+  await page.locator('[data-service=security]').click();
+  await expect(page.locator('main a[href="tel:+17784754320"]').first()).toBeVisible();
+});
+
+test("reduced motion skips lens lighting resources and reveals all words",async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const requests:string[]=[];
+  page.on('request',r=>{if(/\/optics\/(lens|light)-/.test(r.url()))requests.push(r.url())});
+  await page.goto('/');
+  await expect(page.locator('[data-optics] canvas')).toBeHidden();
+  await expect(page.locator('.wordmark span')).toHaveCSS('opacity','1');
+  expect(requests).toEqual([]);
+});
+
+test("support search accepts billing names, cities and phone numbers",async ({page})=>{
+  await page.goto('/support/');
+  const search=page.locator('[data-provider-input]');
+  await search.fill('Replay');
+  await expect(page.locator('main a[href="/answering/locations/prince-george/"]')).toBeVisible();
+  await search.fill('No such city');
+  await expect(page.locator('[data-provider-empty]')).toBeVisible();
+  await page.locator('[data-provider-clear]').click();
+  await expect(search).toBeFocused();
+  await search.fill('778-475-4320');
+  await expect(page.locator('#hewberry')).toBeVisible();
+  await expect(page.locator('#amtrak')).toBeHidden();
+  await search.fill('Fort Saint John');
+  await expect(page.locator('main a[href="/answering/locations/fort-st-john/"]')).toBeVisible();
 });
 
 test("city search recognises legacy providers and recovers from empty results", async ({page}) => {

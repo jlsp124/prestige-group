@@ -1,40 +1,20 @@
-
 ---
 interface Props {
   title: string;
   introduction: string;
 }
+
 const { title, introduction } = Astro.props;
 ---
-<section class="utility-heading">
+
+<header class="utility-heading" aria-labelledby="utility-title">
   <div class="wrap utility-heading__inner">
-    <h1 class="utility-title" id="utility-title">{title}</h1>
+    <div class="utility-heading__title">
+      <h1 class="utility-title" id="utility-title">{title}</h1>
+    </div>
     <div class="utility-heading__copy">
       <p class="utility-intro">{introduction}</p>
       <slot />
     </div>
   </div>
-</section>
-
-<style>
-  .utility-heading {
-    padding-block: var(--utility-space) clamp(2.25rem, 4.8vw, 5rem);
-  }
-
-  .utility-heading__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
-    align-items: end;
-    gap: clamp(1rem, 4vw, 4.5rem);
-  }
-
-  .utility-heading__copy {
-    display: grid;
-    justify-items: start;
-    gap: 1rem;
-  }
-
-  @media (max-width: 720px) {
-    .utility-heading__inner { grid-template-columns: minmax(0, 1fr); }
-  }
-</style>
+</header>

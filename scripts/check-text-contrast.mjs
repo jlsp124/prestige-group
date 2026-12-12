@@ -14,7 +14,7 @@ function luminance(r,g,b) {
   return v[0]*.2126+v[1]*.7152+v[2]*.0722;
 }
 try {
-  for (const path of ['/','/monitoring/','/support/','/security/']) {
+  for (const path of ['/','/monitoring/','/support/','/security/','/answering/','/worker-safety/']) {
     for (const width of [320,390,768,1024,1440,1920]) {
       const page=await browser.newPage({
         viewport:{width,height:width===768?1024:width>900?900:844},
@@ -23,19 +23,19 @@ try {
       await page.goto(new URL(path,base).href);
       await page.evaluate(()=>document.fonts.ready);
       const boxes=await page.evaluate(()=>{
-        const targets='main h1,main .interior-lead,main .hero__lead,.division-intro .text-link,main .utility-intro,main .utility-phone';
+        const targets='main h1,main .division-lead,main .division-phone__provider,main .service-index__detail,main .service-index__title,.division-intro .text-link,main .utility-intro,main .utility-phone';
         return Array.from(document.querySelectorAll(targets)).flatMap(el=>{
           const range=document.createRange();
           range.selectNodeContents(el);
           return Array.from(range.getClientRects()).map(r=>({
             tag:el.tagName, x:r.x, y:r.y, w:r.width, h:r.height,
-            c:getComputedStyle(el).color.match(/\d+/g).map(Number),
+            c:el.classList.contains("wordmark") ? [195,194,192] : getComputedStyle(el).color.match(/\d+/g).map(Number),
           }));
         });
       });
       const view=async()=>sharp(await page.screenshot({fullPage:true})).removeAlpha().raw().toBuffer();
       const ink=await view();
-      await page.addStyleTag({content:'main *{-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important}'});
+      await page.addStyleTag({content:'main *{-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important}.wordmark span,.wordmark::after{background:none!important;filter:none!important}'});
       const bg=await view();
       let min=Infinity, failures=0;
       for (const box of boxes) {

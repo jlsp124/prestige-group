@@ -1,134 +1,230 @@
-// The three camera positions are rendered on the same optical axis in Blender.
-// Draw the visible region to one bounded surface. A failed enhancement leaves
-// the responsive still in the document and never changes the scroll distance.
-export function setupOptics(stage: HTMLElement) {
-  const canvas = stage.querySelector('canvas')!;
-  const body = stage.querySelector<HTMLElement>('[data-camera]')!;
-  const cover = stage.querySelector<HTMLImageElement>('[data-camera-image]')!;
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const fine = matchMedia('(hover:hover) and (pointer:fine)');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    stage.dataset.static = '';
-    return;
-  }
-  canvas.addEventListener('contextlost', () => {
-    stage.dataset.static = '';
-    reset();
-  });
+import {opticalLight} from './optical-light';
 
-  const lens = new Image();
-  const pupil = new Image();
-  const crops = new Map<HTMLImageElement,HTMLCanvasElement>();
+const clamp = (v:number) => Math.min(1,Math.max(0,v));
+const smooth = (n:number) => {const v=clamp(n);return v*v*(3-2*v);};
 
-  // Feather the joins so adjacent shots never reveal a square edge.
-  function prepare(image: HTMLImageElement) {
-    const layer = document.createElement('canvas');
-    const n = image.naturalWidth;
-    layer.width = layer.height = n;
-    const view = layer.getContext('2d');
-    if (!view) return;
-    view.drawImage(image,0,0);
-    const matte = view.createRadialGradient(n/2,n/2,n*.32,n/2,n/2,n*.49);
-    matte.addColorStop(0,'#000');
-    matte.addColorStop(1,'transparent');
-    view.globalCompositeOperation = 'destination-in';
-    view.fillStyle = matte;
-    view.fillRect(0,0,n,n);
-    crops.set(image,layer);
-    queue();
-  }
-  function loadCrops() {
-    if (!motion.matches || lens.src || location.hash === '#services') return;
-    for (const [image,name] of [[lens,'glass'],[pupil,'pupil']] as const) {
-      image.fetchPriority = 'low';
-      image.decoding = 'async';
-      image.src = '/images/' + name + '-800.webp';
-      image.decode().then(() => prepare(image), () => {});
-    }
-  }
-  const smooth = (a: number,b: number,p: number) => {
-    const t = Math.max(0,Math.min(1,(p-a)/(b-a)));
-    return t*t*(3-2*t);
+// A choice always remains an ordinary link. A preview never takes focus or
+// displaces the label, even if another one is selected during decoding.
+function bindPreviews(scene: HTMLElement, reduced: MediaQueryList, request: () => void) {
+  const surface = scene.querySelector<HTMLElement>('[data-lens-preview]')!;
+  const sources:Record<string,string>={
+    security:'/optics/door.mp4', monitoring:'/station/signal-480.webp',
+    answering:'/optics/call.svg', safety:'/images/field-compact.webp',
   };
-  let pending = 0;
-  let width = 0, height = 0, size = 0, x = 0, y = 0, header = 0;
-  function measure() {
-    width = stage.clientWidth;
-    height = stage.clientHeight;
-    header = stage.parentElement!.getBoundingClientRect().top + scrollY;
-    size = body.offsetWidth;
-    x = body.offsetLeft;
-    y = body.offsetTop;
-    const scale = Math.min(1.5, devicePixelRatio, 1728 / Math.max(width,height+2*header));
-    const w = Math.round(width * scale);
-    const h = Math.round((height + 2*header) * scale);
-    if (motion.matches && (canvas.width !== w || canvas.height !== h)) {
-      canvas.width = w;
-      canvas.height = h;
-      ctx!.setTransform(scale,0,0,scale,0,0);
+  let selected = '';
+  let timer=0;
+  const player = () => surface.querySelector('video');
+  async function load(key:string) {
+    const path = sources[key];
+    const media = path.endsWith('mp4') ? document.createElement('video') : new Image();
+    media.className='entering';
+    try {
+      if (media instanceof HTMLVideoElement) {
+        media.muted=true;
+        media.playsInline=true;
+        await new Promise<void>((resolve,reject)=>{
+          media.addEventListener('loadeddata',()=>resolve(),{once:true});
+          media.addEventListener('error',reject,{once:true});
+          media.src=path;
+        });
+      } else {
+        media.alt='';
+        media.src=path;
+        await media.decode();
+      }
+      if (selected!==key || reduced.matches) return;
+      player()?.pause();
+      surface.replaceChildren(media);
+      if (media instanceof HTMLVideoElement) void media.play().catch(()=>{});
+      surface.classList.add('open');
+      request();
+    } catch {
+      if (selected===key) clear();
     }
-    queue();
   }
-  function reset() {
-    canvas.hidden = true;
-    stage.removeAttribute('data-moving');
-    stage.style.removeProperty('opacity');
-    stage.parentElement!.style.removeProperty('--shade');
+  function clear() {
+    clearTimeout(timer);
+    selected='';
+    player()?.pause();
+    surface.classList.remove('open');
+    request();
   }
-  function draw() {
-    pending = 0;
-    if (!motion.matches || !cover.naturalWidth || !size || stage.hasAttribute('data-static')) return reset();
-    const p = Math.max(0,scrollY) / (height + header);
-    if (p < .001) return reset();
-    const darkness = smooth(.78,1.1,p);
-    stage.style.opacity = String(1-darkness);
-    stage.parentElement!.style.setProperty('--shade',String(smooth(0,.24,p)));
-    if (p >= 1.1) return;
-    const t = smooth(0,1.18,p);
-    const zoom = 2 ** (3.68 * t);
-    const centreX = x + (width / 2 - x)*smooth(.19,.75,p);
-    const centreY = header + y + ((height-header)*.50 - y)*smooth(.17,.78,p);
-    ctx!.clearRect(0,0,width,height+2*header);
-    function expose(image: HTMLImageElement, frame: number, alpha: number) {
-      const source = image === cover ? image : crops.get(image);
-      if (!source || !image.complete || !image.naturalWidth || alpha <= 0) return;
-      const side = size * zoom / 2 ** frame;
-      ctx!.globalAlpha = alpha;
-      ctx!.drawImage(source,centreX-side/2,centreY-side/2,side,side);
+  function select(key:string,mouse:boolean) {
+    if (!key || key===selected || reduced.matches) return;
+    document.documentElement.removeAttribute('data-exposing');
+    selected=key;
+    clearTimeout(timer);
+    timer=window.setTimeout(()=>void load(key),mouse?90:0);
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-service]')) {
+    link.addEventListener('pointerenter',event=>{
+      if(event.pointerType==='mouse') select(link.dataset.service!,true);
+    });
+    link.addEventListener('focus',()=>{ if(link.matches(':focus-visible')) select(link.dataset.service!,false); });
+    link.addEventListener('pointerleave',clear);
+    link.addEventListener('blur',clear);
+  }
+  reduced.addEventListener('change',clear);
+  window.addEventListener('pagehide',clear);
+  return () => surface.classList.contains('open')?1:0;
+}
+
+export function setupOptics(scene: HTMLElement) {
+  const root=document.documentElement;
+  const stage=scene.closest<HTMLElement>('.glass-stage')!;
+  const canvas=scene.querySelector('canvas')!;
+  const cover=scene.querySelector<HTMLImageElement>('[data-camera-image]')!;
+  const lamps=Array.from(scene.querySelectorAll('.emitter-layer i'));
+  const skip=stage.querySelector<HTMLButtonElement>('.skip-reveal')!;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const fine=matchMedia('(pointer: fine)');
+  let draw:ReturnType<typeof opticalLight>;
+  let wanted=0, progress=0, started=0, keyFrame=0, prev=0;
+  let x=0,y=0,tx=0,ty=0,scroll=0,peek=0,glint=0,scale=1,frame=0;
+  let active=true;
+
+  const resize=()=> {
+    scale=Math.round(Math.min(1280,scene.offsetWidth*Math.min(devicePixelRatio,1.75)));
+    request();
+  };
+  function request(){
+    if(!frame && !document.hidden && active) frame=requestAnimationFrame(paint);
+  }
+  const preview=bindPreviews(scene,reduced,request);
+  function fallback() {
+    draw=undefined;
+    canvas.hidden=true;
+    delete scene.dataset.rendered;
+  }
+  function finish() {
+    delete root.dataset.exposing;
+    started=0;
+    progress=1;
+    stage.style.removeProperty('--shine');
+    stage.style.removeProperty('--luminance');
+    stage.style.removeProperty('--fade');
+    scene.dataset.ready='';
+  }
+
+  function paint(now:number) {
+    frame=0;
+    const dt=Math.min(120,Math.max(1,now-prev));prev=now;
+    const slow=reduced.matches;
+    const follow=slow?1:1-Math.exp(-dt/128);
+    const zoom=slow?0:clamp(scrollY/Math.max(420,innerHeight));
+    const show=preview();
+    x+=(tx-x)*follow;
+    y+=(ty-y)*follow;
+    scroll+=(zoom-scroll)*follow;
+    peek+=(show-peek)*follow;
+    const moving=Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(scroll-zoom)+Math.abs(peek-show)>.002;
+    let beam=1, exposure=1;
+    if (!slow && root.hasAttribute('data-exposing')) {
+      progress=Math.min(wanted,progress+dt/920);
+      if (progress===1 && !started) {
+        started=now;
+        root.dataset.exposing='illuminate';
+      }
+      const elapsed=started?now-started:0;
+      exposure=smooth(elapsed/680);
+      beam=smooth(elapsed/1010);
+      if (!draw) {
+        lamps.forEach((lamp,index)=>lamp.classList.toggle('on',index<progress*18));
+      }
+      scene.style.setProperty('--exposure',String(exposure));
+      stage.style.setProperty('--shine',((1-beam)*100).toFixed(2)+'%');
+      stage.style.setProperty('--luminance',String(Math.sin(beam*Math.PI)));
+      stage.style.setProperty('--fade',((.95-.37*exposure)*100)+'%');
+      if (elapsed>=1010) finish();
+    } else {
+      if (progress!==1 || started || !scene.hasAttribute('data-ready')) finish();
+      if (!slow && keyFrame && now-keyFrame<760){
+        glint=smooth((now-keyFrame)/760);
+        stage.style.setProperty('--shine',((1-glint)*100).toFixed(2)+'%');
+        stage.style.setProperty('--luminance',String(.46*Math.sin(glint*Math.PI)));
+      } else if (keyFrame) {
+        keyFrame=0;stage.style.removeProperty('--luminance');
+      }
     }
-    // Cross over only once each tighter field of view spans the centre.
-    const mid = smooth(2.9,4.1,zoom);
-    const close = smooth(8.4,10.8,zoom);
-    expose(cover,0,smooth(0,.13,p));
-    expose(lens,1.65,mid);
-    expose(pupil,3.17,close);
-    stage.style.setProperty('--still',String(1-smooth(0,.13,p)));
-    if (!stage.hasAttribute('data-moving')) stage.dataset.moving = '';
-    canvas.hidden = false;
+    if (slow) {
+      delete root.dataset.exposing;
+      canvas.hidden=true;
+      delete scene.dataset.rendered;
+      scene.style.removeProperty('transform');
+      scene.style.removeProperty('opacity');
+      return;
+    }
+    // Move only the optical plane. No scroll cancellation, timers or input lock.
+    scene.style.transform='translate3d('+(-x*4).toFixed(2)+'px,'+(scroll*72-y*3).toFixed(2)+'px,0) scale('+
+      (.92+exposure*.08+scroll*.56+peek*.092).toFixed(4)+')';
+    scene.style.opacity=String(1-.72*smooth(scroll*1.75));
+    if (draw) {
+      draw(scale,x,y,progress,exposure,beam,scroll,peek);
+      scene.dataset.rendered='';
+      canvas.hidden=false;
+    } else {
+      scene.style.setProperty('--fallback-x',(x*10).toFixed(1)+'%');
+      scene.style.setProperty('--fallback-y',(y*9).toFixed(1)+'%');
+    }
+    if (moving||keyFrame||started||(progress<wanted&&progress<1)) request();
   }
-  function queue() {
-    if (!pending) pending = requestAnimationFrame(draw);
+  function ready(value:number) {
+    wanted=Math.min(1,wanted+value);
+    request();
   }
-  function relight(event: PointerEvent) {
-    if (!fine.matches || !motion.matches || scrollY > 8 || event.pointerType === 'touch') return;
-    body.style.setProperty('--light-x', ((event.clientX/width-.5)*28).toFixed(1)+'%');
-    body.style.setProperty('--light-y', ((event.clientY/height-.5)*21).toFixed(1)+'%');
+  async function prepare() {
+    if (reduced.matches) {finish();request();return;}
+    const small=scene.offsetWidth*devicePixelRatio<780;
+    const face=new Image(),reflection=new Image();
+    face.src='/optics/lens-'+(small?640:scene.offsetWidth*devicePixelRatio>1280?1600:1024)+'.webp';
+    reflection.src='/optics/light-'+(small?640:1120)+'.webp';
+    const wait=(task:Promise<unknown>,weight:number)=>task.catch(()=>null).then(()=>ready(weight));
+    await Promise.all([
+      wait(document.fonts.load('375 48px Newsreader'),.16),
+      wait(document.fonts.load('500 24px "Barlow Semi Condensed"'),.10),
+      wait(cover.decode(),.23),
+      wait(face.decode(),.22),
+      wait(reflection.decode(),.18)
+    ]);
+    if (!reduced.matches && face.naturalWidth && reflection.naturalWidth) {
+      try { draw=opticalLight(canvas,face,reflection); }
+      catch { fallback(); }
+    }
+    wanted=1;
+    request();
   }
-  const resize = new ResizeObserver(measure);
-  resize.observe(stage);
-  resize.observe(document.querySelector('.masthead')!);
-  addEventListener('resize',measure);
-  addEventListener('pageshow',measure);
-  addEventListener('scroll',queue,{passive:true});
-  addEventListener('pointermove',relight,{passive:true});
-  motion.addEventListener('change',() => { loadCrops(); measure(); });
-  cover.decode().then(() => {
-    loadCrops();
-    measure();
-    // Prime the first draw before a visitor has to pay for it on a touch event.
-    if (!motion.matches || scrollY || location.hash || !canvas.hidden) return;
-    ctx.drawImage(cover, x-size/2, y+header-size/2, size, size);
-  }, reset);
-  measure();
+  const stop=()=>{finish(); request()};
+  skip.addEventListener('click',stop);
+  // Let Tab expose the controls before focus is advanced.
+  for (const type of ['keydown','pointerdown','wheel','pagehide']) {
+    addEventListener(type,stop,{once:true,passive:true});
+  }
+  canvas.addEventListener('webglcontextlost',fallback);
+  const observe=new ResizeObserver(resize);observe.observe(scene);
+  const visible=new IntersectionObserver(([entry])=>{active=entry.isIntersecting;request()});
+  visible.observe(stage);
+  addEventListener('pointermove',event=>{
+    if (!fine.matches||reduced.matches||event.pointerType!=='mouse'||!active)return;
+    tx=(event.clientX/innerWidth-.5)*2;
+    ty=(event.clientY/innerHeight-.5)*2;
+    request();
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{tx=ty=0; request()});
+  const title=stage.querySelector('h1')!;
+  title.addEventListener('pointerenter',event=>{
+    if(event.pointerType==='mouse'&&fine.matches&&!root.hasAttribute('data-exposing')&&!reduced.matches){
+      keyFrame=performance.now();request();
+    }
+  });
+  reduced.addEventListener('change',()=>{
+    finish(); request();
+    if(!reduced.matches&&!draw)void prepare();
+  });
+  document.addEventListener('visibilitychange',request);
+  addEventListener('pageshow',request);
+  addEventListener('scroll',request,{passive:true});
+  window.setTimeout(()=>{if(progress<1)stop()},3250);
+  ready(.11);
+  resize();
+  void prepare().catch(stop);
 }

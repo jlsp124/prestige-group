@@ -1,45 +1,22 @@
 ---
-const stops = Array.from({length:18}, (_, i) => Math.PI * i / 9);
+const stops = Array.from({length:18},(_, i) => (i+14) * Math.PI/9);
 ---
 <div class="optics" data-optics aria-hidden="true">
-  <div class="camera" data-camera>
-    <div class="camera__body">
-      <img alt="" src="/images/infrared-1280.webp" width="1280" height="1280"
-        srcset="/images/infrared-640.webp 640w, /images/infrared-960.webp 960w, /images/infrared-1280.webp 1280w, /images/infrared-1920.webp 1920w"
-        sizes="(max-width: 760px) 110vw, min(64vw, 100vh)"
-        fetchpriority="high" loading="eager" data-camera-image />
-      <span class="glint"></span>
+  <div class="lens-body" data-camera>
+    <img class="optics-still" src="/optics/still-1024.webp" width="1024" height="1024" alt=""
+      srcset="/optics/still-640.webp 640w, /optics/still-1024.webp 1024w, /optics/still-1600.webp 1600w"
+      sizes="(max-width: 740px) 92vw, min(70svh, 62vw)"
+      data-camera-image fetchpriority="high" loading="eager" />
+    <canvas width="900" height="900" hidden></canvas>
+    <div class="emitter-layer">
+      {stops.map(t=><i style={`left:${50+Math.cos(t)*35.38}%;top:${50+Math.sin(t)*35.38}%`}></i>)}
     </div>
-    <svg class="emitters" viewBox="0 0 100 100">
-      {stops.map(t => <circle cx={50+23.04*Math.cos(t)} cy={50+23.04*Math.sin(t)} r=".99"/>)}
-    </svg>
+    <div class="lens-preview" data-lens-preview></div>
+    <div class="white-reflection"></div>
   </div>
-  <canvas hidden></canvas>
 </div>
-<script is:inline>
-  // Start the light only on a fresh arrival. Links and text are never covered.
-  (() => {
-    const stage = document.querySelector('[data-optics]');
-    const image = stage.querySelector('[data-camera-image]');
-    const failed = () => { stage.dataset.failed = ''; stage.removeAttribute('data-exposing'); };
-    image.addEventListener('error', failed);
-    if (image.complete && !image.naturalWidth) return failed();
-    if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    try {
-      if (sessionStorage.getItem('prestige:intro')) return;
-      sessionStorage.setItem('prestige:intro', '1');
-    } catch { if (document.referrer.startsWith(location.origin + '/')) return; }
-    stage.dataset.exposing = '';
-    image.decode().then(() => {
-      stage.removeAttribute('data-exposing');
-      stage.dataset.ready = '';
-    }).catch(() => {
-      stage.removeAttribute('data-exposing');
-    });
-  })();
-</script>
 <script>
-  import { setupOptics } from '../scripts/optics';
-  const stage = document.querySelector<HTMLElement>('[data-optics]');
-  if (stage) setupOptics(stage);
+  import {setupOptics} from '../scripts/optics';
+  const scene = document.querySelector<HTMLElement>('[data-optics]');
+  if (scene) setupOptics(scene);
 </script>

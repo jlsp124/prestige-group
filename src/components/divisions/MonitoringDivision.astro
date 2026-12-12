@@ -1,0 +1,42 @@
+---
+import Arrow from '../Arrow.astro';
+import Photo from '../Photo.astro';
+import ProviderLine from './ProviderLine.astro';
+import StationStory from '../StationStory.astro';
+import { legacyContacts } from '../utility/legacyContacts';
+import type { DetailPage } from '../../content/schema';
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+const provider = legacyContacts.find(({ id }) => id === 'prestige-monitoring')!;
+const links = page.related?.filter(({ href }) => href.startsWith(page.path)) ?? [];
+---
+<section class="hero monitoring-hero" aria-labelledby="monitoring-title">
+  <Photo class="monitoring-hero__photo" image="night" priority="high" alt="" />
+  <div class="wrap monitoring-hero__grid">
+    <h1 id="monitoring-title">Alarm and video <br />monitoring</h1>
+    <div class="monitoring-hero__detail">
+      <p class="division-lead">The Kamloops station monitors home and business alarms 24 hours a day. An operator follows the response plan for your property.</p>
+      <ProviderLine provider={provider} label="Call the Kamloops station" />
+      <a class="text-link monitoring-hero__explore" href="#response">See what happens after an alarm <Arrow size={18} /></a>
+    </div>
+  </div>
+</section>
+
+<StationStory />
+
+<section class="monitoring-choices" aria-labelledby="monitoring-choices-title">
+  <div class="wrap monitoring-choices__grid">
+    <h2 id="monitoring-choices-title">Choose what to monitor</h2>
+    <ul class="division-links" role="list">
+      {links.map(({ label, href }, index) => (
+        <li>
+          <a href={href}>
+            <span><strong>{label}</strong><span>{page.sections[index]?.body}</span></span>
+            <Arrow class="division-arrow" size={23} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

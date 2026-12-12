@@ -1,0 +1,18 @@
+---
+import type { LegacyContact } from '../utility/legacyContacts';
+
+interface Props {
+  provider: LegacyContact;
+  label: string;
+}
+const { provider, label } = Astro.props;
+---
+<div class="division-phone">
+  <p class="division-phone__provider">{provider.name}<span aria-hidden="true"> · </span><span>{provider.location}</span></p>
+  <a class="action division-phone__link" href={'tel:' + provider.telephone} aria-label={label + ' at ' + provider.phone}>
+    <svg class="division-phone__icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M20 16.4v2.9a1.6 1.6 0 0 1-1.8 1.6A17.3 17.3 0 0 1 8 16.3 17.2 17.2 0 0 1 3.2 6a1.6 1.6 0 0 1 1.6-1.8h2.9c.8 0 1.5.6 1.6 1.4l.4 2.5c.1.5 0 1-.4 1.4L8 10.7a13 13 0 0 0 5.3 5.3l1.2-1.3c.4-.4 1-.5 1.5-.4l2.6.5c.8.1 1.4.8 1.4 1.6Z" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>{provider.phone}</span>
+  </a>
+</div>

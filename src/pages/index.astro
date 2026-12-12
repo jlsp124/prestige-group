@@ -1,41 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import DivisionIndex from '../components/DivisionIndex.astro';
 import Camera from '../components/Camera.astro';
-import Arrow from '../components/Arrow.astro';
-import { legacyContacts } from '../components/utility/legacyContacts';
+import DivisionIndex from '../components/DivisionIndex.astro';
 import '../styles/home.css';
-
-const installer = legacyContacts.find(({id}) => id === 'hewberry')!;
 ---
 <BaseLayout
   title="Prestige Group"
-  description="Find security installation, alarm and video monitoring, live telephone answering and workforce safety services. Get a quote or reach your current provider."
+  description="Security systems, alarm and video monitoring, live telephone answering and worker check-ins. Choose a service or call your current provider."
   className="home"
+  shareImage="/optics/still-1024.webp"
 >
-  <div class="arrival">
-    <Camera />
-    <section class="home-hero hero" aria-labelledby="group-title">
-      <div class="wrap home-hero__inner">
-        <div class="home-hero__intro hero-text">
-          <h1 id="group-title">Prestige <br/>Group</h1>
-          <p class="hero__lead">Security systems and alarm monitoring, telephone answering and check-ins for people working alone.</p>
-          <a tabindex="0" class="action find-service" href="#services">
-            <span class="down"><Arrow size={26} /></span>Find a service
-          </a>
-        </div>
-        <div class="home-hero__help">
-          <a tabindex="0" class="install-call" href={'tel:' + installer.telephone}>
-            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-              <path d="M4.5 3h3A1.5 1.5 0 0 1 9 4.2l.6 3.1c.1.5-.04.92-.42 1.31L7.6 10.2a16.1 16.1 0 0 0 6.2 6.2l1.62-1.6c.39-.4.9-.51 1.4-.42l3 .62A1.5 1.5 0 0 1 21 16.5v3a1.5 1.5 0 0 1-1.67 1.5C10.8 20.3 3.7 13.2 3 4.67A1.5 1.5 0 0 1 4.5 3Z"/>
-            </svg>
-            <span>Security installation <span class="provider">{installer.name}, Vernon</span></span>
-            <strong>{installer.phone}</strong>
-          </a>
-          <a tabindex="0" href="/support/#client-login" class="login-link">Client login <Arrow size={20} /></a>
-        </div>
-      </div>
-    </section>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // The return and reduced-motion path is a complete, static document.
+      (() => {
+        if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const root = document.documentElement;
+        try {
+          if (sessionStorage.getItem('prestige:glass')) return;
+          sessionStorage.setItem('prestige:glass', '1');
+        } catch { if (document.referrer.startsWith(location.origin + '/')) return; }
+        root.dataset.exposing = 'true';
+        const finish = () => { delete root.dataset.exposing; };
+        setTimeout(finish, 3300);
+        window.addEventListener('pagehide', finish, { once:true });
+        for(const type of ['keydown','pointerdown','wheel']) {
+          window.addEventListener(type,finish,{passive:true,once:true});
+        }
+      })();
+    </script>
+  </Fragment>
+  <section class="hero glass-hero" id="services" aria-labelledby="prestige-name">
+    <div class="glass-stage">
+      <Camera />
+      <h1 id="prestige-name" class="wordmark" aria-label="Prestige Group"><span>Prestige Group</span></h1>
+      <button type="button" class="skip-reveal">Skip intro</button>
+    </div>
     <DivisionIndex />
-  </div>
+  </section>
 </BaseLayout>

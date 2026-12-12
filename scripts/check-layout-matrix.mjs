@@ -45,15 +45,15 @@ for (const engine of engines) {
             await document.fonts.ready;
             const heading = document.querySelector('main h1');
             const rect = heading?.getBoundingClientRect();
-            const photo = document.querySelector('main .hero img');
-            const action = document.querySelector('.home-hero .action');
+            const photo = document.querySelector('main .hero img[fetchpriority="high"]');
+            const actions = Array.from(document.querySelectorAll('[data-service]'));
             return {
               overflow: document.documentElement.scrollWidth - innerWidth,
               titleCount: document.querySelectorAll('main h1').length,
               titleLeft: rect?.left,
               titleRight: rect?.right,
               heroImage: photo ? photo.complete && photo.naturalWidth > 0 : true,
-              homeAction: action ? action.getBoundingClientRect().bottom : 0,
+              homeAction: Math.max(0,...actions.map(action => action.getBoundingClientRect().bottom)),
             };
           });
           if (observations.overflow > 1 || observations.titleCount !== 1 || observations.titleLeft < -1 ||

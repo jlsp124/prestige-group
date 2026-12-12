@@ -1,0 +1,63 @@
+---
+import Arrow from '../Arrow.astro';
+import CallWave from './CallWave.astro';
+import ProviderLine from './ProviderLine.astro';
+import { legacyContacts } from '../utility/legacyContacts';
+import type { DetailPage } from '../../content/schema';
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+const provider = legacyContacts.find(({ id }) => id === 'four-star')!;
+---
+<section class="hero answering-hero" aria-labelledby="answering-title">
+  <div class="wrap answering-hero__head">
+    <h1 id="answering-title">Telephone <br />answering</h1>
+    <div class="answering-hero__detail">
+      <p class="division-lead">When you’re on a job or the office is closed, a live operator can take a message, transfer the call or reach the person on duty.</p>
+      <ProviderLine provider={provider} label="Call Four Star Communications" />
+      <a class="text-link" id="locations" href="/answering/locations/">Find your city <Arrow size={18} /></a>
+    </div>
+  </div>
+  <div class="wrap call-example">
+    <CallWave />
+    <fieldset class="call-example__choices">
+      <legend>Example call</legend>
+      <div class="call-example__options">
+        <label class="call-option">
+          <input type="radio" name="call-example" value="routine" checked />
+          <span>Routine call</span>
+        </label>
+        <label class="call-option">
+          <input type="radio" name="call-example" value="urgent" />
+          <span>Urgent call</span>
+        </label>
+      </div>
+      <div class="call-example__story call-example__story--routine">
+        <p class="call-example__voice">“Can I move my appointment?”</p>
+        <p>The operator takes the details and sends the message to your team for follow-up.</p>
+      </div>
+      <div class="call-example__story call-example__story--urgent">
+        <p class="call-example__voice">“I need help on a job tonight.”</p>
+        <p>If your instructions call for it, the operator puts the caller through to the person on duty.</p>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section class="answering-plans" aria-labelledby="answering-plans-title">
+  <div class="wrap answering-plans__grid">
+    <div>
+      <h2 id="answering-plans-title">When should we answer?</h2>
+      <p>{page.sections[0].body}</p>
+    </div>
+    <div class="answering-plans__detail">
+      {page.sections.slice(1).map((detail) => (
+        <div>
+          <h3>{detail.heading}</h3>
+          <p>{detail.body}</p>
+        </div>
+      ))}
+      <a class="text-link" href="/answering/live-answering/">Explore live answering and dispatch <Arrow size={18} /></a>
+    </div>
+  </div>
+</section>

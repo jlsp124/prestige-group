@@ -9,14 +9,14 @@
   "mockups": "yes",
   "exclude_motion": false,
   "created": "2026-12-12T02:27:31.634312+00:00",
-  "running_since": null,
+  "running_since": 1797054739.7438636,
   "spent_seconds": 4053.7376482486725,
-  "pause_reason": "Private website and local verification complete. Further changes depend on client inputs and physical device review.",
+  "pause_reason": null,
   "stop": null,
   "approval": {
-    "note": "On December 11 the user approved the infrared camera, lens to four links, immediate help and quote routes, autonomous study selection and up to four hours, four rounds and three reviewers per round. They added a private GitHub update.",
-    "date": "2026-12-12T02:36:04.588600+00:00",
-    "brief_sha256": "711b1ab5f743c5f3dff690e833953bf19c32480c1431ff3c86556898015ff099"
+    "note": "December 11. User asked to implement the dark lens, emitter progression and light over the name, then to redo the logo to fit that theme. Original limits of 240 active minutes, four rounds with three reviewers, no additional spend and private branch delivery remain.",
+    "date": "2026-12-12T06:37:30.230616+00:00",
+    "brief_sha256": "d5be76bc2dd86b65c6141bd0800c988af3aaefc17a08c8c6ae93f48a8f7c63d2"
   },
   "review_token_limit": null,
   "judge_token_estimate": 50000

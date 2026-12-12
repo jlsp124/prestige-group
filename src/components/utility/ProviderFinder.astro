@@ -1,0 +1,318 @@
+---
+import Arrow from '../Arrow.astro';
+import { answeringMarkets } from '../../content/answering';
+import ProviderPhone from './ProviderPhone.astro';
+import { legacyContacts } from './legacyContacts';
+
+const providerAliases: Record<string, string> = {
+  hewberry: 'Hewbury H A Burglar alarm install installation repair camera CCTV access control keypad',
+  'prestige-monitoring': 'Prestige Monitoring Central Station alarm video account',
+  'four-star': '4 Star Fourstar telephone answering reception dispatch',
+  amtrak: 'Amtrak Answering Saskatchewan worker check in equipment elevator',
+};
+
+const marketAliases: Record<string, string> = {
+  'fort-st-john': 'Fort Saint John FSJ',
+  'prince-george': 'Replay PG',
+  lloydminster: 'Lloyd Alberta Saskatchewan',
+  cobourg: 'Port Hope CPH',
+};
+---
+
+<div class="provider-finder" id="provider-contacts" data-provider-finder>
+  <form role="search" aria-label="Provider lookup" class="provider-search" data-provider-search hidden>
+    <label for="provider-search">Company name or city</label>
+    <div class="provider-search__field">
+      <input
+        class="utility-field"
+        id="provider-search"
+        type="search"
+        placeholder="Try Replay or Vernon"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        aria-controls="provider-results"
+        maxlength="100"
+        data-provider-input
+      />
+      <button type="reset" class="provider-search__clear" data-provider-clear disabled>Clear</button>
+    </div>
+    <p class="utility-sr" role="status" data-provider-status></p>
+  </form>
+
+  <div id="provider-results" class="provider-results">
+    <section aria-labelledby="service-contacts-title" data-provider-section>
+      <h2 class="utility-sr" id="service-contacts-title">Service teams</h2>
+      <ul class="provider-list" role="list">
+        {legacyContacts.map(provider => (
+          <li
+            id={provider.id}
+            class="provider-row"
+            data-provider-match={[provider.name, provider.location, provider.work, provider.phone, providerAliases[provider.id]].join(' ')}
+            data-provider-phone={provider.telephone}
+          >
+            <div>
+              <h3 class="provider-row__name">{provider.name}</h3>
+              <p class="utility-note">{provider.location} <span aria-hidden="true">·</span> {provider.work}</p>
+            </div>
+            <div class="provider-row__actions">
+              <ProviderPhone provider={provider} />
+              <div class="utility-links provider-row__links">
+                <a class="text-link" href={provider.providerUrl}>{provider.providerLabel} <span aria-hidden="true">↗</span></a>
+                {(provider.id === 'four-star' || provider.id === 'amtrak') && <a class="text-link" href="#client-login">Shared client login <Arrow size={15} /></a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="provider-regions" aria-labelledby="answering-matches-title" data-provider-section data-provider-regions hidden>
+      <h2 id="answering-matches-title">Answering by city</h2>
+      <ul class="provider-list" role="list">
+        {answeringMarkets.map(({ legacyName, city, province, provinceCode, slug, publishedPhone }) => (
+          <li
+            data-provider-match={[legacyName, city, province, provinceCode, marketAliases[slug], publishedPhone?.label].filter(Boolean).join(' ')}
+            data-provider-phone={publishedPhone?.href.replace('tel:', '')}
+          >
+            <a class="provider-market" href={`/answering/locations/${slug}/`}>
+              <span>
+                <strong>{legacyName ?? city}</strong>
+                <span>{legacyName ? `${city} · ${provinceCode}` : province}</span>
+              </span>
+              <Arrow size={19} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="provider-empty" data-provider-empty hidden>
+      <p>No matches. Check the name on your bill or choose a service.</p>
+      <a class="text-link" href="/#services">Browse services <Arrow size={16} /></a>
+    </div>
+  </div>
+  <a class="text-link provider-directory-link" href="/answering/locations/">Browse answering locations <Arrow size={16} /></a>
+</div>
+
+<script>
+  const normalize = (value: string) =>
+    value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+  for (const finder of document.querySelectorAll('[data-provider-finder]')) {
+    const form = finder.querySelector<HTMLFormElement>('[data-provider-search]');
+    const input = finder.querySelector<HTMLInputElement>('[data-provider-input]');
+    const clear = finder.querySelector<HTMLButtonElement>('[data-provider-clear]');
+    const status = finder.querySelector<HTMLElement>('[data-provider-status]');
+    const empty = finder.querySelector<HTMLElement>('[data-provider-empty]');
+    if (!form || !input || !clear || !status || !empty) continue;
+
+    const sections = Array.from(finder.querySelectorAll<HTMLElement>('[data-provider-section]'), section => ({
+      section,
+      regional: section.hasAttribute('data-provider-regions'),
+      records: Array.from(section.querySelectorAll<HTMLElement>('[data-provider-match]'), item => {
+        const text = normalize(item.dataset.providerMatch ?? '');
+        return { item, text, words: text.split(' '), phone: item.dataset.providerPhone?.replace(/\D/g, '') ?? '' };
+      }),
+    }));
+
+    const filterProviders = () => {
+      const fromPhone = /^[+()\-\d\s]+$/.test(input.value.trim()) ? input.value.replace(/\D/g, '') : '';
+      const query = normalize(input.value);
+      const terms = query ? query.split(' ') : [];
+      let total = 0;
+      for (const { section, regional, records } of sections) {
+        let count = 0;
+        for (const { item, text, words, phone } of records) {
+          const match = (fromPhone && phone.includes(fromPhone)) || terms.every(term =>
+            term.length < 3 ? words.some(word => word.startsWith(term)) : text.includes(term)
+          );
+          item.hidden = !match;
+          if (match) count++;
+        }
+        section.hidden = (regional && !query) || !count;
+        if (!section.hidden) total += count;
+      }
+
+      clear.disabled = !input.value;
+      empty.hidden = total > 0;
+      const message = query && total ? `${total} ${total === 1 ? 'match' : 'matches'}.` : query ? 'No matches.' : '';
+      if (status.textContent !== message) status.textContent = message;
+    };
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      filterProviders();
+    });
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      input.value = '';
+      filterProviders();
+      input.focus();
+    });
+    input.addEventListener('input', filterProviders);
+    const revealProviderAnchor = () => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (target?.matches('.provider-row[hidden]') && finder.contains(target)) {
+        input.value = '';
+        filterProviders();
+        target.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange', revealProviderAnchor);
+    window.addEventListener('pageshow', event => {
+      filterProviders();
+      if (!event.persisted) revealProviderAnchor();
+    });
+    filterProviders();
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .provider-search {
+    margin-block-end: clamp(1.1rem, 2.8vw, 2rem);
+  }
+
+  .provider-search label {
+    display: block;
+    margin-block-end: .48rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .provider-search__field {
+    display: flex;
+    align-items: stretch;
+    gap: .6rem;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .provider-search__clear {
+    min-block-size: 44px;
+    flex: none;
+    padding-inline: .73rem;
+    color: var(--ink);
+    border: 0;
+    border-radius: .3rem;
+    background: transparent;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: #8f9094;
+    text-underline-offset: .22em;
+  }
+
+  .provider-search__clear:disabled {
+    display: none;
+  }
+
+  .provider-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--utility-rule);
+  }
+
+  .provider-list li {
+    border-block-end: 1px solid var(--utility-rule);
+  }
+
+  .provider-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
+    align-items: start;
+    gap: .4rem 1.6rem;
+    padding-block: clamp(1rem, 2vw, 1.78rem);
+    transition: border-color 180ms ease;
+  }
+
+  .provider-row:is(:hover, :focus-within, :target) { border-block-end-color: var(--utility-edge-light); }
+
+  .provider-row__name {
+    margin: 0 0 .32rem;
+    color: var(--ink);
+    font-size: clamp(1.55rem, 2.65vw, 3.1rem);
+    line-height: 1;
+    letter-spacing: -.024em;
+    text-wrap: initial;
+  }
+
+  .provider-row__actions {
+    display: grid;
+    min-inline-size: 0;
+    justify-items: start;
+  }
+
+  .provider-row__links {
+    gap: 0 .9rem;
+    font-size: .9rem;
+  }
+
+  .provider-row__links a { min-block-size: 44px; }
+
+  .provider-regions {
+    margin-block-start: 1.5rem;
+  }
+
+  .provider-regions h2 {
+    margin-block-end: .8rem;
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    text-wrap: initial;
+  }
+
+  .provider-market {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 3.8rem;
+    padding-block: .64rem;
+    gap: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .provider-market strong {
+    display: block;
+    line-height: 1.3;
+  }
+
+  .provider-market span span {
+    display: block;
+    color: var(--muted);
+    font-size: .92rem;
+    margin-block-start: .17rem;
+  }
+
+  .provider-market :global(svg) {
+    flex: none;
+    color: var(--muted);
+    transition: transform 170ms ease, color 170ms ease;
+  }
+
+  .provider-market:is(:hover, :focus-visible) :global(svg) {
+    color: var(--accent);
+    transform: translateX(.22rem);
+  }
+
+  .provider-directory-link { margin-block-start: 1.1rem; }
+
+  .provider-empty {
+    padding-block: 1rem;
+    border-block: 1px solid var(--utility-rule);
+  }
+
+  .provider-empty p { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .provider-row { grid-template-columns: minmax(0, 1fr); }
+    .provider-row__name { font-size: min(clamp(1.55rem, 2.65vw, 3.1rem), 13vw); }
+    .provider-row__actions { padding-block-start: .15rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .provider-row, .provider-market :global(svg) { transition: none; }
+  }
+</style>
