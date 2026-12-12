@@ -4,7 +4,7 @@
 
 ## The first screen
 
-A visitor can read all four jobs while the camera develops. Put each service name and its short explanation in a single link. Keep Support, Call and Menu in ordinary text. The polished serif name sits on the lower arc of an original camera lens. Avoid another paragraph, strapline, sales pitch or status indicator competing with it.
+A visitor can read all four jobs while the camera develops. Put each service name and its short explanation in a single link. Keep Support, Call and Menu in ordinary text. Wide desktop screens also have a direct quote link. Small screens keep it first among the secondary links inside Menu. The polished serif name sits on the lower arc of an original camera lens. Avoid another paragraph, strapline, sales pitch or status indicator competing with it.
 
 On widescreens the services form a single baseline. From 671 to 1050 CSS pixels use two columns. At 670 and below stack four full-width links. Short landscape screens get a shallow horizontal version. At large text sizes let the header, labels and directory wrap and scroll. Keep all links available before motion starts. The compact footer holds contact, company, locations, login help and quote.
 

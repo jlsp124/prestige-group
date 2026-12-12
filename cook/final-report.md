@@ -1,23 +1,26 @@
-# Prestige Group private handoff
+# Prestige Group · black glass review
 
-`GATE: OPEN 41 (rounds used up)`
+[Opening film](../docs/preview/opening.mp4) · [Desktop](../docs/preview/desktop.mp4) · [Phone](../docs/preview/phone.mp4) · [Review gallery](../docs/preview/README.md) · [Logo files](../assets/identity/README.md)
 
-The Taste layout checker still reports 41 findings against its standard service-page structure. No waivers were applied. The separate performance check has zero failures and two eager-image warnings. The copy check reports no warnings or failures on 31 documents. [Full layout list and review](audits/r03/taste-gate.md)
+## Delivered
 
-## What to review
+The site opens with a dark front element, eighteen red emitters and a travelling light on the name. Four service links are available before the lighting finishes. On desktop a focus or hover changes the image in the lens. Phones open a service immediately. The revised shield keeps the outline and paired signal arcs, with a silver rim and a red centre. The client-facing version is a proposed digital mark.
 
-[Desktop video](../docs/preview/desktop.mp4) · [Phone video](../docs/preview/phone.mp4) · [Screenshots and studies](../docs/preview/README.md) · [Start the local preview](../README.md)
+All 23 original destinations have working paths. Seven additional pages cover the other service overviews, company information and customer tasks. A separate 404 offers recovery. Security leads with a provider and service options. Monitoring follows one illustrative signal into Kamloops. Answering compares two call paths. Workforce safety shows a missed check-in. The directory and Support can match an existing name to a contact.
 
-The site preserves all 23 original page destinations, adds seven useful entry or contact pages, and includes 404 recovery. A visitor can choose a service, call the Vernon installer, reach a provider or start a quote without playing through the opening. Telephone answering has a searchable 12-market directory. Monitoring retains the interactive response sequence.
+The [local instructions](../README.md) build the site from checked-in exports. The digital identity, camera generator, globe data, original graphics, local fonts, illustrative media and licences are described in [the asset inventory](../assets/production-manifest.md). [Reference research](../research/black-glass.md) links the design decisions to the award sites, downloaded code studies and earlier creator research.
 
-The [camera source](../experiments/infrared/README.md) builds the turret, infrared lamps and optics from geometry and procedural materials. The front end uses responsive stills and two detail views. No hardware-specific browser 3D runtime is needed. The original shield remains. Instrument Sans and DM Sans were selected after the [composition studies](../docs/preview/studies.jpg). The writing follows the voice of a local coordinator helping someone choose a service or find the team on their bill.
+## Verification
 
-## Checks and remaining risk
+- [The evidence report](../tests/evidence.md) distinguishes the clean export, browser journeys, phone simulation, timing, enlarged text and assisted navigation checks. The final application revision is [11f3ad9](https://github.com/jlsp124/prestige-group/tree/11f3ad94081c95731f66d099ed181bc87b6c65b2).
+- [The review record](ROUNDS.md) covers four rounds with three independent reviewers per round. The panel’s stretch target was not reached. [The design audit](audits/r04/design-slop.md) and [all open Taste findings](audits/r04/taste-gate.md) record the remaining trade-offs.
+- All sampled LCP and CLS values met the local goals. The worst final interaction exceeded the 200 ms aim. An early first swipe can still pause on a graphics-cold browser. Three cold loads per page cannot establish field performance. No conversion rate is claimed.
+- The dependency report includes four moderate npm audit entries in the SVG tooling chain. The recommended automatic downgrade was not applied.
 
-- [Test report](../tests/evidence.md) and [machine-readable results](../tests/results.json). Chrome and Windows WebKit, reduced motion, unavailable rendering, keyboard, menu, behaviour without scripts, quote validation and recovery, browser history, asset paths and contact routes.
-- [Actual research](../research/infrared-direction.md), [system](../design-system/production.md), [motion](../docs/motion.md) and [licence manifest](../assets/production-manifest.md). Third-party references remain research material only.
-- [Review ledger](ROUNDS.md). Two independent panels identified specific corrections. The last panel had no blocking issue and fell short of its aspirational creative threshold. Later fixes were verified directly. The sampling does not establish award status, real-world Web Vitals or accessibility conformance.
-- A longer first swipe interval remains possible. Physical iOS and Android phones and a screen reader need separate review. The photos are licensed illustrations. Client documentary photography and final signage art are still needed for launch approval.
-- Quote preparation is an editable local preview. It does not transmit information. The live sign-in address published by Amtrak failed HTTPS trust checks here. Login help therefore points to the providers’ phone numbers and the official site. The portal owner should verify the certificate and account access before restoring direct sign-in. [Provider sources](../research/infrared-providers.md)
+## Before launch
 
-The private source branch is `codex/prestige-infrared-20261211`. No public site, DNS, live redirect, backend, remote build or customer contact was initiated. [Terry’s decisions](../docs/client-review.md) · [Migration inventory](../docs/seo-migration.md)
+Keep this branch private. The original version remains on [main at fb98dbc](https://github.com/jlsp124/prestige-group/tree/fb98dbc32d9625747d6342e20bc940d039c6aa41). No production host, redirect, DNS, form service or live customer account was changed.
+
+The worksheet validates locally. The direct Four Star sign-in address failed a normal HTTPS trust check, so the site offers telephone help and the official Amtrak website. The map explains a scenario. It does not expose a customer property or assert a live voice warning service.
+
+[Terry’s approval list](../docs/client-review.md) covers the digital mark, imagery, business relationships, service claims, account access, quote handling, domains and device testing. Real photography and field testing remain the strongest next sources of evidence.

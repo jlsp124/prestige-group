@@ -9,9 +9,9 @@
   "mockups": "yes",
   "exclude_motion": false,
   "created": "2026-12-12T02:27:31.634312+00:00",
-  "running_since": 1797054739.7438636,
-  "spent_seconds": 4053.7376482486725,
-  "pause_reason": null,
+  "running_since": null,
+  "spent_seconds": 9721.98891377449,
+  "pause_reason": "Delivered private black-glass site and matching shield. Four rounds complete. Client decisions and public release remain outside this review.",
   "stop": null,
   "approval": {
     "note": "December 11. User asked to implement the dark lens, emitter progression and light over the name, then to redo the logo to fit that theme. Original limits of 240 active minutes, four rounds with three reviewers, no additional spend and private branch delivery remain.",

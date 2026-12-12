@@ -1,16 +1,19 @@
-# Infrared comparison frames
+# Comparing the final site
 
-**Follow-up study, December 11.** The [service-first proposal](research/service-first/README.md) is for review. Compare its opening, telephone sheet and Monitoring storyboard against the existing implementation. [Browser and video observations](research/service-first/evidence.md) cover the new work. Keep the private visual field guide and external source captures under the ignored `references/captures/clarity/` directory. The frames below describe the implemented baseline.
+[Current review gallery](../docs/preview/README.md) · [Camera studies](../docs/preview/studies.jpg) · [Reference notes](../research/black-glass.md)
 
-Observe the work at 1440 × 900 and 390 × 844. The opening and the settled service list are distinct first impressions. Start a clean tab for the opening and reuse the tab to check the bypass. Check 768 × 1024 and 320 × 730 separately.
+The eight camera compositions precede the logo redesign. Study five separated the letterforms from the active reflections most effectively. The production version revised the tablet crop and spacing. The desktop captures use 1440 × 900 and the phone captures use 390 × 844. The gallery also includes 320 and 768 pixel checks.
 
-| Frame | What to inspect | Comparator |
+| Frame | Inspection | Outcome |
 | --- | --- | --- |
-| Opening | The shield, two lines of type, lens centre and direct help in one glance. On phone the service link should clear the bottom edge. | Our three [direction studies](../docs/preview/studies.jpg), United Carriers desktop, Lando phone |
-| Low light | Cold load, decoded housing, start of movement. The emitters stay on the physical lamp positions. | Oryzo’s early circular outline and the Atlas root |
-| Approach | Capture at scroll offsets of 22%, 45%, 61%, 77% and 100% of viewport height, plus reversal and direct anchor. Inspect the highlights at contact height. | Igloo’s change of scale and United Carriers’ colour falling into the next section |
-| Services | Four readable destinations with mouse, keyboard and touch. No control inside another. | Studio Freight’s index, GOV.UK browse, Ruby support |
-| Division | Compare the keypad crop, operator and screen sightlines, headset profile, worksite and check-in portrait. | Path Robotics’ equipment and context, Vast’s changing image scale |
-| Customer tasks | Provider names and numbers, city search, missed query, direct quote with correct service, form errors, preview, clear and recovery. | GOV.UK, Contra’s calculator and the real service providers |
+| Fresh arrival | Compare the first lights, glass and lettering against the WRK close-up and Resn’s central object. | Reveal the glass earlier, keep the skip action clear and use the shield at the edge. |
+| Home settled | Turn motion off. Read all four destinations and their short descriptions. | A single choice screen plus a short footer. Phone and support remain in view. |
+| Preview | Move through the four links, reverse quickly and then use Tab. Compare the changing lens centre with the image continuity at Active Theory. | The image changes inside the object. Links stay stable. A late decode cannot win. |
+| Tablet | Compare the first and revised 768px render. | A lower lens and closer name keep the optical group together. |
+| Phone | Inspect 320, 390 and doubled text. Open Menu and Call. | Quick access remains outside the optical layer. The loader is skipped on intentional input. |
+| Security | Compare hand and keypad in the full frame and the tighter low-colour crop. | The illuminated key and the provider number are the two focal details. |
+| Alarm example | Scroll forward and back. Compare camera circumference with the first globe position. | A schematic property sends one signal. The city label stays legible. Three links correspond to three text articles. |
+| Answering and safety | Select the second call and reveal a missed check-in. | Both examples contain real text and can be operated by keyboard. |
+| Support and quote | Search for Replay, enter an unmatched name, use a phone link by inspection, attempt an empty worksheet and clear a filled one. | Direct login remains withheld. A preview never sends a form. |
 
-The [research log](../research/infrared-direction.md) records timings, access constraints and adaptations. The original evidence stays in the ignored local folder `references/captures/infrared/`. The Cook pair sheets put references on the left and Prestige on the right. The exported [client review frames](../docs/preview/README.md) contain Prestige work only.
+The side-by-side reference boards and raw measurements stay local under the ignored capture directories. The review gallery in Git contains only Prestige pages and original studies.

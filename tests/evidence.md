@@ -1,47 +1,42 @@
 # Local browser evidence
 
-December 11, 2026, Pacific. [Measured results](results.json) · [Reproduction commands](README.md) · [Review screens and videos](../docs/preview/README.md)
+December 11, 2026, Pacific. [Results JSON](results.json) · [How to repeat the checks](README.md) · [Screens and films](../docs/preview/README.md)
 
-## Build, routing and interactions
+## Build and interactions
 
-The release source is `0834b546dd9e564e50eb0825ac157cffdaae1680`. Documentation and review media are recorded separately. Clean verification used a Git archive, Node 24.11.1, npm ci, Astro 7.4.13, installed Chrome and Playwright WebKit on Windows. The build is independent of the original review HTML, private extracts, research captures and raw Blender output.
+The final application source is `11f3ad94081c95731f66d099ed181bc87b6c65b2`. The handoff commit contains documentation and review media. The app builds from a Git archive without the client review, third-party snapshots, working media folder or raw Blender scenes. Versions were Node 24.11.1, Astro 7.4.13, Chrome 158.0.8127.109 and Playwright WebKit 27.2 on Windows.
 
-| Check | Observed result |
+| Check | Result |
 | --- | --- |
-| Astro check and export | 32 files checked with no errors, warnings or hints. 30 content routes plus 404. |
-| Static assertions | 3 of 3. All 23 original intents accounted for, private source excluded, image sizes within budget. |
-| Chrome and WebKit | 24 tests per engine. Includes link, hash and asset checks, early paint, keyboard, touch, no script, motion preference, blocked media, unavailable canvas, slow loading, first visit, history, code and name search, form validation, missing routes and sitemap. |
-| Layout | 540 combinations, 30 routes × nine widths × two engines. No horizontal overflow or clipped primary heading. 320, 375, 390, 402, 430, 768, 1024, 1440 and 1920px. |
-| Enlarged text | 124 inspections across 31 routes, both engines, 320 and 390px with the root text size doubled. No detected horizontal spill or clipped tested text. |
-| Menu | 32 rapid selections across eight destinations, two engines and both motion preferences. A WebKit miss in the first pass was reproduced and fixed by moving the reveal off the link panel. Keyboard testing explicitly includes the bypass link, Escape, restored focus, menu exit and the service anchor. |
-| Local quote | An empty submission shows errors. The selected service carries through. Dummy values were previewed, edited and cleared. The check recorded no new network request, URL change or preview data in storage. No form endpoint exists. |
-| Directory | All 12 routes work with a baseline list. The filter recognises city prefixes, province codes, provider names and aliases. It recovers from an empty result. |
-| Recovery | A missing address returns an HTTP 404 and a route back to the service index. The public provider login was not tested with credentials. |
+| Clean install and export | npm ci, Astro check and Astro build. 41 files checked with zero errors, warnings and hints. 30 ordinary pages and one recovery page. |
+| Static assertions | Three passed. Source inventory, isolation of private material and file-size budgets. |
+| Chrome and WebKit | 30 browser tests per engine. Coverage includes navigation, service links, provider search, a cold delayed image, menu and dialog focus, Back and Forward, failed media, no scripting, reduced motion, unknown paths and a quote preview without external traffic. |
+| Layout | 270 route and viewport combinations per engine. Widths 320, 375, 390, 402, 430, 768, 1024, 1440 and 1920. No reported page overflow. |
+| Accessibility | 31 phone pages checked with the selected axe WCAG tags in Chromium. Zero automatic violations. Both engines tested 31 pages at two narrow widths with root text at 200%. All 124 checks passed. Three deliberately clipped section names were also checked directly in the accessibility tree. |
+| Contrast | Selected headings, service names, lead copy and telephone text sampled against rendered backgrounds at 36 route and width combinations. No sampled failures. |
+| Fast taps | One WebKit timeout on Security in a concurrent sweep. A further 32 targeted WebKit taps had no misses. The isolated menu sweep passed all 36 activations. A separate delayed-image probe found that the first pageshow could dismiss an already open menu. That was fixed and tested with a new cross-browser regression. |
 
-The nine-width matrix was run after the city-prefix change at `156224c`. The subsequent website delta is a colour change to the monitoring overlay. The final six-width contrast checks, interaction tests and enlarged text checks cover that change.
+The full layout and accessibility sweeps preceded the final loader, menu restoration and backdrop refinements. The final browser suite covers the new delayed-image case and the reduced-motion identity. The sample-based checks do not establish WCAG conformance. Physical devices, screen readers operated by people and customer comprehension still need testing.
 
-## Accessibility and visual review
+## Timing and transfer
 
-Axe A/AA rules for WCAG 2.0, 2.1 and 2.2 ran across 31 routes in Chrome at 390px with no reported violations. Each engine also ran the six representative pre-interaction and post-interaction states, including the open menu and quote errors. Axe could not settle all background contrast for the homepage, monitoring and support. Separate screenshot-based checks compared selected live text colours with the same page without glyph ink. These are sampled text regions, not a certification.
+Three cold loopback samples per page. The phone simulation is 390 × 844 at 2× density with CPU throttled fourfold, 150 ms latency and 200,000 bytes/second downstream. Chrome’s Event Timing entries use a 16 ms reporting threshold. A maximum across selected interactions is a diagnostic, not field INP.
 
-On the original monitoring image treatment, small areas at 1440 and 1920px fell below the intended thresholds. The final treatment measured minimum sampled contrast of 8.60 and 8.05 respectively. The lowest of the 24 page/width samples was 5.13 at the 320px monitoring title. The moving home contact strip was also sampled over 192 regions, three text ranges at sixteen positions and four widths. Its minimum was 9.22. The sampling method excludes the underline itself so it measures the background beneath the text.
+| Page | Median LCP | Largest LCP | Largest CLS | Transfer | Largest sampled event |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Home, desktop | 232 ms | 1,876 ms | 0.0013 | 172,137 B | 248 ms |
+| Home, phone | 1,128 ms | 1,288 ms | 0 | 151,043 B | 248 ms |
+| Monitoring, phone | 1,428 ms | 1,432 ms | 0 | 451,804 B | 64 ms |
+| Quote, phone | 820 ms | 912 ms | 0 | 82,367 B | 72 ms |
 
-The separate [Taste check](../cook/audits/r03/taste-gate.md) remains open. Its fixed layout and motion expectations differ from the customer brief. The full list is preserved for review.
+- The full name appeared at 2,313, 2,488 and 2,569 ms on the phone. Desktop took 3,354 ms on first graphics startup, then 1,631 and 1,648 ms. The optical intro has a safety timeout and input bypass. All four destination links work during loading.
+- The phone sheet’s opening clicks measured 152, 112 and 112 ms on mobile after limiting backdrop blur. A first desktop Call click and the first phone-profile Escape each reached 248 ms, above the 200 ms goal. Other samples varied with load.
+- Eight optical asset-stall cases passed the placement, menu and caption checks. A second run waiting for first paint sampled a 72 ms tap at 320px and 208 ms at 768px. Earlier stress runs could queue input before the browser painted at all, including a 2,176 ms menu event. First-frame cost on this host was variable.
+- A swipe dispatched while media was still downloading had a maximum 667 ms frame gap. Swiping during illumination reached 13.4 ms maximum and reduced motion 80.1 ms. Six Monitoring scroll runs reached the response plan. The slowest single frame gap was 374 ms. These probes preceded the phone sheet backdrop adjustment.
+- These are observed local browser results. The LCP and layout stability samples met the local aims. Some interaction and startup samples missed them. There is no field or conversion dataset.
 
-## Performance
+## Other checks
 
-Cold local Chromium loads with the browser cache disabled. Three samples per case, phone at 390 × 844, 2× device scale, 4× CPU slowdown, 150 ms latency, 200,000 B/s down and 100,000 B/s up. The observer waited 1.65 seconds after load before exercise so the completed reveal was included. These measurements preceded the directory-only search refinement and the monitoring-only gradient correction.
+The separate [Taste gate](../cook/audits/r04/taste-gate.md) retained 29 findings with no waivers, including template layout expectations, the requested WebGL treatment and the verified telephone numbers. The copy scan had zero flagged pages. The performance helper flagged a busy machine and three font families.
 
-| Scenario | LCP samples, ms | Median | Highest CLS | Highest observed event |
-| --- | --- | --- | --- | --- |
-| Home desktop | 1448, 120, 136 | 136 ms | 0.00737 | 40 ms |
-| Home phone | 1520, 1432, 1424 | 1432 ms | 0.00133 | 72 ms |
-| Quote phone | 768, 788, 748 | 768 ms | 0.00083 | 80 ms |
-
-Event Timing recorded qualifying events of at least 16 ms during the service jump, menu exercise and quote validation. The largest observation was 80 ms. A missing entry means none was reported in that sample. Real-world INP and field Core Web Vitals remain unmeasured. The desktop home transfer fell from 691,087 to 340,513 bytes in the local samples after smaller index photographs replaced oversized ones.
-
-The emulated touch trace exercised two swipes in each of three passes per CPU rate. The 95th percentile interval between animation callbacks was 13.4 ms in each pass. First-pass peaks were 53.3 ms at normal speed and 26.6 ms at 4× slowdown. The earlier 93.4 ms normal-speed peak prompted pre-drawing the decoded cover and simplifying the contact backing. A longer first frame remains possible. These are callback intervals, not proof of presented frame rate. A separate scroll-driven contrast run saw one 66.7 ms interval on the phone viewport.
-
-## Remaining checks
-
-Physical iOS Safari and Android devices, manual screen readers, older-customer observation, field measurements, real phone routing, an authorised portal account, an approved backend and production-host behaviour remain outside this local evidence. See [Terry’s checklist](../docs/client-review.md).
+npm audit returned four moderate entries in the Astro → SVGO → css-select / css-what dependency chain. The direct consumers currently require css-what 7.x. The reviewed 8.1.0 release falls outside that range. npm suggested an Astro downgrade from 7.4.13 to 5.15.9. No forced downgrade or untested transitive override was applied. Recheck dependencies before a public build. Support uses provider assistance because the direct sign-in page failed normal HTTPS verification. [Launch decisions](../docs/client-review.md).

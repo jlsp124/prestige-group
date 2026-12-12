@@ -1,8 +1,8 @@
 # Prestige Group
 
-Private Astro website for security systems, monitoring, telephone answering and workforce safety. The current design opens with an original Blender camera and four direct service choices. The site includes 30 content pages and a custom 404.
+Private Astro website for security systems, monitoring, telephone answering and workforce safety. The opening brings up eighteen red emitters, black glass and a white reflection across the name. All four services are links from the first screen. The site includes 30 content pages and a custom 404.
 
-[Desktop and phone review](docs/preview/README.md) · [Delivery report](cook/final-report.md) · [Client approvals](docs/client-review.md)
+[Opening](docs/preview/opening.mp4) · [Desktop walkthrough](docs/preview/desktop.mp4) · [Phone walkthrough](docs/preview/phone.mp4) · [Gallery](docs/preview/README.md) · [Logo files](assets/identity/README.md) · [Delivery report](cook/final-report.md) · [Client approvals](docs/client-review.md)
 
 ![Prestige Group desktop opening](docs/preview/1440-home.jpg)
 
@@ -16,7 +16,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Open [the website](http://127.0.0.1:4321/), [the four service links](http://127.0.0.1:4321/#services), [customer support](http://127.0.0.1:4321/support/) or [the quote preview](http://127.0.0.1:4321/quote/). A fresh browser tab shows the first entrance. A return to home in that tab skips it. The form is a local exercise. It cannot contact a service team. Customers can use the provider phone numbers.
+Open [the website](http://127.0.0.1:4321/), [the four service links](http://127.0.0.1:4321/#services), [customer support](http://127.0.0.1:4321/support/) or [the quote preview](http://127.0.0.1:4321/quote/). Use a fresh private window at the root to see the first entrance. The page skips it for reduced motion. A return to home in that tab skips it. The form is a local exercise. It cannot contact a service team. Customers can use the provider phone numbers.
 
 For development use `npm run dev`. Build inputs include all required media, fonts and licence notices. The original client review, working files and third-party captures are excluded. Blender is only needed to change the camera.
 
@@ -33,7 +33,7 @@ npm test
 ## Development and handoff
 
 - [Architecture](docs/architecture.md), [active visual system](design-system/production.md), [motion behaviour](docs/motion.md) and [camera generation](experiments/infrared/README.md)
-- [Original and licensed assets](assets/production-manifest.md), [business verification](research/infrared-providers.md) and [design research](research/infrared-direction.md)
+- [Original and licensed assets](assets/production-manifest.md), [business verification](research/infrared-providers.md) and [design research](research/black-glass.md)
 - [Approved brief](cook/BRIEF.md), [comparison frames](cook/SHOTS.md) and [review decisions](cook/ROUNDS.md)
 - [Legacy URL mapping](docs/seo-migration.md), [launch review](docs/client-review.md) and [deployment boundary](docs/deployment.md)
 
