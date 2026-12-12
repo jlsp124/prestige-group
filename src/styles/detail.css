@@ -22,7 +22,7 @@
 .opening-monitoring .division-feature img { object-position: center 93%; filter: saturate(.72); }
 .opening-monitoring .division-feature::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top,#080a10 1%,#080a10bc 34%,#080a1000 54%),linear-gradient(100deg,#080a1070 0%,transparent 66%);
+  background: linear-gradient(to top,#080a10 1%,#080a10c4 34%,#080a1099 52%,#080a1000 70%),linear-gradient(100deg,#080a1070 0%,transparent 66%);
 }
 .opening-monitoring .division-intro__text, .opening-safety .division-intro__text {
   display: grid; align-items: end; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 6vw;
