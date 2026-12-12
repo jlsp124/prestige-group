@@ -22,6 +22,7 @@ const callTeams = [
   <div class="wrap masthead__inner">
     <Brand />
     <nav class="quick-nav" aria-label="Customer service">
+      {path !== '/quote/' && <a tabindex="0" class="nav-link quote-direct" href="/quote/">Get a quote</a>}
       <a tabindex="0" class="nav-link" href="/support/" aria-current={current('/support/')}>Support</a>
       <a tabindex="0" class="nav-link call-trigger" href="/contact/" data-call>
         <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
@@ -31,7 +32,7 @@ const callTeams = [
       <details class="mobile-menu">
         <summary aria-label="Menu" aria-controls="site-menu"><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
         <div class="menu-panel" id="site-menu">
-          <button class="menu-shade" type="button" tabindex="-1" aria-label="Close menu"></button>
+          <span class="menu-shade" aria-hidden="true"></span>
           <div class="menu-list">
             <ul class="menu-services" role="list">
               {Object.values(divisions).map(({href,label}) =>
@@ -75,9 +76,11 @@ const callTeams = [
     menu.open = false;
     if (focus) trigger.focus({preventScroll:true});
   }
-  menu.querySelector('.menu-shade')!.addEventListener('click', () => dismiss(true));
+  // The summary supplies the native accessible open and close action.
+  // Pointer users can also press the area outside the navigation.
   menu.addEventListener('click', event => {
-    if (event.target instanceof Element && event.target.closest('a')) dismiss();
+    if (event.target instanceof Element && event.target.matches('.menu-shade')) dismiss(true);
+    else if (event.target instanceof Element && event.target.closest('a')) dismiss();
   });
   menu.addEventListener('focusout', event => {
     if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) dismiss();

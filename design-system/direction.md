@@ -1,5 +1,5 @@
-# Design direction
+# Prestige Group
 
-The approved direction for this branch is the [infrared system](production.md). Start with the [working brief](../cook/BRIEF.md), the [research and studies](../research/infrared-direction.md) and the [actual phone and desktop screens](../docs/preview/README.md).
+[Black glass](production.md) is the current design. The owner asked for a black lens barely visible in the dark, red emitters assembling, then a travelling white light on the name. The logo was redrawn to belong in that same light. The service-first plan survives in the four immediate links, three header actions, clear phone choices and short journeys.
 
-The original [November direction](https://github.com/jlsp124/prestige-group/blob/fb98dbc32d9625747d6342e20bc940d039c6aa41/design-system/direction.md) and [typography trials](typography-study.md) explain the earlier implementation. They are preserved for comparison.
+The daylight studies, earlier full camera and proposed portrait are historical. See the [comparisons](../research/black-glass.md), [current site captures](../docs/preview/README.md) and [client decisions](../docs/client-review.md).

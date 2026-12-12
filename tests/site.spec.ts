@@ -254,7 +254,10 @@ test("desktop menu and shared brand preserve service and quote navigation", asyn
   await page.goto("/");
   const head=page.getByRole('banner');
   await expect(head.locator('a[href="/support/"]')).toBeVisible();
+  await expect(head.getByRole('link',{name:'Get a quote',exact:true})).toBeVisible();
   await head.locator('summary').click();
+  await expect(head.getByRole('link',{name:"Get a quote",exact:true})).toHaveCount(1);
+  await page.keyboard.press('Escape');
   await head.getByRole('link',{name:"Get a quote",exact:true}).click();
   await expect(page).toHaveURL(/\/quote\/$/);
   const brand=head.getByRole('link',{name:"Prestige Group",exact:true});
@@ -288,6 +291,22 @@ test("call dialog has four named numbers, closes on Escape and restores history"
   await expect(page).toHaveURL(/\/support\/$/);
 });
 
+test("the badge and name remain stationary on a fresh reduced-motion visit",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  const badge=page.locator('.brand img');
+  await expect(badge).toHaveAttribute('src','/prestige.svg');
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','/mark-small.svg');
+  await expect(page.locator('h1 span')).toHaveCSS('opacity','1');
+  await expect(page.locator('.skip-reveal')).toBeHidden();
+  await badge.hover();
+  await page.locator('[data-service=answering]').focus();
+  await expect(page.locator('.lens-preview.open')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.getAnimations().filter(animation=>animation.playState==="running").length)).toBe(0);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/answering\/$/);
+});
+
 test("the homepage gives direct access to all four divisions without client scripting", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
@@ -316,8 +335,30 @@ test("station steps, deep links and native history work with a reduced-motion st
     await expect(control).toHaveAttribute("aria-current","step");
     await expect(root).toHaveAttribute("data-station-active",key);
   }
-  await page.goBack();
-  await expect(root).toHaveAttribute("data-station-active","review");
+  for (const [action,key] of [["back","review"],["back","alert"],["forward","review"],["forward","plan"]]) {
+    if (action==="back") await page.goBack();
+    else await page.goForward();
+    await expect(page).toHaveURL(new RegExp("#alarm-"+key+"$"));
+    await expect(root).toHaveAttribute("data-station-active",key);
+    await expect(root.locator('a[aria-current="step"]')).toHaveAttribute('href','#alarm-'+key);
+    await expect(page.locator('#alarm-'+key)).toBeInViewport();
+  }
+});
+
+test("section headings stay in the accessibility tree at 200% and quote returns to the worksheet",async({page})=>{
+  await page.setViewportSize({width:320,height:700});
+  for (const [path,heading] of [["/our-companies/","Service teams by location"],["/contact/","Service phone numbers"],["/support/","Service teams"]]) {
+    await page.goto(path);
+    await page.addStyleTag({content:"html{font-size:200%!important}"});
+    await expect(page.getByRole("heading",{level:2,name:heading,exact:true})).toHaveCount(1);
+    expect(await page.getByRole("main").ariaSnapshot()).toContain('heading "' + heading + '" [level=2]');
+  }
+  await page.goto("/quote/");
+  await page.locator("#quote-city").fill("Vernon");
+  await page.locator(".site-footer").scrollIntoViewIfNeeded();
+  await page.getByRole("link",{name:"Back to worksheet"}).click();
+  await expect(page.locator("#quote-city")).toHaveValue("Vernon");
+  await expect(page.locator("#project-worksheet")).toBeInViewport();
 });
 
 test("the Kamloops connection renders and keeps the native scroll reversible",async ({page})=>{

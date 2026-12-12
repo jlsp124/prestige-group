@@ -198,7 +198,7 @@ export const servicePages: DetailPage[] = [
     description: 'Learn how the Kamloops monitoring station receives alarm signals and uses your property’s response instructions.',
     lead: 'The Kamloops station provides 24-hour alarm monitoring for homes and businesses. Your system sends the signal and an operator uses the agreed response instructions to follow it up.',
     division: 'monitoring',
-    image: 'operator',
+    image: 'station',
     sourceIds: ['prestige-alarm-monitoring.html'],
     sections: [
       {

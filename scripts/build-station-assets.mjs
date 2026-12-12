@@ -68,14 +68,19 @@ try {
       canvas.height = stationPlot.height * 2;
       const pen = canvas.getContext("2d");
       pen.scale(2, 2);
-      const endpoint = paintStation(pen, decodePoints(new Uint8Array(data).buffer));
-      return { endpoint, image: canvas.toDataURL("image/png").split(",")[1] };
+      const dots = decodePoints(new Uint8Array(data).buffer);
+      paintStation(pen, dots, {baseOnly:true});
+      const plate = canvas.toDataURL("image/png").split(",")[1];
+      const endpoint = paintStation(pen, dots);
+      return { endpoint, plate, image: canvas.toDataURL("image/png").split(",")[1] };
     } finally {
       URL.revokeObjectURL(source);
     }
   }, { outputText, data: [...bytes] });
   await mkdir(output, { recursive: true });
   await writeFile(new URL("land-points.bin", output), bytes);
+  await sharp(Buffer.from(result.plate, "base64")).resize(800).webp({quality:90, alphaQuality:95, effort:6})
+    .toFile(fileURLToPath(new URL("sphere-800.webp", output)));
   const original = Buffer.from(result.image, "base64");
   await Promise.all([480, 800, 1200].map((width) =>
     sharp(original).resize(width).webp({ quality: 87, alphaQuality: 90, effort: 6 })

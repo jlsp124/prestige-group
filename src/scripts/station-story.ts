@@ -20,7 +20,9 @@ function installStationStory(root: HTMLElement) {
   const narrow = matchMedia("(max-width: 760px)");
   const photos = Array.from(stage.querySelectorAll<HTMLElement>("[data-station-photo]"));
   const loaded = new Set<string>(["alert"]);
-  const pen = canvas.getContext("2d");
+  const fixed = !pointer.matches;
+  const pen = canvas.getContext("2d",fixed ? {willReadFrequently:true} : {});
+  let plate: HTMLImageElement | undefined;
   let lens: HTMLImageElement | undefined;
 
   let active = 0;
@@ -90,6 +92,17 @@ function installStationStory(root: HTMLElement) {
       needsFrame = true;
       queue();
     }).catch(() => {});
+    if (fixed) {
+      const base = new Image();
+      base.src = "/station/sphere-800.webp";
+      void base.decode().then(() => {
+        plate = base;
+        dots = new Float32Array(0);
+        needsFrame = true;
+        queue();
+      }).catch(() => {});
+      return;
+    }
     void fetch("/station/land-points.bin")
       .then((response) => {
         if (!response.ok) throw new Error("The map still is ready.");
@@ -116,7 +129,7 @@ function installStationStory(root: HTMLElement) {
     if (narrow.matches && pinned) root.style.setProperty("--station-step-offset", (height + 9) + "px");
     else root.style.removeProperty("--station-step-offset");
 
-    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    const ratio = Math.min(fixed ? 1.75 : 2, window.devicePixelRatio || 1);
     frameScale = Math.min(width * ratio, 1440) / stationPlot.width;
     const pixelWidth = Math.max(1, Math.round(stationPlot.width * frameScale));
     const pixelHeight = Math.max(1, Math.round(stationPlot.height * frameScale));
@@ -144,7 +157,7 @@ function installStationStory(root: HTMLElement) {
     if (index !== active) showActive(index);
 
     if (motion.matches || contextLost || !pen || !dots || stage.dataset.stationScene !== "alert" || !frameScale) return;
-    const mapRect = map.getBoundingClientRect();
+    const mapRect = canvas.getBoundingClientRect();
     const arrival = clamp((screen * .93 - mapRect.top) / Math.min(screen * .57, mapRect.height * .95));
     const first = steps[0]?.getBoundingClientRect();
     const second = steps[1]?.getBoundingClientRect();
@@ -167,6 +180,7 @@ function installStationStory(root: HTMLElement) {
         lightY: pitch / 5,
         route,
         arrival: Math.max(0, 1 - Math.abs(route - .94) * 36),
+        plate,
         lens,
         lensOpacity: clamp(1 - (route - .10) * 2.2),
       });
@@ -181,7 +195,7 @@ function installStationStory(root: HTMLElement) {
   }
 
   stage.addEventListener("pointermove", (event) => {
-    if (!pointer.matches || motion.matches || event.pointerType === "touch" || stage.dataset.stationScene !== "alert") return;
+    if (fixed || !pointer.matches || motion.matches || event.pointerType === "touch" || stage.dataset.stationScene !== "alert") return;
     const bounds = stage.getBoundingClientRect();
     targetYaw = (clamp((event.clientX - bounds.left) / bounds.width) - .5) * 13;
     targetPitch = (clamp((event.clientY - bounds.top) / bounds.height) - .5) * 9;

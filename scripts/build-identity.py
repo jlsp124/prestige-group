@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from fontTools import subset
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -15,7 +16,17 @@ from fontTools.pens.boundsPen import BoundsPen
 project = Path(__file__).resolve().parents[1]
 out = project / "assets" / "identity"
 out.mkdir(parents=True, exist_ok=True)
-source = TTFont(project / "public" / "fonts" / "newsreader.woff2")
+font_dir = project / "public" / "fonts"
+source = TTFont(font_dir / "newsreader.woff2")
+# The opening only needs the distinct letters and a space. Preserve the
+# weight axis, kerning and licence records. Use the full file for other prose.
+letters = TTFont(font_dir / "newsreader.woff2", recalcTimestamp=False)
+options = subset.Options()
+options.name_IDs += [13, 14]
+cut = subset.Subsetter(options=options)
+cut.populate(text="PRESTIGE GROUP")
+cut.subset(letters)
+letters.save(font_dir / "prestige-letters.woff2")
 font = instantiateVariableFont(source, {"wght": 465})
 font.flavor = None
 data = BytesIO()

@@ -17,115 +17,40 @@ const browser = await chromium.launch({
 
 const observations = [];
 try {
-  for (const state of [
-    { name: 'desktop', viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' },
-    { name: 'phone-reduced', viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' },
-  ]) {
-    const { name, ...contextOptions } = state;
-    const context = await browser.newContext(contextOptions);
-    const page = await context.newPage();
-    await page.goto(new URL('/monitoring/', origin).href, { waitUntil: 'load' });
-
-    const stage = page.locator('[data-response-stage]');
-    const choice = page.locator('[data-response-step="signals"]');
-    for (const visible of [0.1, 0.45, 0.85]) {
-      const entry = await stage.evaluate(async (frame, entered) => {
-        const rect = frame.getBoundingClientRect();
-        scrollTo(0, scrollY + rect.top - innerHeight + rect.height * entered);
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        return {
-          entered,
-          clipPath: getComputedStyle(frame).clipPath,
-          width: frame.getBoundingClientRect().width,
-          supported: CSS.supports('animation-timeline', 'view()'),
-        };
-      }, visible);
-      observations.push({ state: name, entry });
+  for (const [width,height] of [[1440,900],[390,844]]) {
+    const context=await browser.newContext({viewport:{width,height},isMobile:width<600,hasTouch:width<600});
+    const page=await context.newPage();
+    const cdp=await context.newCDPSession(page);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:120,downloadThroughput:360000,uploadThroughput:140000});
+    await page.goto(origin.href,{waitUntil:'commit'});
+    const shot=async label=>{
+      const state=await page.evaluate(()=>({
+        elapsed:Math.round(performance.now()),phase:document.documentElement.dataset.exposing||'complete',
+        lit:document.querySelectorAll('.emitter-layer i.on').length,webgl:!!document.querySelector('[data-optics][data-rendered]'),
+        shine:document.querySelector('.glass-stage')?.style.getPropertyValue('--shine')||'',
+        scene:document.querySelector('[data-station-scene]')?.dataset.stationScene,
+      }));
+      observations.push({width,label,...state});
+      await page.screenshot({path:resolve(destination,width+'-'+label+'.jpg'),quality:94});
+    };
+    await page.waitForSelector('body.home');
+    for (const when of [460,810,1130,1430,1720,2010,2350,2920,3550]) {
+      await page.evaluate(t=>new Promise(go=>setTimeout(go,Math.max(0,t-performance.now()))),when);
+      await shot('frame'+when);
     }
-    await stage.scrollIntoViewIfNeeded();
-    const setup = page.locator('[data-response-step="setup"]');
-    await setup.focus();
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(() => {
-      const frame = document.querySelector('[data-response-stage]');
-      return frame?.dataset.responseActive === 'setup' && frame.querySelectorAll('picture').length === 1;
-    });
-    await stage.locator('img').evaluate((image) => image.decode());
-    await stage.screenshot({ path: resolve(destination, name + '-initial.png') });
-    await choice.focus();
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(() => document.querySelector('[data-response-stage]')?.dataset.responseActive === 'signals');
-
-    if (state.reducedMotion === 'no-preference') {
-      for (const time of [30, 70, 140, 245]) {
-        const frame = await stage.evaluate((section, progress) => {
-          const animations = section.getAnimations({ subtree: true }).filter(({ effect }) => (
-            effect instanceof KeyframeEffect && effect.target?.matches('picture, [data-response-seam]')
-          ));
-          const animation = animations.find(({ effect }) => (
-            effect instanceof KeyframeEffect && effect.target?.matches('picture')
-          ));
-          if (!animation) throw new Error('The response transition was not active.');
-          for (const item of animations) {
-            item.pause();
-            item.currentTime = progress;
-          }
-          return {
-            time: progress,
-            duration: animation.effect.getTiming().duration,
-            easing: animation.effect.getTiming().easing,
-            opacity: Array.from(section.querySelectorAll('picture'), (picture) => getComputedStyle(picture).opacity),
-            clipPath: Array.from(section.querySelectorAll('picture'), (picture) => getComputedStyle(picture).clipPath),
-            seam: getComputedStyle(section.querySelector('[data-response-seam]')).transform,
-          };
-        }, time);
-        observations.push({ state: name, ...frame });
-        await stage.screenshot({ path: resolve(destination, name + '-' + time + 'ms.png') });
-      }
-      await stage.evaluate((section) => {
-        for (const animation of section.getAnimations({ subtree: true })) {
-          const effect = animation.effect;
-          if (effect instanceof KeyframeEffect && effect.target?.matches('picture, [data-response-seam]')) animation.finish();
-        }
-      });
-      await page.waitForFunction(() => document.querySelector('[data-response-stage]')?.querySelectorAll('picture').length === 1);
+    await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+    await page.goto(new URL('/monitoring/',origin).href);
+    const top=await page.locator('[data-station-map]').evaluate(el=>el.getBoundingClientRect().top);
+    await page.waitForTimeout(850);
+    for(const fraction of [.8,.64,.51,.39,.21]) {
+      await page.evaluate(y=>window.scrollTo(0,y),Math.max(0,top-fraction*height));
+      await page.waitForTimeout(240);
+      await shot('signal'+Math.round(fraction*100));
     }
-
-    const end = await stage.evaluate((section) => ({
-      key: section.getAttribute('data-response-active'),
-      animationCount: section.getAnimations({ subtree: true }).filter(({ effect }) => (
-        effect instanceof KeyframeEffect && effect.target?.matches('picture, [data-response-seam]')
-      )).length,
-      imageCount: section.querySelectorAll('img').length,
-    }));
-    observations.push({ state: name, end, focus: await choice.evaluate((button) => button === document.activeElement) });
-    await stage.screenshot({ path: resolve(destination, name + '-final.png') });
-
-    const back = page.locator('[data-response-step="setup"]');
-    await back.focus();
-    await page.keyboard.press('Space');
-    await page.waitForFunction(() => document.querySelector('[data-response-stage]')?.dataset.responseActive === 'setup');
-    const reversal = await stage.evaluate((section, still) => {
-      const frames = section.getAnimations({ subtree: true }).filter(({ effect }) => (
-        effect instanceof KeyframeEffect && effect.target?.matches('picture, [data-response-seam]')
-      ));
-      for (const frame of frames) {
-        frame.pause();
-        frame.currentTime = 115;
-      }
-      const movingPhoto = frames.find(({ effect }) => effect.target.matches('picture'));
-      return {
-        still,
-        image: section.querySelector('picture:last-of-type img')?.currentSrc,
-        images: section.querySelectorAll('picture').length,
-        startClip: movingPhoto?.effect.getKeyframes()[0].clipPath ?? null,
-      };
-    }, state.reducedMotion === 'reduce');
-    observations.push({ state: name, reversal, focus: await back.evaluate((button) => button === document.activeElement) });
-    await stage.screenshot({ path: resolve(destination, name + '-return.png') });
     await context.close();
   }
-  await writeFile(resolve(destination, 'motion.json'), JSON.stringify(observations, null, 2) + '\n');
 } finally {
   await browser.close();
 }
+await writeFile(resolve(destination,'motion.json'),JSON.stringify(observations,null,2)+'\n');

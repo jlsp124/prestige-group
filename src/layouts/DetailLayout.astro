@@ -18,7 +18,7 @@ const isMarket = page.path.startsWith('/answering/locations/');
 const isCamera = page.path === '/security/video-surveillance/';
 const isVideo = page.path === '/monitoring/remote-video-monitoring/';
 const provider = legacyContacts.find(({servicePath}) => servicePath === division.href)!;
-const art = page.image === 'operator' ? page.division === 'monitoring' ? 'station' : 'answering' : page.image;
+const art = page.image;
 const wide = ['fire','wiring','station','worksite'].includes(art);
 const shareImage = isMarket || isCamera ? '/optics/still-1024.webp' : isVideo ? '/optics/property.webp' : `/images/${art}-wide.webp`;
 const related = page.related?.filter(({href}) => {

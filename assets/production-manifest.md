@@ -1,25 +1,44 @@
-# Production assets and licences
+# Assets and licences for the private review
 
-## Original digital work
+## Shield and lettering
 
-The optical assembly, metalwork, mount, fasteners, lamp materials, light sources and lens travel are original to this private project. The [Blender procedure and encoder](../experiments/infrared/README.md) rebuild the responsive camera and detail frames. The real-time optical composition is in [optics.ts](../src/scripts/optics.ts). No downloaded 3D model, HDRI, shader library, third-party still, recording or design-study capture is used in the camera. The old [Poly Haven experiment](../experiments/blender/README.md) is separate.
+The client review supplied the outline and the two signal arcs. The new [vector](../public/prestige.svg) redraws those features in black glass, a silver bevel and a ruby-red emitter. [The small icon](../public/mark-small.svg) uses fewer strokes. The [full lockup](identity/Prestige-Group.svg) uses outlined Newsreader at weight 465. The [original review artwork](../experiments/infrared/retired/review-mark.svg) stays outside the build. The redesign was requested by the project owner. Terry still needs to approve use of the artwork as an official identity.
 
-| Files in public/images | Use | Encoded bytes |
-| --- | --- | --- |
-| `infrared-{640,960,1280,1920}.webp` | Responsive opening, 1280px social fallback | 46,876 / 86,598 / 138,172 / 252,886 |
-| `glass-800.webp`, `pupil-800.webp` | Enhanced close-ups | 59,352 / 23,546 |
-| `{equipment,station,operator,field}-index.webp` | 384 × 200 service images, same licences and authors as their parent photographs below | 2,828 / 9,764 / 6,358 / 9,142 |
+The transparent [name and shield](identity/Prestige-Group.png) and [shield alone](identity/Prestige-shield.png) are intended for dark backgrounds. [Preview on black](identity/Preview.png). Run `python scripts/build-identity.py` from the root after installing the optional packages named in the script and running `npm ci`. The script shapes and outlines the local font. The exported SVG has no external dependencies.
+
+## Camera, signal and globe
+
+- [Camera source](../experiments/infrared/README.md) builds the optics and two studio exposures. The checked-in `public/optics/lens-*.webp` and `light-*.webp` feed an original [fragment shader](../src/scripts/glass.frag). The 640, 1024 and 1600 pixel stills also work independently. The earlier `public/images/glass-800.webp` gives the globe its reflected opening. No outside model, material pack or environment image is required.
+- [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [builder](../scripts/build-station-assets.mjs) samples 6,189 land points and exports the packed coordinates and four WebPs in `public/station`. Supply a WGS84 GeoJSON conversion of the land polygons to regenerate them. The city is approximate. The property sits outside the geography. The connection is illustrative.
+- The answering preview in `public/optics/call.svg` and the two full [call diagrams](../src/components/divisions/CallWave.astro) are original drawings. Neither contains customer audio.
+- The older infrared studies, index crops, unused photographs and first shield are preserved in `experiments/infrared/retired`. The photo credits below cover these historical stills too.
+
+## Video
+
+The following silent clips were adapted from the local Hewberry media library. Both are illustrative stock under the [Pexels licence](https://www.pexels.com/license/). There is no implied association with a person, customer property or employee.
+
+| Output | Source and use |
+| --- | --- |
+| `public/optics/door.mp4` | Nazar Matveichev, [Person opening and closing the door](https://www.pexels.com/video/person-opening-and-closing-the-door-2108274/). A short, silent H.264 crop from the existing door study appears inside the Security preview. |
+| `public/optics/property.mp4` and `property.webp` | Alef Morais, [Luxurious modern home exterior at sunset](https://www.pexels.com/video/luxurious-modern-home-exterior-at-sunset-40807486/). Short H.264 view and matching poster for the remote video page. |
 
 ## Typography and code
 
-- Instrument Sans Latin variable, Fontsource 5.3.1 [source package](https://www.npmjs.com/package/@fontsource-variable/instrument-sans/v/5.3.1) and [OFL 1.1 notice](../public/font-licenses/instrument-sans-OFL.txt). DM Sans Latin variable, Fontsource 5.3.1 [source package](https://www.npmjs.com/package/@fontsource-variable/dm-sans/v/5.3.1) and [OFL 1.1 notice](../public/font-licenses/dm-sans-OFL.txt). The standard normal WOFF2 files in `experiments/type/fonts` are self-hosted via Astro. Trials used [Newsreader](https://fonts.google.com/specimen/Newsreader), Manrope and earlier [comparison fonts](../experiments/type/fonts/sources.json). They remain study material.
+The three normal Latin families in `public/fonts` are self-hosted under SIL OFL 1.1. The local 3,396 byte `prestige-letters.woff2` file is a subset of Newsreader generated by the identity script from the included variable font. It shares the same licence. Extra historical font notices are retained.
+
+| Typeface | Package | Licence |
+| --- | --- | --- |
+| Newsreader, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/5.3.1) | [OFL](../public/font-licenses/newsreader-OFL.txt) |
+| Atkinson Hyperlegible Next, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/atkinson-hyperlegible-next/v/5.3.1) | [OFL](../public/font-licenses/atkinson-OFL.txt) |
+| Barlow Semi Condensed, medium 500 | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource/barlow-semi-condensed/v/5.3.1) | [OFL](../public/font-licenses/barlow-OFL.txt) |
+
 - The local [Taste motion layer](../public/taste/README.txt) provides press and hover behaviour under its [included licence](../public/taste/LICENSE.txt). Other motion, controls, arrow paths, layout and website code are maintained locally.
 - Direct packages and transitive records are pinned in the [lockfile](../package-lock.json). Astro 7.4.13 and @astrojs/check 0.9.12 use MIT. TypeScript 5.9.3, Playwright Test 1.65.1 and sharp 0.35.5 use Apache-2.0. @axe-core/playwright 4.14.1 uses MPL-2.0. Test and build tooling stays outside the client bundle. Blender and FFmpeg are external production tools.
 - Reference sites, recordings and open-source project pages informed decisions. Their content and third-party artwork remain outside the deliverable.
 
 ## Illustrative photography
 
-The assets in `public/images` are locally served, art-directed WebP stills. Each pair has a landscape `-wide.webp` and a separately cropped `-compact.webp`. The setup, verification and manual alarm photographs use the standard Unsplash License. Remaining photographs use the Pexels License. The people, equipment and workplaces illustrate the tasks on the site. Visitor-facing copy should avoid linking them to Prestige employees, operating sites or actual installations. [Pexels license](https://www.pexels.com/license/) · [Unsplash license](https://unsplash.com/license)
+The photographs in `public/images` and the retired studies are locally served, art-directed WebP stills. Each pair has a landscape `-wide.webp` and a separately cropped `-compact.webp`. The setup, verification and manual alarm photographs use the standard Unsplash License. Remaining photographs use the Pexels License. The people, equipment and workplaces illustrate the tasks on the site. Visitor-facing copy should avoid linking them to Prestige employees, operating sites or actual installations. [Pexels license](https://www.pexels.com/license/) · [Unsplash license](https://unsplash.com/license)
 
 | Image key | Wide / compact size | Wide / compact weight | Crop and subject | Photographer and original |
 | --- | --- | --- | --- | --- |
@@ -40,7 +59,3 @@ The assets in `public/images` are locally served, art-directed WebP stills. Each
 | `fire` | 1440 × 980 / 720 × 780 | 30 / 19 KiB | A red manual fire alarm on grey concrete. The image shows the fire side of the page's combined detection scope. | Jakub Żerdzicki. [Fire alarm system, ready to be triggered](https://unsplash.com/photos/fire-alarm-system-ready-to-be-triggered-v2WdGv6n_mc) |
 
 The new station and portrait variants were encoded from the licensed 1600px and 1350px Pexels downloads. Existing WebP and compact AVIF derivatives remain available for detail pages and historical studies. Confirm the current photo approvals before publication. The private preview uses stock illustrations and makes no endorsement or employment claim.
-
-## Brand mark
-
-`public/review-mark.svg` is the approved direction study’s supplied mark, copied byte-for-byte from the isolated SVG recovered from the client review. The review artwork is used in this private concept. Confirm the current master file, usage and signage colours before the public site.

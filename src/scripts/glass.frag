@@ -58,7 +58,8 @@ void main() {
   body += (rimlight*.37+glint*(.18+beam*.66))*vec3(.93,.96,1.)*(1.-smoothstep(.122,.144,r));
   float bloom = bell(vec2(p.x+.24*p.y-sweep,0.),vec2(.052,1.));
   body += (vec3(.88,.93,1.)*.17*bloom+.45*incidence*solid)*beam*(1.-smoothstep(.32,.49,r));
-  body *= .018+.982*open;
+  float iris = (.23+.37*lamps)*(1.-smoothstep(.25,.325,r));
+  body *= max(iris,.018+.982*open);
   // Each dome contains a die, a hot core, a refracted outer lip and a faint halo.
   float die = 1.-smoothstep(.011,.016,d);
   float core = 1.-smoothstep(.0015,.0087,length(local+vec2(.0028,.002)));

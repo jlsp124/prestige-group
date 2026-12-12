@@ -78,7 +78,7 @@ export function setupOptics(scene: HTMLElement) {
   const skip=stage.querySelector<HTMLButtonElement>('.skip-reveal')!;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const fine=matchMedia('(pointer: fine)');
-  let draw:ReturnType<typeof opticalLight>;
+  let draw:Awaited<ReturnType<typeof opticalLight>>;
   let wanted=0, progress=0, started=0, keyFrame=0, prev=0;
   let x=0,y=0,tx=0,ty=0,scroll=0,peek=0,glint=0,scale=1,frame=0;
   let active=true;
@@ -108,10 +108,10 @@ export function setupOptics(scene: HTMLElement) {
 
   function paint(now:number) {
     frame=0;
-    const dt=Math.min(120,Math.max(1,now-prev));prev=now;
+    const dt=Math.min(140,Math.max(1,now-prev));prev=now;
     const slow=reduced.matches;
     const follow=slow?1:1-Math.exp(-dt/128);
-    const zoom=slow?0:clamp(scrollY/Math.max(420,innerHeight));
+    const zoom=slow||!fine.matches?0:clamp(scrollY/Math.max(420,innerHeight));
     const show=preview();
     x+=(tx-x)*follow;
     y+=(ty-y)*follow;
@@ -120,22 +120,23 @@ export function setupOptics(scene: HTMLElement) {
     const moving=Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(scroll-zoom)+Math.abs(peek-show)>.002;
     let beam=1, exposure=1;
     if (!slow && root.hasAttribute('data-exposing')) {
-      progress=Math.min(wanted,progress+dt/920);
+      progress=Math.min(wanted,progress+dt/(fine.matches?760:690));
       if (progress===1 && !started) {
         started=now;
         root.dataset.exposing='illuminate';
       }
       const elapsed=started?now-started:0;
-      exposure=smooth(elapsed/680);
-      beam=smooth(elapsed/1010);
+      exposure=smooth(elapsed/620);
+      beam=smooth(elapsed/790);
       if (!draw) {
         lamps.forEach((lamp,index)=>lamp.classList.toggle('on',index<progress*18));
       }
       scene.style.setProperty('--exposure',String(exposure));
+      scene.style.setProperty('--iris',String(Math.max(exposure,.23+.37*progress)));
       stage.style.setProperty('--shine',((1-beam)*100).toFixed(2)+'%');
       stage.style.setProperty('--luminance',String(Math.sin(beam*Math.PI)));
       stage.style.setProperty('--fade',((.95-.37*exposure)*100)+'%');
-      if (elapsed>=1010) finish();
+      if (elapsed>=790) finish();
     } else {
       if (progress!==1 || started || !scene.hasAttribute('data-ready')) finish();
       if (!slow && keyFrame && now-keyFrame<760){
@@ -174,24 +175,34 @@ export function setupOptics(scene: HTMLElement) {
   }
   async function prepare() {
     if (reduced.matches) {finish();request();return;}
-    const small=scene.offsetWidth*devicePixelRatio<780;
-    const face=new Image(),reflection=new Image();
-    face.src='/optics/lens-'+(small?640:scene.offsetWidth*devicePixelRatio>1280?1600:1024)+'.webp';
-    reflection.src='/optics/light-'+(small?640:1120)+'.webp';
     const wait=(task:Promise<unknown>,weight:number)=>task.catch(()=>null).then(()=>ready(weight));
-    await Promise.all([
-      wait(document.fonts.load('375 48px Newsreader'),.16),
-      wait(document.fonts.load('500 24px "Barlow Semi Condensed"'),.10),
-      wait(cover.decode(),.23),
-      wait(face.decode(),.22),
-      wait(reflection.decode(),.18)
-    ]);
-    if (!reduced.matches && face.naturalWidth && reflection.naturalWidth) {
-      try { draw=opticalLight(canvas,face,reflection); }
-      catch { fallback(); }
+    const touchOnly=!fine.matches;
+    const assets = [
+      wait(document.fonts.load('375 48px PrestigeLetters','PRESTIGE GROUP'),touchOnly ? .28 : .18),
+      wait(document.fonts.load('500 24px "Barlow Semi Condensed"'),touchOnly ? .21 : .12),
+      wait(cover.decode(),touchOnly ? .40 : .22),
+    ];
+    // The phone has no moving pointer. Use its responsive exposure and sweep
+    // the studio strip over it without starting a second graphics context.
+    if (touchOnly) {
+      await Promise.all(assets);
+      wanted=1;
+      request();
+      return;
     }
+    const pixels=scene.clientWidth*Math.min(devicePixelRatio,1.75);
+    const face=new Image(),reflection=new Image();
+    face.src='/optics/lens-'+(pixels<780?640:pixels>1280?1600:1024)+'.webp';
+    reflection.src='/optics/light-'+(pixels<780?640:1120)+'.webp';
+    await Promise.all([...assets,wait(face.decode(),.19),wait(reflection.decode(),.18)]);
     wanted=1;
     request();
+    if (!reduced.matches && face.naturalWidth && reflection.naturalWidth) {
+      try {
+        draw=await opticalLight(canvas,face,reflection);
+        request();
+      } catch { fallback(); }
+    }
   }
   const stop=()=>{finish(); request()};
   skip.addEventListener('click',stop);
@@ -222,9 +233,9 @@ export function setupOptics(scene: HTMLElement) {
   });
   document.addEventListener('visibilitychange',request);
   addEventListener('pageshow',request);
-  addEventListener('scroll',request,{passive:true});
+  addEventListener('scroll',()=>{ if(fine.matches&&!reduced.matches)request(); },{passive:true});
   window.setTimeout(()=>{if(progress<1)stop()},3250);
   ready(.11);
-  resize();
-  void prepare().catch(stop);
+  // Avoid forcing style and layout in the parser's first module task.
+  requestAnimationFrame(()=>{ resize(); void prepare().catch(stop); });
 }

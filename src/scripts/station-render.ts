@@ -38,6 +38,8 @@ interface Frame {
   lightY?: number;
   route?: number;
   arrival?: number;
+  plate?: CanvasImageSource;
+  baseOnly?: boolean;
   lens?: CanvasImageSource;
   lensOpacity?: number;
 }
@@ -64,95 +66,101 @@ export function paintStation(
   }
 
   pen.clearRect(0, 0, width, height);
-  const haze = pen.createRadialGradient(x, y, radius * .91, x, y, radius * 1.14);
-  haze.addColorStop(0, "rgba(96,103,120,.15)");
-  haze.addColorStop(.72, "rgba(64,71,86,.022)");
-  haze.addColorStop(1, "rgba(27,32,44,0)");
-  pen.fillStyle = haze;
-  pen.fillRect(0, 0, width, height);
+  // The camera is fixed on coarse pointers. Cache the same hemisphere at
+  // build time and only redraw the moving lens, arc and its endpoint there.
+  if (frame.plate) {
+    pen.drawImage(frame.plate, 0, 0, width, height);
+  } else {
+    const haze = pen.createRadialGradient(x, y, radius * .91, x, y, radius * 1.14);
+    haze.addColorStop(0, "rgba(96,103,120,.15)");
+    haze.addColorStop(.72, "rgba(64,71,86,.022)");
+    haze.addColorStop(1, "rgba(27,32,44,0)");
+    pen.fillStyle = haze;
+    pen.fillRect(0, 0, width, height);
 
-  pen.save();
-  pen.beginPath();
-  pen.arc(x, y, radius, 0, 2 * Math.PI);
-  pen.clip();
-  const surface = pen.createRadialGradient(
-    x + radius * shineX, y + radius * shineY, 5,
-    x + radius * .34, y + radius * .22, radius * 1.23,
-  );
-  surface.addColorStop(0, "#32343b");
-  surface.addColorStop(.32, "#1c1f28");
-  surface.addColorStop(.72, "#10131c");
-  surface.addColorStop(1, "#050609");
-  pen.fillStyle = surface;
-  pen.fillRect(x-radius, y-radius, radius*2, radius*2);
+    pen.save();
+    pen.beginPath();
+    pen.arc(x, y, radius, 0, 2 * Math.PI);
+    pen.clip();
+    const surface = pen.createRadialGradient(
+      x + radius * shineX, y + radius * shineY, 5,
+      x + radius * .34, y + radius * .22, radius * 1.23,
+    );
+    surface.addColorStop(0, "#32343b");
+    surface.addColorStop(.32, "#1c1f28");
+    surface.addColorStop(.72, "#10131c");
+    surface.addColorStop(1, "#050609");
+    pen.fillStyle = surface;
+    pen.fillRect(x-radius, y-radius, radius*2, radius*2);
 
-  // Latitude and longitude are etched into the sphere and disappear at its limb.
-  const grid = pen.createLinearGradient(x - radius, y - radius * .6, x + radius, y + radius);
-  grid.addColorStop(0, "rgba(193,204,222,.23)");
-  grid.addColorStop(.50, "rgba(132,145,175,.12)");
-  grid.addColorStop(1, "rgba(113,126,148,0)");
-  pen.strokeStyle = grid;
-  pen.lineWidth = .58;
-  pen.beginPath();
+    // Latitude and longitude are etched into the sphere and disappear at its limb.
+    const grid = pen.createLinearGradient(x - radius, y - radius * .6, x + radius, y + radius);
+    grid.addColorStop(0, "rgba(193,204,222,.23)");
+    grid.addColorStop(.50, "rgba(132,145,175,.12)");
+    grid.addColorStop(1, "rgba(113,126,148,0)");
+    pen.strokeStyle = grid;
+    pen.lineWidth = .58;
+    pen.beginPath();
 
-  function trace(points: Iterable<readonly [number, number, number]>) {
-    let drawing = false;
-    for (const vertex of points) {
-      const [dx, dy, depth] = project(...vertex);
-      if (depth < .015) {
-        drawing = false;
-        continue;
+    function trace(points: Iterable<readonly [number, number, number]>) {
+      let drawing = false;
+      for (const vertex of points) {
+        const [dx, dy, depth] = project(...vertex);
+        if (depth < .015) {
+          drawing = false;
+          continue;
+        }
+        const px = x + dx * radius;
+        const py = y - dy * radius;
+        if (drawing) pen.lineTo(px, py);
+        else pen.moveTo(px, py);
+        drawing = true;
       }
+    }
+    for (const points of latitudeLines) trace(points);
+    for (const points of longitudeLines) trace(points);
+    pen.stroke();
+
+    // Light and dot size fall off toward the far edge. Each point stays in world space.
+    const toneCount = 20;
+    const tones = Array.from({ length: toneCount }, () => new Path2D());
+    for (let i = 0; i < dots.length; i += 3) {
+      const [dx, dy, depth] = project(dots[i], dots[i + 1], dots[i + 2]);
+      if (depth < .035) continue;
+      const angle = Math.hypot(dx - shineX, dy + shineY);
+      const light = Math.max(.09, 1 - angle * .50);
+      const texture = .89 + (i % 7) * .035;
+      const opacity = Math.min(.89, (.26 + depth * .55) * light * texture);
+      const path = tones[Math.floor(opacity * toneCount)];
       const px = x + dx * radius;
       const py = y - dy * radius;
-      if (drawing) pen.lineTo(px, py);
-      else pen.moveTo(px, py);
-      drawing = true;
+      const dotRadius = .55 + depth * .74;
+      path.moveTo(px + dotRadius, py);
+      path.arc(px, py, dotRadius, 0, 2 * Math.PI);
     }
-  }
-  for (const points of latitudeLines) trace(points);
-  for (const points of longitudeLines) trace(points);
-  pen.stroke();
+    tones.forEach((path, index) => {
+      pen.fillStyle = rgba(225, 232, 242, (index + .5) / toneCount);
+      pen.fill(path);
+    });
+    pen.restore();
 
-  // Light and dot size fall off toward the far edge. Each point stays in world space.
-  const toneCount = 20;
-  const tones = Array.from({ length: toneCount }, () => new Path2D());
-  for (let i = 0; i < dots.length; i += 3) {
-    const [dx, dy, depth] = project(dots[i], dots[i + 1], dots[i + 2]);
-    if (depth < .035) continue;
-    const angle = Math.hypot(dx - shineX, dy + shineY);
-    const light = Math.max(.09, 1 - angle * .50);
-    const texture = .89 + (i % 7) * .035;
-    const opacity = Math.min(.89, (.26 + depth * .55) * light * texture);
-    const path = tones[Math.floor(opacity * toneCount)];
-    const px = x + dx * radius;
-    const py = y - dy * radius;
-    const dotRadius = .55 + depth * .74;
-    path.moveTo(px + dotRadius, py);
-    path.arc(px, py, dotRadius, 0, 2 * Math.PI);
+    // Light on the top and lower right arcs gives the front hemisphere a glass rim.
+    const edge = pen.createLinearGradient(x - radius * .7, y - radius, x + radius * .64, y + radius);
+    edge.addColorStop(0, "rgba(220,229,251,.77)");
+    edge.addColorStop(.35, "rgba(108,123,154,.21)");
+    edge.addColorStop(.69, "rgba(113,121,151,.10)");
+    edge.addColorStop(1, "rgba(175,193,227,.47)");
+    pen.beginPath();
+    pen.arc(x, y, radius, 0, 2 * Math.PI);
+    pen.strokeStyle = edge;
+    pen.lineWidth = 1.35;
+    pen.stroke();
+    pen.beginPath();
+    pen.arc(x, y, radius - 2.9, -2.43, -.96);
+    pen.strokeStyle = "rgba(222,233,252,.13)";
+    pen.lineWidth = .85;
+    pen.stroke();
   }
-  tones.forEach((path, index) => {
-    pen.fillStyle = rgba(225, 232, 242, (index + .5) / toneCount);
-    pen.fill(path);
-  });
-  pen.restore();
-
-  // Light on the top and lower right arcs gives the front hemisphere a glass rim.
-  const edge = pen.createLinearGradient(x - radius * .7, y - radius, x + radius * .64, y + radius);
-  edge.addColorStop(0, "rgba(220,229,251,.77)");
-  edge.addColorStop(.35, "rgba(108,123,154,.21)");
-  edge.addColorStop(.69, "rgba(113,121,151,.10)");
-  edge.addColorStop(1, "rgba(175,193,227,.47)");
-  pen.beginPath();
-  pen.arc(x, y, radius, 0, 2 * Math.PI);
-  pen.strokeStyle = edge;
-  pen.lineWidth = 1.35;
-  pen.stroke();
-  pen.beginPath();
-  pen.arc(x, y, radius - 2.9, -2.43, -.96);
-  pen.strokeStyle = "rgba(222,233,252,.13)";
-  pen.lineWidth = .85;
-  pen.stroke();
 
   // Match the circumference of the macro glass to the globe so the dots read
   // like the same surface coming into focus on the scroll.
@@ -168,6 +176,7 @@ export function paintStation(
 
   const [longitudeOnScreen, latitudeOnScreen] = project(...kamloops);
   const station = { x: x + longitudeOnScreen * radius, y: y - latitudeOnScreen * radius };
+  if (frame.baseOnly) return station;
   const start = property;
   const left = { x: start.x + 40, y: start.y - 170 };
   const top = { x: station.x - 112, y: station.y - 66 };
@@ -189,14 +198,8 @@ export function paintStation(
   pen.strokeStyle = "rgba(218,76,83,.29)";
   pen.lineWidth = 1.1;
   pen.stroke();
-  pen.beginPath();
-  pen.moveTo(start.x, start.y);
-  for (let segment = 1; segment <= 56; segment += 1) {
-    const p = point(fraction * (segment / 56));
-    pen.lineTo(p.x, p.y);
-  }
   const signal = pen.createLinearGradient(start.x, start.y, station.x, station.y);
-  signal.addColorStop(0, "#7f2128");
+  signal.addColorStop(0, "#d23f49");
   signal.addColorStop(.5, "#d9424a");
   signal.addColorStop(1, "#ff6b71");
   pen.lineCap = "round";
@@ -204,7 +207,21 @@ export function paintStation(
   pen.strokeStyle = signal;
   pen.shadowBlur = 7;
   pen.shadowColor = "#d32f39";
-  pen.stroke();
+  // Dashes connect the illustrative property with the edge of the sphere.
+  const run = (a: number, b: number, dashed: boolean) => {
+    if (a >= b) return;
+    const from = point(a);
+    pen.setLineDash(dashed ? [6, 6] : []);
+    pen.beginPath();
+    pen.moveTo(from.x, from.y);
+    for (let i = 1; i <= 40; i++) {
+      const p = point(a+(b-a)*i/40);
+      pen.lineTo(p.x,p.y);
+    }
+    pen.stroke();
+  };
+  run(0,Math.min(.33,fraction),true);
+  run(.33,fraction,false);
   pen.restore();
 
   const tail = point(fraction);

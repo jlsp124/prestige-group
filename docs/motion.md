@@ -1,26 +1,23 @@
-# Motion and interaction
+# Light, movement and input
 
-## Home
+## The entrance
 
-The entrance is a real image-readiness state. A small inline script runs after the camera markup. On the first ordinary visit in a tab it aligns eighteen red points with the Blender lamps until the responsive still decodes. The housing gains exposure over 880 ms as the extra light subsides over 680 ms. These animations overlap. Text, the installation phone number and links never wait for them. No progress percentage or network delay is simulated.
+1. The server returns the heading, navigation, four service links, responsive still and eighteen lamp positions together. A small inline check skips the introduction for reduced motion, fragment links and return visits within the tab. With scripts off the complete image and type are visible.
+2. [The scene](../src/scripts/optics.ts) registers the first lights to the document, then tracks the serif lettering, service font and image decode. A fine pointer also requests two exposures. The dots move smoothly to each completed milestone. A missing resource settles as a fallback. No spinner or input lock is needed.
+3. As the points assemble, the central glass acquires a soft reflection. At the last emitter, a moving strip crosses the glass and the letters in 790 ms. The page responds to touch, wheel, keyboard and Skip intro throughout. A 3.3 second safety timer restores the title if the enhancement fails. An unavailable image leaves the title and links intact.
+4. A fine pointer moves a reflected softbox on the lens. The shader adjusts the highlight and the incident angle separately. It caps the square surface at 1280 pixels, requests a low-power context and polls the parallel compile extension when present. The animation draws on demand and stops with a settled pointer, hidden document or offscreen stage. A lost context restores the still.
+5. Touch uses a baked exposure, the same lamp registration and a masked white sweep. The phone skips the extra camera textures, WebGL startup and scroll-linked lens transform. [The letter subset](../scripts/build-identity.py) keeps first-load lettering small. The full serif remains available for quoted speech.
 
-A coarse pointer has no lighting dependency. On a fine pointer a masked glint follows movement across the front element, with a 450 ms response. There is no cursor replacement, camera permission or webcam input. The only stored value is a tab-scoped `prestige:intro` marker. No customer data is associated with it. Anchored arrivals and reduced-motion visits bypass the introduction. Storage restrictions fall back to same-site referrer detection.
+## Interaction details
 
-The browser owns wheel, swipe, anchor, keyboard and history behaviour. A sticky visual sits beneath real HTML. It has no hit targets. Only the illustrated surface draws on scroll, scheduled once per animation frame. The camera moves toward the centre as the page passes the first title. The focal point moves above the directory. The wide shot, glass and pupil use matched distances in Blender. The two detail frames have feathered edges and overlap the preceding shot at their corresponding magnifications. The selectable list enters the dark area while some reflections are still visible.
+| Trigger | Response | Alternative |
+| --- | --- | --- |
+| Hover a service, hold keyboard focus | After 90 ms of mouse dwell, a small view opens in the glass. Keyboard focus requests it immediately. Decode checks the current choice again before showing it. The arrow rises and a fine red line follows the link. | Touch navigates on the first tap. Reduced motion keeps a visible focus outline and static lens. |
+| Cross the lettering or shield | A single reflection follows the original light direction. | No repeating shine or required gesture. |
+| Call | A native modal focuses its close control. The most relevant team comes first. Escape, the close control, backdrop or Back dismiss it. Forward can reopen it. | With no dialog support the contact page has plain telephone links. |
+| Menu | Native disclosure. A dark surface enters under the header. Escape returns focus to its summary. | Opening and following any link works without the enhancement. |
+| Alarm sequence | Scroll brings a close-up of glass into register with a globe. One illustrative signal crosses the rim. Three ordinary fragment links select alarm, review and response. The next photo appears after it loads. | The still retains the city label. All three articles stay in document order. Back and Forward respect the chosen fragment. Reduced motion removes pinning and rotation. |
+| Call and check-in examples | The selected radio changes a waveform and the example conversation. A native disclosure opens a missed check-in example. | The text carries the outcome even if the art, colour or motion is unavailable. |
+| Service detail | Media enters gently, an in-page list shows the active topic and a short property clip can play once. | The still and descriptive text remain. No customer footage or sound is recorded. |
 
-- The motion version adds 22% of the small viewport height to the transition. A direct link reaches the four destinations without a forced timeline.
-- Scale follows a smoothstep curve with an exponential camera distance. The final view fades between 78% and 110% of a viewport of scroll. A reversal retraces the same positions.
-- The drawing surface caps pixel density at 1.5 and its longest dimension at 1728 pixels. No WebGL, player, 3D model or external runtime is required. Missing detail frames fall back to the wide render. Loss of the 2D context leaves the responsive still. A failed main asset removes the decorative surface and preserves the service, support, quote and phone actions.
-- Reduced motion keeps the settled camera, omits the supplementary lens requests and restores ordinary document flow. With scripting disabled all navigation remains native. The decorative light sequence never obscures the site.
-
-## Pages and controls
-
-The menu opens with a native disclosure. An edge moves for 300 ms and its links are immediately tappable. An earlier clipping animation interrupted a quick WebKit tap. The phone menu also closes on Escape, outside activation, focus departure and expansion to desktop width.
-
-Routes use ordinary document navigation. A new service image settles from a 1.045 scale over 850 ms. Text and controls are visible immediately. The previous route-overlay experiment briefly blocked input, so the animation belongs to the photograph alone. Index photographs and arrows answer hover and keyboard focus. Quote and login paths have no film or interstitial.
-
-The demonstration on Monitoring uses an aperture tied to entry when supported. Select Install, Verify or Respond to change the photograph. The active image stays present during decode, an interrupted selection can be superseded and a failed image leaves the previous one in place. Keyboard controls, status text and a reduced-motion cut use the same state. Native details show questions by choice. Without scripts the three explanations are available together.
-
-## Evidence
-
-[Walkthroughs and stills](preview/README.md) · [Reference frame notes](../research/infrared-direction.md) · [Browser and motion measurements](../tests/evidence.md) · [Blender source](../experiments/infrared/README.md)
+Pages keep native navigation and history. No full-page veil blocks an early second action. The [walkthroughs](preview/README.md) show real browser interactions. [Local measurements](../tests/evidence.md) separate the last lit letter, loading and initial scroll cost.

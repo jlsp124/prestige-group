@@ -1,37 +1,39 @@
-# Prestige Group at night
+# Black glass
 
-Use this system for the active website. The daylight proposal and the November comparison studies are retained as project history.
+![Prestige Group shield and wordmark](../assets/identity/Preview.png)
 
-## Composition
+## The first screen
 
-The first screen has one physical subject. Align the optical centre at roughly 74% of the desktop width, with negative space for the two-line name. Keep the contact number apart from the main service action. Portrait devices use a centred upper crop and put live copy below it. The layout grows for larger text. Preserve the supplied shield and live wordmark. A production vector still needs Terry’s approval.
+A visitor can read all four jobs while the camera develops. Put each service name and its short explanation in a single link. Keep Support, Call and Menu in ordinary text. The polished serif name sits on the lower arc of an original camera lens. Avoid another paragraph, strapline, sales pitch or status indicator competing with it.
 
-Pages share a centred maximum width of 1760px with a 5vw gutter and smaller minimum gutters on phones. Normal document flow, semantic links and native disclosures are the base. Place primary actions in off-white pills. A white underline indicates an inline action. Coral works as a focus or selection cue with an additional shape change.
+On widescreens the services form a single baseline. From 671 to 1050 CSS pixels use two columns. At 670 and below stack four full-width links. Short landscape screens get a shallow horizontal version. At large text sizes let the header, labels and directory wrap and scroll. Keep all links available before motion starts. The compact footer holds contact, company, locations, login help and quote.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| Paper | `#080A10` | Main surface and natural end of the lens transition |
-| Panel | `#101520` | Secondary information, menu and form fields |
-| Ink | `#EEEDE9` | Headings and main actions |
-| Muted | `#B7BFCE` | Reading text with lower emphasis |
-| Line | `#2C3441` | Group related rows |
-| Signal / text accent | `#E32936` / `#FF767C` | Lamp colour and sparse states, lighter value for small text |
-| Existing identity | `#151E33`, `#1E2A47`, `#E14B4A` | Unaltered shield from the review. The original deeper red `#A72E35` also appears in text selection. |
+## Identity
 
-## Type
+The outline and arcs preserve the supplied shield. A fine silver highlight follows the upper left and lower right bevel. Inside, two red arcs and a single light take the colour of the lens. The [icon](../public/prestige.svg) stands alone on the opening. The desktop interior header adds the name in live type. Use the [outlined lockup](../assets/identity/Prestige-Group.svg) on dark artwork when the site fonts are unavailable. Keep its proportions and at least half a shield of clear space in standalone applications. Use the [simplified version](../public/mark-small.svg) at tab size. Client approval is still needed for any signage or public identity change.
 
-Instrument Sans Latin variable handles display and the brand lock-up. DM Sans Latin variable handles body, form and support text. Load both locally. The opening name uses 510 weight, .92 leading and −.069em tracking, with the left edge optically corrected for the P. Service names use a slightly more open setting. Keep phone numbers readable as complete groups. Form inputs stay at 16px or larger. Check actual words such as “Telephone answering”, “Lloydminster Answering Service” and “Cobourg and Port Hope” at 320px, with 200% text and at tablet widths.
+## Type and light
 
-In the [three studies](../docs/preview/studies.jpg) the centred Manrope composition competed with the navigation and left the phone wordmark small. The Newsreader alternative was expressive but separated the action too far from the name. The asymmetric Instrument Sans study kept both the optical mass and an easy-to-follow reading order. The earlier Archivo and Public Sans study remains available in the type lab.
+| Element | Treatment |
+| --- | --- |
+| Company name | Newsreader 375 on the opening with optical spacing and a silver sweep. Newsreader 465 alongside the mark. The occasional quoted caller shares this voice. |
+| Page and service names | Barlow Semi Condensed Medium. Keep the heading close to its service explanation. Avoid abbreviating the name to fit. |
+| Phone numbers, body and controls | Atkinson Hyperlegible Next. Body defaults to 17px at a 16px root and 1.55 line height. Use native links with visible numbers. |
+| Backgrounds | Black on home, #050506 for interiors, #101012 on raised surfaces. Divider #2D2D30. |
+| Words and highlights | #F6F6F4 text and #BDBDC2 secondary text. The deeper #F92330 marks light or motion. Use the lighter #FF767C for small accent text. Keep action states visible without colour. |
 
-## Page decisions
+The shared layout has a fluid 5vw gutter, bounded between 20 and 100 pixels, and a maximum content width of 1680 pixels. Real controls use an explicit focus outline. Rounding belongs on touch controls and the phone sheet. Most editorial content is set directly on the page.
 
-- **Home** introduces the group and exposes four service choices. The first action goes to `#services`. A full row is one anchor. Keep thumbnails out of the smallest layout. Do not add progress controls or a carousel.
-- **Security systems** pairs the entrance keypad with a phone number for the installer. The next composition places installation choices beside the technician.
-- **Monitoring** uses a dim control room, a comparison of incoming alerts and the interactive alarm sequence. Keep the operator visible above the type.
-- **Answering** places the person taking a call in a portrait opposite the heading. The service includes the province finder, separate city search and access to the detailed dispatch page.
-- **Workforce safety** puts the activity above a panoramic work site. Follow it with the check-in plan and equipment alerts.
-- **Details and markets** prioritise the task and the provider. Each detail uses in-page reading links on wide screens. Cities lead with a specific provider route and call-planning question. An answering market does not imply a walk-in office.
-- **Support, companies, contact and quotes** use a quieter typographic layout. Keep the phone number and provider together. Keep the local preview limitation above the fields. A quote must never report a send without an approved endpoint.
+## Interior pages
 
-[Motion](../docs/motion.md) · [Source manifest](../assets/production-manifest.md) · [Rendered review](../docs/preview/README.md)
+| Task | Visual subject and first useful action |
+| --- | --- |
+| Security | A hand at a keypad. Three service names change the view. The Vernon installation number precedes them. |
+| Monitoring | A building after dark. Follow the example through an alarm, camera review and agreed response. The station is shown at city scale. |
+| Answering | Two call traces and a short exchange. Try an urgent call or choose a city. |
+| Workforce safety | A worker in an industrial setting, then a shift with a missed check-in. |
+| Service articles | Lead with a specific problem, contact and a relevant image or short clip. Plain section links, questions and related jobs help readers move on. |
+| Existing customers | Search by provider, billing name, phone or city. A city page separates existing support from new service. Keep contact details ahead of history. |
+| Quote | Keep a real team number and a clearly local worksheet in the same view. Retain user input when returning to the fields. |
+
+See [motion](../docs/motion.md), [source files and rights](../assets/production-manifest.md), [service research](../cook/research/service-first/evidence.md) and [screenshots](../docs/preview/README.md).

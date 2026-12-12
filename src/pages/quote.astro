@@ -37,7 +37,7 @@ const quoteProviders = [
         <a class="text-link quote-request__support" href="/support/">Find customer support <Arrow size={16} /></a>
       </header>
 
-      <form action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode" autocomplete="off">
+      <form id="project-worksheet" tabindex="-1" action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode" autocomplete="off">
         <div class="quote-form__header">
           <h2 class="utility-heading-title">Project worksheet</h2>
           <p id="quote-mode">Use example details for this preview. Entries stay on this page.</p>
@@ -108,6 +108,13 @@ const quoteProviders = [
 <script>
   type QuoteField = HTMLInputElement | HTMLSelectElement;
   const form = document.querySelector<HTMLFormElement>('[data-quote-demo]');
+  const back = document.querySelector<HTMLAnchorElement>('footer a[href="#project-worksheet"]');
+  const worksheetTitle = form?.querySelector('h2');
+  if (back && worksheetTitle && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      back.style.visibility = entry.isIntersecting ? 'hidden' : 'visible';
+    }).observe(worksheetTitle);
+  }
 
   if (form) {
     const fieldset = form.querySelector<HTMLFieldSetElement>('[data-quote-fields]');

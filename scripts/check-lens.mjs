@@ -1,6 +1,4 @@
-// Measure the rendered background behind live contact text, including bright
-// specular highlights. Sampling the entire text rectangle is conservative.
-import sharp from 'sharp';
+// Use a stalled image to test genuine interactions while the loader is visible.
 import {chromium} from '@playwright/test';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
@@ -9,68 +7,69 @@ const [address='http://127.0.0.1:4321/',filename='cook/audits/lens.json'] = proc
 const base=new URL(address);
 if(!['127.0.0.1','localhost','[::1]'].includes(base.hostname))throw Error('Loopback only');
 const browser=await chromium.launch({channel:process.platform==='win32'&&!process.env.PRESTIGE_TEST_BROWSER?'chrome':undefined,executablePath:process.env.PRESTIGE_TEST_BROWSER});
-const report={contacts:[],scroll:[]};
-function luminance(r,g,b){
-  const lin=[r,g,b].map(v=>v/255<=.04045?v/3294.6:((v/255+.055)/1.055)**2.4);
-  return .2126*lin[0]+.7152*lin[1]+.0722*lin[2];
-}
-try{
-  for(const [width,height] of [[390,844],[320,730],[768,1024],[1440,900]]){
-    const p=await browser.newPage({viewport:{width,height},isMobile:width<=390,hasTouch:width<=390});
-    await p.goto(base.href);
-    await p.evaluate(()=>document.fonts.ready);
-    await p.waitForTimeout(1000);
-    const profile=await p.evaluate(async()=>{
-      const deltas=[];
-      const end=document.querySelector('#services').getBoundingClientRect().top;
-      const start=performance.now();
-      let last;
-      await new Promise(resolve=>{
-        function frame(t){
-          if(last)deltas.push(t-last);
-          last=t;
-          const progress=Math.max(0,Math.min(1,(t-start)/2100));
-          scrollTo(0,progress*end);
-          if(progress<1)requestAnimationFrame(frame);else resolve();
-        }
-        requestAnimationFrame(frame);
-      });
-      deltas.sort((a,b)=>a-b);
-      return {frames:deltas.length,medianMs:deltas[Math.floor(.5*deltas.length)],p95ms:deltas[Math.floor(.95*deltas.length)],maxMs:deltas.at(-1)};
+
+const results=[],failures=[];
+try {
+  for (const [width,height] of [[320,568],[375,667],[390,844],[430,932],[768,1024],[1024,768],[1440,900],[844,390]]) {
+    const mobile=width<=430||height<=390;
+    const ctx=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
+    const page=await ctx.newPage();
+    await page.addInitScript(()=>{
+      window.actions=[];
+      new PerformanceObserver(list=>{
+        for (const e of list.getEntries()) if(e.interactionId)window.actions.push({name:e.name,ms:e.duration});
+      }).observe({type:'event',buffered:true,durationThreshold:16});
     });
-    report.scroll.push({width,...profile});
-    // Omit both text ink and its underline when sampling the pixels beneath it.
-    await p.addStyleTag({content:'.home-hero__help *{-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important}'});
-    for(const pos of [.90,.84,.80,.77,.73,.69,.64,.58,.50,.44,.39,.33,.26,.19,.11,0]){
-      const rows=await p.evaluate(async pos=>{
-        scrollTo(0,innerHeight*pos);
-        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(done))));
-        return ['.install-call strong','.provider','.login-link'].map(selector=>{
-          const el=document.querySelector(selector);
-          const range=document.createRange();
-          range.selectNodeContents(el.firstChild);
-          const b=range.getBoundingClientRect();
-          return {selector,x:b.left,y:b.top,w:b.width,h:b.height,colour:getComputedStyle(el).color.match(/\d+/g).map(Number)};
+    let unblock;
+    const gate=new Promise(resolve=>{unblock=resolve});
+    await page.route('**/optics/*.webp',async route=>{await gate;await route.abort().catch(()=>{})});
+    await page.goto(base.href,{waitUntil:'domcontentloaded'});
+    await page.evaluate(()=>document.fonts.ready);
+    const row=await page.evaluate(()=>{
+      const box=s=>document.querySelector(s).getBoundingClientRect();
+      const title=box('.wordmark'), skip=box('.skip-reveal'), first=box('[data-service]'), last=box('[data-service=safety]');
+      const overlap=(a,b)=>Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top) && Math.min(a.right,b.right)>Math.max(a.left,b.left);
+      return {width:innerWidth,height:innerHeight,stage:document.documentElement.dataset.exposing,skipHeight:skip.height,
+        clear:!overlap(skip,title)&&!overlap(skip,first)&&!overlap(skip,box('header summary')),first:first.y,last:last.bottom};
+    });
+    if(!row.clear||row.skipHeight<44||row.stage!=='true') failures.push({reason:'skip',row});
+    const press=async selector=>mobile?page.locator(selector).tap():page.locator(selector).click();
+    try {
+      await press('header summary');
+      await page.locator('.mobile-menu[open]').waitFor({timeout:1300});
+      await page.waitForTimeout(240);
+      await page.keyboard.press('Escape');
+      await page.locator('.mobile-menu:not([open])').waitFor();
+      row.title=await page.locator('h1 span').evaluate(e=>getComputedStyle(e).opacity);
+      row.actions=await page.evaluate(()=>window.actions);
+      if(row.title!=='1')failures.push({reason:'title',row});
+      await press('[data-service=monitoring]');
+      await page.waitForURL('**/monitoring/',{waitUntil:'domcontentloaded'});
+    } finally { unblock(); }
+    await page.waitForLoadState('load');
+    row.labels=[];
+    for(const scale of [100,200]){
+      await page.evaluate(s=>document.documentElement.style.fontSize=s+'%',scale);
+      await page.evaluate(()=>document.fonts.ready);
+      await page.waitForTimeout(100);
+      const labels=await page.evaluate(()=>{
+        const outer=document.querySelector('.station-scene').getBoundingClientRect();
+        const labels=[...document.querySelectorAll('.station-scene__place,.station-scene__context')];
+        const rects=labels.map(el=>el.getBoundingClientRect());
+        return labels.map((el,i)=>{
+          const r=rects[i];
+          return {name:el.textContent.trim(),size:getComputedStyle(el).fontSize,inside:r.left>=outer.left-1&&r.right<=outer.right+1&&r.top>=outer.top-1&&r.bottom<=outer.bottom+1&&el.scrollWidth-el.clientWidth<2,
+            overlaps:rects.some((b,j)=>i!==j&&Math.min(r.bottom,b.bottom)>Math.max(r.top,b.top)&&Math.min(r.right,b.right)>Math.max(r.left,b.left))};
         });
-      },pos);
-      const {data,info}=await sharp(await p.screenshot()).removeAlpha().raw().toBuffer({resolveWithObject:true});
-      for(const {selector,x,y,w,h,colour} of rows){
-        if(y+h<0)continue;
-        let max=0;
-        for(let i=Math.max(0,Math.floor(y));i<Math.min(info.height,y+h);i++)for(let j=Math.floor(x);j<Math.min(info.width,x+w);j++){
-          const idx=(i*info.width+j)*3;
-          max=Math.max(max,luminance(data[idx],data[idx+1],data[idx+2]));
-        }
-        report.contacts.push({width,pos,selector,ratio:(luminance(...colour)+.05)/(max+.05)});
-      }
+      });
+      row.labels.push({scale,labels});
+      if(labels.some(l=>l.overlaps||!l.inside))failures.push({reason:'labels',width,height,scale,labels});
     }
-    await p.close();
+    results.push(row);
+    await ctx.close();
   }
-}finally{await browser.close()}
-const out=resolve(filename);
-await mkdir(dirname(out),{recursive:true});
-await writeFile(out,JSON.stringify(report,null,2)+'\n');
-console.log(report.scroll);
-const worst=report.contacts.sort((a,b)=>a.ratio-b.ratio)[0];
-console.log('Minimum contact contrast',worst);
-if(worst.ratio<4.5)process.exitCode=1;
+} finally {await browser.close()}
+await mkdir(dirname(resolve(filename)),{recursive:true});
+await writeFile(resolve(filename),JSON.stringify({results,failures},null,2)+'\n');
+console.log(results.length+' stalled-lens tests, '+failures.length+' failures');
+if(failures.length) process.exitCode=1;

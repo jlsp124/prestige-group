@@ -51,125 +51,99 @@ try {
     await page.goto(origin.href, { waitUntil: 'domcontentloaded' });
     addMarker('Home DOM available, 120ms latency and 360 kB/s down');
     await page.locator('[data-optics][data-ready]').waitFor({state:'attached'});
-    addMarker('Camera decoded');
+    addMarker('Intro finished');
     await network.send('Network.emulateNetworkConditions', {
       offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
     });
     await network.detach();
-    await settle(1550);
-    if (profile.isMobile) {
-      await page.locator('.mobile-menu summary').tap();
-      addMarker('Mobile menu opened');
-      await settle();
-      await page.keyboard.press('Escape');
-      addMarker('Mobile menu closed');
-    } else {
-      await page.locator('.desktop-nav a[href="/quote/"]').hover();
-      addMarker('Quote action pointer feedback');
-      await settle();
+    await settle(800);
+    const menu = async (path) => {
+      if(path==='/quote/'&&await page.locator('.quote-direct').isVisible()){
+        await navigate(page.locator('.quote-direct'),path);
+        addMarker('Quick quote');
+        await settle(1250);
+        return;
+      }
+      await activate(page.locator('summary[aria-label=Menu]'));
+      addMarker('Navigation');
+      await settle(940);
+      await navigate(page.locator('.menu-list a[href="'+path+'"]'),path);
+      addMarker('Navigation destination');
+      await settle(1260);
+    };
+    if (!profile.isMobile) {
+      await page.mouse.move(1035,380,{steps:20});
+      await page.mouse.move(421,590,{steps:28});
+      await settle(520);
+      for (const service of ['security','answering','safety','monitoring']) {
+        await page.locator('[data-service='+service+']').hover();
+        addMarker('Lens preview of '+service);
+        await settle(service==='security'?1720:1250);
+      }
     }
-
-    addMarker('Native scroll into the lens');
-    await page.evaluate(async () => {
-      const end = document.querySelector('#services').getBoundingClientRect().top + scrollY;
-      await new Promise(done => {
-        const start = performance.now();
-        function advance(time) {
-          const step = Math.min(1, Math.max(0,(time-start)/3200));
-          scrollTo(0,end * (.5-.5*Math.cos(Math.PI*step)));
-          if (step < 1) requestAnimationFrame(advance);
-          else done();
-        }
-        requestAnimationFrame(advance);
-      });
-    });
-    addMarker('Homepage service index reached');
-    if (!profile.isMobile) await page.locator('.service-index li a').first().hover();
-    await settle();
-    await navigate(page.locator('.service-index a[href="/security/"]'), '/security/');
-    addMarker('Security overview opened');
-    await settle();
-    await navigate(page.getByRole('main').locator('a[href="/security/alarm-systems/"]').first(), '/security/alarm-systems/');
-    addMarker('Alarm systems detail opened');
-    await activate(page.locator('.detail-faq summary').first());
-    addMarker('Service question opened');
-    await settle();
+    await navigate(page.locator('[data-service=monitoring]'),'/monitoring/');
+    addMarker('Monitoring');
+    await settle(1350);
+    const target = page.locator('#response');
+    await target.evaluate(node=>node.scrollIntoView({behavior:'smooth',block:'start'}));
+    await settle(1800);
+    addMarker('Example alarm');
+    for (const key of ['alert','review','plan']) {
+      await activate(page.locator('[data-station-nav] a[href="#alarm-'+key+'"]'));
+      addMarker(key);
+      await settle(1250);
+    }
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'smooth'}));
+    await settle(1050);
+    await activate(page.locator('header [data-call]'));
+    addMarker('Direct contact numbers');
+    await settle(1720);
+    await activate(page.locator('.call-close'));
+    await settle(580);
+    await menu('/answering/');
+    await activate(page.locator('.call-option').last());
+    addMarker('Urgent call example');
+    await settle(1600);
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'smooth'}));
+    await settle(750);
     await home();
-    const service = (path) => navigate(page.locator('#services a[href="' + path + '"]'), path);
-    const jump = () => navigate(page.locator('.find-service'), '/#services');
-    await jump();
-    await service('/monitoring/');
-    addMarker('Monitoring overview reached');
-    await settle();
-
-    await activate(page.locator('[data-response-step="setup"]'));
-    await page.locator('[data-response-stage][data-response-active="setup"]').waitFor();
-    addMarker('Installation chapter selected');
-    await settle();
-
-    await activate(page.locator('[data-response-step="signals"]'));
-    await page.locator('[data-response-stage][data-response-active="signals"]').waitFor();
-    addMarker('Signal verification chapter selected');
-    await settle();
-    await activate(page.locator('[data-response-step="contact"]'));
-    await page.locator('[data-response-stage][data-response-active="contact"]').waitFor();
-    addMarker('Designated contact chapter selected');
-    await settle();
-
+    await settle(870);
+    await navigate(page.locator('[data-service=security]'),'/security/');
+    addMarker('Security');
+    await settle(1200);
+    if (!profile.isMobile) {
+      for (const key of ['wiring','equipment']) {
+        await page.locator('[data-security-choice='+key+']').hover();
+        await settle(1150);
+      }
+      await page.mouse.move(740,148);
+    }
+    await menu('/worker-safety/');
+    await page.locator('.shift-example summary').evaluate(node=>node.scrollIntoView({behavior:'smooth',block:'center'}));
+    await settle(1000);
+    await activate(page.locator('.shift-example summary'));
+    addMarker('Missed check-in');
+    await settle(1400);
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'smooth'}));
+    await settle(870);
+    await navigate(page.locator('header a[href="/support/"]').first(),'/support/');
+    addMarker('Support');
+    await settle(880);
+    await page.locator('[data-provider-input]').pressSequentially('Replay',{delay:125});
+    addMarker('Provider match');
+    await settle(1550);
+    await menu('/quote/');
+    const form=page.locator('[data-quote-demo]');
+    await form.locator('#quote-service').selectOption('security');
+    await settle(920);
+    await activate(form.locator('button[type=submit]'));
+    addMarker('Local validation');
+    await settle(1500);
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'smooth'}));
+    await settle(950);
     await home();
-    await jump();
-    await service('/worker-safety/');
-    addMarker('Workforce safety overview reached');
-    await settle();
-    await home();
-    await jump();
-    await service('/answering/');
-    addMarker('Telephone answering overview reached');
-    await settle();
-    const finder = page.locator('.market-finder');
-    await activate(finder.locator('summary').filter({ hasText: 'Saskatchewan' }));
-    addMarker('Saskatchewan market list opened');
-    await settle();
-    await navigate(finder.getByRole('link', { name: 'See all answering locations' }), '/answering/locations/');
-    addMarker('Answering directory opened');
-    await page.locator('#answering-city-search').pressSequentially('Regina',{delay:110});
-    addMarker('Regina result located');
-    await settle();
-    await navigate(page.getByRole('main').locator('a[href="/answering/locations/regina/"]').first(), '/answering/locations/regina/');
-    addMarker('Regina detail opened');
-    await settle();
-
-    await navigate(page.locator('header a[href="/support/"]:visible'), '/support/');
-    addMarker('Customer support opened');
-    await navigate(page.getByRole('link', { name: 'Find your provider', exact: true }), '/support/#provider-contacts');
-    addMarker('Provider contact directory reached');
-    await settle();
-    await navigate(page.locator('header a[href="/quote/"]:visible'), '/quote/');
-    addMarker('Quote demonstration opened');
-    await settle();
-    const form = page.locator('form[data-quote-demo]');
-    const preview = form.getByRole('button', { name: 'Preview quote request' });
-    await activate(preview);
-    addMarker('Quote validation shown');
-    await settle();
-    await form.getByLabel('Full name').fill('Preview Visitor');
-    await form.getByLabel('Email address').fill('visitor@example.test');
-    await form.getByLabel('Service', { exact: true }).selectOption('security');
-    await form.getByLabel('City', { exact: true }).fill('Kamloops');
-    await form.getByLabel('Project details').fill('Monitoring for a second site.');
-    await activate(preview);
-    addMarker('Quote demonstration result shown');
-    await form.getByRole('heading', { name: 'Request details' }).scrollIntoViewIfNeeded();
-    await settle();
-    await form.locator('[data-quote-clear]').click();
-    await settle(550);
-    await page.goto(new URL('/missing-preview-route/', origin).href);
-    addMarker('Custom 404 shown');
-    await settle();
-    await navigate(page.getByRole('main').getByRole('link', { name: 'Find a service' }), '/#services');
-    addMarker('Service index reached from 404');
-    await settle();
-
+    addMarker('Return visit');
+    await settle(1600);
     await context.close();
     const file = resolve(directory, name + '.webm');
     await video?.saveAs(file);

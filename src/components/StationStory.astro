@@ -58,7 +58,11 @@ const steps = [
               decoding="async" loading="lazy"
             />
             <canvas data-station-canvas></canvas>
-            <span class="station-scene__place station-scene__place--property">Example property</span>
+            <span class="station-scene__place station-scene__place--property">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z" />
+              </svg>Example property
+            </span>
             <span class="station-scene__place station-scene__place--station" data-station-place>
               <span>Kamloops, B.C.</span>
             </span>
@@ -235,7 +239,7 @@ const steps = [
     border-bottom: 1px solid #ada9a787;
     color: #ddd9d5;
     z-index: 4;
-    font-size: clamp(.74rem, 1.1vw, .91rem);
+    font-size: clamp(.875rem, 1.1vw, .95rem);
     letter-spacing: .028em;
   }
 
@@ -276,14 +280,15 @@ const steps = [
     position: absolute;
     max-inline-size: min(54%, 16ch);
     padding: .32em .64em .38em;
-    background: #050506ea;
+    background: #050506fa;
     color: #eceae5;
     border-radius: 3px;
-    font: 510 clamp(.79rem, 1.3vw, 1.06rem) / 1.17 var(--body);
+    font: 510 clamp(.9375rem, 1.3vw, 1.06rem) / 1.17 var(--body);
     letter-spacing: -.015em;
   }
 
-  .station-scene__place--property { inset: 83% auto auto 5%; }
+  .station-scene__place--property { inset: 83% auto auto 5%; max-inline-size:64%; }
+  .station-scene__place--property svg { display:inline-block; width:1.04em; height:1.04em; margin-right:.35em; vertical-align:-.15em; color:#ff989e; }
   .station-scene__place--station {
     top: calc(var(--station-pin-y) - .95rem);
     left: calc(var(--station-pin-x) + .88rem);
@@ -375,8 +380,30 @@ const steps = [
     .station-story__step h3 { font-size: clamp(1.65rem, 5.5vw, 2.35rem); }
     .station-scene { margin-block-start: .64rem; }
     .station-scene__context { inset: .58rem auto auto .67rem; }
-    .station-scene__place--station { left: calc(var(--station-pin-x) + .52rem); }
+    .station-scene__place { padding: .26em .43em; }
+    .station-scene__place--station { left: calc(var(--station-pin-x) + .52rem); max-inline-size: 44%; }
+    .station-scene__place--property { top: 82%; }
+    .station-scene__context { background:#09090bdc; }
     .station-scene__place--property { left: 4%; }
+  }
+
+  /* Keep the two geographic labels readable when the user enlarges text. */
+  @media (max-width: 21rem) {
+    .station-scene__place--station { left: auto; right: 2%; max-inline-size: 45%; }
+  }
+  /* With large text, the names flow below the map like a figure caption. */
+  .station-story__display { container-type: inline-size; }
+  @container (width < 17.5rem) {
+    .station-scene { aspect-ratio:auto; }
+    .station-scene__context { position:relative; inset:auto; display: block; width:fit-content; padding: .28em .45em; }
+    .station-scene__map { position:relative; display:grid; grid-template-columns:minmax(0,1fr); }
+    .station-scene__map :is(img, canvas) {
+      grid-area:1/1; position:relative; inline-size:100%; block-size:auto; aspect-ratio:760/642;
+    }
+    .station-scene__place {
+      position:static; max-inline-size:none; overflow-wrap:anywhere; background:#0b0b0d; padding: .3em .42em;
+    }
+    .station-scene__place--station::before { content:'→ ';color:#ff7379; }
   }
 
   @media (max-height: 510px) {

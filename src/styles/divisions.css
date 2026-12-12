@@ -202,6 +202,9 @@
 
 .security-aperture__view.view-access img {
   object-position: 56% 44%;
+  transform-origin: var(--marker-x) var(--marker-y);
+  scale: 1.27;
+  filter: grayscale(.82) brightness(.90) contrast(1.16);
 }
 
 .security-aperture__view.view-wiring img {
@@ -464,7 +467,7 @@
   margin-top: -2.2%;
   padding-inline: 2%;
   color: var(--muted);
-  font-size: .88rem;
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
 }
 
 .call-wave__mode {
@@ -994,7 +997,7 @@
   }
 
   .call-wave__labels {
-    font-size: .84rem;
+    font-size: .935rem; flex-wrap:wrap;
   }
 
   .call-example__story {

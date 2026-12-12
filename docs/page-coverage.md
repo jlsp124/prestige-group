@@ -1,8 +1,8 @@
 # Coverage of Terry's 23-page review
 
-The source bundle has one home, seven technical and communications detail pages, one answering overview, one live-answering page, one answering directory and 12 city pages. The route proposals below cover every source identifier. Website ownership, approvals, pricing, locations, certifications, contact details and acquisition status are editorial decisions separate from route coverage.
+The source bundle has one home, seven technical and communications detail pages, one answering overview, one live-answering page, one answering directory and 12 city pages. The implemented routes below cover every source identifier. Website ownership, approvals, pricing, locations, certifications, contact details and acquisition status are editorial decisions separate from route coverage.
 
-| Review file | Concept destination | Content to carry forward |
+| Review file | Preview destination | Content to carry forward |
 | --- | --- | --- |
 | `prestige-group-homepage.html` | `/` | Overview, service discovery, combined capabilities, region, heritage and contact |
 | `prestige-remote-video-monitoring.html` | `/monitoring/remote-video-monitoring/` | Remote video monitoring, event assessment and response options |
@@ -30,7 +30,7 @@ The source bundle has one home, seven technical and communications detail pages,
 
 ## Current implementation
 
-The 23 destinations above and seven additions below ship as direct links in the local build. Home keeps discovery compact. Installation and work-site use cases appear with the relevant divisions. Monitoring owns the alarm demonstration. Telephone answering owns the province finder and links to the searchable city list. Customer support and Our companies carry current provider paths and the attributed local histories. The footer links to these tasks from every route. The preview page is separate from the helpful 404.
+The 23 destinations above and seven additions below ship as direct links in the local build. Home keeps discovery compact. Installation and work-site use cases appear with the relevant divisions. Monitoring owns the alarm demonstration. Telephone answering links to the full directory with city, province and provider search. Customer support and Our companies carry current provider paths and the attributed local histories. The footer links to these tasks from every route. The helpful 404 is the 31st page.
 
 ## Additional routes
 

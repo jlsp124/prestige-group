@@ -264,7 +264,7 @@ export const answeringPages: DetailPage[] = [
     description: 'Plan live answering, on-call transfers and dispatch. See what to prepare, from a caller script to separate worker check-in instructions.',
     lead: 'When a caller needs someone now, an operator can put them through to the person on duty. For routine enquiries, you choose how messages reach your team.',
     division: 'answering',
-    image: 'operator',
+    image: 'answering',
     sections: [
       {
         heading: 'A plan for incoming calls',
@@ -308,7 +308,7 @@ export const answeringPages: DetailPage[] = [
     description: 'Browse 12 regional answering markets in British Columbia, Alberta, Saskatchewan and Ontario, with familiar local service names.',
     lead: 'Find answering by city or by the name on your account.',
     division: 'answering',
-    image: 'region',
+    image: 'answering',
     sections: [
       {
         heading: 'Find the right service area',

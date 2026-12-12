@@ -8,7 +8,7 @@ void main(){
   gl_Position=vec4(2.*p-1.,0.,1.);
 }`;
 
-export function opticalLight(canvas: HTMLCanvasElement, lens: HTMLImageElement, light: HTMLImageElement) {
+export async function opticalLight(canvas: HTMLCanvasElement, lens: HTMLImageElement, light: HTMLImageElement) {
   const gl = canvas.getContext('webgl2', {
     alpha:false, antialias:false, depth:false, stencil:false, powerPreference:'low-power',
     preserveDrawingBuffer:true, failIfMajorPerformanceCaveat:true
@@ -22,7 +22,15 @@ export function opticalLight(canvas: HTMLCanvasElement, lens: HTMLImageElement, 
     gl.attachShader(program,shader);
     gl.deleteShader(shader);
   }
+  const parallel=gl.getExtension('KHR_parallel_shader_compile');
   gl.linkProgram(program);
+  // Keep the progress lights and all controls responsive on a cold GPU.
+  if (parallel) {
+    while (!gl.getProgramParameter(program,parallel.COMPLETION_STATUS_KHR)) {
+      if (gl.isContextLost() || !canvas.isConnected) return;
+      await new Promise<void>(resume=>requestAnimationFrame(()=>resume()));
+    }
+  }
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error('The lens shader is unavailable.');
   gl.useProgram(program);
   const uniform = (name: string) => gl.getUniformLocation(program,name);
