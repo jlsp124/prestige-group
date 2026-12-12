@@ -155,7 +155,11 @@ main:focus-visible { outline-offset: -3px; }
   background: #111113; border-radius: 21px; overscroll-behavior: contain;
 }
 .call-sheet:not([open]) { display: none; }
-.call-sheet::backdrop { background: rgb(0 0 0 / 84%); backdrop-filter: blur(8px); }
+.call-sheet::backdrop { background: rgb(0 0 0 / 90%); }
+/* A full-screen blur is expensive at phone pixel densities. */
+@media (pointer:fine) and (min-width: 64rem) {
+  .call-sheet::backdrop { background: rgb(0 0 0 / 84%); backdrop-filter: blur(8px); }
+}
 .call-content { padding: clamp(1.25rem,3.25vw,3.12rem); }
 .call-top { display:flex; gap: 1.3rem; justify-content: space-between; align-items: center; margin-bottom: 2.2rem; }
 .call-top #call-title { font: 500 2.4rem/1 var(--display); letter-spacing:-.025em; font-size: clamp(2.1rem,4vw,3.6rem); }
