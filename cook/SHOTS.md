@@ -1,5 +1,7 @@
 # Infrared comparison frames
 
+**Follow-up study, December 11.** The [service-first proposal](research/service-first/README.md) is for review. Compare its opening, telephone sheet and Monitoring storyboard against the existing implementation. [Browser and video observations](research/service-first/evidence.md) cover the new work. Keep the private visual field guide and external source captures under the ignored `references/captures/clarity/` directory. The frames below describe the implemented baseline.
+
 Observe the work at 1440 × 900 and 390 × 844. The opening and the settled service list are distinct first impressions. Start a clean tab for the opening and reuse the tab to check the bypass. Check 768 × 1024 and 320 × 730 separately.
 
 | Frame | What to inspect | Comparator |
