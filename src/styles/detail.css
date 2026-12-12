@@ -19,10 +19,10 @@
 .opening-security .division-intro__text { max-width: 48%; }
 .opening-monitoring .division-intro { align-items: end; padding-block: clamp(9rem,25vh,16rem) clamp(3rem,6vw,8rem); }
 .opening-monitoring .division-feature { inset: 0; mask-image: none; }
-.opening-monitoring .division-feature img { object-position: center 60%; filter: saturate(.8); }
+.opening-monitoring .division-feature img { object-position: center 75%; filter: saturate(.72); }
 .opening-monitoring .division-feature::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top,#080a10 1%,#080a10bf 42%,#080a100a 90%),linear-gradient(100deg,#080a10c4 0%,transparent 76%);
+  background: linear-gradient(to top,#080a10 1%,#080a10bc 34%,#080a1000 54%),linear-gradient(100deg,#080a1070 0%,transparent 66%);
 }
 .opening-monitoring .division-intro__text, .opening-safety .division-intro__text {
   display: grid; align-items: end; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 6vw;
@@ -31,7 +31,7 @@
 .opening-monitoring .interior-lead { color: white; }
 .opening-answering .division-intro { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); gap: 7vw; align-items: center; padding-block: clamp(1.8rem,3vw,4rem); }
 .opening-answering .division-feature { order: -1; height: clamp(500px,47vw,760px); border-radius: 50% 50% 0 0 / 36% 36% 0 0; }
-.opening-answering .division-feature img { object-position: 37% 48%; filter: saturate(.72); }
+.opening-answering .division-feature img { object-position: 40% 44%; filter: saturate(.72); }
 .opening-safety .division-intro { padding-top: clamp(3rem,6vw,7rem); }
 .opening-safety .division-feature { margin-top: clamp(2.8rem,5vw,5.7rem); height: clamp(300px,30vw,620px); }
 .opening-safety .division-feature img { filter: saturate(.68); object-position: 50% 54%; }
@@ -118,8 +118,10 @@
     position: static; mask-image: none; margin-top: 2.3rem; height: clamp(225px,66vw,370px); border-radius: 0;
   }
   .opening-monitoring .division-intro { padding-block: 13rem 2.5rem; min-height: 0; }
-  .opening-monitoring .division-feature::after { background: linear-gradient(transparent 5%,#080a10c9 40%,#080a10 99%); }
-  .opening-monitoring .division-feature img { object-position: center top; }
+  .opening-monitoring .division-feature::after { background: linear-gradient(transparent 21%,#080a10cf 40%,#080a10 54%); }
+  .opening-monitoring .division-feature img { height: 55%; object-position: center 75%; }
+  .opening-answering .division-feature { height: min(83vw,440px); }
+  .opening-answering .division-feature img { object-position: center 38%; }
   .division-intro .interior-lead { margin-top: 1.3rem; }
   .division-intro .action-row { column-gap: 1rem; }
   .article-intro__grid,.installation-grid,.calls,.check-ins,.station .service-task,.detail-faq__inner,.detail-related__inner { grid-template-columns: minmax(0,1fr); gap: 2rem; }

@@ -8,17 +8,43 @@ export function setupOptics(stage: HTMLElement) {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) {
+    stage.dataset.static = '';
+    return;
+  }
+  canvas.addEventListener('contextlost', () => {
+    stage.dataset.static = '';
+    reset();
+  });
 
   const lens = new Image();
   const pupil = new Image();
+  const crops = new Map<HTMLImageElement,HTMLCanvasElement>();
+
+  // Feather the joins so adjacent shots never reveal a square edge.
+  function prepare(image: HTMLImageElement) {
+    const layer = document.createElement('canvas');
+    const n = image.naturalWidth;
+    layer.width = layer.height = n;
+    const view = layer.getContext('2d');
+    if (!view) return;
+    view.drawImage(image,0,0);
+    const matte = view.createRadialGradient(n/2,n/2,n*.32,n/2,n/2,n*.49);
+    matte.addColorStop(0,'#000');
+    matte.addColorStop(1,'transparent');
+    view.globalCompositeOperation = 'destination-in';
+    view.fillStyle = matte;
+    view.fillRect(0,0,n,n);
+    crops.set(image,layer);
+    queue();
+  }
   function loadCrops() {
     if (!motion.matches || lens.src || location.hash === '#services') return;
     for (const [image,name] of [[lens,'glass'],[pupil,'pupil']] as const) {
       image.fetchPriority = 'low';
       image.decoding = 'async';
       image.src = '/images/' + name + '-800.webp';
-      image.decode().then(queue, () => {});
+      image.decode().then(() => prepare(image), () => {});
     }
   }
   const smooth = (a: number,b: number,p: number) => {
@@ -48,23 +74,24 @@ export function setupOptics(stage: HTMLElement) {
   }
   function draw() {
     pending = 0;
-    if (!motion.matches || !cover.naturalWidth || !size) return reset();
+    if (!motion.matches || !cover.naturalWidth || !size || stage.hasAttribute('data-static')) return reset();
     const p = Math.max(0,scrollY) / (height + header);
     if (p < .001) return reset();
-    const darkness = smooth(.76,1.23,p);
+    const darkness = smooth(.76,1.13,p);
     stage.style.opacity = String(1-darkness);
     stage.parentElement!.style.setProperty('--shade',String(smooth(0,.24,p)));
-    if (p >= 1.23) return;
-    const t = smooth(0,1.27,p);
-    const zoom = 2 ** (4.68 * t);
+    if (p >= 1.13) return;
+    const t = smooth(0,1.18,p);
+    const zoom = 2 ** (3.89 * t);
     const centreX = x + (width / 2 - x)*smooth(.19,.75,p);
     const centreY = header + y + ((height-header)*.50 - y)*smooth(.17,.78,p);
     ctx!.clearRect(0,0,width,height+2*header);
     function expose(image: HTMLImageElement, frame: number, alpha: number) {
-      if (!image.complete || !image.naturalWidth || alpha <= 0) return;
+      const source = image === cover ? image : crops.get(image);
+      if (!source || !image.complete || !image.naturalWidth || alpha <= 0) return;
       const side = size * zoom / 2 ** frame;
       ctx!.globalAlpha = alpha;
-      ctx!.drawImage(image,centreX-side/2,centreY-side/2,side,side);
+      ctx!.drawImage(source,centreX-side/2,centreY-side/2,side,side);
     }
     // Cross over only once each tighter field of view spans the centre.
     const mid = smooth(2.9,4.1,zoom);
@@ -84,7 +111,9 @@ export function setupOptics(stage: HTMLElement) {
     body.style.setProperty('--light-x', ((event.clientX/width-.5)*28).toFixed(1)+'%');
     body.style.setProperty('--light-y', ((event.clientY/height-.5)*21).toFixed(1)+'%');
   }
-  new ResizeObserver(measure).observe(stage);
+  const resize = new ResizeObserver(measure);
+  resize.observe(stage);
+  resize.observe(document.querySelector('.masthead')!);
   addEventListener('resize',measure);
   addEventListener('pageshow',measure);
   addEventListener('scroll',queue,{passive:true});

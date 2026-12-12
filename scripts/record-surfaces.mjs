@@ -31,7 +31,8 @@ try {
     const started = Date.now();
     const events = [];
     const addMarker = (event) => events.push({ ms: Date.now() - started, event, path: new URL(page.url()).pathname });
-    const settle = () => new Promise((done) => setTimeout(done, 650));
+    const settle = (ms=1000) => new Promise((done) => setTimeout(done, ms));
+    page.setDefaultTimeout(8000);
     const activate = (control) => profile.isMobile ? control.tap() : control.click();
     const navigate = async (control, path) => {
       await Promise.all([
@@ -56,7 +57,20 @@ try {
       await settle();
     }
 
-    await navigate(page.getByRole('main').getByRole('link', { name: 'Find a service' }), '/#services');
+    addMarker('Native scroll into the lens');
+    await page.evaluate(async () => {
+      const end = document.querySelector('#services').getBoundingClientRect().top + scrollY;
+      await new Promise(done => {
+        const start = performance.now();
+        function advance(time) {
+          const step = Math.min(1, Math.max(0,(time-start)/3200));
+          scrollTo(0,end * (.5-.5*Math.cos(Math.PI*step)));
+          if (step < 1) requestAnimationFrame(advance);
+          else done();
+        }
+        requestAnimationFrame(advance);
+      });
+    });
     addMarker('Homepage service index reached');
     if (!profile.isMobile) await page.locator('.service-index li a').first().hover();
     await settle();
@@ -69,6 +83,12 @@ try {
     addMarker('Service question opened');
     await settle();
     await home();
+    const service = (path) => navigate(page.locator('#services a[href="' + path + '"]'), path);
+    const jump = () => navigate(page.locator('.find-service'), '/#services');
+    await jump();
+    await service('/monitoring/');
+    addMarker('Monitoring overview reached');
+    await settle();
 
     await activate(page.locator('[data-response-step="setup"]'));
     await page.locator('[data-response-stage][data-response-active="setup"]').waitFor();
@@ -84,22 +104,25 @@ try {
     addMarker('Designated contact chapter selected');
     await settle();
 
-    const chapter = page.locator('.applications__chapter').first();
-    await chapter.scrollIntoViewIfNeeded();
-    addMarker('Industry applications observed');
-    await settle();
-    const provider = page.locator('.heritage__list a').first();
-    await navigate(provider, await provider.getAttribute('href'));
-    addMarker('Legacy company profile reached');
+    await home();
+    await jump();
+    await service('/worker-safety/');
+    addMarker('Workforce safety overview reached');
     await settle();
     await home();
+    await jump();
+    await service('/answering/');
+    addMarker('Telephone answering overview reached');
+    await settle();
     const finder = page.locator('.market-finder');
     await activate(finder.locator('summary').filter({ hasText: 'Saskatchewan' }));
     addMarker('Saskatchewan market list opened');
     await settle();
     await navigate(finder.getByRole('link', { name: 'See all answering locations' }), '/answering/locations/');
     addMarker('Answering directory opened');
-    await navigate(page.getByRole('link', { name: 'Find your city' }), '/answering/locations/#markets-heading');
+    await page.locator('#answering-city-search').pressSequentially('Regina',{delay:110});
+    addMarker('Regina result located');
+    await settle();
     await navigate(page.getByRole('main').locator('a[href="/answering/locations/regina/"]').first(), '/answering/locations/regina/');
     addMarker('Regina detail opened');
     await settle();
@@ -111,6 +134,7 @@ try {
     await settle();
     await navigate(page.locator('header a[href="/quote/"]:visible'), '/quote/');
     addMarker('Quote demonstration opened');
+    await settle();
     const form = page.locator('form[data-quote-demo]');
     const preview = form.getByRole('button', { name: 'Preview quote request' });
     await activate(preview);
@@ -125,6 +149,8 @@ try {
     addMarker('Quote demonstration result shown');
     await form.getByRole('heading', { name: 'Request details' }).scrollIntoViewIfNeeded();
     await settle();
+    await form.locator('[data-quote-clear]').click();
+    await settle(550);
     await page.goto(new URL('/missing-preview-route/', origin).href);
     addMarker('Custom 404 shown');
     await settle();

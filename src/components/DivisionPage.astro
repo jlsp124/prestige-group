@@ -19,7 +19,7 @@ const contact = {
   answering: { label:'Find your city', href:'#locations' },
   safety: { label:'Worker check-ins', href:'#check-ins' },
 }[division];
-const art = {security: 'access', monitoring: 'night', answering: 'operator', safety: 'worksite'} as const;
+const art = {security: 'access', monitoring: 'station', answering: 'voice', safety: 'worksite'} as const;
 const tasks = related.filter(({href}) => href.startsWith(page.path));
 ---
 <section class:list={['hero','division-hero', 'opening-' + division]}>

@@ -157,7 +157,7 @@ const providerNames = (url?: string) => {
   .answering-directory__top h1,
   .answering-directory__top h2 {
     font: 520 clamp(2.4rem, 6.9vw, 7.5rem)/.96 var(--display);
-    letter-spacing: -.071em;
+    letter-spacing: -.052em;
     max-inline-size: 13ch;
     overflow-wrap: anywhere;
   }
@@ -205,6 +205,7 @@ const providerNames = (url?: string) => {
     color: var(--ink);
     text-underline-offset: .22em;
   }
+  .answering-directory__field input:placeholder-shown + button { visibility: hidden; }
   .answering-directory__field button:hover { text-decoration: underline; }
   .answering-directory__count {
     margin-block-start: .6rem;
@@ -224,7 +225,7 @@ const providerNames = (url?: string) => {
 
   .answering-directory__province h2 {
     font: 520 clamp(1.55rem, 3.4vw, 3.9rem)/1.07 var(--display);
-    letter-spacing: -.054em;
+    letter-spacing: -.044em;
     overflow-wrap: anywhere;
   }
 

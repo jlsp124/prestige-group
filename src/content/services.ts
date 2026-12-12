@@ -29,7 +29,7 @@ export const servicePages: DetailPage[] = [
       },
       {
         question: 'Can I plan installation and monitoring together?',
-        answer: 'Yes. Ask which signals the proposed system can send and how each should be handled. Confirm the monitoring plan and equipment compatibility as part of the scope.',
+        answer: 'Yes. Ask which signals the panel can send to the monitoring station and who should get a call for each one.',
       },
     ],
     related: [
@@ -283,7 +283,7 @@ export const servicePages: DetailPage[] = [
     sections: [
       {
         heading: 'Fire detector monitoring',
-        body: 'A compatible fire detection system can report a signal to the station. Confirm which system and signals are in scope and who the station should contact for each type of event.',
+        body: 'A compatible fire detection system can send an alert to the monitoring station. Ask which signals your equipment can report and who receives each call.',
       },
       {
         heading: 'Water and leak sensors',
@@ -301,7 +301,7 @@ export const servicePages: DetailPage[] = [
       },
       {
         question: 'What if an insurer or building owner specifies a requirement?',
-        answer: 'Bring the written requirement when you discuss the system. The provider can then confirm what equipment and monitoring can be included in the proposed scope.',
+        answer: 'Bring the written requirement when you discuss the system. The provider can check which equipment and monitoring arrangements meet it.',
       },
     ],
     related: [

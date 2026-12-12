@@ -26,11 +26,11 @@ const mobileServices = [
     <div class="masthead__actions">
       <nav class="desktop-nav" aria-label="Main navigation">
         {utility.map((link) => <a tabindex="0" class="nav-link" href={link.href} aria-current={on(link.href)}>{link.label}</a>)}
-        <a tabindex="0" class="action" href="/quote/" aria-current={on('/quote/')}>Get a quote <Arrow size={16} /></a>
+        <a tabindex="0" class="action btn" href="/quote/" aria-current={on('/quote/')}>Get a quote <Arrow size={16} /></a>
       </nav>
       <nav class="quick-nav" aria-label="Customer and quote links">
         <a tabindex="0" class="nav-link" href="/support/" aria-current={on('/support/')}>Support</a>
-        <a tabindex="0" class="action" href="/quote/" aria-current={on('/quote/')}>Get a quote <Arrow size={16} /></a>
+        <a tabindex="0" class="action btn" href="/quote/" aria-current={on('/quote/')}>Get a quote <Arrow size={16} /></a>
       </nav>
       <details class="mobile-menu">
         <summary aria-label="Menu" aria-controls="mobile-menu-panel">
@@ -41,6 +41,7 @@ const mobileServices = [
             <path d="m5.5 5.5 10 10m0-10-10 10" stroke="currentColor" stroke-width="1.6" />
           </svg>
         </summary>
+        <button class="menu-shade" type="button" tabindex="-1" aria-label="Close menu"></button>
         <nav id="mobile-menu-panel" class="mobile-menu__panel" aria-label="Main navigation">
           <div class="wrap mobile-menu__links">
             {mobileServices.map((link) => <a tabindex="0" href={link.href} aria-current={on(link.href)}>{link.label}<Arrow size={17} /></a>)}
@@ -53,6 +54,11 @@ const mobileServices = [
 <script>
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
   const trigger = menu?.querySelector('summary');
+
+  menu?.querySelector('.menu-shade')?.addEventListener('click', () => {
+    menu.open = false;
+    trigger?.focus({preventScroll:true});
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menu?.open) {

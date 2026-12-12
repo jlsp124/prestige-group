@@ -4,6 +4,8 @@ type ImageSize = readonly [number, number];
 interface SiteImage { wide: ImageSize; compact: ImageSize; alt: string; compactAvif?: boolean; }
 
 export const images: Record<ImageKey, SiteImage> = {
+  station: { wide: [1600, 1067], compact: [780, 780], alt: 'An operator at a desk surrounded by video monitors' },
+  voice: { wide: [1024, 1536], compact: [780, 900], alt: 'An operator wearing a telephone headset at a desk' },
   day: { wide: [1440, 612], compact: [720, 900], alt: 'Sunlight and shadow across the concrete bays of an industrial building' },
   equipment: { wide: [1440, 980], compact: [720, 780], alt: 'A surveillance camera mounted on a concrete wall', compactAvif: true },
   night: { wide: [1440, 840], compact: [720, 750], alt: 'An industrial building with its exterior lights on after dark' },

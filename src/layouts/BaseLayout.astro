@@ -34,7 +34,7 @@ const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/review-mark.svg" />
-    <slot name="head" />
+    <link rel="stylesheet" href="/taste/motion/motion.css" />
   </head>
   <body class={className}>
     <!-- Keep the bypass link in the keyboard sequence even when WebKit skips implicit links. -->

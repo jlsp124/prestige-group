@@ -1,11 +1,10 @@
 ---
 import Arrow from './Arrow.astro';
-import Photo from './Photo.astro';
 import { divisions } from '../content/site';
 
 const entries = [
-  { key: 'security', image: 'equipment', detail: 'Install an alarm, cameras or door access.' },
-  { key: 'monitoring', image: 'verification', detail: 'Have an operator check alarm signals and video.' },
+  { key: 'security', image: 'equipment', detail: 'Choose alarms, cameras or door access.' },
+  { key: 'monitoring', image: 'station', detail: 'Have an operator review alarms and video.' },
   { key: 'answering', image: 'operator', detail: 'Cover calls when your team is busy or away.' },
   { key: 'safety', image: 'field', detail: 'Arrange worker check-ins and equipment alerts.' },
 ] as const;
@@ -20,7 +19,9 @@ const entries = [
             <a tabindex="0" href={divisions[key].href}>
               <span class="service-index__title">{divisions[key].label}</span>
               <span class="service-index__detail">{detail}</span>
-              <Photo image={image} alt="" />
+              <picture>
+                <img src={`/images/${image}-index.webp`} width="384" height="200" loading="lazy" decoding="async" alt="" />
+              </picture>
               <Arrow size={40} class="service-index__arrow"/>
             </a>
           </li>

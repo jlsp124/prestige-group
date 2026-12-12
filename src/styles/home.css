@@ -60,7 +60,7 @@
 .login-link:hover svg { transform: translateX(4px); }
 
 .service-index { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: clamp(3rem,7vw,8rem); background: var(--paper); }
-.service-index:focus { outline: none; }
+.service-index:focus-visible { outline-offset: -4px; }
 .service-index h2 { font: 480 clamp(1.13rem,1.6vw,1.62rem)/1.25 var(--body); letter-spacing: -.026em; color: var(--muted); margin-bottom: clamp(1.6rem,3vw,3.6rem); }
 .service-index ul { padding: 0; margin: 0; border-block-start: 1px solid var(--line); }
 .service-index li { display: block; border-block-end: 1px solid var(--line); }
@@ -69,12 +69,14 @@
   align-items: center; gap: 3.5%; text-decoration: none; padding: clamp(1.1rem,1.8vw,2rem) 0;
 }
 .service-index__title { font: 490 clamp(2.3rem,4.34vw,5.35rem)/1.06 var(--display); letter-spacing: -.055em; overflow-wrap: anywhere; }
-.service-index__detail { color: var(--muted); font-size: clamp(1rem,1.23vw,1.36rem); line-height: 1.42; }
-.service-index picture { aspect-ratio: 2.15; overflow: hidden; }
+.service-index__detail { color: var(--muted); font-size: clamp(1rem,1.23vw,1.36rem); line-height: 1.42; text-wrap: pretty; }
+.service-index picture { aspect-ratio: 2.15; width: 100%; overflow: hidden; }
 .service-index img { height: 100%; object-fit: cover; filter: saturate(.68) brightness(.86); transition: filter .4s, transform .75s var(--ease); }
-.service-index__arrow { justify-self: end; rotate: -45deg; transition: rotate .4s var(--ease),color .25s; }
+.service-index__arrow { justify-self: end; transition: color .25s; }
+.service-index__arrow path { transform-origin: center; transform: rotate(-45deg); transition: transform .4s var(--ease); }
 .service-index a:is(:hover,:focus-visible) img { transform: scale(1.07); filter: none; }
-.service-index a:is(:hover,:focus-visible) .service-index__arrow { color: var(--accent); rotate: 0deg; }
+.service-index a:is(:hover,:focus-visible) .service-index__arrow { color: var(--accent); }
+.service-index a:is(:hover,:focus-visible) .service-index__arrow path { transform: rotate(0); }
 .service-index__help { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .15em .7rem; color: var(--muted); }
 .service-index__help a { color: var(--ink); }
 @media (max-width: 1050px) {
@@ -103,7 +105,7 @@
   .service-index nav a { grid-template-columns: minmax(0,1fr) 30px; row-gap: .68rem; padding-block: 1.5rem; }
   .service-index picture { display: none; }
   .service-index__arrow { width: 30px; height: 30px; grid-column: 2; }
-  .service-index__title { font-size: clamp(1.81rem,8vw,2.5rem); }
+  .service-index__title { font-size: clamp(1.8rem,7.75vw,2.5rem); letter-spacing: -.044em; }
   .service-index__detail { text-wrap: pretty; max-width: 32ch; }
 }
 @media (max-height: 720px) and (max-width: 760px) {
@@ -121,9 +123,9 @@
 
 /* On the bare document and with motion reduced, the camera leaves with the title. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .arrival:not(:has([data-failed])) .home-hero { margin-bottom: 36svh; }
-  .optics { position: sticky; }
-  .service-index::before { position: absolute; content: ""; inset: auto 0 100%; height: 36svh; background: linear-gradient(transparent,var(--paper)); pointer-events: none; }
+  .arrival:not(:has([data-failed],[data-static])) .home-hero { margin-bottom: 22svh; }
+  .optics:not([data-static]) { position: sticky; }
+  .service-index::before { position: absolute; content: ""; inset: auto 0 100%; height: 26svh; background: linear-gradient(transparent,var(--paper)); pointer-events: none; }
 }
 .optics[data-failed] .camera { display: none; }
 .optics canvas { position: absolute; inset: calc(-1 * var(--nav-height)) 0 0; width: 100%; height: calc(100% + 2 * var(--nav-height)); }
@@ -151,7 +153,12 @@
     opacity: var(--shade,0);
     mask-image: linear-gradient(black 80%, transparent 100%);
   }
-  .home-hero__help a { text-shadow: 0 0 3px #080a10,0 0 6px #080a10, 0 1px 5px #080a10,0 1px 14px #080a10; }
+  .home-hero__help { position: relative; isolation: isolate; }
+  .home-hero__help::before {
+    content: ""; position: absolute; z-index: -1; inset: -32px calc(-1 * var(--edge));
+    background: linear-gradient(transparent, #080a10d9 28%, #080a10d9 72%, transparent);
+    opacity: var(--shade,0); pointer-events: none;
+  }
   @keyframes light-fall { from { opacity: .96; } to { opacity: 0; } }
   @keyframes exposure { from { opacity: .07; filter: brightness(.28); } to { opacity: 1; filter: brightness(1); } }
 }

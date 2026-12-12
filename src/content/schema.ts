@@ -1,7 +1,7 @@
 export type Division = 'security' | 'monitoring' | 'answering' | 'safety';
 
 export type ImageKey =
-  | 'day' | 'equipment' | 'night' | 'answering' | 'field'
+  | 'day' | 'station' | 'voice' | 'equipment' | 'night' | 'answering' | 'field'
   | 'worksite' | 'operator' | 'region' | 'setup' | 'verification'
   | 'access' | 'wiring' | 'fire';
 

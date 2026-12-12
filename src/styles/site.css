@@ -95,10 +95,11 @@ main:focus-visible { outline-offset: -3px; }
 .mobile-menu summary .when-open, .mobile-menu[open] summary .when-closed { display: none; }
 .mobile-menu[open] summary .when-open { display: block; }
 .masthead:has(details[open]) { background: var(--paper); }
+.menu-shade { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--nav-height)); width: 100%; padding: 0; border: 0; background: rgb(4 6 11 / 93%); cursor: default; }
 .mobile-menu__panel { position: absolute; inset: 100% 0 auto; z-index: 4; background: var(--panel); box-shadow: 0 18px 32px -15px #000b; }
 .mobile-menu__links { display: grid; padding-block: .65rem 1rem; }
 .mobile-menu__links a { display: flex; min-height: 50px; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .68rem; border-bottom: 1px solid var(--line); text-decoration: none; line-height: 1.24; overflow-wrap: anywhere; }
-.mobile-menu__links a:nth-child(-n+4) { font: 500 clamp(1.32rem,5.3vw,2rem)/1.18 var(--display); letter-spacing: -.045em; }
+.mobile-menu__links a:nth-child(-n+4) { font: 500 clamp(1.32rem,5.3vw,2rem)/1.18 var(--display); letter-spacing: -.03em; }
 .mobile-menu__links a:hover { color: var(--accent); }
 .mobile-menu__links a:last-child { border-bottom: none; }
 .mobile-menu__links svg { flex: none; }
