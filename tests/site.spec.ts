@@ -623,6 +623,27 @@ test("a loading or blocked lens never gates support, skip or service links",asyn
   await expect(page.locator('main a[href="tel:+17784754320"]').first()).toBeVisible();
 });
 
+test("navigation stays open when the lens finishes loading after a tap", async ({browser,baseURL})=>{
+  const context=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  let release!:()=>void;
+  const delayed=new Promise<void>(go=>{release=go});
+  try {
+    await blockOffSite(context,baseURL);
+    const page=await context.newPage();
+    await page.route("**/optics/still-*.webp",async route=>{await delayed;await route.continue().catch(()=>{})});
+    await page.goto("/",{waitUntil:"domcontentloaded"});
+    await page.evaluate(()=>window.addEventListener("pageshow",()=>document.body.setAttribute("data-shown",""),{once:true}));
+    const menu=page.locator(".mobile-menu");
+    await menu.locator("summary").tap();
+    await expect(menu).toHaveJSProperty("open",true);
+    release();
+    await expect(page.locator("body")).toHaveAttribute("data-shown","");
+    await expect(menu).toHaveJSProperty("open",true);
+    await menu.locator('a[href="/security/"]').tap();
+    await expect(page).toHaveURL(/\/security\/$/);
+  } finally {release();await context.close()}
+});
+
 test("reduced motion skips lens lighting resources and reveals all words",async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const requests:string[]=[];

@@ -9,6 +9,7 @@ if(!['127.0.0.1','localhost','[::1]'].includes(base.hostname))throw Error('Loopb
 const browser=await chromium.launch({channel:process.platform==='win32'&&!process.env.PRESTIGE_TEST_BROWSER?'chrome':undefined,executablePath:process.env.PRESTIGE_TEST_BROWSER});
 
 const results=[],failures=[];
+const afterPaint=process.argv.includes('--after-paint');
 try {
   for (const [width,height] of [[320,568],[375,667],[390,844],[430,932],[768,1024],[1024,768],[1440,900],[844,390]]) {
     const mobile=width<=430||height<=390;
@@ -17,7 +18,10 @@ try {
     await page.addInitScript(()=>{
       window.actions=[];
       new PerformanceObserver(list=>{
-        for (const e of list.getEntries()) if(e.interactionId)window.actions.push({name:e.name,ms:e.duration});
+        for (const e of list.getEntries()) if(e.interactionId)window.actions.push({
+          name:e.name,ms:e.duration,start:e.startTime,delay:e.processingStart-e.startTime,
+          processing:e.processingEnd-e.processingStart,
+        });
       }).observe({type:'event',buffered:true,durationThreshold:16});
     });
     let unblock;
@@ -25,6 +29,7 @@ try {
     await page.route('**/optics/*.webp',async route=>{await gate;await route.abort().catch(()=>{})});
     await page.goto(base.href,{waitUntil:'domcontentloaded'});
     await page.evaluate(()=>document.fonts.ready);
+    if(afterPaint)await page.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0,undefined,{polling:20});
     const row=await page.evaluate(()=>{
       const box=s=>document.querySelector(s).getBoundingClientRect();
       const title=box('.wordmark'), skip=box('.skip-reveal'), first=box('[data-service]'), last=box('[data-service=safety]');
@@ -41,7 +46,11 @@ try {
       await page.keyboard.press('Escape');
       await page.locator('.mobile-menu:not([open])').waitFor();
       row.title=await page.locator('h1 span').evaluate(e=>getComputedStyle(e).opacity);
-      row.actions=await page.evaluate(()=>window.actions);
+      const metrics=await page.evaluate(()=>({
+        actions:window.actions,
+        firstContentfulPaint:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+      }));
+      Object.assign(row,metrics);
       if(row.title!=='1')failures.push({reason:'title',row});
       await press('[data-service=monitoring]');
       await page.waitForURL('**/monitoring/',{waitUntil:'domcontentloaded'});
@@ -70,6 +79,6 @@ try {
   }
 } finally {await browser.close()}
 await mkdir(dirname(resolve(filename)),{recursive:true});
-await writeFile(resolve(filename),JSON.stringify({results,failures},null,2)+'\n');
+await writeFile(resolve(filename),JSON.stringify({afterPaint,results,failures},null,2)+'\n');
 console.log(results.length+' stalled-lens tests, '+failures.length+' failures');
 if(failures.length) process.exitCode=1;

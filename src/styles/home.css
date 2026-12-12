@@ -33,9 +33,9 @@
 .emitter-layer { display: none; }
 .emitter-layer i {
   position: absolute; width: 5.3%; height: 5.3%; translate: -50% -50%;
-  border-radius: 50%; opacity: .06;
-  background: radial-gradient(closest-side,#ffc8b1 1%,#ff352a 22%,#fd0218 41%,#f4011059 51%,transparent);
-  box-shadow: 0 0 .08em .02em #fa07185e;
+  opacity:0;
+  /* One small source for the eighteen identical lamps. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3CradialGradient id='r'%3E%3Cstop stop-color='%23fff2d9'/%3E%3Cstop offset='.19' stop-color='%23ff504a'/%3E%3Cstop offset='.38' stop-color='%23fe1221'/%3E%3Cstop offset='.53' stop-color='%23fa0015' stop-opacity='.44'/%3E%3Cstop offset='1' stop-color='%23f2001d' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23r)'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .emitter-layer i.on { opacity: 1; transition: opacity .15s; }
 .white-reflection {
@@ -136,6 +136,15 @@
   [data-exposing] .optics:not([data-rendered]) .optics-still {
     mask-image: radial-gradient(closest-side, rgb(0 0 0 / var(--iris,.22)) 50%, rgb(0 0 0 / var(--exposure,.022)) 65%);
   }
+  /* Avoid constructing a full-screen mask or text filters before there is
+     light to show. The first image contributes only the inner glass. */
+  [data-exposing=true] .optics { mask-image:none; }
+  [data-exposing=true] .optics:not([data-rendered]) .optics-still {
+    mask-image:none; clip-path:circle(26%); opacity:var(--iris,.22);
+  }
+  [data-exposing=true] .wordmark span { visibility:hidden; filter:none; }
+  [data-exposing=true] .wordmark::after,
+  [data-exposing=true] .white-reflection { display:none; }
   [data-exposing=illuminate] .emitter-layer { opacity:calc(1 - var(--exposure,0)); }
   [data-exposing] .optics[data-rendered] .emitter-layer { display:none; }
   [data-exposing=illuminate] .wordmark span {

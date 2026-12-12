@@ -91,7 +91,11 @@ const callTeams = [
   document.addEventListener('pointerdown', event => {
     if (menu.open && event.target instanceof Node && !menu.contains(event.target)) dismiss();
   });
-  addEventListener('pageshow', () => dismiss());
+  // A first pageshow may arrive after an early tap while media is in flight.
+  // Only a restored document can carry a menu over from a previous visit.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) dismiss();
+  });
 
   const sheet = document.querySelector<HTMLDialogElement>('[data-call-sheet]');
   if (sheet && typeof sheet.showModal === 'function') {
