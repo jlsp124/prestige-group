@@ -95,7 +95,7 @@ const providerNames = (url?: string) => {
       section,
       markets: Array.from(section.querySelectorAll<HTMLElement>('[data-market]'), (market) => {
         const text = normalize(market.dataset.market ?? '');
-        return { market, text, words: new Set(text.split(' ')) };
+        return { market, text, words: text.split(' ') };
       }),
     }));
 
@@ -107,7 +107,9 @@ const providerNames = (url?: string) => {
       for (const { section, markets } of provinces) {
         let matches = 0;
         for (const { market, text, words } of markets) {
-          const match = terms.every((term) => term.length < 3 ? words.has(term) : text.includes(term));
+          const match = terms.every(term => term.length < 3
+            ? words.some(word => word.startsWith(term))
+            : text.includes(term));
           market.hidden = !match;
           if (match) matches++;
         }

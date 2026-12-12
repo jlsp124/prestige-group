@@ -647,6 +647,13 @@ test("city search recognises legacy providers and recovers from empty results", 
   await page.goto(directory);
   const filter = page.locator("#answering-city-search");
   const matches = page.locator("#answering-city-results a:visible");
+  await filter.fill("Re");
+  await expect(page.locator('a[href="/answering/locations/regina/"]').first()).toBeVisible();
+  await expect(page.locator('[data-location-empty]')).toBeHidden();
+  await filter.fill("BC");
+  await expect(matches).toHaveCount(4);
+  await filter.fill("FSJ");
+  await expect(matches).toHaveCount(1);
   await filter.fill("cph");
   await expect(matches).toHaveCount(1);
   await expect(matches).toHaveAttribute("href", directory+"cobourg/");
