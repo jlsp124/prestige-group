@@ -1,34 +1,37 @@
-# Prestige design system
+# Prestige Group at night
 
-## Identity
+Use this system for the active website. The daylight proposal and the November comparison studies are retained as project history.
 
-Daylight ties the services to real working environments. The opening title and location fact occupy a solid paper inset against a sunlit camera and its shadow. On a phone the photo gets the full display width below the action and retains a shallower paper step. A typographic service index gives each route one clear target. The navy response sequence introduces the operator and offers distinct views of setting up a site, checking a signal and reaching the right person. Industry photography, a native city finder and a plain company index use different layouts. The existing review-file mark stays small in the shared shell.
+## Composition
 
-| Token | Value | Placement |
+The first screen has one physical subject. Align the optical centre at roughly 74% of the desktop width, with negative space for the two-line name. Keep the contact number apart from the main service action. Portrait devices use a centred upper crop and put live copy below it. The layout grows for larger text. Preserve the supplied shield and live wordmark. A production vector still needs Terry’s approval.
+
+Pages share a centred maximum width of 1760px with a 5vw gutter and smaller minimum gutters on phones. Normal document flow, semantic links and native disclosures are the base. Place primary actions in off-white pills. A white underline indicates an inline action. Coral works as a focus or selection cue with an additional shape change.
+
+| Token | Value | Use |
 | --- | --- | --- |
-| Paper | `#F5F3EC` | Main canvas and text on dark photographs or navy surfaces |
-| Ink | `#151E33` | Text, primary actions, navy story surface |
-| Muted ink | `#424C59` | Reading support on light backgrounds |
-| Surface | `#E7E9E3` | Division index, directory, question blocks, footer |
-| Accent | `#A72E35` | Focus, hover, small location square |
-| Line | `#C7C7BF` | Decorative list rules and divisions on paper |
-| Adjusted ink | `#C9CFDB` | Supporting type on navy |
-| Dark line | `#4E576C` | Decorative rules on navy |
-| Division surfaces | `#EEE8DC`, `#E3E8EC`, `#E7E9E3`, `#EAE6D9` | The security, monitoring, answering and safety question bands share ink and use quieter photographic hues |
+| Paper | `#080A10` | Main surface and natural end of the lens transition |
+| Panel | `#101520` | Secondary information, menu and form fields |
+| Ink | `#EEEDE9` | Headings and main actions |
+| Muted | `#B7BFCE` | Reading text with lower emphasis |
+| Line | `#2C3441` | Group related rows |
+| Signal / text accent | `#E32936` / `#FF767C` | Lamp colour and sparse states, lighter value for small text |
+| Existing identity | `#151E33`, `#1E2A47`, `#E14B4A` | Unaltered shield from the review. The original deeper red `#A72E35` also appears in text selection. |
 
-## Typography and geometry
+## Type
 
-- Archivo variable for headings and the wordmark. Typical display weight is 650 with slight negative tracking and deliberate word space. The opening scales from about 42px at narrow widths to 94px at 1440px.
-- Public Sans variable for body, forms and navigation. Body starts at 16px. The homepage lead scales toward 21px.
-- Shared edges use `clamp(20px, 4.65vw, 90px)` with 16px on the narrowest phone profile. The paper inset and ordinary interiors share the type edge. The homepage photo uses an intentional bleed and the response sequence retains a stable media frame.
-- Desktop interiors use balanced columns for the primary hero and split rows for facts. The main home scenes use a twelve-column grid. Phone layouts use normal text order and full-width media, with compact crops where appropriate.
-- Square frames and buttons, one-pixel decorative rules, zero resting shadows. Date and currency are shown only when supported by the page's content.
+Instrument Sans Latin variable handles display and the brand lock-up. DM Sans Latin variable handles body, form and support text. Load both locally. The opening name uses 510 weight, .92 leading and −.069em tracking, with the left edge optically corrected for the P. Service names use a slightly more open setting. Keep phone numbers readable as complete groups. Form inputs stay at 16px or larger. Check actual words such as “Telephone answering”, “Lloydminster Answering Service” and “Cobourg and Port Hope” at 320px, with 200% text and at tablet widths.
 
-## Controls and media
+In the [three studies](../docs/preview/studies.jpg) the centred Manrope composition competed with the navigation and left the phone wordmark small. The Newsreader alternative was expressive but separated the action too far from the name. The asymmetric Instrument Sans study kept both the optical mass and an easy-to-follow reading order. The earlier Archivo and Public Sans study remains available in the type lab.
 
-- Primary actions are solid navy. Secondary actions are square outlines. Inline navigation gets an underlined text state or a plain direction arrow with a visible focus ring. Interactive targets generally start at 44px.
-- The skip link appears immediately on keyboard focus. The mobile menu retains separate Support and Get a quote actions and discloses the main service destinations.
-- Quote fields keep visible labels. Constraints guide completion, the first invalid field receives focus, and the result confirms local handling. Service and city appear beside the preview action. The entered fields remain editable until the visitor clears them or leaves the page.
-- Photos use explicitly sized wide and compact WebP crops. The asset manifest records real source subjects and licenses. Alt text describes informative imagery and stays empty when the surrounding service text carries the same purpose. Aperture, focus cues and link feedback use the same accent drawn from the provided navy/red identity.
-- Use service or verification descriptions in place of unverified badges or invented numbers. Client-approved signage and actual workplace images can replace the review mark or illustrative material through the same design slots.
-- Interaction and motion timings, browser checks, and the reduced-motion behavior are documented in [motion](../docs/motion.md).
+## Page decisions
+
+- **Home** introduces the group and exposes four service choices. The first action goes to `#services`. A full row is one anchor. Keep thumbnails out of the smallest layout. Do not add progress controls or a carousel.
+- **Security systems** pairs the entrance keypad with a phone number for the installer. The next composition places installation choices beside the technician.
+- **Monitoring** uses a dim control room, a comparison of incoming alerts and the interactive alarm sequence. Keep the operator visible above the type.
+- **Answering** places the person taking a call in a portrait opposite the heading. The service includes the province finder, separate city search and access to the detailed dispatch page.
+- **Workforce safety** puts the activity above a panoramic work site. Follow it with the check-in plan and equipment alerts.
+- **Details and markets** prioritise the task and the provider. Each detail uses in-page reading links on wide screens. Cities lead with a specific provider route and call-planning question. An answering market does not imply a walk-in office.
+- **Support, companies, contact and quotes** use a quieter typographic layout. Keep the phone number and provider together. Keep the local preview limitation above the fields. A quote must never report a send without an approved endpoint.
+
+[Motion](../docs/motion.md) · [Source manifest](../assets/production-manifest.md) · [Rendered review](../docs/preview/README.md)

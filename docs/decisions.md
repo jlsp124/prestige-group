@@ -1,5 +1,11 @@
 # Decision log
 
+## December 11 · Infrared
+
+Use [the active production system](../design-system/production.md) and [the handoff](../cook/final-report.md). The owner approved the dark, front-facing camera, delegated the strongest rendered composition and requested a private GitHub branch. Preserve the existing paths and local form. Keep direct portal access on hold pending repair. The response sequence now lives in Monitoring, the province finder in Answering. Use the camera as an introduction only.
+
+## Previous decisions
+
 | Date (Pacific) | Decision | Rationale |
 | --- | --- | --- |
 | 2026-11-27 | Use a dedicated `Hewberry/prestige-group` workspace and a private GitHub repository. Keep verbatim client material local. | Isolates the Prestige project from existing Hewberry sites and preserves the source for future review. |

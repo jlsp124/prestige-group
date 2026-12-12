@@ -9,3 +9,6 @@ audits/**/requirements.md
 mockups/rendered/
 checkpoints/
 *.tmp
+daylight/audits/**/*.png
+daylight/audits/**/*.json
+daylight/audits/**/requirements.md

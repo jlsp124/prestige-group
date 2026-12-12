@@ -1,57 +1,31 @@
-# Cook ledger for Prestige Group
+# Infrared review ledger
 
-Creative Engine clock opened November 27, 2026 at 8:49 p.m. Pacific. Local discovery began around 8:45 p.m.
+December 11, Pacific. Preserve the [previous branch tip](https://github.com/jlsp124/prestige-group/tree/fb98dbc32d9625747d6342e20bc940d039c6aa41) and [prior review record](daylight/README.md). The new brief replaced the earlier direction. The user approved an off-axis camera or the strongest alternative study, ordinary service access and independent local iteration. They requested that the work be pushed privately. No deployment or production change was authorised.
 
-Approved cap is 240 active minutes, up to four rounds and three judges per round. The user removed the first panel's 60,000-token estimate after the baseline review. Target 9.5/10 on the [client-weighted rubric](../docs/review-rubric.md), anchored against annual award winners. Use project-config.json and Creative Engine status for the timer and approval record.
+## Limits
 
-## Decisions
+Creative Engine started at 18:27 Pacific. Up to four hours, up to four rounds and three independent reviewers per round. No new spend. The observed account window moved from 81% used at discovery to 84% during final verification. Two independent three-person panels ran on separate captured states. Their findings shaped the work. The numerical studio target was not met on the last scored version. The subsequent pass was checked in browsers without another scoring panel. Keep the remaining usage for the user and future client review.
 
-- November 27 discovery. Shortlisted the daylight architectural approach because its first screen gives installation, monitoring, answering and safety the broadest representation. Retained people and dusk imagery as strong material for relevant sections.
-- November 27 discovery. Verified the original 23 routes, prepared the public fact and migration records, and selected a licensed, local image and font approach.
+## Discovery and working decision
 
-## User feedback inbox
+The preserved client HTML matched the Downloads original by SHA-256. The working site and local Design Intelligence checkout matched their private remotes on entry. The catalog informed comparisons and was left unchanged. Live references, award verification, production studies and timing limits are in the [research log](../research/infrared-direction.md).
 
-- November 27, 10:10 p.m. Pacific. The user approved the daylight direction and proposed limits, with optional Blender work inside the cap. Creative Engine resumed. Builder targeted a local functional concept and evaluated a prepared camera render against an installation photograph.
-- November 27, 10:38 p.m. Pacific. The user rated the initial visual presentation about 4/10 when the 10/10 reference is an Awwwards annual winner. They requested live motion recordings, the eight supplied videos, Reanimate frame comparisons, distinct compositions, and detailed provenance. Creative freedom covers the redesign and the panel token limit is removed. Preserve the useful paths and use the score as the comparison baseline.
+Compared three material and type arrangements on desktop and phone. Chose the asymmetric frame. The first emitters were too close to white. A dimmer die and real reflective epoxy left a stronger red source. Keep a dedicated phone layout and the verified installation number visible with a provider name. The first service action must work immediately.
 
-## Rounds
+## First build
 
-Discovery produced three responsive studies plus the type and interaction labs before the implementation rounds below.
+Checkpoint `16cd719`. Replaced the opening and service index. Moved the photo interaction to Monitoring and the province links to Answering. Added a searchable directory, distinct division pages and quieter service, support, company, quote and recovery layouts.
 
-### First functional concept
+A three-person panel reviewed the first entrance, service pages and customer tasks. Reproduced an early WebKit touch miss, tested the menu with its clip removed and moved the motion to the edge. The expanded mobile keyboard path reached the skip link and service actions. [Initial findings](audits/r01/design-slop.md)
 
-Recovery commit `0af9ca2`. All 30 content routes plus the custom 404. Studio reference and functional state evidence lives under `stills/r01` and `compare/r01`. The separate visual audit flagged repeated image/list layouts, a narrow mobile grid and an unnecessary photo ahead of the location directory. The user calibrated the initial presentation at about 4/10 against the actual annual winners.
+## Second pass
 
-### Award-reference recut
+Checkpoint `0bddf0e`. Reframed the headset portrait and control room, fixed the technician crop, used responsive thumbnails, softened the glass handoff and improved search and support. The local layout matrix ran on all 30 content pages. The second three-person review found no blocker. It identified a dark band across the glass, a weak phone cue, the outward gaze of a portrait and competing quote actions. [Second findings](audits/r02/design-slop.md)
 
-The original source commit, the currently approved design direction and the recut's frozen static export form recoverable checkpoints. The recut added a camera-led opening, direct service index, separate response chapter, native city finding, and distinct closing paths. The three-role panel assessed it at 8.03/10 under the award-winner standard. See [the panel findings and revisions](audits/r02/panel-findings.md). The 540-case browser matrix caught a narrow display issue and then passed in both engines after the fix. Frame sheets captured the complete media crossover without an empty state.
+## Verification and final refinements
 
-### Motion, utility paths and body content
+Checkpoint `8659d6e` changed the contact backdrop, call cue, portrait direction, quote hierarchy and lens preparation. We compared a still page with repeated unthrottled and throttled touch passes. A slower initial frame is still possible. [Measurement method](../tests/evidence.md)
 
-The current revision uses real camera installation and monitoring-room photography, a shorter wipe, and explicit failure feedback. Quote retains an editable local form after showing its request details. The region pages surface their actual listed provider and direct local help. A site-wide first-screen audit found a desktop title stranding the last character and several service images that could be more specific. The title was shortened and those images replaced. The proof and original sources stay linked from [implementation provenance](../research/implementation-provenance.md).
+The recorded walkthrough caught a premature empty search result as the first letters of Regina were typed. Checkpoint `156224c` corrected partial matching and extended regression coverage. The screenshot-based contrast check identified two bright spots beneath white type on the monitoring hero. Checkpoint `0834b54` deepened the lower shadow and added the six-width comparison script. [Inspection and exceptions](audits/r03/design-slop.md)
 
-## r01 independent review
-
-[Scorecards and evidence](reviews/r01/report.json)
-
-Status incomplete. Weighted score 8.395. Independent reviewers 2/3. Quality target met False.
-
-## r02 independent review
-
-[Scorecards and evidence](reviews/r02/report.json)
-
-Status complete. Weighted score 8.03. Independent reviewers 3/3. Quality target met False.
-
-## r03 independent review
-
-[Scorecards and evidence](reviews/r03/report.json)
-
-Status complete. Weighted score 8.365. Independent reviewers 3/3. Quality target met False.
-
-## Fourth independent review
-
-Three calibrated reviewers returned 8.34/10 against the 9.5 target. Their rendered evidence noted the camera and paper edge, an ambiguous phone capture, the late caption-to-photo crossover, and the incomplete quote summary. Subsequent corrections and the remaining gaps are in the [fourth panel findings](audits/r04/panel-findings.md).
-
-The raw role scorecards remain under `reviews/r04` locally. [Private delivery and review](final-report.md)
-
-The active work logged through November 28 at 12:55 a.m. Pacific was 3 hours and 1 minute including setup. The approval wait is excluded. Creative Engine was paused with all four approved reviews used.
+The deliverable includes the original camera generator, source manifest, current design system, local setup, browser evidence, phone and desktop videos. Keep the raw scorecards, source materials and third-party frames local. [Handoff](final-report.md)

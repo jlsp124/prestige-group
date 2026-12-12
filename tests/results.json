@@ -1,0 +1,368 @@
+{
+  "source": "0834b546dd9e564e50eb0825ac157cffdaae1680",
+  "datePacific": "2026-12-11",
+  "project": "Prestige Group private review",
+  "build": {
+    "cleanInstall": true,
+    "astroFiles": 32,
+    "pages": 31,
+    "static": 3
+  },
+  "interactionTests": {
+    "chrome": 24,
+    "webkit": 24
+  },
+  "layout": {
+    "sizes": [
+      [
+        320,
+        730
+      ],
+      [
+        375,
+        812
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        402,
+        874
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "results": [
+      {
+        "engine": "Chromium",
+        "browser": "158.0.8127.109",
+        "checked": 270
+      },
+      {
+        "engine": "WebKit",
+        "browser": "27.2",
+        "checked": 270
+      }
+    ],
+    "failures": [],
+    "source": "156224c85c84a480c4fdde052cce8d6ab339c06f"
+  },
+  "accessibility": {
+    "automatedPages": 31,
+    "axeViolations": [],
+    "manualContrastReview": [
+      "/",
+      "/monitoring/",
+      "/support/"
+    ],
+    "text200Percent": 124,
+    "textIssues": [],
+    "menuTapChecks": 32,
+    "menuTapFailures": [],
+    "consoleErrors": [],
+    "renderedContrast": [
+      {
+        "path": "/",
+        "width": 320,
+        "minimum": 11.77,
+        "failures": 0
+      },
+      {
+        "path": "/",
+        "width": 390,
+        "minimum": 12.21,
+        "failures": 0
+      },
+      {
+        "path": "/",
+        "width": 768,
+        "minimum": 12.39,
+        "failures": 0
+      },
+      {
+        "path": "/",
+        "width": 1024,
+        "minimum": 11.95,
+        "failures": 0
+      },
+      {
+        "path": "/",
+        "width": 1440,
+        "minimum": 12.3,
+        "failures": 0
+      },
+      {
+        "path": "/",
+        "width": 1920,
+        "minimum": 12.48,
+        "failures": 0
+      },
+      {
+        "path": "/monitoring/",
+        "width": 320,
+        "minimum": 5.13,
+        "failures": 0
+      },
+      {
+        "path": "/monitoring/",
+        "width": 390,
+        "minimum": 9.7,
+        "failures": 0
+      },
+      {
+        "path": "/monitoring/",
+        "width": 768,
+        "minimum": 10.78,
+        "failures": 0
+      },
+      {
+        "path": "/monitoring/",
+        "width": 1024,
+        "minimum": 12.28,
+        "failures": 0
+      },
+      {
+        "path": "/monitoring/",
+        "width": 1440,
+        "minimum": 8.6,
+        "failures": 0
+      },
+      {
+        "path": "/monitoring/",
+        "width": 1920,
+        "minimum": 8.05,
+        "failures": 0
+      },
+      {
+        "path": "/support/",
+        "width": 320,
+        "minimum": 10.7,
+        "failures": 0
+      },
+      {
+        "path": "/support/",
+        "width": 390,
+        "minimum": 10.7,
+        "failures": 0
+      },
+      {
+        "path": "/support/",
+        "width": 768,
+        "minimum": 10.7,
+        "failures": 0
+      },
+      {
+        "path": "/support/",
+        "width": 1024,
+        "minimum": 10.7,
+        "failures": 0
+      },
+      {
+        "path": "/support/",
+        "width": 1440,
+        "minimum": 10.7,
+        "failures": 0
+      },
+      {
+        "path": "/support/",
+        "width": 1920,
+        "minimum": 10.7,
+        "failures": 0
+      },
+      {
+        "path": "/security/",
+        "width": 320,
+        "minimum": 13.84,
+        "failures": 0
+      },
+      {
+        "path": "/security/",
+        "width": 390,
+        "minimum": 13.84,
+        "failures": 0
+      },
+      {
+        "path": "/security/",
+        "width": 768,
+        "minimum": 11.57,
+        "failures": 0
+      },
+      {
+        "path": "/security/",
+        "width": 1024,
+        "minimum": 12.29,
+        "failures": 0
+      },
+      {
+        "path": "/security/",
+        "width": 1440,
+        "minimum": 11.85,
+        "failures": 0
+      },
+      {
+        "path": "/security/",
+        "width": 1920,
+        "minimum": 13.84,
+        "failures": 0
+      }
+    ]
+  },
+  "performance": {
+    "method": "Cold loopback loads. Mobile uses 4× CPU, 150ms latency and 200,000 bytes/s down. Event Timing entries are local samples at or above 16ms, not field INP.",
+    "sourceNote": "The subsequent directory prefix correction and monitoring overlay adjustment did not change the homepage or quote page.",
+    "browser": "158.0.8127.109",
+    "samples": [
+      {
+        "page": "home-desktop",
+        "run": 1,
+        "lcpMs": 1448,
+        "cls": 0.007363954068407601,
+        "transferBytes": 340513,
+        "interactionMaxMs": null
+      },
+      {
+        "page": "home-desktop",
+        "run": 2,
+        "lcpMs": 120,
+        "cls": 0.007363954068407601,
+        "transferBytes": 340513,
+        "interactionMaxMs": 24
+      },
+      {
+        "page": "home-desktop",
+        "run": 3,
+        "lcpMs": 136,
+        "cls": 0.007363954068407601,
+        "transferBytes": 340513,
+        "interactionMaxMs": 40
+      },
+      {
+        "page": "home-phone",
+        "run": 1,
+        "lcpMs": 1520,
+        "cls": 0.0013278281255489344,
+        "transferBytes": 311221,
+        "interactionMaxMs": 72
+      },
+      {
+        "page": "home-phone",
+        "run": 2,
+        "lcpMs": 1432,
+        "cls": 0.0013278281255489344,
+        "transferBytes": 311221,
+        "interactionMaxMs": 32
+      },
+      {
+        "page": "home-phone",
+        "run": 3,
+        "lcpMs": 1424,
+        "cls": 0.0013278281255489344,
+        "transferBytes": 311221,
+        "interactionMaxMs": 32
+      },
+      {
+        "page": "quote-phone",
+        "run": 1,
+        "lcpMs": 768,
+        "cls": 0.0008202751769692089,
+        "transferBytes": 138763,
+        "interactionMaxMs": 48
+      },
+      {
+        "page": "quote-phone",
+        "run": 2,
+        "lcpMs": 788,
+        "cls": 0.0008202751769692089,
+        "transferBytes": 138763,
+        "interactionMaxMs": 48
+      },
+      {
+        "page": "quote-phone",
+        "run": 3,
+        "lcpMs": 768,
+        "cls": 0.0008202751769692089,
+        "transferBytes": 138763,
+        "interactionMaxMs": 80
+      }
+    ]
+  },
+  "motion": {
+    "contrastSamples": 192,
+    "worstTextBackground": {
+      "width": 390,
+      "pos": 0.64,
+      "selector": ".provider",
+      "ratio": 9.216174089429483
+    },
+    "touchTiming": [
+      {
+        "cpuFactor": 1,
+        "run": 1,
+        "p95ms": 13.4,
+        "peakMs": 53.3,
+        "longFrames": 1
+      },
+      {
+        "cpuFactor": 1,
+        "run": 2,
+        "p95ms": 13.4,
+        "peakMs": 28.4,
+        "longFrames": 0
+      },
+      {
+        "cpuFactor": 1,
+        "run": 3,
+        "p95ms": 13.4,
+        "peakMs": 13.5,
+        "longFrames": 0
+      },
+      {
+        "cpuFactor": 4,
+        "run": 1,
+        "p95ms": 13.4,
+        "peakMs": 26.6,
+        "longFrames": 0
+      },
+      {
+        "cpuFactor": 4,
+        "run": 2,
+        "p95ms": 13.4,
+        "peakMs": 13.5,
+        "longFrames": 0
+      },
+      {
+        "cpuFactor": 4,
+        "run": 3,
+        "p95ms": 13.4,
+        "peakMs": 13.5,
+        "longFrames": 0
+      }
+    ]
+  },
+  "taste": {
+    "layoutOpen": 41,
+    "waivers": 0,
+    "copyChecked": 31,
+    "performanceWarnings": 2,
+    "performanceFailures": 0
+  }
+}

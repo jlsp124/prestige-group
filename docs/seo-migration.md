@@ -1,5 +1,7 @@
 # Provisional SEO migration plan
 
+**December 11 update.** The path list remains intact in the infrared implementation. Hold the Four Star-hosted direct sign-in link until a trusted browser connection and authorised account route are verified. See [current provider evidence](../research/infrared-providers.md). The support fallback is `/support/#client-login`. No public routing changed.
+
 Public discovery on 27 November 2026. The final host, launch date, old host controls, analytics and publishable company list await confirmation. Redirect targets below are proposed paths on the eventual approved domain. They describe a future cutover.
 
 ## Coverage and metadata baseline

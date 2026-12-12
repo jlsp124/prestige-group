@@ -1,10 +1,14 @@
-# Prestige Group website concept
+# Prestige Group
 
-A working private concept for Prestige Group. It covers security installation, alarm and video monitoring, live telephone answering, and workforce safety, with dedicated quote and support routes.
+Private Astro website for security systems, monitoring, telephone answering and workforce safety. The current design opens with an original Blender camera and four direct service choices. The site includes 30 content pages and a custom 404.
 
-## Open the local preview
+[Desktop and phone review](docs/preview/README.md) · [Delivery report](cook/final-report.md) · [Client approvals](docs/client-review.md)
 
-Use Node.js 24 from the project root.
+![Prestige Group desktop opening](docs/preview/1440-home.jpg)
+
+## Local preview
+
+Use Node 24 and npm. Run the following in the project root.
 
 ```powershell
 npm ci
@@ -12,9 +16,11 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Open [the homepage](http://127.0.0.1:4321/). The server serves the built files from `dist`. The quote page demonstrates validation and an editable local preview. It does not contact a provider or persist the input.
+Open [the website](http://127.0.0.1:4321/), [the four service links](http://127.0.0.1:4321/#services), [customer support](http://127.0.0.1:4321/support/) or [the quote preview](http://127.0.0.1:4321/quote/). A fresh browser tab shows the first entrance. A return to home in that tab skips it. The form is a local exercise. It cannot contact a service team. Customers can use the provider phone numbers.
 
-## Verify the build
+For development use `npm run dev`. Build inputs include all required media, fonts and licence notices. The original client review, working files and third-party captures are excluded. Blender is only needed to change the camera.
+
+## Verification
 
 ```powershell
 npm run check
@@ -22,21 +28,15 @@ npm run build
 npm test
 ```
 
-See [test setup and evidence](tests/README.md) for the Windows Chrome and WebKit options. GitHub Actions is configured for manual verification. The public website and customer-facing integrations have a separate readiness checklist in [deployment](docs/deployment.md).
+[Browser setup and extended checks](tests/README.md) · [Measured evidence](tests/evidence.md) · [Existing review coverage](docs/page-coverage.md)
 
-[Architecture and route model](docs/architecture.md)
+## Development and handoff
 
-## Review the design
+- [Architecture](docs/architecture.md), [active visual system](design-system/production.md), [motion behaviour](docs/motion.md) and [camera generation](experiments/infrared/README.md)
+- [Original and licensed assets](assets/production-manifest.md), [business verification](research/infrared-providers.md) and [design research](research/infrared-direction.md)
+- [Approved brief](cook/BRIEF.md), [comparison frames](cook/SHOTS.md) and [review decisions](cook/ROUNDS.md)
+- [Legacy URL mapping](docs/seo-migration.md), [launch review](docs/client-review.md) and [deployment boundary](docs/deployment.md)
 
-- [Final screenshots, walkthroughs and independent review](cook/final-report.md)
-- [Client source handling](client-brief/README.md) and [23-page coverage plan](docs/page-coverage.md)
-- [Creative direction and approval checkpoint](cook/BRIEF.md)
-- [Open the direction studies](experiments/direction/index.html) and [compare the typefaces](experiments/type/index.html)
-- [Website design system](design-system/production.md), [motion](docs/motion.md), and [production assets](assets/production-manifest.md)
-- [Research index](references/README.md) and [decision log](docs/decisions.md)
-- [Section and control provenance](research/implementation-provenance.md) and [Reanimate frame evidence](research/reanimate-workflow.md)
-- [Discovery checkpoint](docs/checkpoint.md)
-- [Provisional SEO migration](docs/seo-migration.md)
-- [Items for client review](docs/client-review.md)
+The published Four Star portal address failed HTTPS trust checks during review. The private site routes client login enquiries to the two providers’ phone numbers and Amtrak’s official site. The portal owner needs to verify access before direct sign-in is restored.
 
-The original client review, raw extracts, and third-party browser captures are kept locally outside Git. The app build uses typed editorial content and a fixed public asset directory. The HTML studies have separate local asset setup instructions.
+This branch is for private review. The original daylight implementation remains available at [fb98dbc](https://github.com/jlsp124/prestige-group/tree/fb98dbc32d9625747d6342e20bc940d039c6aa41). Its prior experiments and audit notes are historical material.

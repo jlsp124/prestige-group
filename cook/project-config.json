@@ -8,16 +8,16 @@
   "category_floor": 9.0,
   "mockups": "yes",
   "exclude_motion": false,
-  "created": "2026-11-28T04:49:34.265036+00:00",
+  "created": "2026-12-12T02:27:31.634312+00:00",
   "running_since": null,
-  "spent_seconds": 10572.365672111511,
-  "pause_reason": "Four approved reviews finished and the local delivery was verified.",
+  "spent_seconds": 4053.7376482486725,
+  "pause_reason": "Private website and local verification complete. Further changes depend on client inputs and physical device review.",
   "stop": null,
   "approval": {
-    "note": "The user approved daylight and then asked for the award-winner-calibrated recut, Reanimate capture and expanded experimentation. Prior scores are kept in the ledger outside the reviewer brief.",
-    "date": "2026-11-28T07:00:07.975723+00:00",
-    "brief_sha256": "beddf1098db4eeb45f1551b51710acfc39cb202fc9bf90ece6fff31339aecd7b"
+    "note": "On December 11 the user approved the infrared camera, lens to four links, immediate help and quote routes, autonomous study selection and up to four hours, four rounds and three reviewers per round. They added a private GitHub update.",
+    "date": "2026-12-12T02:36:04.588600+00:00",
+    "brief_sha256": "711b1ab5f743c5f3dff690e833953bf19c32480c1431ff3c86556898015ff099"
   },
   "review_token_limit": null,
-  "judge_token_estimate": 34500
+  "judge_token_estimate": 50000
 }

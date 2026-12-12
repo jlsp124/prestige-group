@@ -1,5 +1,7 @@
 # Asset manifest
 
+For current production assets use the [infrared manifest](production-manifest.md). The comparison sources below belong to the earlier design exploration.
+
 Images below are used in local direction studies. The frames illustrate general work settings. Real company teams, worksites and equipment need appropriately cleared client material for publication.
 
 | Local family | Creator and original | License and permitted use | Placement |

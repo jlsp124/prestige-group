@@ -1,31 +1,17 @@
-# Website architecture
+# Private site architecture
 
-The site uses Astro static output and TypeScript. Static output suits a site with repeatable service, market and company information, including direct visits to deep legacy destinations. Astro shares the header, footer and page layouts across those routes. The browser receives ordinary pages. Small scripts handle the mobile disclosure, response scene and local quote preview.
+Astro builds static pages at the site root. Standard anchors preserve browser history and deep links. There is no client router, public API, authentication surface or deployed form processor.
 
-```mermaid
-flowchart LR
-    H["Homepage"] --> S["Service index"]
-    S --> D["Four division pages"]
-    D --> T["Service details"]
-    H --> A["Answering locations"]
-    A --> C["12 city pages"]
-    C --> P["Provider contacts"]
-    H --> G["Our companies"]
-    G --> P
-    T --> Q["Editable quote demo"]
-    C --> Q
-    P --> L["Shared legacy client portal"]
-```
+| Area | Owner and behaviour |
+| --- | --- |
+| Shell | `src/layouts/BaseLayout.astro` owns metadata, skip link and common navigation. `src/styles/site.css` owns tokens, fonts, focus indicators and responsive controls. |
+| Home | `src/pages/index.astro`, `Camera.astro` and `DivisionIndex.astro` form the opening and four anchors. `src/scripts/optics.ts` enhances rendering. No animation controls navigation. |
+| Services | `src/content/services.ts` and `answering.ts` contain typed records. `[...path].astro` emits direct pages. `DetailLayout.astro` routes to a division, market or service article. `DivisionPage.astro` composes different imagery and tasks by division. |
+| Existing accounts | `legacyContacts.ts` contains the four provider records. `/support/#client-login` offers telephone help and Amtrak’s official website pending repair of the portal certificate. The historic direct URL is retained in source. |
+| Locations | `MarketFinder.astro` on Answering uses province disclosures. `AnsweringDirectory.astro` on Locations lists all cities and can filter by city, province or known provider. `MarketPage.astro` handles the directory and 12 city pages. |
+| Quote | `/quote/?service=security`, `monitoring`, `answering` or `safety` preselects an option. Only an allowlisted service is read. Fields have no serializable names, start disabled and are enabled after local validation and preview listeners are installed. The Clear control removes inputs and the preview. There is no outbound submission. |
+| Coverage | `src/content/site.ts` supplies the 30-page inventory and sitemap. `tests/route-inventory.ts` separately derives expected source coverage from the [client mapping](page-coverage.md). The 404 is a separate recovery page. |
 
-## Content and rendering
+The quote workflow does not depend on the home session marker. The working site loads only local assets and typefaces. Photos have dedicated narrow crops. The camera has four responsive sizes. Lens frames are opportunistic. [Asset manifest](../assets/production-manifest.md)
 
-- `src/content/services.ts` holds the service and division records. `src/content/answering.ts` holds the answering pages and published city records. Shared types describe related links, asset keys, and which draft identifier a page covers. The source identifiers are build evidence and stay out of the generated text.
-- `src/content/site.ts` combines that data into the page inventory. The catch-all page emits the typed detail routes through static paths. Contact, quote, support, companies and the recovery page have dedicated templates.
-- The same inventory generates `/sitemap.xml`. Canonical URLs are conditional on a supplied non-local origin. Preview metadata and the robots file discourage indexing until release.
-- The photo component serves distinct wide and phone crops from `public/images/`. The main compact photo has a typed AVIF alternative and a WebP fallback. Image dimensions and factual descriptions live in `src/content/images.ts`.
-
-## Inputs and verification
-
-Quote validation and its request details live in the open page. The form omits serialized field names, remains inert without JavaScript and has no submission service. Regional contact information and the legacy portal are published links. The [deployment handoff](deployment.md) covers the separate decisions required for public hosting, authorizing a real form, and preparing the redirect rules.
-
-The three static checks cover draft-page identity, output exclusions and hero photo budgets. The browser suite checks actual routes, anchors, image headers, metadata, mobile, keyboard, state changes and no-send behavior. The extended matrix checks every content route at every requested width in both browser engines. See [browser evidence](../tests/evidence.md).
+Preview robots disallow crawling, pages have noindex and nofollow, and the sitemap uses a loopback origin by default. These settings are crawler instructions only. Keep the repository private, bind previews to loopback and exclude client materials. No public build is approved. [Deployment requirements](deployment.md) · [Legacy route inventory](seo-migration.md)

@@ -1,26 +1,26 @@
-# Prestige motion ledger
+# Motion and interaction
 
-The viewport recordings, step data and frame sheets are local review evidence. The running site uses CSS, the Web Animations API and native disclosures. No runtime shader, WebGL, scroll library, external service or loader is required.
+## Home
 
-| Surface | Trigger and movement | Timing and settled behavior | Evidence |
-| --- | --- | --- | --- |
-| Homepage opening | A horizontal clip moves off the right photograph while its image scales from 1.055 to 1 about the fixed right edge. The paper cut, title, location fact and all actions stand from first paint. | Mask 740ms and settle 860ms, both using `cubic-bezier(.19,1,.22,1)`. The final state fills the designed photo area. Reduced motion starts at the final crop. | Rendered desktop and phone comparison. ATMOS provides evidence of persistent type with a moving image plane. [Annual reference detail](../research/award-winner-motion.md) |
-| Header and small controls | Standard pointer and focus feedback on named links and buttons. Photo and navigation never trap focus. | Typically 150ms. Hover is an enhancement. The app omits the kit's wording entrance because it produced a transient H1 contrast failure in Windows WebKit. | Chrome and WebKit early-paint opacity tests. [Browser verification](../tests/evidence.md) |
-| Mobile menu | Native disclosure reveals full route labels. A red rule extends along the lower edge. Escape, focus exit and outside press close it. | Rule 220ms on supported motion preference. The active routes appear immediately. Inputs, tab order and no-script operation retain the native disclosure. | Menu recordings, hit test and touch tests. ATMOS's observed heading and menu handoff informed the stable reading plane. |
-| Service index | Hover draws the active row's rule from left and shifts the arrow. Keyboard focus shows an explicit ring and accent. | Rule 300ms and arrow 180ms. Each row has one route and zero photo controls. | Native link and no-script tests. [Studio Freight precedent](../research/design-intelligence-application.md) |
-| Response frame entering view | A symmetrical mask opens from 12% inset on each side about the image centre. The box stays in document flow. | Entry range 5% to 70% of the frame's viewport entry where scroll timelines are supported. The still state is complete with reduced motion or unsupported CSS. | Dropbox's centred axis was measured across actual annual-winner frames. [Reanimate frame study](../research/reanimate-workflow.md) |
-| Response chapter change | Respond shows the operator first. Install, Verify or Respond requests a local photo and shows a pending state. The decoded photo and a thin seam travel in the requested direction inside the fixed frame. The pressed state, caption, link and announcement change when the incoming image has visibly taken over. The tallest caption reserves enough space to keep the following section still. | 280ms `cubic-bezier(.22,1,.36,1)` after trials at 640ms and 420ms. The selected state changes on a frame at or after the first 60ms of the wipe once the photo covers most of the stage. Failed decode keeps the current frame. Reduced motion switches to the full decoded chapter. | Reanimate found the stable midpoint in the Dropbox clip. A follow-up probe tested photo coverage at the caption change, slow decoding, quick reversal and synchronous reduced-motion feedback. [Frame and timing evidence](../research/reanimate-workflow.md) |
-| Industries, company links and customer exits | A short directional response indicates which link the pointer is on. Photos appear as real stills. | 150ms link feedback plus immediate focus. The customer exits use different surfaces so the meaning also reads on paper. | Actual desktop and phone stills, task tests. [Design provenance](../research/implementation-provenance.md) |
-| Province finder and FAQ | Native disclosure moves its chevron and shows the text or links. | 170ms summary cue in the market finder. Focus and underlying text are immediate. The same content is available without script. | No-script city default and subsequent province selection. |
-| Support, quote and 404 | Links and form controls answer the input. Validation focuses the relevant field. The no-send result announces the changed status. | Labels and feedback appear immediately. No transition keeps someone from contacting their provider or returning to the site. | Keyboard, touch, contrast and form isolation tests. |
+The entrance is a real image-readiness state. A small inline script runs after the camera markup. On the first ordinary visit in a tab it aligns eighteen red points with the Blender lamps until the responsive still decodes. The housing gains exposure over 880 ms as the extra light subsides over 680 ms. These animations overlap. Text, the installation phone number and links never wait for them. No progress percentage or network delay is simulated.
 
-## Reproduce the captures
+A coarse pointer has no lighting dependency. On a fine pointer a masked glint follows movement across the front element, with a 450 ms response. There is no cursor replacement, camera permission or webcam input. The only stored value is a tab-scoped `prestige:intro` marker. No customer data is associated with it. Anchored arrivals and reduced-motion visits bypass the introduction. Storage restrictions fall back to same-site referrer detection.
 
-Run the preview and use these local commands:
+The browser owns wheel, swipe, anchor, keyboard and history behaviour. A sticky visual sits beneath real HTML. It has no hit targets. Only the illustrated surface draws on scroll, scheduled once per animation frame. The camera moves toward the centre as the page passes the first title. The focal point moves above the directory. The wide shot, glass and pupil use matched distances in Blender. The two detail frames have feathered edges and overlap the preceding shot at their corresponding magnifications. The selectable list enters the dark area while some reflections are still visible.
 
-```powershell
-node scripts/capture-motion.mjs http://127.0.0.1:4321/ cook/stills/motion
-node scripts/record-surfaces.mjs http://127.0.0.1:4321/ cook/recordings/surfaces
-```
+- The motion version adds 22% of the small viewport height to the transition. A direct link reaches the four destinations without a forced timeline.
+- Scale follows a smoothstep curve with an exponential camera distance. The final view fades between 78% and 110% of a viewport of scroll. A reversal retraces the same positions.
+- The drawing surface caps pixel density at 1.5 and its longest dimension at 1728 pixels. No WebGL, player, 3D model or external runtime is required. Missing detail frames fall back to the wide render. Loss of the 2D context leaves the responsive still. A failed main asset removes the decorative surface and preserves the service, support, quote and phone actions.
+- Reduced motion keeps the settled camera, omits the supplementary lens requests and restores ordinary document flow. With scripting disabled all navigation remains native. The decorative light sequence never obscures the site.
 
-The first command observes viewport entry and samples actual browser animations at fixed points. The second records the real interaction sequence on desktop and phone, including the no-send quote demonstration. The [pinned Reanimate wrapper](../experiments/reanimate/study-clip.ps1) extracts matching-cadence sheets from local screen recordings. The [Blender test](../experiments/blender/README.md) compares an offline camera render with the photograph chosen for the hero.
+## Pages and controls
+
+The menu opens with a native disclosure. An edge moves for 300 ms and its links are immediately tappable. An earlier clipping animation interrupted a quick WebKit tap. The phone menu also closes on Escape, outside activation, focus departure and expansion to desktop width.
+
+Routes use ordinary document navigation. A new service image settles from a 1.045 scale over 850 ms. Text and controls are visible immediately. The previous route-overlay experiment briefly blocked input, so the animation belongs to the photograph alone. Index photographs and arrows answer hover and keyboard focus. Quote and login paths have no film or interstitial.
+
+The demonstration on Monitoring uses an aperture tied to entry when supported. Select Install, Verify or Respond to change the photograph. The active image stays present during decode, an interrupted selection can be superseded and a failed image leaves the previous one in place. Keyboard controls, status text and a reduced-motion cut use the same state. Native details show questions by choice. Without scripts the three explanations are available together.
+
+## Evidence
+
+[Walkthroughs and stills](preview/README.md) · [Reference frame notes](../research/infrared-direction.md) · [Browser and motion measurements](../tests/evidence.md) · [Blender source](../experiments/infrared/README.md)

@@ -28,7 +28,11 @@ The source bundle has one home, seven technical and communications detail pages,
 | `prestige-answering-swift-current.html` | `/answering/locations/swift-current/` | Swift Current |
 | `prestige-answering-vernon.html` | `/answering/locations/vernon/` | Vernon |
 
-## Proposed additions
+## Current implementation
+
+The 23 destinations above and seven additions below ship as direct links in the local build. Home keeps discovery compact. Installation and work-site use cases appear with the relevant divisions. Monitoring owns the alarm demonstration. Telephone answering owns the province finder and links to the searchable city list. Customer support and Our companies carry current provider paths and the attributed local histories. The footer links to these tasks from every route. The preview page is separate from the helpful 404.
+
+## Additional routes
 
 | Route | Reason |
 | --- | --- |
