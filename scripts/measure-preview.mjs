@@ -65,7 +65,7 @@ try {
 
         await page.goto(new URL(scenario.path, site).href, { waitUntil: 'load' });
         // Include font layout and the early settling period in the load snapshot.
-        await page.evaluate(() => new Promise((done) => setTimeout(done, 850)));
+        await page.evaluate(() => new Promise((done) => setTimeout(done, 1650)));
         const load = await page.evaluate(() => {
           const resources = performance.getEntriesByType('resource');
           const hero = document.querySelector('[data-camera-image]');

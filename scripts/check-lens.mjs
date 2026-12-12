@@ -39,7 +39,8 @@ try{
       return {frames:deltas.length,medianMs:deltas[Math.floor(.5*deltas.length)],p95ms:deltas[Math.floor(.95*deltas.length)],maxMs:deltas.at(-1)};
     });
     report.scroll.push({width,...profile});
-    await p.addStyleTag({content:'.home-hero__help *{-webkit-text-fill-color:transparent!important}'});
+    // Omit both text ink and its underline when sampling the pixels beneath it.
+    await p.addStyleTag({content:'.home-hero__help *{-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important}'});
     for(const pos of [.90,.84,.80,.77,.73,.69,.64,.58,.50,.44,.39,.33,.26,.19,.11,0]){
       const rows=await p.evaluate(async pos=>{
         scrollTo(0,innerHeight*pos);

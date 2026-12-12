@@ -31,7 +31,7 @@ try {
     const started = Date.now();
     const events = [];
     const addMarker = (event) => events.push({ ms: Date.now() - started, event, path: new URL(page.url()).pathname });
-    const settle = (ms=1000) => new Promise((done) => setTimeout(done, ms));
+    const settle = (ms=1300) => new Promise((done) => setTimeout(done, ms));
     page.setDefaultTimeout(8000);
     const activate = (control) => profile.isMobile ? control.tap() : control.click();
     const navigate = async (control, path) => {
@@ -42,9 +42,21 @@ try {
     };
     const home = () => navigate(page.getByRole('banner').getByRole('link', { name: 'Prestige Group', exact: true }), '/');
 
+    // Record a real cold response at a controlled bandwidth, including image decode.
+    const network = await context.newCDPSession(page);
+    await network.send('Network.enable');
+    await network.send('Network.emulateNetworkConditions', {
+      offline: false, latency: 120, downloadThroughput: 360000, uploadThroughput: 140000,
+    });
     await page.goto(origin.href, { waitUntil: 'domcontentloaded' });
-    addMarker('Homepage available');
-    await settle();
+    addMarker('Home DOM available, 120ms latency and 360 kB/s down');
+    await page.locator('[data-optics][data-ready]').waitFor({state:'attached'});
+    addMarker('Camera decoded');
+    await network.send('Network.emulateNetworkConditions', {
+      offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1,
+    });
+    await network.detach();
+    await settle(1550);
     if (profile.isMobile) {
       await page.locator('.mobile-menu summary').tap();
       addMarker('Mobile menu opened');

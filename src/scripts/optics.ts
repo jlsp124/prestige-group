@@ -60,10 +60,14 @@ export function setupOptics(stage: HTMLElement) {
     size = body.offsetWidth;
     x = body.offsetLeft;
     y = body.offsetTop;
-    const scale = Math.min(1.5, devicePixelRatio, 1728 / Math.max(width,height));
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round((height + 2*header) * scale);
-    ctx!.setTransform(scale,0,0,scale,0,0);
+    const scale = Math.min(1.5, devicePixelRatio, 1728 / Math.max(width,height+2*header));
+    const w = Math.round(width * scale);
+    const h = Math.round((height + 2*header) * scale);
+    if (motion.matches && (canvas.width !== w || canvas.height !== h)) {
+      canvas.width = w;
+      canvas.height = h;
+      ctx!.setTransform(scale,0,0,scale,0,0);
+    }
     queue();
   }
   function reset() {
@@ -77,12 +81,12 @@ export function setupOptics(stage: HTMLElement) {
     if (!motion.matches || !cover.naturalWidth || !size || stage.hasAttribute('data-static')) return reset();
     const p = Math.max(0,scrollY) / (height + header);
     if (p < .001) return reset();
-    const darkness = smooth(.76,1.13,p);
+    const darkness = smooth(.78,1.1,p);
     stage.style.opacity = String(1-darkness);
     stage.parentElement!.style.setProperty('--shade',String(smooth(0,.24,p)));
-    if (p >= 1.13) return;
+    if (p >= 1.1) return;
     const t = smooth(0,1.18,p);
-    const zoom = 2 ** (3.89 * t);
+    const zoom = 2 ** (3.68 * t);
     const centreX = x + (width / 2 - x)*smooth(.19,.75,p);
     const centreY = header + y + ((height-header)*.50 - y)*smooth(.17,.78,p);
     ctx!.clearRect(0,0,width,height+2*header);
@@ -119,6 +123,12 @@ export function setupOptics(stage: HTMLElement) {
   addEventListener('scroll',queue,{passive:true});
   addEventListener('pointermove',relight,{passive:true});
   motion.addEventListener('change',() => { loadCrops(); measure(); });
-  cover.decode().then(() => { loadCrops(); measure(); }, reset);
+  cover.decode().then(() => {
+    loadCrops();
+    measure();
+    // Prime the first draw before a visitor has to pay for it on a touch event.
+    if (!motion.matches || scrollY || location.hash || !canvas.hidden) return;
+    ctx.drawImage(cover, x-size/2, y+header-size/2, size, size);
+  }, reset);
   measure();
 }

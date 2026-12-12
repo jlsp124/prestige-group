@@ -1,2 +1,1 @@
-Archivo and Public Sans are distributed under the SIL Open Font License 1.1.
-The two licence notices in this folder accompany the website's self-hosted fonts.
+The active website self-hosts Instrument Sans and DM Sans under the SIL Open Font License 1.1. See instrument-sans-OFL.txt and dm-sans-OFL.txt. Archivo and Public Sans notices are retained with the historical comparison resources.

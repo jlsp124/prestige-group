@@ -13,13 +13,13 @@ import '../styles/utility.css';
     <div class="wrap quote-request__layout">
       <header class="quote-request__intro">
         <h1 id="quote-title" class="utility-title">Get a quote</h1>
-        <p>Preview the details of your request here. For a quote, speak with the team that handles your service.</p>
-        <a class="text-link quote-request__contact" href="/contact/">Call a service team <Arrow size={16} /></a>
+        <p>Call the team that handles your service for a quote. You can use the form to prepare for the call.</p>
+        <a class="action quote-request__contact" href="/contact/">Call a service team <Arrow size={16} /></a>
         <a class="text-link quote-request__support" href="/support/">Find customer support <Arrow size={16} /></a>
       </header>
 
       <form action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode">
-        <p id="quote-mode">Use example information. This preview doesn’t send or save your details.</p>
+        <p id="quote-mode">Optional preview. Use example information. Nothing is sent or saved.</p>
         <noscript><p class="quote-noscript">Enable JavaScript to try the form in this tab, or <a href="/contact/">find another contact route</a>.</p></noscript>
         <fieldset disabled data-quote-fields>
           <legend class="visually-hidden">Quote request details</legend>
@@ -55,7 +55,7 @@ import '../styles/utility.css';
             <textarea id="quote-details" rows="4" maxlength="1200" autocomplete="off"></textarea>
           </div>
           <div class="quote-submit-row">
-            <button class="action btn" type="submit">Preview quote request <Arrow class="m-arrow" /></button>
+            <button class="action action--secondary btn" type="submit">Preview quote request <Arrow class="m-arrow" /></button>
             <p class="form__status" role="status" data-quote-status></p>
           </div>
           <section class="quote-preview" aria-labelledby="quote-preview-title" data-quote-preview hidden>
@@ -181,7 +181,7 @@ import '../styles/utility.css';
   }
 
   .quote-request__contact, .quote-request__support { display: flex; width: fit-content; }
-  .quote-request__contact { margin-block-start: 1rem; }
+  .quote-request__contact { margin-block: 1.55rem .75rem; }
 
   form {
     min-width: 0;
@@ -192,7 +192,7 @@ import '../styles/utility.css';
     font-size: 0.94rem;
     max-inline-size: 55ch;
   }
-  #quote-mode { font-size: 1rem; padding: 0 0 1.2rem; border-block-end: 1px solid var(--line); }
+  #quote-mode { max-inline-size: none; font-size: 1rem; padding: 0 0 1.2rem; border-block-end: 1px solid var(--line); }
 
   .quote-noscript { margin-block-start: 0.7rem; }
 
