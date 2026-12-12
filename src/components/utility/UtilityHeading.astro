@@ -1,17 +1,16 @@
+
 ---
 interface Props {
   title: string;
   introduction: string;
 }
-
 const { title, introduction } = Astro.props;
 ---
-
-<section class="utility-heading" aria-labelledby="utility-title">
+<section class="utility-heading">
   <div class="wrap utility-heading__inner">
-    <h1 id="utility-title">{title}</h1>
+    <h1 class="utility-title" id="utility-title">{title}</h1>
     <div class="utility-heading__copy">
-      <p>{introduction}</p>
+      <p class="utility-intro">{introduction}</p>
       <slot />
     </div>
   </div>
@@ -19,43 +18,23 @@ const { title, introduction } = Astro.props;
 
 <style>
   .utility-heading {
-    padding-block: clamp(4.5rem, 10vw, 9.5rem) clamp(3.75rem, 8vw, 7rem);
+    padding-block: var(--utility-space) clamp(2.25rem, 4.8vw, 5rem);
   }
 
   .utility-heading__inner {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
     align-items: end;
-    gap: clamp(1.5rem, 6vw, 7rem);
-  }
-
-  h1 {
-    margin: 0;
-    max-inline-size: 13ch;
-    font-size: clamp(3.65rem, 8vw, 8.5rem);
-    line-height: 0.94;
-    letter-spacing: -0.058em;
-    text-wrap: balance;
+    gap: clamp(1rem, 4vw, 4.5rem);
   }
 
   .utility-heading__copy {
     display: grid;
     justify-items: start;
-    gap: 1.25rem;
-    max-inline-size: 34rem;
-  }
-
-  p {
-    margin: 0;
-    color: var(--muted);
-    font-size: clamp(1.1rem, 1.85vw, 1.55rem);
-    line-height: 1.42;
-    text-wrap: pretty;
+    gap: 1rem;
   }
 
   @media (max-width: 720px) {
-    .utility-heading { padding-block: 3.75rem; }
     .utility-heading__inner { grid-template-columns: minmax(0, 1fr); }
-    h1 { font-size: clamp(3.1rem, 11vw, 5.25rem); }
   }
 </style>

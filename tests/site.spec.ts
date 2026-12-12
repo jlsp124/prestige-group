@@ -282,7 +282,7 @@ test("the homepage gives direct access to all four divisions without client scri
 
 test("response chapters update through the keyboard with reduced motion enabled", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/monitoring/");
   const stage = page.locator("[data-response-stage]");
   await expect(stage).toHaveAttribute("data-response-active", "contact");
   await expect(page.locator('[data-response-step="contact"]')).toHaveAttribute("aria-pressed", "true");
@@ -304,7 +304,7 @@ test("response chapters update through the keyboard with reduced motion enabled"
 
 test("the normal-motion response crop opens around a stationary frame", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
+  await page.goto("/monitoring/");
   const supported = await page.evaluate(() => CSS.supports("animation-timeline", "view()") &&
     CSS.supports("animation-range", "entry 5% entry 70%"));
   test.skip(!supported, "This browser uses the complete still crop.");
@@ -346,7 +346,7 @@ test("the normal-motion response crop opens around a stationary frame", async ({
 
 test("a failed response photograph leaves the prior image and service links usable", async ({ page }) => {
   await page.route(/\/images\/verification-(?:wide|compact)\.webp$/, (route) => route.abort());
-  await page.goto("/");
+  await page.goto("/monitoring/");
   const stage = page.locator("[data-response-stage]");
   await page.locator('[data-response-step="signals"]').click();
   const feedback = page.locator("[data-response-status]");
@@ -357,8 +357,8 @@ test("a failed response photograph leaves the prior image and service links usab
   await expect(stage.locator("img")).toHaveCount(1);
   await expect(stage.locator("img")).toHaveJSProperty("complete", true);
   expect(await stage.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-  await page.getByRole("main").locator('a[href="/monitoring/"]').first().click();
-  await expect(page).toHaveURL(/\/monitoring\/$/);
+  await page.getByRole("main").locator('a[href="/monitoring/alarm-monitoring/"]').first().click();
+  await expect(page).toHaveURL(/\/monitoring\/alarm-monitoring\/$/);
 });
 
 test("the latest phone chapter wins when an earlier photo is still loading", async ({ browser, baseURL }) => {
@@ -378,10 +378,10 @@ test("the latest phone chapter wins when an earlier photo is still loading", asy
       await route.continue().catch(() => {});
       markTransferFinished();
     });
-    await page.goto("/");
+    await page.goto("/monitoring/");
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const stage = page.locator("[data-response-stage]");
-    const industry = page.locator(".applications");
+    const industry = page.locator(".detail-faq");
     const industryTop = () => industry.evaluate((section) => section.getBoundingClientRect().top + scrollY);
     const startingTop = await industryTop();
     await page.locator('[data-response-step="setup"]').tap();
@@ -411,11 +411,11 @@ test("the latest phone chapter wins when an earlier photo is still loading", asy
   }
 });
 
-test("the homepage province finder exposes city and provider routes without scripting", async ({ browser, baseURL }) => {
+test("the answering province finder exposes city and provider routes without scripting", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   try {
     const page = await context.newPage();
-    await page.goto("/");
+    await page.goto("/answering/");
     const finder = page.locator(".market-finder");
     await expect(finder.getByRole("link", { name: /Kamloops.*Four Star/i })).toBeVisible();
     await finder.locator("summary").filter({ hasText: "Saskatchewan" }).click();
@@ -427,13 +427,15 @@ test("the homepage province finder exposes city and provider routes without scri
   }
 });
 
-test("customer support links to the documented client portal and local market directory", async ({ page }) => {
+test("customer support offers verified login help and a local market directory", async ({ page }) => {
   await page.goto("/support/");
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toContainText(/customer support/i);
-  await expect(main.getByRole("link", { name: "Open Four Star client portal", exact: true })).toHaveAttribute(
-    "href", "https://login.fourstarcommunications.com/infinityweb/",
-  );
+  const login = main.locator('#client-login');
+  await expect(login.locator('a[href="https://amtrak365.com/"]')).toBeVisible();
+  await expect(login.locator('a[href="tel:+12503744584"]')).toBeVisible();
+  await expect(login.locator('a[href="tel:+13067817111"]')).toBeVisible();
+  await expect(page.locator('a[href*="login.fourstarcommunications.com"]')).toHaveCount(0);
   await page.locator("#amtrak").getByRole("link", { name: "Shared client login", exact: true }).click();
   await expect(page).toHaveURL(/#client-login$/);
   const directoryLink = main.locator(`a[href="${directory}"]`).first();
@@ -575,4 +577,85 @@ test("unknown routes return a recoverable 404 with a link to the service index",
   await expect(services).toBeVisible();
   await services.click();
   await expect(page).toHaveURL(new URL("/#services", baseURL).href);
+});
+
+test("the camera develops once and native scrolling travels into the lens", async ({page}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const stage = page.locator("[data-optics]");
+  await expect(stage).toHaveAttribute("data-ready", "");
+  const light = stage.locator("[data-camera]");
+  await page.mouse.move(300, 400);
+  await expect.poll(() => light.evaluate(el => el.style.getPropertyValue("--light-x"))).not.toBe("");
+  await page.evaluate(() => scrollTo(0, innerHeight * .58));
+  await expect(stage.locator("canvas")).toBeVisible();
+  expect(await stage.locator("canvas").evaluate((el: HTMLCanvasElement) => el.width <= 1728)).toBe(true);
+  await page.evaluate(() => scrollTo(0,0));
+  await expect(stage.locator("canvas")).toBeHidden();
+  await page.locator(".find-service").click();
+  await expect(page.locator("#services")).toBeFocused();
+  await page.locator('#services a[href="/monitoring/"]').click();
+  await expect(page).toHaveURL(/\/monitoring\/$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/#services$/);
+  await expect(page.locator('#services a[href="/monitoring/"]')).toBeInViewport();
+  await page.goForward();
+  await expect(page).toHaveURL(/\/monitoring\/$/);
+  await page.locator("header .brand").click();
+  await expect(stage).not.toHaveAttribute("data-ready", "");
+  await expect(page.locator('.find-service')).toBeInViewport();
+});
+
+test("blocked camera media and an unavailable renderer leave the four direct choices", async ({page}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {value: () => null});
+  });
+  await page.route(/\/images\/(?:infrared|glass|pupil)-/, route => route.abort());
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/");
+  await expect(page.locator("[data-optics]")).toHaveAttribute("data-failed", "");
+  await expect(page.locator('.install-call')).toHaveAttribute('href','tel:+17784754320');
+  await page.locator(".find-service").click();
+  await expect(page.locator("#services nav a")).toHaveCount(4);
+  await page.locator('#services a[href="/security/"]').click();
+  await expect(page.locator('main a[href="tel:+17784754320"]')).toBeVisible();
+});
+
+test("slow camera loading cannot block support and reduced motion uses just the still", async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  let release!: () => void;
+  const gate = new Promise<void>(resolve => {release=resolve});
+  await page.route(/\/images\/infrared-/,async route => {
+    await gate;
+    await route.continue().catch(() => {});
+  });
+  const crops: string[] = [];
+  page.on('request',r=>{ if (/\/(glass|pupil)-/.test(r.url())) crops.push(r.url()); });
+  try {
+    await page.goto("/", {waitUntil:"domcontentloaded"});
+    await expect(page.locator(".find-service")).toBeInViewport();
+    await expect(page.locator("header .desktop-nav a[href='/support/']")).toBeInViewport();
+    await page.locator(".find-service").click({noWaitAfter:true});
+    await expect(page.locator("#services nav a").first()).toBeInViewport();
+  } finally { release(); }
+  await page.waitForLoadState('load');
+  await expect(page.locator("[data-optics] canvas")).toBeHidden();
+  expect(crops).toEqual([]);
+});
+
+test("city search recognises legacy providers and recovers from empty results", async ({page}) => {
+  await page.goto(directory);
+  const filter = page.locator("#answering-city-search");
+  const matches = page.locator("#answering-city-results a:visible");
+  await filter.fill("cph");
+  await expect(matches).toHaveCount(1);
+  await expect(matches).toHaveAttribute("href", directory+"cobourg/");
+  await filter.fill("No city like this");
+  await expect(matches).toHaveCount(0);
+  await page.locator("[data-location-reset]").click();
+  await expect(filter).toBeFocused();
+  await expect(matches).toHaveCount(12);
+  await filter.fill("kamloops");
+  await matches.first().click();
+  await expect(page.locator("main h1")).toContainText("Kamloops");
 });

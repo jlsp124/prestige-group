@@ -1,111 +1,32 @@
 ---
 import Arrow from './Arrow.astro';
+import Photo from './Photo.astro';
 import { divisions } from '../content/site';
 
-const services = [
-  { key: 'security', title: 'Security systems and installation', detail: 'Alarms, security cameras and access control.' },
-  { key: 'monitoring', title: 'Alarm and video monitoring', detail: 'Alarm signals and operator video verification.' },
-  { key: 'answering', title: 'Telephone answering', detail: 'Live call handling, messages and dispatch.' },
-  { key: 'safety', title: 'Workforce safety', detail: 'Worker check-ins and equipment monitoring.' },
+const entries = [
+  { key: 'security', image: 'equipment', detail: 'Install an alarm, cameras or door access.' },
+  { key: 'monitoring', image: 'verification', detail: 'Have an operator check alarm signals and video.' },
+  { key: 'answering', image: 'operator', detail: 'Cover calls when your team is busy or away.' },
+  { key: 'safety', image: 'field', detail: 'Arrange worker check-ins and equipment alerts.' },
 ] as const;
 ---
-<section class="service-index" id="services" aria-labelledby="services-heading">
+<section class="service-index" id="services" aria-labelledby="services-heading" tabindex="-1">
   <div class="wrap">
-    <h2 id="services-heading">Services</h2>
+    <h2 id="services-heading">Our services</h2>
     <nav aria-label="Service divisions">
       <ul role="list">
-        {services.map(({ key, title, detail }) =>
+        {entries.map(({ key, image, detail }) =>
           <li>
-            <a href={divisions[key].href}>
-              <span class="service-index__title">{title}</span>
+            <a tabindex="0" href={divisions[key].href}>
+              <span class="service-index__title">{divisions[key].label}</span>
               <span class="service-index__detail">{detail}</span>
-              <Arrow class="service-index__arrow" size={23} />
+              <Photo image={image} alt="" />
+              <Arrow size={40} class="service-index__arrow"/>
             </a>
           </li>
         )}
       </ul>
     </nav>
+    <p class="service-index__help">Already a customer? <a tabindex="0" class="text-link" href="/support/">Find your provider <Arrow size={19} /></a></p>
   </div>
 </section>
-
-<style>
-  .service-index {
-    padding-block: clamp(4rem, 8vw, 8.1rem);
-    border-top: 1px solid var(--line);
-  }
-
-  .service-index h2 {
-    margin-bottom: clamp(1.65rem, 4.5vw, 4.1rem);
-  }
-
-  .service-index ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--line);
-  }
-
-  .service-index li {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .service-index a {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.62fr) minmax(0, .86fr) 28px;
-    align-items: center;
-    column-gap: clamp(18px, 2.6vw, 40px);
-    min-height: clamp(78px, 7vw, 120px);
-    padding-block: 13px;
-    text-decoration: none;
-  }
-
-  .service-index a::before {
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 1px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 300ms var(--ease);
-    content: "";
-  }
-
-  .service-index__title {
-    font: 650 clamp(1.48rem, 3.25vw, 3.38rem)/1.04 var(--display);
-    letter-spacing: -.043em;
-  }
-
-  .service-index__detail {
-    max-width: 31ch;
-    color: var(--muted);
-    font-size: clamp(.98rem, 1.27vw, 1.2rem);
-  }
-
-  .service-index a :global(svg) {
-    justify-self: end;
-    transition: transform 180ms var(--ease);
-  }
-
-  .service-index a:focus-visible .service-index__title {
-    color: var(--accent);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .service-index a:hover::before { transform: scaleX(1); }
-    .service-index a:hover .service-index__title { color: var(--accent); }
-    .service-index a:hover :global(svg) { transform: translateX(4px); }
-  }
-
-  @media (max-width: 680px) {
-    .service-index a {
-      grid-template-columns: minmax(0, 1fr) 24px;
-      row-gap: .3rem;
-      padding-block: 1rem;
-    }
-
-    .service-index__detail { grid-column: 1; }
-    .service-index__title { letter-spacing: -.026em; }
-    .service-index a :global(svg) { grid-column: 2; grid-row: 1 / span 2; }
-  }
-</style>

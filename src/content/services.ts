@@ -5,21 +5,21 @@ export const servicePages: DetailPage[] = [
     path: '/security/',
     title: 'Security systems and installation',
     description: 'Plan alarm systems, construction prewiring, camera coverage and controlled entry for a home or business.',
-    lead: 'Plan your alarm, cameras and doors around how people actually use the property. Start with a new build, a new tenant or the equipment already in place.',
+    lead: 'Hewberry Alarms in Vernon installs alarms, security cameras and door access systems. Call to discuss a new installation or get help with existing equipment.',
     division: 'security',
     image: 'equipment',
     sections: [
       {
         heading: 'Alarm systems and prewiring',
-        body: 'Plan sensors, cable routes and panel placement while a site is still under construction. For an existing property, first identify the equipment you want to keep and the gaps you need to cover.',
+        body: 'Building or renovating? Plan the wiring before the walls close up. For an existing alarm, ask which sensors and cables you can keep.',
       },
       {
         heading: 'Cameras and visibility',
-        body: 'Start with the areas you need to see. Entrances, loading bays and shared spaces each need enough detail to understand what happened in the conditions you expect.',
+        body: 'Do you need to see a whole loading bay or recognise a face at the door? The view you need after dark affects where the camera goes.',
       },
       {
         heading: 'Controlled doors',
-        body: 'Decide which entrances need credentials and which people use each door. Schedules and permissions help keep shared buildings, staff-only areas and contractor access manageable.',
+        body: 'Give staff access to a stockroom, let a contractor in during work hours or change access when a tenant moves out.',
       },
     ],
     questions: [
@@ -42,7 +42,7 @@ export const servicePages: DetailPage[] = [
   {
     path: '/security/alarm-systems/',
     title: 'Alarm systems and prewiring',
-    description: 'Scope a new alarm system, construction prewiring or an upgrade to an existing alarm panel.',
+    description: 'Ask about a new alarm system, construction prewiring or an upgrade to an existing alarm panel.',
     lead: 'Set up an alarm for the property as it is used today. Plan the wiring early for a new build, or review the panel and sensors before upgrading an existing system.',
     division: 'security',
     image: 'wiring',
@@ -54,11 +54,11 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'Existing alarms and renovations',
-        body: 'An older panel, a new entrance or a change in how the space is used can all change the scope. An equipment review helps you decide which wiring and sensors are worth keeping.',
+        body: 'A new entrance or a change of tenant may leave a door or room without an alarm. An equipment review helps you decide which wiring and sensors are worth keeping.',
       },
       {
         heading: 'Signals the system should send',
-        body: 'Decide which events should trigger an alert and whether someone should receive those signals off site. This helps scope the panel, communication connection and any separate monitoring service.',
+        body: 'Decide which events should trigger an alert and whether someone should receive those signals off site. The installer can then check how the panel would connect to a monitoring service.',
       },
     ],
     questions: [
@@ -158,7 +158,7 @@ export const servicePages: DetailPage[] = [
     path: '/monitoring/',
     title: 'Alarm and video monitoring',
     description: 'Compare alarm monitoring, operator video verification, and fire, water and environmental sensor monitoring.',
-    lead: 'Prestige Monitoring Station in Kamloops handles alarm signals from homes and businesses. Decide what should reach an operator and what should happen when it does.',
+    lead: 'Prestige Monitoring Station in Kamloops monitors home and business alarms 24 hours a day. Operators follow the instructions you set for your property.',
     division: 'monitoring',
     image: 'night',
     sections: [
@@ -168,11 +168,11 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'Video verification',
-        body: 'When a compatible setup sends an alarm, an operator can review the camera view to assess what is happening. Choose views and alert rules that give the operator useful context.',
+        body: 'With compatible cameras, an operator can check the scene when an alarm comes in and use that information to decide whom to call.',
       },
       {
         heading: 'Fire, water and temperature',
-        body: 'Fire detection, water sensors and temperature alerts can report conditions that need attention beyond an intrusion alarm. Specify the sensors and the right contact for each event.',
+        body: 'Smoke, a water leak or a drop in temperature can trigger different alerts. Choose who should get each call.',
       },
     ],
     questions: [
@@ -314,7 +314,7 @@ export const servicePages: DetailPage[] = [
     path: '/worker-safety/',
     title: 'Workforce and industrial safety',
     description: 'Plan lone-worker check-ins, remote crew communication and industrial or elevator monitoring.',
-    lead: 'Set a check-in plan for people working alone and a clear response for equipment alerts. Give the operator the information needed to reach the right team.',
+    lead: 'Arrange regular check-ins for people working alone. If someone misses a call, the operator follows your plan for reaching them and alerting the right person.',
     division: 'safety',
     image: 'field',
     sections: [
@@ -324,7 +324,7 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'Crews beyond cellular coverage',
-        body: 'Four Star Communications and Amtrak Communications list SPOT satellite device monitoring. Confirm the supported equipment, coverage and escalation instructions for the work site or route.',
+        body: 'Four Star and Amtrak offer monitoring for SPOT satellite devices. Ask which models work on your route and where coverage is available.',
       },
       {
         heading: 'Equipment and elevator events',
@@ -333,7 +333,7 @@ export const servicePages: DetailPage[] = [
     ],
     questions: [
       {
-        question: 'Who sets the worker check-in schedule?',
+        question: 'Who decides when a worker checks in?',
         answer: 'The employer defines the timing, contacts and escalation procedure for the work. Share those details when arranging monitoring so the operator knows what to do.',
       },
       {

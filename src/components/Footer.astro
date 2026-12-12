@@ -3,8 +3,8 @@ import Brand from './Brand.astro';
 
 const groups = [
   { title: 'Services', links: [
-    { label: 'Security systems and installation', href: '/security/' },
-    { label: 'Alarm and video monitoring', href: '/monitoring/' },
+    { label: 'Security systems', href: '/security/' },
+    { label: 'Monitoring', href: '/monitoring/' },
     { label: 'Telephone answering', href: '/answering/' },
     { label: 'Workforce safety', href: '/worker-safety/' },
   ] },
@@ -15,6 +15,7 @@ const groups = [
   ] },
   { title: 'Customer enquiries', links: [
     { label: 'Customer support', href: '/support/' },
+    { label: 'Client login', href: '/support/#client-login' },
     { label: 'Get a quote', href: '/quote/' },
   ] },
 ];
@@ -23,7 +24,7 @@ const groups = [
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
       <Brand />
-      <p>Security systems, monitoring and live communications.</p>
+      <p>Security, monitoring, answering and worker check-ins.</p>
     </div>
     {groups.map((group) =>
       <nav class="site-footer__nav" aria-label={group.title}>
@@ -35,6 +36,7 @@ const groups = [
   <div class="site-footer__foot">
     <div class="wrap">
       <span>Photography via <a class="foot-link" href="https://www.pexels.com/">Pexels</a> and <a class="foot-link" href="https://unsplash.com/">Unsplash</a></span>
+      <a class="foot-link" href="#top">Back to top ↑</a>
     </div>
   </div>
 </footer>

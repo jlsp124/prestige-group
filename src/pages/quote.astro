@@ -1,22 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import '../styles/utility.css';
 ---
 
 <BaseLayout
   title="Get a quote"
+  className="utility-page quote-page"
   description="Try the Prestige Group quote request for security, monitoring, telephone answering or worker safety."
 >
   <section class="quote-request" aria-labelledby="quote-title">
     <div class="wrap quote-request__layout">
       <header class="quote-request__intro">
-        <h1 id="quote-title">Quote preview</h1>
-        <p>This local quote preview shows your request details without sending them.</p>
+        <h1 id="quote-title" class="utility-title">Get a quote</h1>
+        <p>This form lets you preview a request. To speak with someone about a quote, <a href="/contact/">call a service team</a>.</p>
         <a class="text-link quote-request__support" href="/support/">Find customer support <Arrow size={16} /></a>
       </header>
 
       <form action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode">
-        <p id="quote-mode" class="paper-step">Use example information. Nothing leaves this page or is saved by the site.</p>
+        <p id="quote-mode" >Use example information. This preview doesn’t send or save your details.</p>
         <noscript><p class="quote-noscript">Enable JavaScript to try the form in this tab, or <a href="/contact/">find another contact route</a>.</p></noscript>
         <fieldset disabled data-quote-fields>
           <legend class="visually-hidden">Quote request details</legend>
@@ -153,7 +155,7 @@ import Arrow from '../components/Arrow.astro';
 
 <style>
   .quote-request {
-    padding-block: clamp(3.5rem, 9.5vw, 8rem);
+    padding-block: var(--utility-space);
   }
 
   .quote-request__layout {
@@ -166,10 +168,7 @@ import Arrow from '../components/Arrow.astro';
   h1, p { margin: 0; }
 
   h1 {
-    font-size: clamp(3.8rem, 8.2vw, 8.7rem);
-    line-height: 0.94;
-    letter-spacing: -0.058em;
-    text-wrap: balance;
+    max-width: 8ch;
   }
 
   .quote-request__intro p {
@@ -183,8 +182,7 @@ import Arrow from '../components/Arrow.astro';
   .quote-request__support { margin-block-start: 1rem; }
 
   form {
-    border-block-start: 1px solid var(--ink);
-    padding-block-start: 1rem;
+    min-width: 0;
   }
 
   form > p {
@@ -192,7 +190,7 @@ import Arrow from '../components/Arrow.astro';
     font-size: 0.94rem;
     max-inline-size: 55ch;
   }
-  #quote-mode { padding: .75rem 1rem 1.15rem; }
+  #quote-mode { font-size: 1rem; padding: 0 0 1.2rem; border-block-end: 1px solid var(--line); }
 
   .quote-noscript { margin-block-start: 0.7rem; }
 
@@ -231,8 +229,8 @@ import Arrow from '../components/Arrow.astro';
   .quote-submit-row { grid-column: 1 / -1; }
 
   label {
-    font-size: 0.875rem;
-    font-weight: 650;
+    font-size: 1rem;
+    font-weight: 530;
   }
 
   label span {
@@ -247,9 +245,9 @@ import Arrow from '../components/Arrow.astro';
     width: 100%;
     min-width: 0;
     min-height: 48px;
-    border: 1px solid #777d7a;
-    border-radius: 0;
-    background: var(--paper);
+    border: 1px solid #6e7889;
+    border-radius: 9px;
+    background: var(--panel);
     color: var(--ink);
     font: inherit;
     font-size: 1rem;
@@ -303,7 +301,7 @@ import Arrow from '../components/Arrow.astro';
 
   @media (max-width: 820px) {
     .quote-request__layout { grid-template-columns: minmax(0, 1fr); }
-    h1 { font-size: clamp(3.2rem, 11vw, 5.5rem); }
+    h1 { max-width: none; }
   }
 
   @media (max-width: 540px) {

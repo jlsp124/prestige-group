@@ -24,7 +24,7 @@ try {
     const { name, ...contextOptions } = state;
     const context = await browser.newContext(contextOptions);
     const page = await context.newPage();
-    await page.goto(origin.href, { waitUntil: 'load' });
+    await page.goto(new URL('/monitoring/', origin).href, { waitUntil: 'load' });
 
     const stage = page.locator('[data-response-stage]');
     const choice = page.locator('[data-response-step="signals"]');

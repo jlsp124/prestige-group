@@ -68,7 +68,7 @@ try {
         await page.evaluate(() => new Promise((done) => setTimeout(done, 850)));
         const load = await page.evaluate(() => {
           const resources = performance.getEntriesByType('resource');
-          const hero = document.querySelector('.home-hero__photo img');
+          const hero = document.querySelector('[data-camera-image]');
           const selected = resources.find((resource) => resource.name === hero?.currentSrc);
           const navigation = performance.getEntriesByType('navigation')[0];
           let maximumShift = 0;
@@ -98,8 +98,13 @@ try {
         });
 
         if (scenario.path === '/') {
-          await page.locator('[data-response-step="signals"]').click();
-          await page.waitForFunction(() => document.querySelector('[data-response-stage]')?.dataset.responseActive === 'signals');
+          if (scenario.mobile) {
+            const menu = page.locator('.mobile-menu summary');
+            await menu.click();
+            await menu.click();
+          }
+          await page.locator('.find-service').click();
+          await page.waitForURL('**/#services');
         } else {
           await page.locator('main select').first().selectOption({ index: 1 });
           await page.getByRole('button', { name: /preview quote request/i }).click();

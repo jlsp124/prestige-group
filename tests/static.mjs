@@ -43,8 +43,14 @@ test("the concept export has no client brief, source bundle or reference-capture
   }
 });
 
-test("the built hero has local responsive photo variants within the preview image budget", () => {
+test("the responsive camera, lens crops and installation photos stay within budget", () => {
   const photographs = [
+    ["images/infrared-640.webp", 60],
+    ["images/infrared-960.webp", 100],
+    ["images/infrared-1280.webp", 155],
+    ["images/infrared-1920.webp", 265],
+    ["images/glass-800.webp", 70],
+    ["images/pupil-800.webp", 35],
     ["images/equipment-wide.webp", 180],
     ["images/equipment-compact.webp", 100],
     ["images/equipment-compact.avif", 100],

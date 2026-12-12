@@ -1,0 +1,90 @@
+
+/* The service task stays in the foreground on utility pages. */
+.utility-page {
+  --utility-space: clamp(3.25rem, 6.5vw, 6.25rem);
+  --utility-gap: clamp(1.75rem, 6vw, 7.5rem);
+  --utility-rule: var(--line);
+}
+
+.utility-page .utility-title {
+  margin: 0;
+  color: var(--ink);
+  font: 560 clamp(3rem, 7vw, 7.1rem) / 0.95 var(--display);
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.utility-page .utility-heading-title {
+  margin: 0;
+  color: var(--ink);
+  font: 560 clamp(1.85rem, 3.6vw, 3.65rem) / 1.05 var(--display);
+  letter-spacing: -0.046em;
+  text-wrap: balance;
+}
+
+.utility-page .utility-intro {
+  max-inline-size: 34ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.55vw, 1.3rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.utility-page .utility-note {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.utility-page .utility-phone {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  font-size: clamp(1.24rem, 2.55vw, 2.35rem);
+  font-weight: 565;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.19em;
+  font-variant-numeric: tabular-nums;
+  transition: color 160ms, text-decoration-color 160ms;
+}
+
+.utility-page .utility-phone:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.utility-page .utility-phone svg,
+.utility-page .text-link svg {
+  flex: none;
+}
+
+.utility-page .utility-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.utility-page [id] {
+  scroll-margin-block-start: max(1.25rem, var(--nav-height, 0px));
+}
+
+@media (max-width: 720px) {
+  .utility-page { --utility-space: clamp(2.5rem, 9vw, 4rem); }
+  .utility-page .utility-title { font-size: clamp(2.9rem, 11.5vw, 4.65rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .utility-page .utility-phone { transition: none; }
+}

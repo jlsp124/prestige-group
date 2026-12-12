@@ -2,35 +2,285 @@
 import Arrow from './Arrow.astro';
 import { answeringMarkets } from '../content/answering';
 
-const provinces = ['British Columbia', 'Alberta', 'Saskatchewan', 'Ontario'];
+interface Props {
+  title?: string;
+  lead?: string;
+}
+const { title, lead = 'Find your city or the answering service named on your account.' } = Astro.props;
+const provinces = [
+  { name: 'British Columbia', code: 'BC' },
+  { name: 'Alberta', code: 'AB' },
+  { name: 'Saskatchewan', code: 'SK' },
+  { name: 'Ontario', code: 'ON' },
+];
+
+const providerNames = (url?: string) => {
+  const domain = url ? new URL(url).hostname : '';
+  if (domain === 'fourstarcommunications.com') return 'Four Star Communications 4 Star';
+  if (domain === 'amtrak365.com') return 'Amtrak Communications';
+  return '';
+};
 ---
-<section class="directory" aria-labelledby="markets-heading">
-  <div class="wrap">
-    <h2 id="markets-heading">Answering markets</h2>
-    <p class="directory__lead">Find your city to review the service and the provider name associated with it.</p>
-    <div class="directory__grid">
-      {provinces.map((province) =>
-        <section class="directory__province">
-          <h3>{province}</h3>
-          <ul>
-            {answeringMarkets.filter((market) => market.province === province).map((market) =>
-              <li>
+<section class="answering-directory" aria-labelledby="markets-heading" data-answering-directory>
+  <div class="wrap answering-directory__inner">
+    <div class="answering-directory__top">
+      <div>
+        {title
+          ? <h1 id="markets-heading">{title}</h1>
+          : <h2 id="markets-heading">Answering markets</h2>}
+        <p class="answering-directory__lead">{lead}</p>
+      </div>
+      <form role="search" aria-label="Answering service locations" class="answering-directory__search" hidden data-location-filter>
+        <label for="answering-city-search">City or provider name</label>
+        <div class="answering-directory__field">
+          <input id="answering-city-search" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. Vernon or CPH" aria-controls="answering-city-results" />
+          <button type="reset" aria-label="Clear search">Clear</button>
+        </div>
+        <p class="answering-directory__count" role="status" data-location-count>{answeringMarkets.length} locations</p>
+      </form>
+    </div>
+
+    <div id="answering-city-results" class="answering-directory__results">
+      {provinces.map(({ name, code }) => (
+        <section class="answering-directory__province" aria-labelledby={`locations-${code}`} data-location-province>
+          <h2 id={`locations-${code}`}>{name}</h2>
+          <ul role="list">
+            {answeringMarkets.filter((market) => market.provinceCode === code).map((market) => (
+              <li data-market={[
+                market.city,
+                market.province,
+                market.provinceCode,
+                market.legacyName,
+                providerNames(market.legacyUrl),
+                market.slug === 'fort-st-john' ? 'Fort Saint John FSJ' : '',
+              ].join(' ')}>
                 <a href={`/answering/locations/${market.slug}/`}>
-                  <span>
-                    <span>{market.city}</span>
-                    {market.legacyName && <small>{market.legacyName}</small>}
-                  </span>
-                  <Arrow size={17} />
+                  <span class="answering-directory__city">{market.city}</span>
+                  {market.legacyName && <span class="answering-directory__provider">{market.legacyName}</span>}
+                  <Arrow size={21} />
                 </a>
               </li>
-            )}
+            ))}
           </ul>
         </section>
-      )}
+      ))}
+      <div class="answering-directory__empty" hidden data-location-empty>
+        <h2>No matching locations</h2>
+        <p>Try the province or the provider named on your account.</p>
+        <button class="text-link" type="button" data-location-reset>Show all locations <Arrow size={17} /></button>
+      </div>
     </div>
-    <nav class="directory__help" aria-label="Answering enquiries">
-      <a class="action btn" href="/quote/?service=answering">Get an answering quote <Arrow size={17} /></a>
+
+    <nav class="answering-directory__help" aria-label="Telephone answering enquiries">
+      <a class="text-link" href="/answering/live-answering/">Explore live answering <Arrow size={17} /></a>
       <a class="text-link" href="/support/">Find customer support <Arrow size={17} /></a>
+      <a class="action" href="/quote/?service=answering">Get an answering quote <Arrow size={17} /></a>
     </nav>
   </div>
 </section>
+
+<script>
+  const normalize = (value: string) =>
+    value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.'’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+  for (const directory of document.querySelectorAll('[data-answering-directory]')) {
+    const filter = directory.querySelector<HTMLFormElement>('[data-location-filter]');
+    const input = filter?.querySelector('input');
+    const count = filter?.querySelector('[data-location-count]');
+    const empty = directory.querySelector<HTMLElement>('[data-location-empty]');
+    const reset = empty?.querySelector('button');
+    if (!filter || !input || !count || !empty || !reset) continue;
+
+    const provinces = Array.from(directory.querySelectorAll<HTMLElement>('[data-location-province]'), (section) => ({
+      section,
+      markets: Array.from(section.querySelectorAll<HTMLElement>('[data-market]'), (market) => {
+        const text = normalize(market.dataset.market ?? '');
+        return { market, text, words: new Set(text.split(' ')) };
+      }),
+    }));
+
+    const showMatches = () => {
+      const query = normalize(input.value);
+      const terms = query ? query.split(' ') : [];
+      let total = 0;
+
+      for (const { section, markets } of provinces) {
+        let matches = 0;
+        for (const { market, text, words } of markets) {
+          const match = terms.every((term) => term.length < 3 ? words.has(term) : text.includes(term));
+          market.hidden = !match;
+          if (match) matches++;
+        }
+        section.hidden = matches === 0;
+        total += matches;
+      }
+
+      empty.hidden = total > 0;
+      const message = `${total} ${total === 1 ? 'location' : 'locations'}`;
+      if (count.textContent !== message) count.textContent = message;
+    };
+
+    const clearSearch = () => {
+      input.value = '';
+      showMatches();
+      input.focus();
+    };
+
+    filter.addEventListener('submit', (event) => {
+      event.preventDefault();
+      showMatches();
+    });
+    filter.addEventListener('reset', (event) => {
+      event.preventDefault();
+      clearSearch();
+    });
+    input.addEventListener('input', showMatches);
+    reset.addEventListener('click', clearSearch);
+    window.addEventListener('pageshow', showMatches);
+    showMatches();
+    filter.hidden = false;
+  }
+</script>
+
+<style>
+  .answering-directory [hidden] { display: none !important; }
+  .answering-directory__inner { padding-block: clamp(1.6rem, 5.4vw, 5.4rem) clamp(4.5rem, 9vw, 9rem); }
+
+  .answering-directory__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(1.5rem, 6vw, 7rem);
+    margin-block-end: clamp(2.6rem, 6vw, 5.5rem);
+  }
+
+  .answering-directory__top h1,
+  .answering-directory__top h2 {
+    font: 520 clamp(2.4rem, 6.9vw, 7.5rem)/.96 var(--display);
+    letter-spacing: -.071em;
+    max-inline-size: 13ch;
+    overflow-wrap: anywhere;
+  }
+
+  .answering-directory__lead {
+    margin-block-start: 1.15rem;
+    max-inline-size: 43ch;
+    color: var(--muted);
+    font-size: clamp(1.04rem, 1.5vw, 1.32rem);
+  }
+
+  .answering-directory__search { min-inline-size: 0; }
+  .answering-directory__search label { display: block; margin-block-end: .6rem; font-weight: 610; }
+  .answering-directory__field {
+    --field-border: color-mix(in srgb, var(--muted) 58%, var(--line));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .2rem;
+    align-items: center;
+    border: 1px solid var(--field-border);
+    border-radius: .65rem;
+    background: var(--panel);
+  }
+
+  .answering-directory__field input {
+    min-inline-size: 0;
+    inline-size: 100%;
+    min-block-size: 52px;
+    padding: .7rem .85rem;
+    border: 0;
+    border-radius: .55rem;
+    background: transparent;
+    color: var(--ink);
+    font-size: max(16px, 1rem);
+  }
+
+  .answering-directory__field input::placeholder { color: var(--muted); opacity: 1; }
+  .answering-directory__field button {
+    min-block-size: 44px;
+    padding: .35rem .65rem;
+    margin-inline-end: .22rem;
+    border: 0;
+    border-radius: .45rem;
+    background: transparent;
+    color: var(--ink);
+    text-underline-offset: .22em;
+  }
+  .answering-directory__field button:hover { text-decoration: underline; }
+  .answering-directory__count {
+    margin-block-start: .6rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .answering-directory__results { border-block-start: 1px solid var(--line); }
+  .answering-directory__province {
+    display: grid;
+    grid-template-columns: minmax(0, .58fr) minmax(0, 1.42fr);
+    gap: clamp(1.25rem, 4.7vw, 6rem);
+    border-block-end: 1px solid var(--line);
+    padding-block: clamp(1.5rem, 3.05vw, 3rem);
+  }
+
+  .answering-directory__province h2 {
+    font: 520 clamp(1.55rem, 3.4vw, 3.9rem)/1.07 var(--display);
+    letter-spacing: -.054em;
+    overflow-wrap: anywhere;
+  }
+
+  .answering-directory__province ul { margin: 0; padding: 0; list-style: none; }
+  .answering-directory__province li + li { border-block-start: 1px solid var(--line); }
+  .answering-directory__province a {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, .95fr) 24px;
+    align-items: center;
+    gap: .25rem clamp(.65rem, 2.2vw, 2rem);
+    min-block-size: 63px;
+    padding-block: .69rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color var(--quick, 180ms) var(--ease, ease);
+  }
+
+  .answering-directory__city { font-size: clamp(1.16rem, 1.8vw, 1.72rem); line-height: 1.13; letter-spacing: -.028em; font-weight: 555; }
+  .answering-directory__provider { color: var(--muted); font-size: .94rem; line-height: 1.35; }
+  .answering-directory__province a :global(svg) { grid-column: 3; justify-self: end; transition: transform var(--quick, 180ms) var(--ease, ease); }
+  .answering-directory__province a:hover,
+  .answering-directory__province a:focus-visible { color: var(--accent); }
+  .answering-directory__province a:hover :global(svg) { transform: translateX(3px); }
+
+  .answering-directory__empty { padding-block: clamp(1.7rem, 4vw, 3rem); border-block-end: 1px solid var(--line); }
+  .answering-directory__empty h2 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+  .answering-directory__empty p { margin-block: .5rem .55rem; color: var(--muted); }
+  .answering-directory__empty button { padding-inline: 0; margin-inline: 0; border: 0; background: none; text-align: start; }
+  .answering-directory__help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.75rem;
+    align-items: center;
+    margin-block-start: 1.7rem;
+  }
+
+  .answering-directory__help .action { margin-inline-start: auto; }
+  .answering-directory__help a, .answering-directory__empty button { min-block-size: 44px; max-inline-size: 100%; }
+  @media (max-width: 850px) {
+    .answering-directory__top { gap: 1.6rem 2.1rem; }
+    .answering-directory__province { grid-template-columns: minmax(0, .53fr) minmax(0, 1.47fr); }
+  }
+
+  @media (max-width: 680px) {
+    .answering-directory__top, .answering-directory__province { grid-template-columns: minmax(0, 1fr); }
+    .answering-directory__top h1 { max-inline-size: 13ch; }
+    .answering-directory__province { gap: .75rem; }
+    .answering-directory__province a { grid-template-columns: minmax(0, 1fr) 24px; align-content: center; }
+    .answering-directory__province a :global(svg) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .answering-directory__provider { grid-column: 1; }
+    .answering-directory__help { flex-direction: column; align-items: start; }
+    .answering-directory__help .action { margin-inline-start: 0; margin-block-start: .2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .answering-directory__province a, .answering-directory__province a :global(svg) { transition: none; }
+    .answering-directory__province a:hover :global(svg) { transform: none; }
+  }
+</style>
