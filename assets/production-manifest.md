@@ -43,3 +43,7 @@ All entries below are **illustrative stock**. The older selected crops are reuse
 ## Dependencies
 
 Astro and its checker use MIT. TypeScript, Playwright and sharp use Apache-2.0. The Playwright axe integration uses MPL-2.0. Pinned sources are listed in the [lockfile](../package-lock.json). See [the technique review](../research/optical-production.md) for Blender, FFmpeg, the browser platform and considered alternatives. No runtime calls to a hosted font service, stock library, rendering service or model API. The project does not distribute the research libraries or binary production tools.
+
+## Social cards
+
+The seven JPEGs in `public/share/` use only the original studio views, Onest and the existing shield. Each is 1200 × 630 px. The transparent 420 × 460 PNG is a raster copy of the unchanged signage mark for organization metadata. [Render script](../experiments/optical/share.mjs) and [title lines](../src/content/shares.ts). No network calls or stock imagery. The existing client mark and operating name still need release approval.

@@ -2,9 +2,17 @@
 
 ## Current preview
 
-The concept builds to ordinary HTML, CSS, JavaScript and images in `dist`. Run the local Astro preview bound to `127.0.0.1` using the instructions in the README. The build's preview pages carry `noindex, nofollow` and its robots file disallows crawling. The sitemap only contains the 30 intentional routes and uses the preview origin by default. Canonical tags appear for routes built against an explicitly configured non-local `PRESTIGE_SITE_URL` origin.
+The site builds to ordinary HTML, CSS, JavaScript and media in `dist`. The Astro preview binds to [127.0.0.1:4321](http://127.0.0.1:4321/). The preview has no public canonicals, disallows crawlers and adds noindex and nofollow to every page. Its sitemap and metadata use the local origin. Restrict access to the machine. Never rely on a crawler rule for confidentiality.
 
-Versioned site inputs are `src/` and `public/`, plus the approved font binaries imported by the global stylesheet. The raw client HTML, extracts, comparison captures and review artifacts are independent of the website build.
+## Local configuration check
+
+Run `npm run build` and then `npm run audit:search` from the project root. The second command tests both modes, using the reserved `https://prestige.example.invalid` for the publication example. The private preview is compared byte for byte before and after the test on its homepage. No live search engine or domain is contacted.
+
+[Target selection](../config/target.mjs) reads process environment at Astro configuration time. Unset variables or `PRESTIGE_INDEXING=preview` always select loopback, including when a hostname is present. Only `PRESTIGE_INDEXING=production` and a plain, explicit HTTPS `PRESTIGE_SITE_URL` together select release metadata at build time. The output goes to the ignored `cook/checkpoints/local/release/`. The smoke test overrides that directory with the equally private `cook/checkpoints/local/metadata-test/`. Exclude both from any default deployment job.
+
+This is a testable publication configuration, with no authority to release. The 404 page remains excluded. Approve the domain, all entity and location claims, share artwork, crawler policy, quote workflow and contact routes first. The [search report](search.md) records the content and metadata gates.
+
+Versioned inputs are `config/`, `src/`, `public/`, the lockfile and Astro configuration. Raw client materials, production studies, test records and reference captures have no role in the static export.
 
 ## Hosting and CI
 
@@ -17,7 +25,7 @@ This build assumes origin-root hosting for simple route and asset paths. A GitHu
 ## Before launch
 
 - Terry confirms the production mark, legacy identity wording, legal entity, genuine photos, regional offices and service claims.
-- The service team verifies support routing, emergency wording where relevant, and continued access to the legacy client portal.
-- Select the final domain, approve privacy and inquiry policies, and connect a quote endpoint with final consent language and verified delivery. Only then remove demonstration behavior and local indexing settings.
+- The service team verifies support routing, emergency wording where relevant, and continued access to the legacy client portal. Keep direct sign-in off until the hostname and certificate are verified.
+- Select the final domain, approve privacy and inquiry policies, and connect a quote endpoint with final consent language and verified delivery. Only then remove demonstration behavior and private indexing settings.
 - Confirm final URLs and structured data, review the [proposed SEO migration](seo-migration.md), test rollback and verify ownership before altering old domains.
 - Complete the release pass on iOS Safari and other agreed devices, review the test results and collect field performance after launch.

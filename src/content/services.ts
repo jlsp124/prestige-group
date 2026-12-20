@@ -219,7 +219,7 @@ export const servicePages: DetailPage[] = [
   {
     path: '/monitoring/alarm-monitoring/',
     title: 'Alarm monitoring',
-    description: 'Find out how Prestige Monitoring Station handles home and business alarms in Kamloops. Ask about switching providers, panel connections and updating contacts.',
+    description: 'See how operators in Kamloops handle home and business alarms. Ask about switching providers, connecting a panel or updating your contacts.',
     lead: 'Your alarm panel reports an event to Prestige Monitoring Station. In Kamloops, an operator checks the signal and follows the instructions for your property.',
     division: 'monitoring',
     image: 'station',

@@ -41,7 +41,7 @@ const steps = [
       <div class="station-story__display">
         <nav class="station-story__nav" aria-label="Steps in an alarm response" data-station-nav>
           {steps.map(({ key, label }, index) => (
-            <a href={'#alarm-' + key} aria-current={index === 0 ? 'step' : undefined}>{label}</a>
+            <><a href={'#alarm-' + key} aria-current={index === 0 ? 'step' : undefined}>{label}</a>{' '}</>
           ))}
         </nav>
 
@@ -62,7 +62,7 @@ const steps = [
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
                 <path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z" />
               </svg>Example property
-            </span>
+            </span>{' '}
             <span class="station-scene__place station-scene__place--station" data-station-place>
               <span>Kamloops, B.C.</span>
             </span>

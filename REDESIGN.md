@@ -50,7 +50,7 @@ The [regional directory](src/components/AnsweringDirectory.astro) is a complete 
 
 ## Search strategy
 
-Preserve established paths. Keep the review private and test any production metadata in isolation. No external submissions.
+The [search intent and crawl audit](docs/search.md) maps service, location and existing-account questions. The [provider record](research/optical-business.md) and [proposed routes](docs/seo-migration.md) remain separate. Thirty content paths, 12 provider-backed service graphs, 21 breadcrumb lists, seven original share cards and a real 404 passed in both preview and isolated configuration checks. No inferred local branches. Preview remains on loopback with indexing disabled. No external submissions or account changes.
 
 ## Performance measurements, accessibility and visual review
 
@@ -71,6 +71,6 @@ A source-by-source comparison against the original ignored HTML requires the ori
 - [x] 5. Produce and verify original assets and fallbacks
 - [x] 6. Implement the full private site and preserve functionality
 - [x] 7. Refine motion and interaction, including interruption
-- [ ] 8. Verify intent, metadata, text extraction and indexing boundaries
+- [x] 8. Verify intent, metadata, text extraction and indexing boundaries
 - [ ] 9. Test responsive, accessible and performant use
 - [ ] 10. Independent review, three revisions, final comparisons, recordings and build

@@ -92,7 +92,7 @@ function providerAliases(url?: string) {
                       aliases[market.slug],
                     ].filter(Boolean).join(' ')}>
                       <a href={`/answering/locations/${market.slug}/`}>
-                        <span class="directory-city">{market.city}</span>
+                        <span class="directory-city">{market.city}</span>{' '}
                         {market.legacyName && <span class="directory-provider">{market.legacyName}</span>}
                         <Arrow class="directory-arrow" size={20} />
                       </a>

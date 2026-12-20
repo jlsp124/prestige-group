@@ -1,21 +1,18 @@
 ---
 import { divisions } from '../content/site';
-import type { Division } from '../content/schema';
 import Arrow from './Arrow.astro';
-
-const short: Record<Division, string> = {
-  security: 'Security systems',
-  monitoring: 'Monitoring',
-  answering: 'Live answering',
-  safety: 'Worker safety',
-};
 ---
 <nav class="service-index" aria-label="Choose a service">
   {Object.entries(divisions).map(([key,{label,href}]) => (
-    <a tabindex="0" class="direct" href={href} data-service={key}>
-      <span class="service-index__title">{label}</span>
-      <span class="service-index__short">{short[key as Division]}</span>
-      <Arrow direction="diagonal" size={18} />
-    </a>
+    <>
+      <a tabindex="0" class="direct" href={href} data-service={key}>
+        <span>
+          {key === 'monitoring' ? <><span class="service-index__extra">Alarm and video </span>monitoring</>
+            : key === 'answering' ? <><span class="service-index__extra">Telephone </span>answering</>
+            : label}
+        </span>
+        <Arrow direction="diagonal" size={18} />
+      </a>{' '}
+    </>
   ))}
 </nav>

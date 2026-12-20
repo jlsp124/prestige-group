@@ -12,16 +12,16 @@ import { divisions } from '../../content/site';
     </div>
     <nav class="service-list" data-choices aria-label="Compare services">
       {serviceIndex.map(({division,image,summary}, i) => (
-        <a class="service-choice" href={divisions[division].href} data-choice={image}>
+        <><a class="service-choice" href={divisions[division].href} data-choice={image}>
           <span class="choice-photo" aria-hidden="true" data-picture={image} data-selected={i===0 || undefined}>
             <Photo image={image} alt="" />
           </span>
           <span class="choice-text">
-            <strong>{divisions[division].label}</strong>
+            <strong>{divisions[division].label}</strong>{' '}
             <span>{summary}</span>
           </span>
           <Arrow size={28} />
-        </a>
+        </a>{' '}</>
       ))}
     </nav>
   </div>

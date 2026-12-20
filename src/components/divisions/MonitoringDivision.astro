@@ -28,11 +28,11 @@ const links = page.related?.filter(({ href }) => href.startsWith(page.path)) ?? 
     <h2 id="monitoring-options-title">What to monitor</h2>
     <nav class="monitoring-options__links" aria-label="Monitoring services">
       {links.map(({ label, href },i) => (
-        <a href={href}>
-          <strong>{label}</strong>
+        <><a href={href}>
+          <strong>{label}</strong>{' '}
           <span>{page.sections[i].body}</span>
           <Arrow size={26} />
-        </a>
+        </a>{' '}</>
       ))}
     </nav>
   </div>

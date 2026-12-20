@@ -129,7 +129,7 @@
 .service-index .arrow { color: #adb2bb; }
 .service-index a:is(:hover,:focus-visible) { text-decoration-color: currentColor; }
 .service-index a:is(:hover,:focus-visible) .arrow { color: var(--accent); }
-.service-index__short { display: none; }
+.service-index a > span::first-letter { text-transform:uppercase; }
 @media (min-width:135rem) {
   .opening__art { mask-image:linear-gradient(90deg,transparent,black 34%,black 89%,transparent); }
 }
@@ -138,8 +138,7 @@
   .service-index .arrow { width: 1rem; }
 }
 @media (max-width:56rem) {
-  .service-index__title { display: none; }
-  .service-index__short { display:inline; }
+  .service-index__extra { display:none; }
 }
 @media (min-aspect-ratio: 9/5) {
   .glass-piece { top: calc(13% - 7vw); }

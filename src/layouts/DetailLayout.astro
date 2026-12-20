@@ -55,7 +55,7 @@ const next = {
             <div class="wrap">
               <nav aria-label="On this page" class="guide-topics">
                 <p>On this page</p>
-                {page.sections.map((part,i) => <a href={'#topic-'+(i+1)}>{part.heading}</a>)}
+                {page.sections.map((part,i) => <><a href={'#topic-'+(i+1)}>{part.heading}</a>{' '}</>)}
                 {!!page.questions?.length && <a href="#questions">Common questions</a>}
               </nav>
               <div class="guide-answers">
@@ -80,13 +80,13 @@ const next = {
             <p>{provider.name} · {provider.location}</p>
             <div class="action-row">
               {overview ? <a href={quoteFor(page.path)} class="action">Get a quote <Arrow direction="diagonal" size={19} /></a>
-                : <a href={'tel:'+provider.telephone} class="action" aria-label={'Call '+provider.phone+', '+provider.name}>Call {provider.phone}</a>}
+                : <a href={'tel:'+provider.telephone} class="action" aria-label={'Call '+provider.phone+', '+provider.name}>Call {provider.phone}</a>}{' '}
               <a class="text-link" href={'/support/#'+provider.id}>Customer support <Arrow size={18} /></a>
             </div>
           </div>
           {related.length>0 && <nav aria-label="Related services">
             <p class="kicker">Related services</p>
-            {related.map(item => <a class="direct" href={item.href}>{item.label}<Arrow direction="diagonal" size={21} /></a>)}
+            {related.map(item => <><a class="direct" href={item.href}>{item.label}<Arrow direction="diagonal" size={21} /></a>{' '}</>)}
           </nav>}
         </div>
       </section>

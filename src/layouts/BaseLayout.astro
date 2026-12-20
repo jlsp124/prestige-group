@@ -1,38 +1,48 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { searchPage } from '../content/search';
 import '../styles/site.css';
 
 interface Props {
   title: string;
   description: string;
   className?: string;
-  shareImage?: string;
 }
 
-const { title, description, className, shareImage = '/glass/arches-1440.webp' } = Astro.props;
-const fullTitle = title === 'Prestige Group' ? title + ' | Security, monitoring and telephone answering' : title + ' | Prestige Group';
-const publicOrigin = Astro.site && !['localhost', '127.0.0.1'].includes(Astro.site.hostname);
-const canonical = publicOrigin ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
+const { title, description, className } = Astro.props;
+const meta = searchPage(Astro.site!, Astro.url.pathname, title, description);
+const indexable = import.meta.env.PROD && __PRESTIGE_INDEXABLE__ && Astro.site?.protocol === 'https:' && !!meta.address;
 ---
 <!doctype html>
 <html lang="en-CA" data-type="service" id="top" data-radius="round" data-buttons="pill" data-motion="quiet">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content={indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
     <meta name="theme-color" content="#070a10" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <title>{fullTitle}</title>
+    <title>{meta.fullTitle}</title>
     <meta name="description" content={description} />
-    {canonical && <link rel="canonical" href={canonical} />}
-    <meta property="og:title" content={fullTitle} />
+    {indexable && <link rel="canonical" href={meta.address} />}
+    <meta property="og:title" content={meta.fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content="Prestige Group" />
+    {meta.address && <meta property="og:url" content={meta.address} />}
+    <meta property="og:image" content={meta.image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={meta.image} />
+    <meta name="twitter:image:alt" content={meta.alt} />
+    {meta.json && <script is:inline type="application/ld+json" set:html={meta.json} />}
     <link rel="icon" type="image/svg+xml" href="/shield.svg" />
     <link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>

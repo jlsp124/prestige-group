@@ -34,7 +34,7 @@ const callReasons = [
       {callReasons.map(({ title, provider }) => (
         <li id={provider.id}>
           <h3>{title}</h3>
-          <p><strong>{provider.name}</strong><span>{provider.location}</span></p>
+          <p><strong>{provider.name}</strong>{' '}<span>{provider.location}</span></p>
           <ProviderPhone class="contact-lines__number" provider={provider} />
         </li>
       ))}

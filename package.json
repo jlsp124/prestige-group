@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "audit:search": "node scripts/check-search.mjs",
     "test": "node --test tests/static.mjs && playwright test --config tests/playwright.config.ts"
   },
   "dependencies": {
