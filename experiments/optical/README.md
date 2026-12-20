@@ -150,3 +150,7 @@ foreach ($symbol in @('key','wrench')) {
 }
 node experiments/optical/dials.mjs
 ```
+
+## A key for the error page
+
+Start the local Astro development server. Run `node experiments/optical/fob.mjs http://127.0.0.1:4334/` if development is on 4334, or pass its loopback address. This command renders the two resting views with WebGL2 in isolated Chromium at 1320 square and exports transparent 880 px stills. It requires a dev server to import [the drawing code](../../src/scripts/fob-render.ts). The scene is a pierced centre body, two rolled faces, a red seam, polished edges and interlocking rings. Positions and normals are generated once. Altering the viewing angle changes the reflections. At rest the site displays only the still.

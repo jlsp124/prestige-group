@@ -13,29 +13,89 @@ import '../styles/utility.css';
         <a class="text-link" href="/support/">Customer support <Arrow size={18} /></a>
       </nav>
     </div>
-    <p class="missing-page__code" aria-hidden="true">404</p>
+    <div class="missing-art" data-fob>
+      <span class="four" aria-hidden="true">4</span>
+      <span class="four" aria-hidden="true">4</span>
+      <span class="four digit-zero" hidden aria-hidden="true">0</span>
+      <img class="token" width="880" height="880" src="/optics/key.webp" alt="" draggable="false" />
+      <canvas class="token" aria-hidden="true" hidden></canvas>
+      <button hidden type="button" aria-label="Turn the key fob over"></button>
+      <span role="status" class="utility-sr"></span>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  import '../scripts/fob';
+</script>
+
 <style>
-  .missing-page { display:grid; grid-template-columns: 1fr 1fr; align-items:center; gap:var(--space); padding-block:var(--section-space); }
-  .missing-page__code {
-    font: 590 min(21vw,25rem)/1 var(--body);
-    letter-spacing:-.062em;
-    justify-self:center;
+  .missing-page {
+    min-height:calc(98svh - var(--header-box));
+    padding-block:1.7rem clamp(4rem,7.4svh,6.8rem);
+    display:flex;
+    flex-direction:column-reverse;
+    gap:clamp(1.5rem,4.5vh,4rem);
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+  }
+  .missing-page .utility-title { font-size:clamp(2.6rem,4.6vw,5.5rem); }
+  .missing-page__copy { max-width:100%; }
+  .utility-intro { margin:1rem auto 1.65rem; }
+  .action-row { justify-content:center; }
+  .missing-art {
+    width:min(100%,clamp(32rem,83vh,58rem));
+    aspect-ratio:1.83;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    container-type:inline-size;
+    user-select:none;
+  }
+  .four {
+    font:585 52cqw/.95 var(--body);
+    letter-spacing:-.048em;
     color:var(--muted);
   }
+  .four:first-child { margin-left:-.025em; }
+  .four:nth-child(2) { margin-right:.025em; }
   @supports (background-clip:text) {
-    .missing-page__code {
-      background: #838da4 url('/glass/return-720.webp') center/cover;
+    .four {
+      color:rgb(171 188 210 / 9%);
+      background:#838da4 url('/glass/return-720.webp') center/cover;
       background-clip:text;
-      color:rgb(172 193 219 / 15%);
-      -webkit-text-stroke:1px #a9b7cdc9;
+      -webkit-text-stroke:.8px #a9b7cda3;
     }
+    .four:nth-child(2) { background-position:84% 10%; }
   }
-  .utility-intro { margin-block:1.25rem 2.2rem; }
-  @media(max-width:54rem) {
-    .missing-page { grid-template-columns:1fr; gap:1.75rem; padding-block:1rem var(--section-space); }
-    .missing-page__code { font-size:41vw; justify-self:start; grid-row:1; }
+  .digit-zero { position:absolute; inset-inline:0; text-align:center; }
+  .token {
+    position:absolute;
+    top:0;
+    left:50%;
+    translate:-50% 0;
+    height:100%;
+    width:auto;
+    pointer-events:none;
   }
-  @media(forced-colors:active) { .missing-page__code { color:CanvasText; } }
+  .missing-art button {
+    position:absolute;
+    inset:4% 37%;
+    border-radius:44%;
+    border:none;
+    background:none;
+    min-width:44px;
+    min-height:44px;
+  }
+  @media(max-width:45rem) {
+    .missing-page { gap:2rem; padding-top:3rem; min-height:min(49rem,calc(98svh - var(--header-box))); }
+    .missing-art { width:min(100%,32rem); }
+    .missing-page .utility-title { font-size:clamp(2.1rem,10.9vw,4rem); }
+  }
+  @media(forced-colors:active) {
+    .four { color:CanvasText; }
+    .missing-art button { border:1px solid ButtonText; }
+  }
 </style>

@@ -15,6 +15,7 @@ const credits = {
 };
 
 const sources = {
+  hotel: ['Koto 404', 'https://koto.com/404', 'koto'],
   koto: ['Koto', 'https://koto.com/contact', 'koto'],
   gsdocs: ['GSAP documentation', 'https://gsap.com/docs/v3/GSAP/gsap.to()/', 'gsap'],
   gsui: ['GSAP UI','https://gsap.com/ui/','gsap'],
@@ -152,5 +153,8 @@ const studies = [
     'Scroll past Our companies. On the right a close-up of the shield turns and pulls back as the contact list comes into view. Scroll up to rewind it. The 41 views show a 65 degree turn.'],
   ['dates','Company dates','Resolve a two-digit count in place','track','Local names','/our-companies/',
     'Just below the oversized podium count, watch the two-digit tallies under F1 career. A solid block opens the text while the numbers count up in roughly 850 ms.',
-    'Scroll past the company list. The last two digits count up in 820 ms before the full year appears. The date in each story stays still, including with motion off.']
+    'Scroll past the company list. The last two digits count up in 820 ms before the full year appears. The date in each story stays still, including with motion off.'],
+  ['fob','Missing page','A small object turns on a ring','hotel','404 page','/lost/',
+    'Cross the tag in the centre of 404. The tag swings aside, shows its edge and turns over. The ring turns with it. The pointer can leave while it moves.',
+    'Pass over the fob or activate it with a tap, Space or Enter. The shell swings independently after contact. The reverse reads 404. Motion off switches between two stills. Both sites deliberately return a missing page.']
 ];

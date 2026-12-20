@@ -122,3 +122,7 @@ Four stock landscape and street views under the [Unsplash License](https://unspl
 ## Our companies
 
 The large shield uses the same original vector paths, larger rounded rim, clear optical material and lens as the current header and social previews. [Material studies](identity/optical/material.webp) and [Blender plus export commands](../experiments/optical/README.md#digital-identity). `public/optics/shield-{588,840,1260}.webp` and `shield.mp4` show a turn through 41 angles, encoded from original rendered frames at 672 × 736. The turn has no audio. No use of provider logos or footage. The [four equipment illustrations](../src/components/utility/ProviderDrawing.astro) are original hand-authored inline paths. They illustrate types of work, without describing a specific model offered for sale.
+
+## Missing key
+
+Original decorative access fob modelled in [parametric geometry](../src/scripts/fob-geometry.ts) on 20 December 2026. The front uses the site’s proposed shield paths. The reverse carries the error code in Onest and three hand-drawn arcs. The side strip, two steel rings and material lighting are calculated in [the renderer](../src/scripts/fob-render.ts). The model and shaders use no external textures, libraries or product assets. The commissioned services do not imply supply of this model. Both 880 px transparent WebP stills in `public/optics/key*.webp` come from the same two resting poses.

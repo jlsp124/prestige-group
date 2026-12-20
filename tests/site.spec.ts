@@ -1723,3 +1723,57 @@ test("company line drawings and dates keep their words through the short reveals
   await expect(page.locator('#four-star .utility-phone')).toBeVisible();
   expect(await page.locator('#four-star .utility-phone').evaluate(el=>el.clientHeight)).toBeLessThan(60);
 });
+
+test("the lost key fob has a keyboard reverse and rests without a GPU",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>{
+    const old=HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype,"getContext",{value:function(id:string,...args:unknown[]){
+      if (id==="webgl2") return null;
+      return Reflect.apply(old,this,[id,...args]);
+    }});
+  });
+  const res=await page.goto('/lost/');
+  expect(res?.status()).toBe(404);
+  const turn=page.getByRole("button",{name:"Turn the key fob over"});
+  const key=page.locator('[data-fob] img');
+  await turn.focus();
+  await turn.press('Enter');
+  await expect(key).toHaveAttribute('src',/key-back\.webp$/);
+  await expect(page.locator('[data-fob] canvas')).toBeHidden();
+  await expect(page.locator('[data-fob] [role=status]')).toContainText('404');
+  await turn.press('Space');
+  await expect(key).toHaveAttribute('src',/key\.webp$/);
+  await expect(turn).toBeFocused();
+  await page.locator('main [href="/support/"]').click();
+  await expect(page).toHaveURL(/\/support\/$/);
+});
+
+test("the key fob gives motion an end and switches to its still under reduced motion",async({page})=>{
+  await page.setViewportSize({width:1280,height:780});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto('/lost/');
+  const turn=page.locator('[data-fob] button');
+  const key=page.locator('[data-fob] img');
+  await turn.focus();
+  await turn.press('Enter');
+  const ready=page.locator('[data-fob] canvas:visible,[data-fob] img[src$="key-back.webp"]:visible');
+  await expect(ready).toHaveCount(1);
+  await expect(key).toHaveAttribute('src',/key-back\.webp$/,{timeout:5500});
+  await expect(key).toBeVisible();
+  await turn.press('Space');
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator('[data-fob] canvas')).toBeHidden();
+  await expect(key).toHaveAttribute('src',/key\.webp$/);
+  await turn.click();
+  await expect(key).toHaveAttribute('src',/key-back\.webp$/);
+  await expect(page.locator('[data-fob] canvas')).toBeHidden();
+});
+
+test("failed token art leaves the full error code and both routes",async({page})=>{
+  await page.route('**/optics/key*.webp',route=>route.abort());
+  await page.goto('/lost/');
+  await expect(page.locator('[data-fob] button')).toBeHidden();
+  await expect(page.locator('[data-fob] .digit-zero')).toBeVisible();
+  await expect(page.locator('.missing-page__copy nav a:visible')).toHaveCount(2);
+});
