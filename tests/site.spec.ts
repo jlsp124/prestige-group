@@ -507,6 +507,43 @@ test("quote demonstration validates fields and makes no request or persistence",
   await expect(form.getByRole("region", { name: "Request details" })).toBeHidden();
 });
 
+test("slow startup keeps the service choices and the Call link in place",async ({page})=>{
+  test.setTimeout(50_000);
+  for (const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1440,900]] as const) {
+    await page.setViewportSize({width,height});
+    // Block the header module that precedes the worksheet. The browser
+    // can paint the page and visitors can follow a service link meanwhile.
+    let release!:()=>void;
+    const ready=new Promise<void>(resolve=>{release=resolve});
+    await page.route("**/_astro/*.js",async route=>{await ready;await route.continue()},{times:1});
+    const positions=async()=>page.evaluate(()=>{
+      const selectors=['.quote-team-links a','#quote-service label','.quote-call','.quote-request__support'];
+      return Array.from(document.querySelectorAll(selectors.join(','))).filter(el=>el.getClientRects().length).map(el=>{
+        const r=el.getBoundingClientRect();
+        return [r.left,r.top+scrollY,r.width,r.height].map(Math.round);
+      });
+    });
+    try {
+      await page.goto('/quote/',{waitUntil:'commit'});
+      const links=page.locator('.quote-team-links a');
+      await expect(links).toHaveCount(6);
+      await expect(links.first()).toBeVisible();
+      // WebKit can defer FontFaceSet.ready until the page load finishes.
+      await page.evaluate(async()=>{await document.fonts.load("500 16px Onest")});
+      await links.nth(3).focus();
+      await expect(links.nth(3)).toBeFocused();
+      const before=await positions();
+      expect(before).toHaveLength(8);
+      release();
+      await expect(page.locator('#quote-service input[value=safety]')).toBeFocused();
+      await expect(links.first()).toBeHidden();
+      expect(await positions()).toEqual(before);
+      await page.keyboard.press("Space");
+      await expect(page.locator('[data-quote-provider=safety]')).toBeVisible();
+    } finally { release() }
+  }
+});
+
 test("quote fields cannot submit without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
@@ -518,6 +555,16 @@ test("quote fields cannot submit without JavaScript", async ({ browser, baseURL 
       await expect(field).toBeDisabled();
     }
     await expect(page).toHaveURL(/\/quote\/$/);
+    const paths=["#hewberry","#prestige-monitoring","#four-star","#amtrak","#amtrak",""];
+    const links=form.locator(".quote-team-links a");
+    await expect(links).toHaveCount(paths.length);
+    for (const [i,hash] of paths.entries()) {
+      await expect(links.nth(i)).toBeVisible();
+      await expect(links.nth(i)).toHaveAttribute("href","/contact/"+hash);
+    }
+    await links.nth(1).click();
+    await expect(page).toHaveURL(/\/contact\/#prestige-monitoring$/);
+    await expect(page.locator('#prestige-monitoring a[href^="tel:"]')).toBeVisible();
   } finally {
     await context.close();
   }
