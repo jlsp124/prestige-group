@@ -80,6 +80,8 @@ import '../styles/utility.css';
     width:auto;
     pointer-events:none;
   }
+  /* Catch the light at contact, while a cold browser prepares the turn. */
+  .missing-art:has(button:active) .token { filter:brightness(1.28); }
   .missing-art button {
     position:absolute;
     inset:4% 37%;

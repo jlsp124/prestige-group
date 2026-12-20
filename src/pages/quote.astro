@@ -407,7 +407,7 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     border-radius:6rem;
     border:1px solid var(--outline);
     background:transparent;
-    transition:border-color var(--feedback), background-color var(--quick) var(--ease);
+    transition:border-color var(--feedback), background-color var(--quick) var(--invert);
   }
   .quote-option span {
     display:flex;
@@ -422,7 +422,7 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     font-weight:465;
     text-align:center;
     pointer-events:none;
-    transition:color 0s 56ms;
+    transition:color var(--quick) var(--invert);
   }
   .quote-option input:is(:hover,:focus-visible) { border-color:var(--ink); background:var(--line); }
   .quote-option input:checked { border-color:var(--ink); background:var(--ink); }

@@ -4,6 +4,7 @@
 :where(.call-close,.mobile-menu summary,button[type="reset"],[data-location-reset]) {
   transition:color var(--feedback), background-color var(--quick), transform var(--press);
 }
+.call-close { transition:color var(--quick) var(--invert),background-color var(--quick) var(--invert),transform var(--press); }
 button[type="reset"]:is(:hover,:focus-visible):enabled, [data-location-reset]:hover,
 .mobile-menu summary:is(:hover,:focus-visible), .call-trigger:is(:hover,:focus-visible) svg,
 :is(.menu-list,.call-list,.footer-body) a:active, [data-disclosure] summary:active { color:var(--accent); }
@@ -211,7 +212,7 @@ button[type="reset"]:disabled { opacity:.56; }
   border-radius:50%;
   border:1px solid var(--outline);
   color:var(--white);
-  transition:color var(--quick), background var(--quick);
+  transition:color var(--quick) var(--invert), background-color var(--quick) var(--invert);
 }
 .motion-toggle:is(:hover,:focus-visible) .motion-glyph { background:var(--ink); color:var(--night); }
 .motion-toggle:active .motion-glyph { background:#c4cfdf; color:var(--night); }

@@ -12,8 +12,11 @@ function inspect() {
   const outside = [], small = [];
   for (const control of document.querySelectorAll('h1,h2,h3,h4,p,li,label,a,button,summary,input,textarea,select')) {
     const rect = control.getBoundingClientRect();
-    if (!rect.width || !rect.height || control.closest('.sr-only,.skip,[hidden],dialog:not([open]),details:not([open]) > :not(summary)') ||
-      getComputedStyle(control).clipPath === 'inset(50%)') continue;
+    // A decorative carousel can park hidden, non-interactive plates outside
+    // its crop. Check the ones that paint. Page width still covers all boxes.
+    const style = getComputedStyle(control);
+    if (style.visibility !== 'visible' || !rect.width || !rect.height || control.closest('.sr-only,.skip,[hidden],dialog:not([open]),details:not([open]) > :not(summary)') ||
+      style.clipPath === 'inset(50%)') continue;
     const id = control.tagName + ' ' + (control.innerText || control.ariaLabel || control.className || control.id).trim().slice(0,39);
     if (rect.left < -1 || rect.right > innerWidth+1) outside.push([id, Math.round(rect.left), Math.round(rect.right)]);
     if (control.matches('a,button,summary,input,textarea,select') && Math.min(rect.width,rect.height) < 24) {

@@ -181,3 +181,11 @@ The 200% menu test also caught a race when resizing across 1024 px. A late viewp
 ### The label a voice command can use
 
 The full suite flagged both Motion commands because their short accessible name omitted “on” or “off”. Kept the visible wording first in the name and followed it with the available action. The button now behaves as a command with a changing name. The [W3C button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) distinguishes that case from a toggle with a constant name and a pressed state. The tab preference itself is unchanged. The failed font, menu, preference and WCAG rule tests passed in the three browsers. Additional keyboard paths now cover all eight guides and the error page.
+
+### Follow the tap through release
+
+A held touch missed the browser's rectangle. Touchstart, click and frame traces showed Chrome first painting its own highlight on release, over the fob, exposure control, wall switch, Copy, conversation link, Motion and the disclosure. The [matched frames](../../docs/optical/revisions/05-touch.webp) show the same actions after giving each control its own response. Used an isolated clipboard stub for Copy. The press leaves native focus and link handling in place.
+
+A dark glyph briefly remained on a returning dark button during an interrupted press. The ink and fill now use the same 185 ms curve and reverse together. The [control probe](../../scripts/check-control-contrast.mjs) samples the two directions at half-millisecond steps on five controls on two dark grounds. Lowest calculated ratio 6.65 to 1. Checked manual interruptions at 35, 70, 95, 145 and 255 ms.
+
+Three engines passed the new checks for tap treatment and the visible pass controls. The latter check changes the active pass three times at each of ten sizes. Parked, hidden cards had been reported outside the viewport in the first matrix run. Verify a real hit at the centre of every visible pass. Static page width still counts every box that can force horizontal scroll. The enlarged guide chevron now sits inside the link, including its outer corner.

@@ -45,6 +45,10 @@
   --feedback: 120ms;
   --press: 95ms;
   --quick: 185ms;
+  /* Both colours take the same curve. On a fast reversal the browser
+     shortens both transitions by the same amount. Step across similar
+     midtones together at 30% of the way through the switch. */
+  --invert: linear(0,.05 12%,.18 30%,.82 30%,.93 53%,.982 76%,1);
   --change: 320ms;
   --navigation: 275ms;
   --exit: 145ms;
@@ -124,8 +128,20 @@ button,summary { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-a,button,summary,.option-input { -webkit-tap-highlight-color:rgb(140 165 207 / 24%); touch-action:manipulation; }
-.action,.option,.option-input,.call-close,.masthead a,.masthead summary { -webkit-tap-highlight-color:transparent; }
+/* Inline links retain the browser feedback. Controls with a pressed face
+   use their own silhouette, including the label around a native input. */
+a { -webkit-tap-highlight-color:rgb(140 165 207 / 24%); }
+a,button,summary,.option-input { touch-action:manipulation; }
+button,summary,.action,.option,.option-input,.masthead a,.text-link,.foot-link,
+.direct,.service-choice,.installation-types a,.monitoring-options__links a,
+.guide-topics a,.call-list a,.utility-phone,.provider-market,.team-phone,.signature a,
+[data-street],.plan-switch,.plan-switch input,.quote-option,.quote-option input,
+[data-exposure] input { -webkit-tap-highlight-color:transparent; }
+:is(.direct,.service-choice,.installation-types a,.monitoring-options__links a,
+.guide-topics a,.utility-phone,.provider-market,.team-phone,.signature .brand):active,
+:is(.direct,.service-choice,.installation-types a,.monitoring-options__links a):active .arrow,
+[data-street]:active .directory-city,.call-list a:active strong,
+:is(.dial,.lookup-field) button:enabled:active { color:var(--accent); }
 .masthead :is(summary,.brand):active { color:var(--accent); }
 .call-close:active { background:var(--ink); color:var(--night); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
@@ -250,6 +266,8 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
 }
 .action:not(:disabled):active { background:#c4cfdf; border-color:transparent; color:var(--night); transition-duration:var(--press); }
 .paper .action:not(:disabled):active { background:#283a57; color:var(--white); }
+.action.action--secondary:not(:disabled):active { background:#334363; color:var(--white); }
+.paper .action.action--secondary:not(:disabled):active { background:#c4cfdf; color:var(--ink); }
 :where(html[data-effects=on]) {
   .action:active:not(:disabled) { transform: scale(.978); }
   :is(.action, .text-link):is(:hover,:focus-visible) .arrow--right { transform: translateX(3px); }

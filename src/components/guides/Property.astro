@@ -50,7 +50,8 @@ import Photo from '../Photo.astro';
     transition:background-color var(--quick),scale var(--press);
   }
   button:is(:hover,:focus-visible) { background:white; }
-  button:active { scale:.93; }
+  button:active { background:#c4cfdf; }
+  :global([data-effects=on]) button:active { scale:.93; }
   svg { grid-area:1/1; }
   button:not([data-state=play]) .play,
   button:not([data-state=pause]) .pause,

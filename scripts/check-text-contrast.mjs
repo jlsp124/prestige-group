@@ -6,8 +6,6 @@ import {context,lab,launch,local,routes,save,sizes,visit} from './preview-audit.
 const base = local(process.argv.slice(2).find(a=>!a.startsWith('--')));
 const report = [];
 const lighting = process.argv.includes('--lighting');
-const fullSweep = new Set(['/','/monitoring/','/support/','/security/','/answering/','/worker-safety/',
-  '/security/alarm-systems/','/answering/locations/kamloops/','/invalid-location/','/quote/']);
 
 function luminance(r,g,b) {
   const v = [r,g,b].map(x=>x/255<=.04045 ? x/3294.6 : ((x/255+.055)/1.055)**2.4);
@@ -21,7 +19,7 @@ function textBoxes() {
     const node = walker.currentNode;
     const el = node.parentElement;
     // The decorative glass "404" has image fill. The adjacent H1 names the error.
-    if (el.matches('.missing-page__code[aria-hidden="true"]')) continue;
+    if (el.matches('.missing-art .four[aria-hidden="true"]')) continue;
     // This link uses a picture clipped to type, so the CSS colour alone
     // cannot measure it. check-surface-contrast samples the rendered ink.
     if (el.closest('.signature .brand__text')) continue;
@@ -108,8 +106,7 @@ try {
   });
   const samples = lighting ? [[1024,768],[844,390],[1366,600],[1440,900],[2560,1440]] : sizes;
   for (const path of lighting ? ['/'] : routes) {
-    const views = fullSweep.has(path) ? samples : samples.filter(([width])=>width===390||width===1440);
-    for (const [width,height] of views) for (const time of lighting ? [0,250,520,750,1000,1300] : [null]) {
+    for (const [width,height] of samples) for (const time of lighting ? [0,250,520,750,1000,1300] : [null]) {
       const row = await inspect(page,path,width,height,time);
       report.push(row);
       if (row.failures.length) process.exitCode=1;

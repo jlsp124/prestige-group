@@ -194,7 +194,7 @@ const sizes = '(max-width:49rem) 100vw, (min-width:120rem) 56rem, 48vw';
     padding:.52rem 1rem;
     border:1px solid var(--outline);
     border-radius:3rem;
-    transition:background var(--quick),border-color var(--quick),color var(--quick),scale var(--press);
+    transition:background-color var(--quick) var(--invert),border-color var(--quick),color var(--quick) var(--invert),scale var(--press);
   }
   button:disabled { border-color:transparent; cursor:default; }
   button:enabled:is(:hover,:focus-visible),button[aria-pressed=true] {
@@ -202,7 +202,8 @@ const sizes = '(max-width:49rem) 100vw, (min-width:120rem) 56rem, 48vw';
     background:var(--ink);
     border-color:var(--ink);
   }
-  button:active { scale:.965; }
+  button:enabled:active { color:var(--night); background:#c4cfdf; border-color:transparent; }
+  :global([data-effects=on]) button:enabled:active { scale:.965; }
   @container (width < 34rem) {
     .detail { display:none; }
     button { padding-inline:.7rem; }

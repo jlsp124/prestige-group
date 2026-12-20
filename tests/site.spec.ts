@@ -1914,3 +1914,53 @@ test("a failed font keeps the static heading during service navigation", async (
   expect(blocked).toBe(true);
   expect(await page.locator('html').getAttribute('data-wave')).toBeNull();
 });
+
+test("three door passes keep their names and tap targets in view at every stop",async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/security/access-control/");
+  for (const width of [320,390,568,768,844,1024,1280,1440,1920,2560]) {
+    await page.setViewportSize({width,height:width<960?844:980});
+    for (const role of ["tenant","contractor","staff"]) {
+      await page.locator("#pass-"+role).check();
+      await page.locator(".pass-fan").evaluate(e=>e.scrollIntoView({block:"center"}));
+      const visible=await page.locator(".badge:visible").evaluateAll(els=>els.map(el=>{
+        const r=el.getBoundingClientRect();
+        const label=el.querySelector(".badge-name")!.getBoundingClientRect();
+        const inside=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+        return {
+          name:el.getAttribute("for"),
+          inView:r.left>=-1 && r.right<=innerWidth+1 && label.left>0 && label.right<innerWidth,
+          reachable:!!inside && el.contains(inside),
+        };
+      }));
+      expect(visible.map(it=>it.name).sort(),role+" at "+width).toEqual(["pass-contractor","pass-staff","pass-tenant"]);
+      expect(visible.filter(it=>!it.inView||!it.reachable),role+" at "+width).toEqual([]);
+    }
+  }
+});
+
+test("phone controls respond within their own edges",async ({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true});
+  try {
+    await blockOffSite(ctx,baseURL);
+    const p=await ctx.newPage();
+    for (const [path,selector] of [
+      ["/","[data-motion-toggle],.action,[data-disclosure] summary,.back-top"],
+      ["/security/alarm-systems/",".plan-switch,.plan-switch input"],
+      ["/security/video-surveillance/","[data-exposure] button"],
+      ["/answering/live-answering/","[data-conversation] button"],
+      ["/answering/locations/","[data-street]"],
+      ["/contact/",".dial button"],
+      ["/quote/",".quote-option,.quote-option input"],
+      ["/lost/","[data-fob] button"]
+    ]) {
+      await p.goto(path);
+      const states=await p.locator(selector).evaluateAll(els=>els.map(el=>getComputedStyle(el).getPropertyValue("-webkit-tap-highlight-color")));
+      expect(states.length).toBeGreaterThan(0);
+      for(const state of states) {
+        // Gecko lacks this property. The ordinary keyboard ring is checked separately.
+        if(state) expect(state,path).toBe("rgba(0, 0, 0, 0)");
+      }
+    }
+  }finally{await ctx.close()}
+});

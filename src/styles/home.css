@@ -373,7 +373,7 @@
   background:var(--navy);
   border:1px solid var(--outline);
   font-variant-numeric:tabular-nums;
-  transition:background-color var(--quick) var(--ease),border-color var(--quick),color 0s 54ms;
+  transition:background-color var(--quick) var(--invert),border-color var(--quick),color var(--quick) var(--invert);
 }
 .after-steps li:not(:last-child)::before {
   content:"";

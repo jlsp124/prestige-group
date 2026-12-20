@@ -182,8 +182,8 @@ const provinces = [
   li a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto; gap:.45rem 1.1rem; align-items:center; padding-block:1.32rem; min-height:52px; text-decoration:none; }
   .directory-city { font-size:clamp(1.14rem,1.54vw,1.6rem); font-weight:495; letter-spacing:-.019em; line-height:1.27; }
   .directory-provider { font-size:var(--control); color:var(--muted); line-height:1.4; }
-  li a:is(:hover,:focus-visible) .directory-city { text-decoration:underline 1px; }
-  li a:is(:hover,:focus-visible) :global(svg) { color:var(--accent); }
+  li a:is(:hover,:focus-visible,:active) .directory-city { text-decoration:underline 1px; }
+  li a:is(:hover,:focus-visible,:active) :global(svg) { color:var(--accent); }
   .directory-empty p { margin-block:1rem .75rem; }
   .directory-empty button { padding-inline:0; }
   .directory-search:has(input:disabled) { display:none; }
@@ -221,7 +221,7 @@ const provinces = [
     transform:scaleX(0);
     transition:transform var(--change) var(--ease);
   }
-  li a:is(:hover,:focus-visible)::after { transform-origin:left; transform:scaleX(1); }
+  li a:is(:hover,:focus-visible,:active)::after { transform-origin:left; transform:scaleX(1); }
   @media(max-width:48rem), (max-height:38.99rem) {
     .street-preview { display:none; }
   }

@@ -148,10 +148,12 @@
     margin-bottom:calc(.8 * var(--section-space));
   }
   .guide-spread .guide-topics p { display:none; }
-  .guide-spread .guide-topics a { font-size:var(--control); padding-block:.75rem; }
+  /* Include the rotated corners of the chevron in the target at large text sizes. */
+  .guide-spread .guide-topics a { font-size:var(--control); padding:.75rem .16em .75rem 0; }
   .guide-spread .guide-topics a::before { display:none; }
   .guide-spread .guide-topics a::after {
     content:'';
+    flex:none;
     width:.56em;
     height:.56em;
     rotate:45deg;

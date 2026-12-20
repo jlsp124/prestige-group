@@ -122,7 +122,7 @@
   input:checked { background:var(--accent); }
   input:checked::before { translate:1.185rem 0; }
   .plan-switch:active input::before { scale:.88; }
-  .plan-switch:hover { color:var(--accent); }
+  .plan-switch:is(:hover,:active) { color:var(--accent); }
   .new-door { opacity:0; transition:opacity var(--quick); }
   .closed-wall { transition:opacity 165ms 90ms; }
   .side-plan:has(:checked) .closed-wall { opacity:0; transition-delay:0ms; }

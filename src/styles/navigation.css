@@ -52,7 +52,7 @@
   border-radius:3rem;
   color:var(--ink);
   text-decoration:none;
-  transition:background-color var(--quick) var(--ease),color 0s 55ms,box-shadow var(--quick),transform var(--press);
+  transition:background-color var(--quick) var(--invert),color var(--quick) var(--invert),box-shadow var(--quick),transform var(--press);
 }
 .masthead .service-menu summary {
   padding:0 1em;
@@ -338,7 +338,7 @@ html:has(.call-sheet[open]) { overflow: hidden; }
   aspect-ratio:1;
   border:1px solid var(--outline);
   border-radius:50%;
-  transition:background-color var(--quick),color var(--quick),border-color var(--quick),transform var(--press) var(--ease);
+  transition:background-color var(--quick) var(--invert),color var(--quick) var(--invert),border-color var(--quick),transform var(--press) var(--ease);
 }
 .back-top svg { width:48%; height:auto; overflow:visible; }
 .back-top:is(:hover,:focus-visible) { background:var(--ink); color:var(--night); border-color:transparent; }
