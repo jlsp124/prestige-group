@@ -1641,3 +1641,43 @@ test("a response with no byte ranges does not retry an intercom angle indefinite
   expect(Number(await art.getAttribute('data-count'))).toBeLessThan(3);
   await expect(page.locator('[data-building] img')).toBeVisible();
 });
+
+test("contact makes the active place visible and copies only a public phone number", async({page}) => {
+  await page.setViewportSize({width:1440, height:900});
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,"clipboard",{configurable:true, value:{
+      writeText:async (number:string) => {
+        document.title=number;
+        if (number==="306-781-7111") throw new DOMException("Blocked","NotAllowedError");
+      }
+    }});
+  });
+  await page.goto("/contact/#four-star");
+  await expect(page.locator("[data-view][data-active]")).toHaveAttribute("data-view","four-star");
+  await page.locator("#hewberry h3").hover();
+  await expect(page.locator("[data-view][data-active]")).toHaveAttribute("data-view","hewberry");
+  const success=page.getByRole("button",{name:"Copy Prestige Monitoring Station phone number"});
+  await success.focus();
+  await expect(page.locator("[data-view][data-active]")).toHaveAttribute("data-view","prestige-monitoring");
+  await success.press("Enter");
+  await expect(page).toHaveTitle("250-374-0916");
+  await expect(success).toHaveText("Copied");
+  await expect(page.locator("#prestige-monitoring [role=status]")).toContainText("Copied 250-374-0916");
+  await expect(success).toHaveText("Copy");
+  const blocked=page.getByRole("button",{name:"Copy Amtrak Communications phone number"});
+  await blocked.focus();
+  await blocked.press("Enter");
+  await expect(blocked).toHaveText("Copy");
+  await expect(page.locator("#amtrak [role=status]")).toContainText("Select and copy");
+  expect(await page.evaluate(()=>window.getSelection()?.toString())).toBe("306-781-7111");
+  await page.setViewportSize({width:320,height:650});
+  await expect(page.locator(".views")).toBeHidden();
+  await expect(page.locator("main a[href^='tel:']:visible")).toHaveCount(4);
+});
+
+test("contact numbers remain usable without clipboard support", async({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{value:undefined}));
+  await page.goto("/contact/");
+  await expect(page.locator("button[data-copy]:visible")).toHaveCount(0);
+  await expect(page.locator("main a[href^='tel:']:visible")).toHaveCount(4);
+});

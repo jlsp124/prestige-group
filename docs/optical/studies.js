@@ -1,6 +1,7 @@
 // Each recording is identified by a stable shared filename on both sides.
 // Award credits distinguish a particular website from work by the same studio.
 const credits = {
+  koto: ['D&AD · Koto studio awards','https://www.dandad.org/creative-community/companies/koto'],
   giverny: ['Awwwards · Monet 100','https://www.awwwards.com/sites/monet-100'],
   webflow: ['CSSDA · Niika with Webflow','https://www.cssdesignawards.com/sites/webflow-web-design-art-history/34866/'],
   nasa: ['Webby Awards · NASA.gov','https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/government-associations/323048/nasagov'],
@@ -14,6 +15,8 @@ const credits = {
 };
 
 const sources = {
+  koto: ['Koto', 'https://koto.com/contact', 'koto'],
+  gsdocs: ['GSAP documentation', 'https://gsap.com/docs/v3/GSAP/gsap.to()/', 'gsap'],
   gsui: ['GSAP UI','https://gsap.com/ui/','gsap'],
   monet: ['Monet 100', 'https://100yearsmonet.com/', 'giverny'],
   webflow: ['Webflow Pricing','https://webflow.com/pricing','webflow'],
@@ -137,5 +140,11 @@ const studies = [
     'Choose Next example. Here the reply takes about a second. Both lines can be read immediately with motion off. The booking and repair calls are written examples.'],
   ['turn','Seeing the whole panel','Turn a physical object to face the reader','mac','Industrial monitoring','/worker-safety/industrial-monitoring/',
     'Find the design section headed Looks small. Lives large. Scroll slowly until the top turns away and the front ports appear. Scroll up to retrace the turn.',
-    'Scroll from the angled intercom to Elevator emergency phones. The view rotates and widens until the speaker and receiver face you. Scroll back to restore the first angle. The image is an illustration.']
+    'Scroll from the angled intercom to Elevator emergency phones. The view rotates and widens until the speaker and receiver face you. Scroll back to restore the first angle. The image is an illustration.'],
+  ['places','A place for each team','Change a photograph from the opposite column','koto','Contact','/contact/',
+    'On desktop move down the city rows. As the other offices dim, the picture on the left cuts from Los Angeles to New York, then London.',
+    'Move over a service or tab to the number. The rule runs under the active row. The landscape opposite changes with a short settling zoom. On a phone, each row has its own small photo.'],
+  ['copy','A completed copy','Transfer an icon into a checkmark','gsdocs','Contact','/contact/',
+    'Use the copy button at the top right of the first code example. The two sheets shrink. A check grows in their place and then retreats.',
+    'Press Copy beside a number. The check stays centred and the label also changes. Both recordings simulated clipboard success to leave the clipboard alone. The real button waits for the browser to confirm.']
 ];

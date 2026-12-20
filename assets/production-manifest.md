@@ -105,3 +105,16 @@ The [original line drawing](../src/components/guides/SidePlan.astro) uses inline
 `public/images/well-{compact,wide}.webp` are licensed stock views of a pumpjack in silhouette. Zbynek Burival, [oil pump jack silhouette against red sunset](https://unsplash.com/photos/oil-pump-jack-silhouette-against-red-sunset-GrmwVnVSSdU), 17 January 2018. The photographer’s page identifies a standard image, [free under the Unsplash License](https://unsplash.com/license), checked on 20 December 2026. The licence allows commercial illustration, distribution and modification. No endorsement, installation or location is implied. No identifiable people. The viewpoint was chosen for its red horizon and space on the left of the machinery.
 
 The [1900 px source](https://images.unsplash.com/photo-1516199423456-1f1e91b06f25?auto=format&fit=max&w=1900&q=90) remains ignored, with SHA-256 `43d24689ac5a0c5ef41ce06f0d3fa9d28c2a920f7bede09c7cd6271ebb523eb2`. [WebP export](../experiments/optical/well.mjs) at 820 and 1900 px, 15,582 and 46,368 bytes. Darkening at the text boundary is in CSS.
+
+## Contact directory
+
+Four stock landscape and street views under the [Unsplash License](https://unsplash.com/license). Photo pages checked for a standard free download and photographer location on 20 December 2026. The licence allows modification, commercial use and distribution. Photographer locations inform the captions only. The first view has its own lake caption because the office is listed in Vernon. No photo identifies a Prestige building, customer property or worker, or implies a service area or endorsement.
+
+| Name in `public/places/` | Photo page and photographer | Location from page | Publication and original image |
+|---|---|---|---|
+| `kalamalka` | [Gurdaas Malik](https://unsplash.com/photos/streetlights-illuminate-a-snowy-road-at-night-EsMcpaPLDNE) | Kalamalka Lake, B.C. | [12 March 2026](https://images.unsplash.com/photo-1773334517789-833d032c8217?auto=format&fit=max&w=1200&q=90) |
+| `river` | [Adam Patterson](https://unsplash.com/photos/a-river-running-through-a-lush-green-hillside-fVGUfTbOOGM) | Kamloops, B.C. | [23 January 2022](https://images.unsplash.com/photo-1642975476472-cb8f5e1fd404?auto=format&fit=max&w=1200&q=90) |
+| `street` | [Peter Robbins](https://unsplash.com/photos/a-city-street-filled-with-lots-of-traffic-under-a-traffic-light-JJg_1g4B0GY) | Kamloops, B.C. | [18 July 2024](https://images.unsplash.com/photo-1721268606075-f28f1e84f3e8?auto=format&fit=max&w=1200&q=90) |
+| `regina` | [Tandem X Visuals](https://unsplash.com/photos/sun-sets-behind-a-dome-shaped-building-XHriw9Q1Z90) | Regina, Sask. | [2 June 2025](https://images.unsplash.com/photo-1748837479528-1b85bc22fd47?auto=format&fit=max&w=1200&q=90) |
+
+[Local export script and SHA-256 checks](../experiments/optical/places.mjs). Each scene uses a 912 × 575 AVIF on larger screens and a 208 × 131 WebP on small ones. The four phone crops total 20,886 bytes. Only those crops and the four wide views are in the site. No remote downloads at runtime.
