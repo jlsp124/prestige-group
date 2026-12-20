@@ -58,39 +58,68 @@ button[type="reset"]:disabled { opacity:.56; }
   [data-effects=on] .service-choice:is(:hover,:focus-visible) .arrow { transform:translateX(3px); }
   [data-menu] .menu-panel { pointer-events:none; }
   [data-menu][open] .menu-panel { pointer-events:auto; }
-  [data-menu] .menu-shade { opacity:0; transition:opacity var(--quick); }
-  [data-menu][open] .menu-shade { opacity:1; transition-duration:var(--change); }
+  [data-menu] .menu-shade { opacity:0; transition:opacity 250ms 120ms; }
+  [data-menu][open] .menu-shade { opacity:1; transition:opacity var(--change); }
   [data-menu] .menu-list {
     clip-path:ellipse(125% 0% at 50% 0%);
-    transition:clip-path var(--quick) ease-in;
+    transition:clip-path 285ms cubic-bezier(.56,0,.24,1) 115ms;
   }
   [data-menu][open] .menu-list {
     clip-path:ellipse(125% 116% at 50% 0%);
     transition:clip-path 500ms cubic-bezier(.57,0,.07,1);
   }
-  [data-menu]::details-content { transition:content-visibility var(--quick) allow-discrete; }
-  [data-menu][open]::details-content { transition:none; }
+  [data-menu]::details-content { transition:content-visibility 400ms allow-discrete; }
+  [data-menu][open]::details-content,
+  .masthead:not([data-menu-ready]) [data-menu]::details-content,
+  body:has(main :focus-visible,footer :focus-visible) [data-menu]:not([open])::details-content { transition:none; }
   [data-menu]:not([open]) .menu-list { interactivity:inert; }
-  /* A key can go straight to the final destination during the first frame. */
-  [data-menu][open] .menu-list:has(:focus-visible) { transition:none; }
+
+  /* Links release at once. The lowest names fold away first. The reverse
+     uses transitions so a second press can interrupt either direction. */
   .menu-services li { --index:0; }
   .menu-services li:nth-child(2) { --index:1; }
   .menu-services li:nth-child(3) { --index:2; }
   .menu-services li:nth-child(4) { --index:3; }
-  [data-menu][open] .menu-services :is([data-label],.arrow) {
-    animation:menu-line 445ms var(--ease) calc(115ms + var(--index)*var(--stagger)) backwards;
+  [data-menu] .menu-list :is([data-label],:where(.menu-services) .arrow,.text-link,.menu-second,.menu-quote) {
+    --leave:calc(21ms * (3 - var(--index,3)));
+    clip-path:inset(0 0 100%);
+    translate:0 .45em;
+    transition:clip-path 154ms ease-in var(--leave),translate 182ms ease-in var(--leave),color var(--quick);
+  }
+  [data-menu][open] .menu-list :is([data-label],:where(.menu-services) .arrow,.text-link,.menu-second,.menu-quote) {
+    --enter:var(--change);
+    --wait:255ms;
+    clip-path:inset(-1rem);
+    translate:0 0;
+    transition:clip-path var(--enter) var(--ease) var(--wait),translate var(--enter) var(--ease) var(--wait),
+      transform var(--change) var(--ease),color var(--quick),border-color var(--quick),background-color var(--quick);
+  }
+  [data-menu][open] .menu-list .menu-services :is([data-label],.arrow) {
+    --enter:445ms;
+    --wait:calc(115ms + var(--index) * var(--stagger));
+  }
+  [data-menu] .menu-photo {
+    clip-path:ellipse(102% 0% at 50% 0);
+    transition:clip-path 223ms cubic-bezier(.66,0,.32,1) calc(17ms * (3 - var(--index)));
   }
   [data-menu][open] .menu-photo {
-    animation:menu-plate 550ms var(--ease) calc(92ms + var(--index)*60ms) backwards;
+    clip-path:ellipse(102% 117% at 50% 0);
+    transition:clip-path 550ms var(--ease) calc(92ms + var(--index) * 60ms);
   }
-  [data-menu][open] .menu-list :is(.text-link,.menu-second,.menu-quote) {
-    animation:menu-line var(--change) var(--ease) 255ms backwards;
-  }
+  /* A key can go straight to the final destination in the first frame.
+     Expose targets and their outlines even during a fast traversal. */
+  [data-menu][open] .menu-list:has(:focus-visible),
   [data-menu][open] .menu-list:has(:focus-visible) :is([data-label],.arrow,.menu-photo,.text-link,.menu-second,.menu-quote) {
-    animation:none;
+    transition:none;
+    clip-path:none;
   }
-  @keyframes menu-line { from { clip-path:inset(0 0 100%); translate:0 .52em; } to { clip-path:inset(-1rem); translate:0 0; } }
-  @keyframes menu-plate { from { clip-path:ellipse(102% 0% at 50% 0); } to { clip-path:ellipse(102% 117% at 50% 0); } }
+  [data-effects=on] [data-menu][open] :is(.mobile-directory,.service-directory)::after {
+    animation:menu-arc var(--section) var(--ease) 260ms backwards;
+  }
+  @keyframes menu-arc {
+    from { background-position-y:78px; opacity:.2; }
+    to { background-position-y:0; opacity:1; }
+  }
   .call-sheet {
     opacity:0;
     transform:translateY(.5rem) scale(.97);
@@ -106,6 +135,11 @@ button[type="reset"]:disabled { opacity:.56; }
   @starting-style {
     .call-sheet[open] { opacity:0; transform:translateY(.5rem) scale(.97); }
     .call-sheet[open]::backdrop { opacity:0; }
+    [data-menu][open] .menu-list :is([data-label],:where(.menu-services) .arrow,.text-link,.menu-second,.menu-quote) {
+      clip-path:inset(0 0 100%);
+      translate:0 .52em;
+    }
+    [data-menu][open] .menu-photo { clip-path:ellipse(102% 0% at 50% 0); }
     [data-menu][open] .menu-shade { opacity:0; }
     [data-menu][open] .menu-list { clip-path:ellipse(125% 0% at 50% 0%); }
   }

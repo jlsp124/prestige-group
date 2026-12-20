@@ -167,3 +167,11 @@ node -e "const sharp=require('sharp'); for(const n of [740,1520]) sharp('cook/ch
 ### Footer
 
 After the identity, water and worksheet exports, run `node experiments/optical/signature.mjs`. [Five slices and two shield sizes](signature.mjs) use the original light studies and the 19 and 20 master exposures. Letterforms are live site type. The motion layer paints only while the signature is exposed or in focus, with a soft light backing between the image and the type.
+
+### Menu
+
+The selected studio A2 study is an earlier 580 px square local render. To recrop in the original workspace run the following from the project root. The crop is tracked. Intermediate lighting studies remain local.
+
+```sh
+node -e "require('sharp')('cook/checkpoints/local/studio/a2.png').extract({left:0,top:15,width:425,height:189}).webp({quality:88,effort:6,smartSubsample:true}).toFile('public/glass/menu-arc.webp')"
+```

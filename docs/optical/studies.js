@@ -174,5 +174,14 @@ const studies = [
     'Hover over the circle or focus it. Same 2-to-1 movement and timing. The ivory circle makes the target clear. After one cycle, both lines stay still. Red Dot recognised an earlier edition of the Mercedes-Benz site.','detail'],
   ['ascent','Back to top','Return to the opening in one movement','mb','Back to top','/',
     'Click the two chevrons at the end of the international site. The page accelerates away from the footer, easing to rest at the opening. The Red Dot credit is for the 2012 site.',
-    'Use Back to top next to the name. Here the browser controls the motion, roughly a second in this capture. A native fragment link lets you interrupt the scroll and use Back. With motion off it jumps immediately.']
+    'Use Back to top next to the name. Here the browser controls the motion, roughly a second in this capture. A native fragment link lets you interrupt the scroll and use Back. With motion off it jumps immediately.'],
+  ['close','Closing the menu','The button leads the way back','ln','Close Services','/',
+    'Press the X. The button changes first. Lower labels withdraw before the first picture and the bowed sheet pulls upwards. The whole return takes about a second and a half.',
+    'Close Services while watching the bottom row. It moves first and the photographs retract into their upper edges. The curve draws up behind them. We shortened the exit to 400 ms, keeping the button live.'],
+  ['fold','Phone return','Keep the control still as the list folds away','ln','Close menu','/',
+    'Tap the top right X on a phone. The short marks rotate open in place. Names fold away from the bottom up as the curved edge moves back over the page.',
+    'Tap the X again. The same 400 ms withdrawal leaves the button in place. Tapping again before it finishes reverses it. Escape returns keyboard focus to the button.', 'phone'],
+  ['edge','At the lower edge','An object enters from outside the frame','ln','Menu arc','/',
+    'Scroll the last screen of the home page. The helmet appears above the lower edge before the last lettering resolves. The base stays out of view.',
+    'Open Services and watch the lower right corner. Here the reveal starts when the panel opens. The edge of the glass rises below the links in 730 ms. Its red line ends beside Get a quote on phones.']
 ];

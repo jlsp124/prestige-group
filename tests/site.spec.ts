@@ -1826,3 +1826,31 @@ test("reduced motion leaves a readable footer with no sequence request",async({p
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
   expect(frames).toEqual([]);
 });
+
+test("reopening a menu during its exit and tabbing after Escape skip hidden links",async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  for(const [width,selector,after] of [
+    [1440,'.service-menu','.primary-nav a[href="/our-companies/"]'],
+    [390,'.mobile-menu','.opening__copy a[href="#services"]'],
+  ] as const){
+    await page.setViewportSize({width,height:874});
+    const disclosure=page.locator(selector);
+    const button=disclosure.locator('summary');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(130);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(75);
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(disclosure.locator('a').first()).toBeFocused();
+    await expect(disclosure.locator('.menu-list')).toHaveCSS('clip-path','none');
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+    await expect(disclosure.locator('.menu-panel')).toHaveJSProperty('inert',true);
+    await page.keyboard.press('Tab');
+    await expect(page.locator(after)).toBeFocused();
+    await expect(disclosure).toHaveJSProperty('open',false);
+  }
+});

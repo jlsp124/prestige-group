@@ -134,3 +134,7 @@ The bevel behind the worksheet is an original Blender render from 20 December 20
 ## Footer
 
 [Signature exporter](../experiments/optical/signature.mjs), 20 December 2026. `public/glass/signature.avif` stores five 1176 × 216 detail crops in a vertical strip. In order they are the arch, its reverse, the water plate, worksheet glass and the shield. Each is original to this redesign. Only the sequence with motion enabled requests this file. Larger versions of both shield exposures at 336 × 368 are `shield-large.webp` and `shield-lit-large.webp` in the same folder. The fallback remains the three-path inline mark. The two chevrons are new stroke geometry.
+
+## Menu
+
+The 425 × 189 WebP `public/glass/menu-arc.webp` comes from the top of original Blender direction A2. It is a separate camera study, with a thin red reflection along the circular rim. The four photographs are the same licensed menu thumbnails registered above. Corners, fine keylines and the fold are local CSS.

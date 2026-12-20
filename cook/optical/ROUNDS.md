@@ -163,3 +163,9 @@ On the dark version the optional fields competed with the phone action. A separa
 ### Footer
 
 Compared the compact original, the large signature above and below the lists, and a version with a separate round return control. The last kept the numbers first and freed the bottom row for the privacy and motion controls. The first large version blurred the shield and cut off the g. Enlarged the exports from the masters and opened the line box. Dark segments in the first mask made letters hard to see. A translucent pale layer keeps them together. WebKit broke one phone number onto a second line at 1024 px. A 22.25 rem floor on the last column now fits all four. The two-row treatment for medium widths also keeps Motion beside the privacy link. Rechecked eight widths from 320–1900 px, keyboard focus and native return, blocked hero mark and no extra sequence requests with motion off, across Chromium, WebKit and Firefox. [Signature](http://127.0.0.1:4322/docs/optical/motion.html#signature) and [return](http://127.0.0.1:4322/docs/optical/motion.html#backtop).
+
+### How the menu closes
+
+Eight backgrounds led to eight crops. The bright streaks crossed Contact, the shield competed with the header. A2 places a red line below the phone list. On desktop full circles threw away useful photo area. Rounding only the outer corners keeps one group. [Frame comparison](http://127.0.0.1:4322/docs/optical/motion.html#close) shows how the 400 ms reverse follows the production sequence.
+
+An open, close, reopen, Tab, Escape and Tab sequence in Firefox exposed a link in the closing menu. The `open` state now also controls inertness. A new regression covers both the desktop and mobile menu. Home and Monitoring checked from 320 × 568 to 1440 × 900.
