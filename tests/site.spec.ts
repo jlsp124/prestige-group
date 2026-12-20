@@ -1146,10 +1146,16 @@ test("the opening finishes when a browser withholds paint timing", async ({page}
   await page.addInitScript(()=>{
     const entries=performance.getEntriesByType.bind(performance);
     performance.getEntriesByType = type=>type==="paint"?[]:entries(type);
+    document.addEventListener('animationstart',event=>{
+      if (event.animationName==='set-brand' && event.target instanceof HTMLElement) {
+        event.target.dataset.arrived='';
+      }
+    });
   });
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto("/");
   await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem("prestige:light"))).toBe("1");
+  await expect(page.locator('.masthead .brand__shield')).toHaveAttribute('data-arrived','');
   await expect(page.locator(".opening")).not.toHaveAttribute("data-entrance",/.+/);
   await expect(page.locator(".glass-piece img")).toHaveCSS("opacity","1");
   await expect(page.locator(".glass-piece")).toHaveCSS("will-change","auto");
@@ -1989,6 +1995,12 @@ test("reopening a menu during its exit and tabbing after Escape skip hidden link
     await page.keyboard.press('Tab');
     await expect(page.locator(after)).toBeFocused();
     await expect(disclosure).toHaveJSProperty('open',false);
+    if (width===390) {
+      // Leaving the banner for the first link on the page should interrupt
+      // the curtain, even if the browser can animate native disclosure exits.
+      expect(await disclosure.evaluate(el=>!CSS.supports('selector(details::details-content)') ||
+        getComputedStyle(el,'::details-content').transitionProperty==='none')).toBe(true);
+    }
   }
 });
 

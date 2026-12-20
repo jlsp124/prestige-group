@@ -65,7 +65,7 @@
   .opening[data-entrance="lit"] .glass-piece picture::after { animation:studio-return var(--cinema) ease both; }
   .opening[data-entrance] .opening__copy h1 { animation:set-heading var(--reveal) var(--ease) both; }
   .opening[data-entrance] .opening__copy p { animation:set-heading var(--reveal) var(--ease) var(--stagger) both; }
-  .home:has(.opening[data-entrance]) .masthead .brand__shield { animation:set-brand var(--text) var(--ease) both; }
+  .masthead:has(~ main > .opening[data-entrance]) .brand__shield { animation:set-brand var(--text) var(--ease) both; }
   @keyframes develop-glass { from { transform:scale(1.071) rotate(-2deg); } to { transform:none; } }
   @keyframes key-light { from { opacity:.11; } to { opacity:1; } }
   @keyframes filament { from { opacity:.88; } 65%,to { opacity:0; } }

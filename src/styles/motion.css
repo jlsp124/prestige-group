@@ -69,10 +69,12 @@ button[type="reset"]:disabled { opacity:.56; }
     clip-path:ellipse(125% 116% at 50% 0%);
     transition:clip-path 500ms cubic-bezier(.57,0,.07,1);
   }
+  /* A Tab into the page must uncover the next target immediately. Keep
+     the focus rule on the banner so taps do not restyle the entire body. */
   [data-menu]::details-content { transition:content-visibility 400ms allow-discrete; }
   [data-menu][open]::details-content,
   .masthead:not([data-menu-ready]) [data-menu]::details-content,
-  body:has(main :focus-visible,footer :focus-visible) [data-menu]:not([open])::details-content { transition:none; }
+  .masthead:has(~ main :focus-visible,~ footer :focus-visible) [data-menu]:not([open])::details-content { transition:none; }
   [data-menu]:not([open]) .menu-list { interactivity:inert; }
 
   /* Links release at once. The lowest names fold away first. The reverse
