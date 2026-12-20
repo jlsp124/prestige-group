@@ -110,3 +110,14 @@ The [entrance scene](entrance.py) builds a porch in metres with folded cartons, 
 & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/entrance.py -- night --size 1920 --samples 64 --label night-final --save
 node experiments/optical/exposures.mjs
 ```
+
+## Access cards
+
+The original [badge geometry](badge.py) has a real slot and a reflective clear surface over a set of metal curves. The first study had a hot spot where the lettering would go. The final setup varies the light rig across three plates and uses 36 lines to preserve separation when reduced. Each plate is transparent. Labels stay in the browser. The [export](badges.mjs) produces 240 and 520 px WebP at 5∶8.
+
+```powershell
+foreach ($surface in @('staff','tenant','contractor')) {
+  & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/badge.py -- $surface --size 740 --samples 44 --label "$surface-final" --save
+}
+node experiments/optical/badges.mjs
+```

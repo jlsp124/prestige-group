@@ -1379,3 +1379,32 @@ test("the camera guide keeps one exposure and the reading text after an image er
   await expect(page.locator('#topic-1')).toContainText('wall light');
   await expect(page.locator('[data-exposure] button').first()).toBeDisabled();
 });
+
+test("access cards and the fixed role selector update one illustrative schedule", async ({page,browser,baseURL})=>{
+  const path='/security/access-control/';
+  await page.goto(path);
+  const group=page.getByRole('group',{name:'Example door schedules'});
+  const role=(name:string)=>group.getByRole('radio',{name});
+  await expect(role('Tenant')).toBeChecked();
+  await expect(role('Tenant')).toHaveAccessibleDescription('Front door Every day');
+  await role('Tenant').press('ArrowRight');
+  await expect(role('Contractor')).toBeChecked();
+  await expect(page.locator('#rule-contractor')).toContainText('Tuesdays');
+  await expect(page.locator('#rule-tenant')).toBeHidden();
+  // WebKit stops at the end of a radio group. Keep rapid changes inside it.
+  for (const key of ["ArrowLeft","ArrowLeft","ArrowRight","ArrowRight","ArrowLeft"]) await page.keyboard.press(key);
+  await expect(role('Tenant')).toBeChecked();
+  await expect(page.locator('#rule-tenant')).toBeVisible();
+  const touch=await browser.newContext({baseURL,hasTouch:true,javaScriptEnabled:false,viewport:{width:390,height:844}});
+  try {
+    await blockOffSite(touch,baseURL);
+    const p=await touch.newPage();
+    await p.goto(path);
+    await p.locator('.badge[data-seat="-1"]').tap();
+    await expect(p.locator("#pass-staff")).toBeChecked();
+    await expect(p.locator('#rule-staff')).toHaveText('Staff entrance Weekdays');
+    await p.locator('.badge[data-seat="-2"]').tap();
+    await expect(p.locator('#rule-contractor')).toBeVisible();
+    await expect(p.locator('#rule-staff')).toBeHidden();
+  }finally {await touch.close();}
+});

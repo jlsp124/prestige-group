@@ -12,7 +12,7 @@ Refresh these references with a desktop pointer and motion enabled. Sites change
 
 - **GSAP.** [Two 2024 Webby wins](https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/280302/gsap) including Best Use of Animation or Motion Graphics. The live references below are the product website. Prestige uses its own CSS, web animations, TypeScript and GLSL.
 
-- **Stripe.** [CSS Awards recorded stripe.com as Website of the Day in December 2020](https://www.cssawards.org/sites/stripe). This comparison is with the current global page by the company.
+- **Stripe.** [CSS Awards recorded stripe.com as Website of the Day in December 2020](https://www.cssawards.org/sites/stripe). This comparison is with the current Global and Issuing pages by the company.
 
 ## Microinteractions you can reproduce
 
@@ -68,5 +68,11 @@ Refresh these references with a desktop pointer and motion enabled. Sites change
 Drag the white line in [NASA Earth Observatory’s A Shot of Smoke for Delhi](https://science.nasa.gov/earth/earth-observatory/a-shot-of-smoke-for-delhi-149086/). At 1440 px the image was 712 × 475 and stayed fixed while a white two-chevron handle changed the clipping boundary. [NASA.gov won both Webby awards in its category](https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/government-associations/323048/nasagov). The award identifies the organisation’s website. There is no separate award claim about this particular article.
 
 [Watch the two gestures together](http://127.0.0.1:4322/docs/optical/motion.html#exposure). The [camera guide](http://127.0.0.1:4321/security/video-surveillance/) uses two matching original renders. The range responds directly to a drag, tap, Home, End and arrows. The two buttons use the common 680 ms reveal to show either exposure in full. Repeating the active choice restores the split. With reduced motion the buttons change it immediately. With scripts unavailable the aligned split remains and the explanation names what changes.
+
+## Passes
+
+On [Stripe Issuing](https://stripe.com/en-ca/issuing), watch the card fan above the fold for a few seconds. At 1440 px a card at x = 849 advances to x = 720 as its neighbour reaches x = 591. The side rotation is 15 degrees. Hover adds another much smaller tilt. Stripe advances independently of the pointer.
+
+In [the matched recording](http://127.0.0.1:4322/docs/optical/motion.html#passes), the [access schedule](http://127.0.0.1:4321/security/access-control/) uses that same angle and a 900 ms sweep. The fan moves only on a new selection. A card tap, a fixed name or native radio keys choose a role. The door and day change together. The choices remain in one place under the moving cards. The two extra positions use the same three assets. Forced colours keep the schedule and the fixed labelled choices. On a phone, the tilt is omitted.
 
 These are measurements of movement in the browser. A sampling interval of about 16.7 ms, capture cost and application scheduling limit precision. They do not establish a third-party easing function. Direct element positions and full image captures were checked independently. The raw observations stay inside the ignored local `references/captures/encore/` directory.

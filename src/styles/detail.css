@@ -130,3 +130,14 @@
 @media (max-height:33rem) {
   .guide-topics { position:static; }
 }
+
+@media(min-width:49.01rem) {
+  .guide-access .guide-grid { grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); }
+  .guide-access h1 { grid-column:2; }
+  .guide-access .service-intro { grid-area:2/2; }
+  .guide-entries .wrap { grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
+  .guide-entries .guide-topics { grid-area:1/2; padding:0 0 0 8%; }
+  .guide-entries .guide-answers section { grid-column:1; }
+  .guide-entries .installation-photo { grid-column:2; justify-self:end; }
+  .guide-entries .installation-photo img { aspect-ratio:1.3; }
+}

@@ -103,3 +103,7 @@ An image can arrive after the visitor has selected something else. The selection
 Three repeated equipment crops gave a visitor little help choosing a camera view. The new example gives them an actual comparison. Inspected four camera positions, several lighting studies and the same procedural doorway in daylight and after dark. View zero keeps the two packages on different sides of the divider without cropping the lamp. The first mobile composition placed an unrelated photo immediately after the example. In the revision the explanation comes first. Desktop keeps the installation photograph beside the following topic.
 
 Tested drag, Home, End, arrows, touch buttons, motion off, failure of one exposure and a 200% type scale. The two 560 px WebP files total 45,986 bytes. CSS and HTML retain the split and the explanation without the script.
+
+### Door schedules
+
+The first attempt cropped the left role and lowered the schedule past the bottom of a typical phone. The revised 15-degree fan moves around a lower radius with three complete names. The shorter quotation link uses the same words as the destination. An accessibility inspection also exposed a decorative dot inside the spoken radio description. It is now a drawn separator. Repeated arrow changes, an alternative touch target on each card and a no-script schedule were checked in three engines. WebKit stops at the first radio while Chromium wraps. The test now keeps the rapid changes inside the group.

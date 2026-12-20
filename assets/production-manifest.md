@@ -83,3 +83,7 @@ The seven JPEGs in `public/share/` use only the original studio views, Onest and
 ## Entrance by day and night
 
 `public/entrance/{day,night}-{560,1000,1760}.webp`. Two original computer-generated illustrations of a fictional building, 20 December 2026. Both exposures have the same geometry and composition. A procedural tree casts the daytime shadow. The night exposure uses a wall lamp, porch light and cool sky. No brand names, identifiable people, camera output, third-party models or third-party textures. These are examples of changing light. They do not demonstrate a product specification or an installation. The separate technician image in the guide uses the `setup` stock credit above. [Model](../experiments/optical/entrance.py) and [procedure](../experiments/optical/README.md#day-and-night).
+
+## Access cards
+
+`public/passes/*.webp`. Three blank studio models, original Blender geometry, 20 December 2026. Anodised blue, light aluminium and charcoal studies with a hanging slot, clear coat and foil curves. Each blade of the curve is a different bevelled spline. No vendor device, personal data, identifier or encoded access information. The schedules are fictional examples and the lettering is HTML. [Reproduction](../experiments/optical/README.md#access-cards).

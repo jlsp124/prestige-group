@@ -12,6 +12,7 @@ const credits = {
 };
 
 const sources = {
+  issuing: ['Stripe Issuing','https://stripe.com/en-ca/issuing','stripe'],
   nasa: ['NASA Earth Observatory','https://science.nasa.gov/earth/earth-observatory/a-shot-of-smoke-for-delhi-149086/','nasa'],
   appleSupport: ['Apple Support','https://support.apple.com/en-ca','apple'],
   luwork: ['Lusion Projects','https://lusion.co/projects/','lu'],
@@ -107,5 +108,8 @@ const studies = [
     'Choose Vernon. The selected glass moves to the opposite side and grows into the heading illustration on supporting browsers. A normal link works immediately, including with motion off.'],
   ['exposure','Two exposures','Compare the same entrance after dark','nasa','Camera views','/security/video-surveillance/',
     'Drag the white divider over the image in A Shot of Smoke for Delhi. The land stays in place as the other layer comes into view.',
-    'Slide across the entrance to see where the wall light falls. Arrow keys and two buttons also work. Selecting the same button again restores the split. Both views are original illustrations.']
+    'Slide across the entrance to see where the wall light falls. Arrow keys and two buttons also work. Selecting the same button again restores the split. Both views are original illustrations.'],
+  ['passes','Access cards','Move a card to the centre','issuing','Access control','/security/access-control/',
+    'Watch the cards at the top. After a short hold they rotate together, moving the next one upright. Moving over a card gives it a slight tilt.',
+    'Choose Contractor. The pass turns into the middle and the example changes to Tuesdays. The schedule waits for your choice. You can tap a visible card or use the fixed selector.','square']
 ];
