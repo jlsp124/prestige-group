@@ -455,6 +455,15 @@ const steps = [
   }
   /* With large text, the names flow below the map like a figure caption. */
   .station-story__display { container-type: inline-size; }
+  /* On small tablets the rim of the globe passes behind the last word. */
+  @media (min-width:761px) {
+    @container (width < 29rem) {
+      .station-scene__context {
+        background:#101621d6;
+        box-shadow:0 0 .65rem .2rem #10162186;
+      }
+    }
+  }
   @container (width < 17.5rem) {
     .station-scene { aspect-ratio:auto; }
     .station-scene__context { position:relative; inset:auto; display: block; width:fit-content; padding: .28em .45em; }

@@ -190,7 +190,9 @@
   content:'';
   position:absolute;
   inset:0;
-  background:linear-gradient(0deg,#070a10cf,transparent 40%);
+  /* A phone crop can move the bright sky behind the label. Keep the
+     lower 3.5 rem dark enough through the full camera move. */
+  background:linear-gradient(0deg,#070a10dc,#070a10a6 3.5rem,transparent max(7.5rem,40%));
   pointer-events:none;
 }
 .guide-reading { padding-top:0; }
