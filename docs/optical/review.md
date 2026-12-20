@@ -101,3 +101,28 @@ For the drawing change alone I froze seven instants of each of three states at t
 ## Sixth inspection · keeping the guides distinct
 
 The first split of the page styles dimmed [the provider name](revisions/08-ink.webp) on the film, and the day and night camera introduction on a tablet could stretch from 468 to 533 px. Component rules had ended up in a different order. The film now sets a local ink colour and the camera guide supplies its own 36ch line length. Both have regression checks. I compared 36,531 visible element instances on the built pages with scripts disabled at eight sizes. At the end of the comparison all measured colours, text styles, sizes and positions matched the earlier design. Chromium returned different computed auto margins for 14 wrappers, with no change in their actual coordinates.
+
+## Review of the final recordings
+
+[Open the gallery](http://127.0.0.1:4322/) with [the private server](../../README.md#review-the-work). The gallery includes the opening and the full page at desktop and phone widths for every address. Its [eight contact sheets](http://127.0.0.1:4322/docs/optical/index.html#sheets) include all 31 openings, the five long main pages and 22 pairs at each width. I checked the pairs against the names and visible controls, including the five old capture names that differed from their URL slugs.
+
+Both recordings follow the same 33 chapters. The screen, input and pacing change. The desktop film moves a pointer between linked names and pictures and drags the day and night comparison. The phone film taps and scrolls to the comparable control. A separate account journey uses Replay, Prince George and the phone sheet. No number is dialled. The worksheet clears the fictional enquiry. The final navigation deliberately requests a missing page, turns the key fob and finds the main services again.
+
+| Recording | Duration | Captured browser updates | Kept | File size |
+| --- | ---: | ---: | ---: | ---: |
+| [1440 × 900 desktop](films/desktop.mp4) | 3 min 17 s | 6,873 | 6,873 | 32,509,049 bytes |
+| [390 × 844 phone at 2×](films/phone.mp4) | 3 min | 6,115 | 6,114 | 32,877,206 bytes |
+
+The [recorder](../../scripts/walkthrough.mjs) stores browser updates and their timestamps. It cannot guarantee that a browser sends every animation frame. In a first export the second history date in Our companies remained partway through its count even after the page itself had settled. I checked the page at that position, then added a check for both dates and a final captured still before the next click. The revised desktop and phone sequences hold the complete **1981** and **2012** before leaving the page. On the phone one entirely white browser surface preceded first paint. The [encoder](../../scripts/encode-films.mjs) skips that frame and restores timestamp order for 12 out-of-order desktop deliveries and 16 phone deliveries. It preserves elapsed time from first paint at 60 frames per second by holding the available images. There is no interpolation or speed ramp.
+
+I reviewed samples at one-second intervals across both final exports, looked more closely at the date reveal, checked all 66 chapter positions and compared the controls with their written descriptions. That last step caught a mismatch in the first homepage question. The recording opens **Can I keep my existing alarm?** Select **Read the walkthrough** for a text alternative. The jump times change with the screen selected. **Related motion study** takes the viewer from the current chapter to a paired example. Longer examples can include several interactions. The [complete inventory](../../research/optical-gestures.md) distinguishes the motion observed at the source from original Prestige decisions.
+
+### Playback check
+
+I also [played both films from start to finish](../../scripts/check-playback.mjs) at normal speed in a Chrome gallery session. Both advanced through all 33 chapters in order. No sample was entirely white or dark. The desktop playback delivered 934 image samples, the phone 854. These checks sample the picture and browser state. They cannot certify every presented frame.
+
+The immediate-start run reported 36 dropped frames out of 11,813 on desktop and eight out of 10,806 on the phone. Desktop reported waiting at 0.592 s and 0.616 s, phone at 0.172 s. Neither reported another wait. A separate decode of the first 180 frames on each side found consecutive timestamps. All 30 desktop images in frames 22 to 51 were distinct. Chrome could still report waiting on first use when several seconds were buffered.
+
+I compared immediate playback with native Play, the first chapter, two preload settings and a standalone film in the same local viewer. Removed an unnecessary seek on the first chapter when the playhead was already at zero. In the following six starts the new browser process reported one wait at 0.397 s. The remaining five starts reported none. Brief stalls remain possible on a cold browser.
+
+At 1366 × 600 the controls initially sat below the fold. Both films now fit above it at this size and on the 320 × 568 portrait phone. Landscape phones can scroll the film into the centre. The [gallery check](../../scripts/check-review.mjs) includes screen sizes, study links for both menus and the written walkthrough.

@@ -90,13 +90,13 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
         if(direct==='radio' && !(await el.isChecked())) throw Error('Choice did not change '+q);
         if(direct==='step') await p.waitForURL(base+'/monitoring/'+await el.getAttribute('href'));
       } else if(phone)await el.tap();else{
-        await el.hover(); await hold(120);
+        await el.hover(); await hold(228);
         await el.click({delay:90});
       }
       await hold(after);
     }
     async function service(href) {
-      await hit(nav+' summary',540);
+      await hit(nav+' summary',951);
       await hit(nav+' a[href="'+href+'"]',920);
       await p.waitForURL(base+href);
     }
@@ -109,93 +109,223 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       await show(q,.04);
       await hold(delay);
     }
+    const waitFor=path=>p.waitForURL(base+path);
+    const guide=async (href,caption,selector='main',settle=1150)=>{
+      const target=selector+' a[href="'+href+'"]:visible';
+      await show(target,.51);
+      await hold(422);
+      mark(caption);
+      await hit(target,settle);
+      await waitFor(href);
+    };
+    async function secondary(href){
+      if (phone) await hit(nav+' summary',871);
+      await hit((phone?'.mobile-menu .menu-second':'.primary-nav >')+' a[href="'+href+'"]',1230);
+      await waitFor(href);
+    }
     try {
-      mark('First visit');
+      mark('First light');
       await p.goto('/');
-      await hold(1690);
+      await hold(2050);
       if (!phone) {
-        await p.mouse.move(650,590,{steps:10});
-        await p.mouse.move(1240,415,{steps:27});
-        await hold(540);
+        await one('.masthead .brand').hover();
+        await hold(840);
+        await p.mouse.move(764,570);
+        await p.mouse.move(1250,308,{steps:38});
+        await p.mouse.move(1080,552,{steps:25});
+        await hold(920);
+      } else {
+        await p.touchscreen.tap(223,193);
+        await hold(1050);
       }
-      mark('Opening and four services');
-      await hit('.opening__copy a',1030);
+      mark('Motion and navigation');
+      const motion='.opening [data-motion-toggle]';
+      await hit(motion,536);
+      await hit(motion,1640);
+      await hit(nav+' summary',1180);
+      if (!phone) for(const i of [1,3,4]) {
+        await one(nav+' li:nth-child('+i+') a').hover();
+        await hold(740);
+      }
+      await hit(nav+' summary',645);
+      mark('Compare the four services');
+      await hit('.opening__copy a',1120);
       await show('.service-list',.105);
-      if(phone) await hold(1050);
+      if(phone) await hold(1160);
       else {
         for (const id of ['station','operator','worksite','equipment']) {
           await one('.home-services [data-choice='+id+']').hover();
-          await hold(740);
+          await hold(730);
         }
         await p.mouse.move(85,115);
       }
-      await next('.after-hours','A tenant calls');
+      await next('.after-hours','A leak after hours',1150);
       if(phone) {await show('.after-hours a',.67);await hold(730);}
       await next('.applications','Home, business and job site');
-      for(const id of [1,2]) await hit('#setting-'+id,980);
-      if(phone) {await show('.application:visible h3',.47);await hold(650);}
-      await next('.teams','Companies and coverage');
+      for(const id of [1,2]) await hit('#setting-'+id,1020);
+      if(phone) {await show('.application:visible h3',.47);await hold(850);}
+      await next('.teams','Who to call',1260);
       if(phone) {await show('.teams li:last-child',.46);await hold(880);}
-      await next('.questions','Questions',550);
-      await hit('.questions summary',1150);
-      await hit('.questions summary',340);
-      await next('.closing','Contact choices',820);
-      await roll(await p.evaluate(()=>document.body.scrollHeight),1320);
-      await hold(970);
-      mark('Choose a provider');
-      await hit('header [data-call]',1310);
-      await hit('dialog .call-close',470);
-      mark('Installation');
+      await next('.questions','Common questions',750);
+      await hit('.questions summary',1370);
+      await hit('.questions summary',440);
+      await next('.closing','Contact choices',1060);
+      await roll(await p.evaluate(()=>document.body.scrollHeight),1360);
+      await hold(1400);
+      if(!phone) {await one('.back-top').hover();await hold(1150);}
+      await hit('.back-top',1450);
+      mark('Choose a phone number');
+      await hit('header [data-call]',1610);
+      await hit('dialog .call-close',490);
+
+      mark('Security installation');
       await service('/security/');
       if(!phone){
         for(const id of ['wiring','equipment']){
           await one('.installation-types [data-choice='+id+']').hover();
-          await hold(750);
+          await hold(816);
         }
       }
-      await hit('.installation-types [data-choice=equipment]',1070);
-      await next('main h2','Camera planning',980);
-      await next('main details','Questions about cameras',360);
-      await hit('main details summary',1150);
-      mark('Alarm monitoring');
-      await service('/monitoring/');
-      await hit('main a[href="#response"]',1120);
-      await hit('[data-station-nav] a[href="#alarm-review"]',1260);
-      await hit('[data-station-nav] a[href="#alarm-plan"]',1290);
-      await next('.monitoring-options','Monitoring choices',970);
-      mark('Worker safety');
+      await next('.shop-plan__layout','Plan the shop',960);
+      if(phone) await show('.shop-plan__model',.028);
+      await hit('.plan-camera summary',1330);
+      await hit('.plan-door summary',1220);
+      await guide('/security/video-surveillance/','Compare day and night','.installation-types');
+      if(phone) await show('.entrance',.13);
+      if (!phone) {
+        const r=await one('.entrance input').boundingBox();
+        const y=r.y+r.height*.5;
+        await p.mouse.move(r.x+r.width*.5,y);
+        await p.mouse.down();
+        for (const x of [.755,.203,.5]) await p.mouse.move(r.x+r.width*x,y,{steps:36});
+        await p.mouse.up();
+        await hold(390);
+      }
+      await hit('.entrance button[value="0"]',1070);
+      await hit('.entrance button[value="100"]',970);
+      await next('main h2','Camera placement',860);
+      await next('main details','Questions about cameras',530);
+      await hit('main details summary',1380);
+      await guide('/security/access-control/','Different access hours');
+      await hit('#pass-contractor',1290);
+      await hit('#pass-tenant',1290);
+      await guide('/security/alarm-systems/','Wiring and renovation');
+      await show('.side-plan',.06);
+      await hit('.plan-switch input',1320);
+
+      await guide('/monitoring/alarm-monitoring/','Who receives the alarm');
+      await hit('input[value="wrench"]',1260);
+      await hit('input[value="key"]',900);
+      await guide('/monitoring/remote-video-monitoring/','Remote video');
+      await hit('[data-video-control]',710);
+      await hit('[data-video-control]',1720);
+      mark('Alarm and video monitoring');
+      await hit('.breadcrumb a[href="/monitoring/"]',1100);
+      await waitFor('/monitoring/');
+      await hit('main a[href="#response"]',1280);
+      await hit('[data-station-nav] a[href="#alarm-review"]',1470);
+      await hit('[data-station-nav] a[href="#alarm-plan"]',1460);
+      await next('.monitoring-options','Monitoring choices',1160);
+      await guide('/monitoring/fire-flood/','Water detection','.monitoring-options');
+      if (phone) await hit('[data-impact]',2160);
+      else {
+        await one('[data-impact]').hover();
+        await hold(2160);
+      }
+
+      mark('Workforce safety');
       await service('/worker-safety/');
-      await hit('a[href="#check-ins"]',970);
-      await hit('.shift-example summary',1080);
-      await next('.questions','Review a shift',770);
-      mark('After-hours answering');
+      await hit('a[href="#check-ins"]',1190);
+      await hit('.shift-example summary',1450);
+      await guide('/worker-safety/industrial-monitoring/','The elevator phone');
+      if(phone) await show('.building',.09);
+      await roll((await p.evaluate(()=>scrollY))+(phone?300:367),2030);
+      await hold(660);
+      await show('#topic-1',.14);
+      await hold(910);
+
+      mark('Answering after hours');
       await service('/answering/');
-      await hit('input[name="call-example"][value="urgent"]',1430);
-      mark('Find the local provider');
-      await hit('#locations',1060);
+      await hit('input[name="call-example"][value="urgent"]',1490);
+      await guide('/answering/live-answering/','Booking and dispatch');
+      await hit('[data-conversation] button',1690);
+      await guide('/answering/locations/','Find a local provider');
+      if(!phone) {
+        await one('a[data-street="vernon"]').hover();
+        await hold(1030);
+      }
       await type('#answering-city-search','Regina');
-      await hold(690);
-      await hit('#answering-city-results a:visible',1120);
-      await hit('.market-plan > a',1010);
-      mark('Example only, stays in this tab');
+      await hold(870);
+      await hit('#answering-city-results a:visible',1490);
+      await waitFor('/answering/locations/regina/');
+      await hit('.market-plan > a',1210);
+      mark('Example worksheet, stored only on this page');
       await type('#quote-name','Alex Example');
       await type('#quote-email','demo@example.test');
       await type('#quote-city','Regina');
       await type('#quote-details','Calls after 6 p.m.');
-      await hit('.quote-submit-row button',510);
+      await hit('.quote-submit-row button',590);
       await show('#quote-preview-title',.06);
-      await hold(1350);
+      await hold(1630);
       await hit('[data-quote-clear]',610);
-      mark('Existing customer');
-      await hit('.support-link',1050);
+
+      mark('Find support by a previous name');
+      await hit('.support-link',970);
+      await hit('#provider-search',680);
+      await hit('button[data-use=Monitoring]',990);
+      await hit('button[data-provider-clear]',630);
       await type('#provider-search','Replay');
-      await hold(760);
+      await hold(853);
       await hit('#provider-results a:visible',1400);
-      await hit('header [data-call]',1160);
-      await hit('.call-close',420);
+      await waitFor('/answering/locations/prince-george/');
+      await hit('header [data-call]',1510);
+      await hit('.call-close',480);
+
+      mark('Contact the teams');
+      await secondary('/contact/');
+      if(phone) await show('#four-star',.27);
+      else for (const row of ['prestige-monitoring','four-star','amtrak']) {
+        await one('#'+row+' h3').hover();
+        await hold(768);
+      }
+      await hold(710);
+      mark('Our companies');
+      await secondary('/our-companies/');
+      await roll(phone?496:329,1910);
+      await hold(817);
+      await show('.company-list li:last-child',.58);
+      await hold(720);
+      await next('#history-title','Previous company names',310);
+      await p.waitForFunction(()=>{
+        const dates=[...document.querySelectorAll('[data-year]')];
+        const bottom=document.querySelector('.masthead').getBoundingClientRect().bottom;
+        return dates.length===2 && dates.every(el=>{
+          const box=el.getBoundingClientRect();
+          return box.top>=bottom && box.bottom<=innerHeight && box.height>0 &&
+            !el.hasAttribute('data-count') && getComputedStyle(el,'::after').content==='none';
+        });
+      });
+      // The compositor can omit its last unchanged frame during a screencast.
+      // Sample the settled surface explicitly before the reading pause.
+      if(hq) {
+        await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+        const capture=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:95,fromSurface:true});
+        const name=String(frames.length).padStart(5,'0')+'.jpg';
+        frames.push({name,t:Date.now()-start});
+        await writeFile(resolve(folder,name),Buffer.from(capture.data,'base64'));
+      }
+      await hold(1350);
+      // Exercise a mistyped address without adding a broken link to the site.
+      mark('A missing page');
+      const missing=await p.goto('/lost/');
+      if(missing?.status()!==404) throw Error('Unknown address must return 404');
+      await hold(841);
+      await hit('[data-fob] button',2505);
+      await hit('main a[href="/#services"]',1210);
+      await waitFor('/#services');
       await hit('header .brand',1410);
       mark('Return to Prestige Group');
-      await p.waitForURL(base+'/');
+      await waitFor('/');
     } catch (error) {
       errors.push(error.message);
       console.error(error.message);
@@ -205,12 +335,7 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       if(hq){
         await cdp.send('Page.stopScreencast');
         await Promise.all(jobs);
-        // Match Chrome's millisecond clock. The default image time base
-        // quantizes the supplied durations to 40 ms at each scene change.
         if (!frames.length) throw Error('The browser returned no frames.');
-        const entry=name=>"file '"+name+"'\noption framerate 1000";
-        const lines=frames.map(({name,t},i)=>entry(name)+"\nduration "+Math.max(.001,((frames[i+1]?.t??end)-t)*.001).toFixed(3));
-        await writeFile(resolve(folder,'frames.txt'),lines.join('\n')+"\n"+entry(frames.at(-1).name)+"\n");
         await save(resolve(folder,'times.json'),frames);
       }
       await ctx.close();

@@ -7,12 +7,12 @@ import { fileURLToPath } from 'node:url';
 
 const types = {
   '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
-  '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.mp4':'video/mp4',
+  '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.jpg':'image/jpeg', '.mp4':'video/mp4',
   '.svg':'image/svg+xml', '.woff2':'font/woff2'
 };
 const host = '127.0.0.1:4322';
 const publicFiles = ['/public/fonts/onest.woff2','/public/shield.svg','/public/glass/shield.webp'];
-const files = /^\/docs\/optical\/(?:(?:index|motion)\.html|(?:motion|review)\.css|(?:motion|review|studies)\.js|(?:before|gestures|openings|films|screens|sheets|revisions)\/[a-z0-9_-]+\.(?:webp|mp4))$/;
+const files = /^\/docs\/optical\/(?:(?:index|motion)\.html|(?:motion|review)\.css|(?:motion|review|review-data|studies)\.js|(?:screens|openings)\/(?:desktop|phone)\/[a-z0-9-]+\.webp|(?:before|actions)\/(?:desktop|phone)\/[a-z0-9-]+\.jpg|sheets\/[a-z0-9-]+\.jpg|(?:gestures|films)\/[a-z0-9-]+\.mp4|revisions\/[a-z0-9-]+\.webp)$/;
 const reference = /^\/references\/captures\/encore\/clips\/[a-z0-9-]+\.mp4$/;
 const server = createServer((req,res)=>{
   res.setHeader('Cache-Control','no-store');
