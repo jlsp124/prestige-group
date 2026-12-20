@@ -16,3 +16,69 @@ const Component = {
 }[page.division];
 ---
 <Component page={page} />
+
+<script is:inline>
+  // Only a fresh, internal visit to one of the four divisions gets an
+  // entrance. A slow font or a previously painted document keeps its ink.
+  if (document.referrer.startsWith(location.origin + '/') && !location.hash &&
+      performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    requestAnimationFrame(() => {
+      const title = document.querySelector('.hero h1');
+      if (!title || document.hidden || document.documentElement.dataset.effects !== 'on' ||
+          matchMedia('(forced-colors:active)').matches || !document.fonts?.check('445 64px Onest') ||
+          performance.getEntriesByName('first-contentful-paint').length ||
+          !/^[a-zA-Z ]{2,32}$/.test(title.textContent)) return;
+
+      // Keep the original text node, kerning, line breaks and selection.
+      // A short visual copy drops into the browser's actual letter positions.
+      const bounds = title.getBoundingClientRect();
+      // WebKit may answer FontFaceSet.check() before the intended face
+      // is usable. Check the face itself after measuring the title.
+      if (!Array.from(document.fonts).some(face => face.family === 'Onest' && face.status === 'loaded')) return;
+      const style = getComputedStyle(title);
+      const height = parseFloat(style.lineHeight);
+      if (!height || Math.abs(height / parseFloat(style.fontSize) - 1.08) > .01 ||
+          bounds.top < 0 || bounds.bottom > innerHeight || bounds.height > height * 3.1) return;
+      const ink = document.createElement('span');
+      ink.className = 'title-wave';
+      ink.setAttribute('aria-hidden','true');
+      const range = document.createRange();
+      let word = 0;
+      let previous;
+      for (const text of title.childNodes) {
+        if (text.nodeType !== Node.TEXT_NODE) continue;
+        for (let i = 0; i < text.length; i++) {
+          if (text.data[i] === ' ') word++;
+          range.setStart(text,i);
+          range.setEnd(text,i+1);
+          const rect = range.getBoundingClientRect();
+          // Some engines round each glyph's bounding box out to whole pixels.
+          const x = previous && previous.top === rect.top && Math.abs(previous.right - rect.left) <= 1
+            ? (previous.right + rect.left) / 2 : rect.left;
+          previous = rect;
+          if (text.data[i] === ' ') continue;
+          const line = Math.floor((rect.top + rect.height / 2 - bounds.top) / height);
+          const slot = document.createElement('span');
+          slot.dataset.glyph = text.data[i];
+          slot.style.left = x - bounds.left + 'px';
+          slot.style.top = line * height + 'px';
+          slot.style.setProperty('--fall', Math.round(66 - 66 * Math.cos(i * .67) + word * 21) + 'ms');
+          ink.append(slot);
+        }
+      }
+      if (!ink.childElementCount) return;
+      const release = new AbortController();
+      const finish = () => {
+        ink.remove();
+        release.abort();
+        clearTimeout(timer);
+      };
+      const timer = setTimeout(finish,720);
+      for (const event of ['pagehide','resize','pointerdown','keydown','prestige:motion','scroll']) {
+        addEventListener(event,finish,{signal:release.signal,passive:true});
+      }
+      document.addEventListener('visibilitychange',finish,{signal:release.signal});
+      title.append(ink);
+    });
+  }
+</script>

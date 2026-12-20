@@ -45,7 +45,14 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) dismissAll();
 });
 window.addEventListener('popstate', dismissAll);
-matchMedia('(min-width: 64rem)').addEventListener('change', dismissAll);
+// The container query uses the current text scale. A late viewport
+// event at 1024px can arrive after the same mobile menu has reopened.
+// Only release menus that have actually left the layout.
+function dismissHidden() {
+  menus.forEach(menu => {
+    if (menu.open && !menu.getClientRects().length) dismiss(menu);
+  });
+}
 
 const header = document.querySelector<HTMLElement>('.masthead')!;
 header.setAttribute('data-menu-ready','');
@@ -55,11 +62,9 @@ if ('ResizeObserver' in window) {
   new ResizeObserver(([entry]) => {
     const height = entry.borderBoxSize[0]?.blockSize || header.offsetHeight;
     document.documentElement.style.setProperty('--header-box', height + 'px');
-    menus.forEach(menu => {
-      if (menu.open && !menu.getClientRects().length) dismiss(menu);
-    });
+    dismissHidden();
   }).observe(header,{box:'border-box'});
-}
+} else window.addEventListener('resize', dismissHidden);
 function markHeader() { header.toggleAttribute('data-scrolled', window.scrollY > 8); }
 markHeader();
 window.addEventListener('scroll', markHeader, {passive: true});

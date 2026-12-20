@@ -1854,3 +1854,61 @@ test("reopening a menu during its exit and tabbing after Escape skip hidden link
     await expect(disclosure).toHaveJSProperty('open',false);
   }
 });
+
+test("entering a service keeps a single readable title and releases its visual letters on input", async ({ page }) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.addInitScript(()=>{
+    new MutationObserver(records=>{
+      for (const record of records) for (const el of record.addedNodes) {
+        if (el instanceof HTMLElement && el.matches('.title-wave')) {
+          document.documentElement.dataset.wave = [
+            el.getAttribute('aria-hidden'),
+            el.parentElement?.textContent?.trim(),
+            Array.from(el.children, item=>item.getAttribute('data-glyph')).join(''),
+          ].join('|');
+        }
+      }
+    }).observe(document,{childList:true,subtree:true});
+  });
+  const title = page.locator("h1");
+  const arrived = () => page.locator('html').getAttribute('data-wave');
+  await page.goto('/answering/');
+  await page.evaluate(()=>document.fonts.ready);
+  expect(await arrived()).toBeNull();
+  await page.locator('.service-menu summary').click();
+  await page.locator('.service-menu a[href="/security/"]').click();
+  await page.waitForURL('**/security/');
+  await expect(title).toHaveAccessibleName('Security systems');
+  await expect(title).toHaveText('Security systems');
+  const ink=await arrived();
+  // No visual layer is also a valid result for cold fonts or slow rendering.
+  if (ink) expect(ink).toBe('true|Security systems|Securitysystems');
+  await page.keyboard.press('Tab');
+  await expect(title.locator('.title-wave')).toHaveCount(0);
+  await expect(title).toHaveAccessibleName('Security systems');
+  await page.reload();
+  expect(await arrived()).toBeNull();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('.service-menu summary').click();
+  await page.locator('.service-menu a[href="/monitoring/"]').click();
+  await expect(title).toHaveAccessibleName('Alarm and video monitoring');
+  expect(await arrived()).toBeNull();
+});
+
+test("a failed font keeps the static heading during service navigation", async ({page,baseURL}) => {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.addInitScript(()=>{
+    new MutationObserver(records=>{
+      if (records.some(record=>Array.from(record.addedNodes).some(
+        node=>node instanceof Element && node.matches('.title-wave'))))
+        document.documentElement.dataset.wave='added';
+    }).observe(document,{childList:true,subtree:true});
+  });
+  let blocked = false;
+  await page.route('**/fonts/onest.woff2', route=>{ blocked=true; return route.abort(); });
+  await page.goto('/worker-safety/', {referer:baseURL+'/'});
+  await expect(page.locator('h1')).toHaveAccessibleName('Workforce safety');
+  await page.evaluate(()=>document.fonts.ready);
+  expect(blocked).toBe(true);
+  expect(await page.locator('html').getAttribute('data-wave')).toBeNull();
+});

@@ -16,6 +16,7 @@ const credits = {
 };
 
 const sources = {
+  iphoneLens: ['Apple iPhone 18 Pro', 'https://www.apple.com/ca/iphone-18-pro/', 'phone'],
   mb: ['Mercedes-Benz', 'https://www.mercedes-benz.com/en/', 'mb'],
   sales: ['Stripe Canada', 'https://stripe.com/en-ca/contact/sales', 'stripe'],
   hotel: ['Koto 404', 'https://koto.com/404', 'koto'],
@@ -183,5 +184,11 @@ const studies = [
     'Tap the X again. The same 400 ms withdrawal leaves the button in place. Tapping again before it finishes reverses it. Escape returns keyboard focus to the button.', 'phone'],
   ['edge','At the lower edge','An object enters from outside the frame','ln','Menu arc','/',
     'Scroll the last screen of the home page. The helmet appears above the lower edge before the last lettering resolves. The base stays out of view.',
-    'Open Services and watch the lower right corner. Here the reveal starts when the panel opens. The edge of the glass rises below the links in 730 ms. Its red line ends beside Get a quote on phones.']
+    'Open Services and watch the lower right corner. Here the reveal starts when the panel opens. The edge of the glass rises below the links in 730 ms. Its red line ends beside Get a quote on phones.'],
+  ['opening','First light','Let a narrow light reveal the object','iphoneLens','Opening','/',
+    'Reload and watch the beam descend before the lens emerges. The headline and action stay available. This clip starts just before the light brightens. The Webby credit belongs to Apple’s earlier iPhone 17 Pro site.',
+    'Open the home page in a fresh tab with motion on, or turn motion off and on next to Explore services. First the red thread, then the dark surfaces and a travelling white reflection. Our single 1.34 s exposure starts after the artwork decodes.'],
+  ['title','Service titles','A line of letters drops into place','obform','Choose Security systems','/',
+    'Reload Contact. After the studio mark clears, the letters of the two-line title drop into their own slots at different times. This detail begins just before they appear.',
+    'Follow Services to Security systems. The letters settle over 465 ms, staggered across each word. They travel part of a line so the name reads sooner. A slow font, direct link, reload or Back keeps the title still.', 'wide']
 ];

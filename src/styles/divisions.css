@@ -245,3 +245,36 @@
   }
   @keyframes voice-route { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 }
+
+/* Only replace the ink if the temporary visual copy can be rendered.
+   Reduced motion, forced colours, printing and failed scripts retain the h1. */
+.title-wave { display:none; }
+@media screen and (forced-colors:none) {
+  @supports (-webkit-text-fill-color:transparent) and selector(:has(*)) {
+    [data-effects=on] h1:has(> .title-wave) {
+      position:relative;
+      -webkit-text-fill-color:transparent;
+    }
+    [data-effects=on] .title-wave {
+      display:block;
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      user-select:none;
+      -webkit-text-fill-color:currentColor;
+    }
+    .title-wave span {
+      position:absolute;
+      height:1.08em;
+      padding-inline:.14em;
+      margin-left:-.14em;
+      overflow:clip;
+    }
+    .title-wave span::before {
+      content:attr(data-glyph);
+      display:block;
+      animation:fall-in 465ms cubic-bezier(.32,.02,.03,1) var(--fall) backwards;
+    }
+    @keyframes fall-in { from { transform:translateY(-31%); } to { transform:none; } }
+  }
+}

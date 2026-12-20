@@ -169,3 +169,11 @@ Compared the compact original, the large signature above and below the lists, an
 Eight backgrounds led to eight crops. The bright streaks crossed Contact, the shield competed with the header. A2 places a red line below the phone list. On desktop full circles threw away useful photo area. Rounding only the outer corners keeps one group. [Frame comparison](http://127.0.0.1:4322/docs/optical/motion.html#close) shows how the 400 ms reverse follows the production sequence.
 
 An open, close, reopen, Tab, Escape and Tab sequence in Firefox exposed a link in the closing menu. The `open` state now also controls inertness. A new regression covers both the desktop and mobile menu. Home and Monitoring checked from 320 × 568 to 1440 × 900.
+
+### Arriving at a service
+
+Compared five title entrances against a recording of OFF+BRAND's contact page. A 93% fall and a 136 ms stagger left a moment of unreadable fragments. The 80% word drop read as two bars. The shorter ripple is close to the buttons and preserves more of the name. Direct visits, anchors, restoration and cold fonts remain still. Compare [the two openings](http://127.0.0.1:4322/docs/optical/motion.html#opening) and [the two titles](http://127.0.0.1:4322/docs/optical/motion.html#title).
+
+A pixel comparison at 1440 and 390 caught a WebKit fallback face roughly 20 px narrower than the settled heading. WebKit could answer true to the font check while its actual face still reported an error. After layout the face must be loaded. Twenty-four comparisons of temporary and final letters showed the width jump resolved. Minor antialiasing and rounding differences remain, most visible in single-pixel edges in WebKit. A new regression covers the unavailable typeface.
+
+The 200% menu test also caught a race when resizing across 1024 px. A late viewport event closed the open menu even though the actual header container kept its phone layout at both widths. The header now closes only a menu that has left the layout. All twelve focused cases passed in Chromium, WebKit and Firefox.
