@@ -8,7 +8,7 @@ const forced = matchMedia('(forced-colors: active)');
 const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const controls = [
   '.action:not([href^="tel:"])', '.nav-link', '.service-index a',
-  '.menu-services a', '.menu-second a', '.text-link:not([href^="tel:"])',
+  '.service-choice', '.teams .direct', '.menu-services a', '.menu-second a', '.text-link:not([href^="tel:"])',
   '.site-footer .foot-link:not([href^="tel:"])',
 ].join(', ');
 

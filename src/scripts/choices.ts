@@ -27,6 +27,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
       root.querySelector('[data-previous]')?.removeAttribute('data-previous');
       active?.setAttribute('data-previous','');
       active?.removeAttribute('data-selected');
+      root.dataset.direction = active && frames.indexOf(active)>frames.indexOf(frame) ? 'back' : 'next';
       active = frame;
       frame.setAttribute('data-selected','');
     } catch {

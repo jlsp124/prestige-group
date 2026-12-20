@@ -20,7 +20,7 @@ const { page } = Astro.props;
       <CallWave />
       <fieldset class="call-example__choices">
         <legend>Example call</legend>
-        <div class="call-example__options">
+        <div class="call-example__options" data-switch>
           {['Routine','Urgent'].map((label,i) =>
             <><label class="call-option option">
               <input class="option-input" type="radio" name="call-example" value={label.toLowerCase()} checked={i===0} />
@@ -63,3 +63,6 @@ const { page } = Astro.props;
     </div>
   </div>
 </section>
+<script>
+  import '../../scripts/switch';
+</script>

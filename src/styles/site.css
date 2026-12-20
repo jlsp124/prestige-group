@@ -172,6 +172,38 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
   color:var(--ink);
 }
 .option-input:checked + span { color:var(--night); }
+/* One moving highlight. Native controls keep focus and sizing, even in
+   a wrapping row or in an older browser that skips the effect. */
+[data-switch] {
+  width:fit-content;
+  max-width:100%;
+  position:relative;
+  isolation:isolate;
+}
+@media screen and (forced-colors:none) {
+  [data-switch] .option-input { border-color:transparent; }
+  [data-switch] .option-input:not(:checked) { background:#e0edff0f; }
+  [data-switch]:is(.call-example__options,fieldset) {
+    padding:.25rem;
+    gap:.25rem;
+    border-radius:3rem;
+  }
+  [data-switch][data-inline] { background:#e0edff10; box-shadow:inset 0 0 0 1px #d4e3ff22; }
+  [data-switch][data-inline] .option-input:not(:checked) { background:transparent; }
+  [data-switch] .option-input:not(:checked):is(:hover,:focus-visible) { background:#afcfff19; }
+  [data-switch] .option-input:focus:not(:focus-visible) { outline-offset:1px; outline-width:2px; }
+  [data-switch] .option-input:not(:checked):active { background:var(--line); }
+  [data-switch] .option { max-width:100%; }
+  [data-switch][data-travelling] .option { transform:none; }
+  [data-switch][data-travelling] .option-input { background:transparent; }
+  [data-switch][data-travelling] .option-input + span { mix-blend-mode:difference; color:white; }
+  .active-option {
+    position:absolute;
+    pointer-events:none;
+    background:var(--ink);
+    border-radius:5rem;
+  }
+}
 
 .action, .text-link, .nav-link, .foot-link {
   display: inline-flex;

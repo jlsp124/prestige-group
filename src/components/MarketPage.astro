@@ -59,14 +59,14 @@ const related = page.related?.filter(({ href }) => href !== directory && href !=
           <div class="local-questions">
             {callPlan && (
               <details data-disclosure>
-                <summary>{callPlan.heading}<span aria-hidden="true"></span></summary>
-                <p>{callPlan.body}</p>
+                <summary>{callPlan.heading}<span class="fold-sign" aria-hidden="true"></span></summary>
+                <div class="fold-panel"><p>{callPlan.body}</p></div>
               </details>
             )}
             {page.questions?.map(({ question, answer }) =>
               <details data-disclosure>
-                <summary>{question}<span aria-hidden="true"></span></summary>
-                <p>{answer}</p>
+                <summary>{question}<span class="fold-sign" aria-hidden="true"></span></summary>
+                <div class="fold-panel"><p>{answer}</p></div>
               </details>
             )}
           </div>
@@ -111,10 +111,6 @@ const related = page.related?.filter(({ href }) => href !== directory && href !=
   .local-questions { margin-top:2rem; border-top:1px solid var(--line); }
   details { border-bottom:1px solid var(--line); }
   summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; line-height:1.35; min-height:48px; padding-block:1.16rem; font-weight:505; }
-  summary span { display:grid; flex:none; place-items:center; width:1.2em; height:1.2em; }
-  summary span::before,summary span::after { content:''; grid-area:1/1; border-top:1.5px solid; width:1em; transition:transform var(--change) var(--ease); }
-  details:not([open]) summary span::after { transform:rotate(90deg); }
-  details[open] span,summary:hover span { color:var(--accent); }
   details p { padding-bottom:1.26rem; color:var(--muted); max-width:50ch; }
   .market-next { display:flex; flex-wrap:wrap; gap:.25rem 2rem; margin-top:var(--space); border-top:1px solid var(--line); padding-top:1.4rem; }
   @media (max-width: 51rem) {

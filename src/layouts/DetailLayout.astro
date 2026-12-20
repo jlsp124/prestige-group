@@ -24,12 +24,22 @@ const related = page.related?.filter(({href}) => {
   if (['/support/','/quote/',division.href].includes(href)) return false;
   return !overview || !href.startsWith(division.href);
 }) ?? [];
-const next = {
-  security: 'Ask about installation',
-  monitoring: 'Talk to the station',
-  answering: 'Arrange call coverage',
-  safety: 'Plan for a shift',
-}[page.division];
+// The question and the call next to it should name the actual decision.
+const tasks: Record<string,[string,string]> = {
+  '/security/': ['Before installation', 'Ask about installation'],
+  '/security/alarm-systems/': ['New and existing alarms', 'Plan an alarm installation'],
+  '/security/video-surveillance/': ['Choosing cameras', 'Talk through the camera views'],
+  '/security/access-control/': ['Doors and access cards', 'Plan your first door'],
+  '/monitoring/': ['Coverage and costs', 'Talk to the station'],
+  '/monitoring/alarm-monitoring/': ['Getting connected', 'Check your alarm panel'],
+  '/monitoring/remote-video-monitoring/': ['What the station can see', 'Discuss video verification'],
+  '/monitoring/fire-flood/': ['Sensors and contacts', 'Discuss a sensor alert'],
+  '/answering/': ['Setting up your line', 'Arrange call coverage'],
+  '/answering/live-answering/': ['After-hours calls', 'Plan a call transfer'],
+  '/worker-safety/': ['Planning check-ins', 'Plan for a shift'],
+  '/worker-safety/industrial-monitoring/': ['Alerts across sites', 'Discuss an equipment alarm'],
+};
+const [questionTitle,next] = tasks[page.path] ?? ['Common questions', 'Call a service team'];
 ---
 <BaseLayout title={page.title} description={page.description} className={'division-'+page.division}>
   {isMarket ? <MarketPage page={page} /> : (
@@ -57,7 +67,7 @@ const next = {
               <nav aria-label="On this page" class="guide-topics">
                 <p>On this page</p>
                 {page.sections.map((part,i) => <><a href={'#topic-'+(i+1)}>{part.heading}</a>{' '}</>)}
-                {!!page.questions?.length && <a href="#questions">Common questions</a>}
+                {!!page.questions?.length && <a href="#questions">{questionTitle}</a>}
               </nav>
               <div class="guide-answers">
                 {page.sections.map((part,i) => (
@@ -74,11 +84,11 @@ const next = {
           </section>
         </>
       )}
-      {!!page.questions?.length && <Questions questions={page.questions} light />}
+      {!!page.questions?.length && <Questions title={questionTitle} questions={page.questions} light />}
       <section class="next-step" aria-labelledby="next-title">
         <div class="wrap next-grid">
           <div>
-            <h2 id="next-title">{overview ? next : 'Have a question?'}</h2>
+            <h2 id="next-title">{next}</h2>
             <p>{provider.name} · {provider.location}</p>
             <div class="action-row">
               {overview ? <a href={quoteFor(page.path)} class="action">Get a quote <Arrow direction="diagonal" size={19} /></a>

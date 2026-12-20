@@ -6,8 +6,8 @@ import { settings } from '../../content/home';
 <section class="applications" aria-labelledby="applications-title">
   <div class="wrap">
     <div class="application-heading">
-      <h2 id="applications-title">At home and on the job</h2>
-      <fieldset>
+      <h2 data-reveal="left" id="applications-title">At home and on the job</h2>
+      <fieldset data-switch>
         <legend class="sr-only">Choose a situation</legend>
         {settings.map(({label}, i) => (
           <><label class="option">
@@ -31,3 +31,6 @@ import { settings } from '../../content/home';
     </div>
   </div>
 </section>
+<script>
+  import '../../scripts/switch';
+</script>

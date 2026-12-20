@@ -7,14 +7,14 @@ import { afterHours } from '../../content/home';
   <div class="wrap after-layout">
     <header>
       <p class="kicker">An example of live answering</p>
-      <h2 id="after-title">A leak after hours</h2>
+      <h2 data-reveal="left" id="after-title">A leak after hours</h2>
     </header>
     <figure class="after-scene">
       <Photo image="apartment" />
       <figcaption>AI illustration of a fictional building</figcaption>
     </figure>
     <div class="after-steps">
-      <ol role="list">
+      <ol role="list" data-journey>
         {afterHours.map(({title,body},i) => (
           <li>
             <span aria-hidden="true">{i+1}</span>
