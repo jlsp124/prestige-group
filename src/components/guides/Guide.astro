@@ -1,0 +1,62 @@
+---
+import type { DetailPage } from '../../content/schema';
+import { divisions } from '../../content/site';
+import Arrow from '../Arrow.astro';
+import Photo from '../Photo.astro';
+import ServiceIntro from '../ServiceIntro.astro';
+import Entrance from './Entrance.astro';
+
+interface Props { page: DetailPage; questionTitle: string }
+const { page, questionTitle } = Astro.props;
+const division = divisions[page.division];
+const isVideo = page.path === '/monitoring/remote-video-monitoring/';
+const cameras = page.path === '/security/video-surveillance/';
+const art = isVideo ? 'property' : page.image;
+const wide = ['wiring','station'].includes(art);
+---
+<section class:list={['hero','guide',{'guide-wide':wide, 'guide-camera':cameras}]} aria-labelledby="guide-title">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={division.href}><Arrow size={18} direction="left"/>{division.label}</a>
+    </nav>
+    <div class="guide-grid">
+      <h1 id="guide-title">{page.title}</h1>
+      <ServiceIntro page={page} />
+      {cameras ? <Entrance /> : (
+        <figure class:list={['guide-visual','guide-visual--'+art]}>
+          <Photo image={art} priority="high" />
+          {isVideo && <video data-property-motion muted playsinline preload="none" aria-hidden="true" hidden></video>}
+          {art === 'intercom' && <figcaption>Illustration of an elevator call button</figcaption>}
+        </figure>
+      )}
+    </div>
+  </div>
+</section>
+<section class:list={['guide-steps','paper',{'guide-views':cameras}]} aria-label={page.title + ' guide'}>
+  <div class="wrap">
+    <div class="guide-margin">
+      <nav aria-label="On this page" class="guide-topics">
+        <p>On this page</p>
+        {page.sections.map((part,i) => <><a href={'#topic-'+(i+1)}>{part.heading}</a>{' '}</>)}
+        {!!page.questions?.length && <a href="#questions">{questionTitle}</a>}
+      </nav>
+    </div>
+    <div class="guide-answers">
+      {page.sections.map((part,i) => (
+        <>
+          {cameras && i===1 && <div class="installation-photo" data-reveal="left"><Photo image="setup" /></div>}
+          <section id={'topic-'+(i+1)} data-topic tabindex="-1">
+            <h2 data-reveal="right">{part.heading}</h2>
+            <p>{part.body}</p>
+            {part.points && <ul>{part.points.map(point => <li>{point}</li>)}</ul>}
+            {part.link && <a class="text-link" href={part.link.href}>{part.link.label} <Arrow /></a>}
+            {isVideo && i===0 && <a class="text-link" href="/monitoring/#response">See an example alarm <Arrow /></a>}
+          </section>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  import '../../scripts/guides';
+</script>

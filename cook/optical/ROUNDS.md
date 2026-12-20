@@ -97,3 +97,9 @@ The private [motion studies](../../docs/optical/motion.html) compare recorded pr
 In the first pass all twelve headers showed the same crop of the closing glass. The directory now pairs each name with that community’s street geometry on an original glass plate. The two-field treatment, service and province, follows the empty search at Apple Support. Matching images follow the Lando menu. A third gesture follows Lusion’s project transition. [Three recorded comparisons](../../docs/optical/motion.html#support) are available on the private review host.
 
 An image can arrive after the visitor has selected something else. The selection has to match the pending request and remain visible. A forced late response, empty list, missing plates, keyboard and tap selection, and all market destinations passed in Chromium, Firefox and WebKit. Search cases also cover clearing the field, entering free text and Escape. At 320 × 568, Cobourg and Port Hope pushed the phone action past the fold. The adjusted glass size and contact margins let it end at 548 px. At standard phone width the larger image stays.
+
+### Seeing the same entrance twice
+
+Three repeated equipment crops gave a visitor little help choosing a camera view. The new example gives them an actual comparison. Inspected four camera positions, several lighting studies and the same procedural doorway in daylight and after dark. View zero keeps the two packages on different sides of the divider without cropping the lamp. The first mobile composition placed an unrelated photo immediately after the example. In the revision the explanation comes first. Desktop keeps the installation photograph beside the following topic.
+
+Tested drag, Home, End, arrows, touch buttons, motion off, failure of one exposure and a 200% type scale. The two 560 px WebP files total 45,986 bytes. CSS and HTML retain the split and the explanation without the script.

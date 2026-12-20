@@ -1,6 +1,7 @@
 // Each recording is identified by a stable shared filename on both sides.
 // Award credits distinguish a particular website from work by the same studio.
 const credits = {
+  nasa: ['Webby Awards · NASA.gov','https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/government-associations/323048/nasagov'],
   stripe: ['CSS Awards · Stripe, 2020', 'https://www.cssawards.org/sites/stripe'],
   off: ['CSS Design Awards · Lando Norris', 'https://www.cssdesignawards.com/sites/lando-norris/48899/', 'https://www.itsoffbrand.com/our-work/lando-norris'],
   lu: ['Awwwards · Lusion v3', 'https://www.awwwards.com/sites/lusion-v3'],
@@ -11,6 +12,7 @@ const credits = {
 };
 
 const sources = {
+  nasa: ['NASA Earth Observatory','https://science.nasa.gov/earth/earth-observatory/a-shot-of-smoke-for-delhi-149086/','nasa'],
   appleSupport: ['Apple Support','https://support.apple.com/en-ca','apple'],
   luwork: ['Lusion Projects','https://lusion.co/projects/','lu'],
   globe: ['Stripe Global', 'https://stripe.com/en-ca/global', 'stripe'],
@@ -102,5 +104,8 @@ const studies = [
     'Each city has its own glass street engraving. Point at a name or use Tab. A new engraving rises in the opposite column. On a phone the engraving sits in the link itself.'],
   ['city','Opening a city','Follow the engraving to Vernon','luwork','Vernon','/answering/locations/',
     'Choose a project in the work list. Watch the selected picture travel from the list into the project.',
-    'Choose Vernon. The selected glass moves to the opposite side and grows into the heading illustration on supporting browsers. A normal link works immediately, including with motion off.']
+    'Choose Vernon. The selected glass moves to the opposite side and grows into the heading illustration on supporting browsers. A normal link works immediately, including with motion off.'],
+  ['exposure','Two exposures','Compare the same entrance after dark','nasa','Camera views','/security/video-surveillance/',
+    'Drag the white divider over the image in A Shot of Smoke for Delhi. The land stays in place as the other layer comes into view.',
+    'Slide across the entrance to see where the wall light falls. Arrow keys and two buttons also work. Selecting the same button again restores the split. Both views are original illustrations.']
 ];

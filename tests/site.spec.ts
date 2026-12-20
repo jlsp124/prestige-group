@@ -1335,3 +1335,47 @@ test("the street link works when its illustration fails", async ({page})=>{
   await expect(page.locator("h1")).toContainText("Vernon");
   await expect(page.locator('a.primary-contact')).toHaveAttribute('href',/^tel:/);
 });
+
+test("entrance comparison supports dragging, keys and two non-drag alternatives",async({page,browser,baseURL})=>{
+  const path='/security/video-surveillance/';
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto(path);
+  const slider=page.getByRole('slider');
+  await expect(slider).toHaveValue("50");
+  const box=(await slider.boundingBox())!;
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  await page.mouse.down();
+  await page.mouse.move(box.x+box.width*.8,box.y+box.height/2,{steps:7});
+  await page.mouse.up();
+  expect(Number(await slider.inputValue())).toBeGreaterThan(75);
+  await slider.press('Home');
+  await expect(slider).toHaveAttribute('aria-valuetext','After dark');
+  await slider.press('ArrowRight');
+  await expect(slider).toHaveValue("1");
+  await slider.press('End');
+  await expect(slider).toHaveAttribute('aria-valuetext','Daylight');
+  const full=page.getByRole('button',{name:'Show daylight'});
+  await expect(full).toHaveAttribute('aria-pressed','true');
+  await full.click();
+  await expect(slider).toHaveValue("50");
+  const touch=await browser.newContext({baseURL,hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
+  try {
+    await blockOffSite(touch,baseURL);
+    const phone=await touch.newPage();
+    await phone.goto(path);
+    for(const [name,value] of [['Show after dark','0'],['Show daylight','100'],['Show daylight','50']]) {
+      await phone.getByRole('button',{name}).tap();
+      await expect(phone.getByRole('slider')).toHaveValue(value);
+      expect(await phone.locator('[data-exposure]').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);
+    }
+  }finally {await touch.close();}
+});
+
+test("the camera guide keeps one exposure and the reading text after an image error",async({page})=>{
+  await page.route("**/entrance/day-*.webp",route=>route.abort());
+  await page.goto('/security/video-surveillance/');
+  await expect(page.getByRole('slider')).toHaveCount(0);
+  await expect(page.locator('.entrance img.after')).toBeVisible();
+  await expect(page.locator('#topic-1')).toContainText('wall light');
+  await expect(page.locator('[data-exposure] button').first()).toBeDisabled();
+});

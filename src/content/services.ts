@@ -91,14 +91,14 @@ export const servicePages: DetailPage[] = [
     path: '/security/video-surveillance/',
     title: 'Video surveillance',
     description: 'Plan security cameras for a home or business with Hewberry Alarms. Compare camera views, recording and alarm-triggered video review.',
-    lead: 'A camera over a loading bay can show when a truck arrived. To see who signed for a delivery, you may need a closer view at the door.',
+    lead: 'Can you see both parcels after dark? Compare the light at this entrance, then think about what a camera needs to show at your door.',
     division: 'security',
     image: 'equipment',
     sourceIds: ['prestige-video-surveillance.html'],
     sections: [
       {
         heading: 'Views by day and night',
-        body: 'Start with the questions you’ll need the recording to answer. At each entrance, look for backlighting, parked vehicles and changes in light after closing. Describe those conditions to the installer.',
+        body: 'In the illustration, the wall light catches the large parcel. The smaller one by the window is easy to miss. Walk each entrance after closing and tell the installer where shadows, glare or parked vehicles block the view.',
       },
       {
         heading: 'Finding a recording',

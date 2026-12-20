@@ -100,3 +100,13 @@ node experiments/optical/engrave.mjs
 ```
 
 The 180 px image sits inside a phone link. The 480 px image is decoded on demand for the desktop directory. Each city heading chooses a 480, 800 or 1480 px plate for its own width. Search and links work without the image.
+
+## Day and night
+
+The [entrance scene](entrance.py) builds a porch in metres with folded cartons, planted grass, concrete panels, cedar, brushed metal, glass, two lighting rigs and a shared camera. The deterministic seed fixes every blade, label, tile and shadow caster across exposures. Four camera studies are available with `--view 0` through `--view 3`. The first keeps the two parcels separated on both sides of the slider. AgX, Cycles and the 1920 × 1200 frame are shared. [Six delivered images](exposures.mjs) preserve the exact crop.
+
+```powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/entrance.py -- day --size 1920 --samples 56 --label day-final --save
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/entrance.py -- night --size 1920 --samples 64 --label night-final --save
+node experiments/optical/exposures.mjs
+```
