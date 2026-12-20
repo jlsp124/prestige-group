@@ -1386,11 +1386,19 @@ test("access cards and the fixed role selector update one illustrative schedule"
   const path='/security/access-control/';
   await page.goto(path);
   const group=page.getByRole('group',{name:'Example door schedules'});
-  const role=(name:string)=>group.getByRole('radio',{name});
+  const role=(name:string)=>group.getByRole('radio',{name,exact:true});
+  // Several physical labels point to each native radio. The carousel has
+  // no separate tab targets or spoken copies of the visible role labels.
+  await expect(group.getByRole('radio')).toHaveCount(3);
+  for (const [name,schedule] of [['Staff','Staff entrance Weekdays'],['Tenant','Front door Every day'],['Contractor','Mechanical room Tuesdays']]) {
+    await expect(role(name)).toHaveAccessibleName(name);
+    await expect(role(name)).toHaveAccessibleDescription(schedule);
+  }
   await expect(role('Tenant')).toBeChecked();
   await expect(role('Tenant')).toHaveAccessibleDescription('Front door Every day');
   await role('Tenant').press('ArrowRight');
   await expect(role('Contractor')).toBeChecked();
+  await expect(role('Contractor')).toHaveAccessibleDescription('Mechanical room Tuesdays');
   await expect(page.locator('#rule-contractor')).toContainText('Tuesdays');
   await expect(page.locator('#rule-tenant')).toBeHidden();
   // WebKit stops at the end of a radio group. Keep rapid changes inside it.
@@ -1403,7 +1411,8 @@ test("access cards and the fixed role selector update one illustrative schedule"
     const p=await touch.newPage();
     await p.goto(path);
     await p.locator('.badge[data-seat="-1"]').tap();
-    await expect(p.locator("#pass-staff")).toBeChecked();
+    await expect(p.getByRole('radio',{name:'Staff',exact:true})).toBeChecked();
+    await expect(p.locator('#pass-staff')).toHaveAccessibleDescription('Staff entrance Weekdays');
     await expect(p.locator('#rule-staff')).toHaveText('Staff entrance Weekdays');
     await p.locator('.badge[data-seat="-2"]').tap();
     await expect(p.locator('#rule-contractor')).toBeVisible();
