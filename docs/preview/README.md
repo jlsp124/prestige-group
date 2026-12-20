@@ -1,4 +1,6 @@
-# Review the site
+# Earlier preview · camera study
+
+Historical comparison only. See the [current gallery](../optical/index.html), [current identity](../../assets/identity/optical/README.md) and [local setup](../../README.md). The timings, controls and files below belong to the earlier design.
 
 [Short opening](opening.mp4) · [Desktop film](desktop.mp4) · [Phone film](phone.mp4) · [Start the site locally](../../README.md) · [Logo kit](Prestige-Group-logo.zip) · [Individual SVGs and PNGs](../../assets/identity/README.md)
 

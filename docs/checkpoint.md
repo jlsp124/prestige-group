@@ -1,6 +1,6 @@
 # Historical discovery checkpoint
 
-The owner subsequently approved implementation and the black-glass revision. See the [working site](../README.md), [current preview](preview/README.md) and [remaining client approvals](client-review.md). The studies below predate the delivered site.
+The owner subsequently approved implementation and later requested the [optical redesign](../REDESIGN.md). See the [working site](../README.md), [current preview](optical/index.html) and [remaining client approvals](client-review.md). The studies below predate the delivered site.
 
 ## Open the studies
 

@@ -4,13 +4,13 @@
 
 ## Shield and lettering
 
-The client review supplied the outline and the two signal arcs. The new [vector](../public/prestige.svg) redraws those features in black glass, a silver bevel and a ruby-red emitter. [The small icon](../public/mark-small.svg) uses fewer strokes. The [full lockup](identity/Prestige-Group.svg) uses outlined Newsreader at weight 465. The [original review artwork](../experiments/infrared/retired/review-mark.svg) stays outside the build. The redesign was requested by the project owner. Terry still needs to approve use of the artwork as an official identity.
+The client review supplied the outline and the two signal arcs. The new [vector](../experiments/infrared/december/public/prestige.svg) redraws those features in black glass, a silver bevel and a ruby-red emitter. [The small icon](../experiments/infrared/december/public/mark-small.svg) uses fewer strokes. The [full lockup](identity/Prestige-Group.svg) uses outlined Newsreader at weight 465. The [original review artwork](../experiments/infrared/retired/review-mark.svg) stays outside the build. The redesign was requested by the project owner. Terry still needs to approve use of the artwork as an official identity.
 
 The transparent [name and shield](identity/Prestige-Group.png) and [shield alone](identity/Prestige-shield.png) are intended for dark backgrounds. [Preview on black](identity/Preview.png). Run `python scripts/build-identity.py` from the root after installing the optional packages named in the script and running `npm ci`. The script shapes and outlines the local font. The exported SVG has no external dependencies.
 
 ## Camera, signal and globe
 
-- [Camera source](../experiments/infrared/README.md) builds the optics and two studio exposures. The checked-in `public/optics/lens-*.webp` and `light-*.webp` feed an original [fragment shader](../src/scripts/glass.frag). The 640, 1024 and 1600 pixel stills also work independently. The earlier `public/images/glass-800.webp` gives the globe its reflected opening. No outside model, material pack or environment image is required.
+- [Camera source](../experiments/infrared/README.md) builds the optics and two studio exposures. The checked-in `public/optics/lens-*.webp` and `light-*.webp` feed an original [fragment shader](../experiments/infrared/december/src/scripts/glass.frag). The 640, 1024 and 1600 pixel stills also work independently. The earlier `public/images/glass-800.webp` gives the globe its reflected opening. No outside model, material pack or environment image is required.
 - [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [builder](../scripts/build-station-assets.mjs) samples 6,189 land points and exports the packed coordinates and four WebPs in `public/station`. Supply a WGS84 GeoJSON conversion of the land polygons to regenerate them. The city is approximate. The property sits outside the geography. The connection is illustrative.
 - The answering preview in `public/optics/call.svg` and the two full [call diagrams](../src/components/divisions/CallWave.astro) are original drawings. Neither contains customer audio.
 - The older infrared studies, index crops, unused photographs and first shield are preserved in `experiments/infrared/retired`. The photo credits below cover these historical stills too.
@@ -30,11 +30,11 @@ The three normal Latin families in `public/fonts` are self-hosted under SIL OFL 
 
 | Typeface | Package | Licence |
 | --- | --- | --- |
-| Newsreader, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/5.3.1) | [OFL](../public/font-licenses/newsreader-OFL.txt) |
-| Atkinson Hyperlegible Next, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/atkinson-hyperlegible-next/v/5.3.1) | [OFL](../public/font-licenses/atkinson-OFL.txt) |
-| Barlow Semi Condensed, medium 500 | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource/barlow-semi-condensed/v/5.3.1) | [OFL](../public/font-licenses/barlow-OFL.txt) |
+| Newsreader, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/5.3.1) | [OFL](../experiments/infrared/december/public/font-licenses/newsreader-OFL.txt) |
+| Atkinson Hyperlegible Next, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/atkinson-hyperlegible-next/v/5.3.1) | [OFL](../experiments/infrared/december/public/font-licenses/atkinson-OFL.txt) |
+| Barlow Semi Condensed, medium 500 | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource/barlow-semi-condensed/v/5.3.1) | [OFL](../experiments/infrared/december/public/font-licenses/barlow-OFL.txt) |
 
-- The local [Taste motion layer](../public/taste/README.txt) provides press and hover behaviour under its [included licence](../public/taste/LICENSE.txt). Other motion, controls, arrow paths, layout and website code are maintained locally.
+- The local [Taste motion layer](../experiments/infrared/december/public/taste/README.txt) provides press and hover behaviour under its [included licence](../experiments/infrared/december/public/taste/LICENSE.txt). Other motion, controls, arrow paths, layout and website code are maintained locally.
 - Direct packages and transitive records are pinned in the [lockfile](../package-lock.json). Astro 7.4.13 and @astrojs/check 0.9.12 use MIT. TypeScript 5.9.3, Playwright Test 1.65.1 and sharp 0.35.5 use Apache-2.0. @axe-core/playwright 4.14.1 uses MPL-2.0. Test and build tooling stays outside the client bundle. Blender and FFmpeg are external production tools.
 - Reference sites, recordings and open-source project pages informed decisions. Their content and third-party artwork remain outside the deliverable.
 
