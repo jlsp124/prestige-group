@@ -23,8 +23,7 @@ try {
       if([768,320].includes(width)&&id!=='home') continue;
       const r=await page.goto(new URL(path,base).href,{waitUntil:'load'});
       await page.evaluate(async()=>{await document.fonts.ready; await Promise.all(Array.from(document.images,i=>{i.loading='eager';return i.decode().catch(()=>{});}));});
-      if(id==='home') await page.locator('[data-optics][data-ready]').waitFor({state:'attached',timeout:6500});
-      else await page.waitForTimeout(170);
+      await page.waitForTimeout(170);
       await page.evaluate(()=>document.getAnimations().forEach(a=>{if(a.timeline===document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime))a.finish()}));
       const state=await page.evaluate(()=>({h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth-innerWidth,missing:Array.from(document.images).filter(i=>!i.naturalWidth).map(i=>i.currentSrc)}));
       report.viewport.push({width,id,status:r.status(),...state});
@@ -35,15 +34,17 @@ try {
         if(width===1440 || width===390) {
           if(width===1440) {
             await page.mouse.move(848,225,{steps:16});
-            for(const key of ['security','monitoring','answering','safety']){
-              await page.locator('[data-service='+key+']').hover();
+            await page.locator('#services').evaluate(el=>el.scrollIntoView());
+            for(const key of ['equipment','station','operator','worksite']){
+              await page.locator('[data-choice='+key+']').hover();
               await page.waitForTimeout(760);
               await shot('over-'+key);
             }
             await page.mouse.move(670,115);
             await page.waitForTimeout(470);
           }
-          await page.locator('summary[aria-label="Menu"]').click();
+          await page.evaluate(()=>window.scrollTo(0,0));
+          await page.locator('[data-menu] summary:visible').first().click();
           await page.waitForTimeout(260);await shot('menu'); await page.keyboard.press('Escape');
           await page.locator('header [data-call]').click();
           await page.waitForTimeout(320);await shot('phones'); await page.keyboard.press('Escape');

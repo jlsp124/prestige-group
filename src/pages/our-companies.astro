@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
-import Photo from '../components/Photo.astro';
+import ProviderPhone from '../components/utility/ProviderPhone.astro';
 import { legacyContacts } from '../components/utility/legacyContacts';
 import '../styles/utility.css';
 ---
@@ -14,13 +14,17 @@ import '../styles/utility.css';
   <section class="wrap company-intro" aria-labelledby="utility-title">
     <div class="company-intro__text">
       <h1 class="utility-title" id="utility-title">Our companies</h1>
-      <p class="utility-intro">You may know us by the name on your alarm panel or your phone bill. Find the team that does the work and the number to call.</p>
+      <p class="utility-intro">You may know the installer by the name on your alarm panel. A different team may answer when the alarm goes off. Here’s how to reach each one.</p>
       <a class="text-link" href="/support/">Find customer support <Arrow size={17} /></a>
     </div>
-    <Photo class="company-intro__image" image="setup" priority="high" />
+    <picture class="company-glass">
+      <source type="image/avif" srcset="/glass/arches-640.avif 640w, /glass/arches-960.avif 960w, /glass/arches-1440.avif 1440w" sizes="(max-width:50rem) 100vw, 55vw"/>
+      <img src="/glass/arches-960.webp" alt="" width="960" height="960" fetchpriority="high" />
+    </picture>
   </section>
 
-  <section class="wrap company-list" aria-labelledby="teams-title">
+  <section class="company-list paper" aria-labelledby="teams-title">
+    <div class="wrap">
     <h2 class="utility-sr" id="teams-title">Service teams by location</h2>
     <ul class="company-list__rows" role="list">
       {legacyContacts.map(company => (
@@ -28,6 +32,7 @@ import '../styles/utility.css';
           <div>
             <h3>{company.name}</h3>
             <p class="utility-note">{company.location}</p>
+            <ProviderPhone provider={company}/>
           </div>
           <p class="company-list__description">{company.description}</p>
           <div class="company-list__links">
@@ -37,6 +42,7 @@ import '../styles/utility.css';
         </li>
       ))}
     </ul>
+    </div>
   </section>
 
   <section class="wrap company-history" aria-labelledby="history-title">
@@ -49,7 +55,7 @@ import '../styles/utility.css';
         <span class="company-history__date" aria-hidden="true">1981</span>
         <div>
           <h3>Cobourg and Port Hope</h3>
-          <p>Four Star lists CPH Communications as serving both communities since 1981.</p>
+          <p>CPH Communications has served both communities since 1981, according to Four Star’s <a href="https://fourstarcommunications.com/our-locations/cph-communications/">CPH profile</a>.</p>
           <a class="text-link" href="/answering/locations/cobourg/">Find CPH Communications <Arrow size={16} /></a>
         </div>
       </article>
@@ -57,7 +63,7 @@ import '../styles/utility.css';
         <span class="company-history__date" aria-hidden="true">2012</span>
         <div>
           <h3>Vernon</h3>
-          <p>Four Star dates its work with Vernon Answering Service to 2012.</p>
+          <p>Four Star’s <a href="https://fourstarcommunications.com/our-locations/vernon-answering-service/">Vernon profile</a> dates its work with Vernon Answering Service to 2012.</p>
           <a class="text-link" href="/answering/locations/vernon/">Find Vernon Answering Service <Arrow size={16} /></a>
         </div>
       </article>
@@ -66,145 +72,49 @@ import '../styles/utility.css';
 </BaseLayout>
 
 <style>
-  .company-intro {
-    align-items: end;
-    display: grid;
-    gap: clamp(1.2rem, 4.4vw, 4.5rem);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
-    padding-block: var(--utility-space) clamp(1.7rem, 4vw, 3.8rem);
+  .company-intro { position:relative; isolation:isolate; }
+  .company-intro__text { padding-block:var(--utility-space); max-width:47%; }
+  .company-intro__text p { margin-block:1.55rem 1.4rem; }
+  .company-glass { position:absolute; z-index:-1; inset:0 calc(-1 * var(--gutter)) 0 auto; width:60%; max-width:none; overflow:clip; mask-image:linear-gradient(90deg,transparent 0%,black 43%); }
+  .company-glass img { width:100%; height:100%; object-fit:cover; object-position:50% 39%; }
+  .company-list { padding-block:clamp(1.35rem,3.5vw,4rem); }
+  .company-list__rows { margin:0; padding:0; list-style:none; }
+  .company-list li {
+    padding-block:clamp(1.8rem,3.25vw,3.55rem);
+    display:grid;
+    align-items:baseline;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);
+    gap:1rem var(--space);
   }
-
-  .company-intro__text {
-    padding-bottom: clamp(.2rem, 1.7vw, 1.5rem);
-    position: relative;
+  .company-list li + li { border-top:1px solid var(--line); }
+  .company-list li:target h3 { text-decoration:underline 2px var(--signal); text-underline-offset:.2em; }
+  .company-list h3 { font-size:clamp(1.46rem,2.15vw,2.5rem); letter-spacing:-.028em; margin-bottom:.62rem; }
+  .company-list :global(.utility-phone) { font-size:clamp(1.12rem,1.3vw,1.5rem); margin-top:.25rem; }
+  .company-list__description { color:var(--muted); max-width:48ch; }
+  .company-list__links { display:flex; flex-direction:column; align-items:start; }
+  .company-history { display:grid; align-items:baseline; grid-template-columns:1fr 1.45fr; gap:var(--space); padding-block:var(--section-space); }
+  .company-history header { max-width:24rem; }
+  .company-history header a { margin-top:1.25rem; }
+  .company-history article { display:grid; align-items:baseline; gap:1.1rem 7%; grid-template-columns:minmax(0,.32fr) minmax(0,1fr); border-bottom:1px solid var(--line); padding-block:1.55rem; }
+  .company-history article:first-child { padding-top:0; }
+  .company-history__date { font-size:clamp(2.2rem,3.7vw,4.2rem); line-height:1.1; letter-spacing:-.038em; color:var(--subtle); }
+  .company-history h3 { font-size:clamp(1.4rem,1.86vw,2rem); }
+  .company-history p { margin-block:.8rem; color:var(--muted); max-width:45ch; }
+  @media(max-width:61rem) {
+    .company-list li { grid-template-columns:1fr 1.22fr; }
+    .company-list__links { grid-column:2; flex-direction:row; flex-wrap:wrap; gap:.4rem 1.4rem; }
+    .company-history { grid-template-columns:1fr; }
+    .company-history header { max-width:none; }
+    .company-history header a { margin-top:.6rem; }
   }
-
-  .company-intro h1 { max-inline-size: 10.4ch; }
-  .company-intro p { margin-block-start: .85rem; }
-  .company-intro a { margin-block-start: .75rem; }
-
-  .company-intro :global(.company-intro__image) {
-    display: block;
-    position: relative;
-    aspect-ratio: 1.84;
-    overflow: clip;
-    background: #141518;
+  @media(max-width:50rem) {
+    .company-intro__text { max-width:none; padding-bottom:1rem; }
+    .company-glass { position:static; width:100vw; height:44vw; margin-left:calc(-1 * var(--edge)); mask-image:linear-gradient(transparent,black 27%); }
+    .company-glass img { object-position:50% 19%; }
   }
-
-  .company-intro :global(.company-intro__image)::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    block-size: 32%;
-    background: linear-gradient(transparent, rgb(8 9 12 / .63));
-    pointer-events: none;
-  }
-
-  .company-intro :global(.company-intro__image img) {
-    block-size: 100%;
-    object-fit: cover;
-    object-position: 52% 42%;
-    filter: grayscale(.91) brightness(.82) contrast(1.06);
-    transition: filter 420ms var(--ease, ease-out);
-  }
-
-  @media (hover: hover) {
-    .company-intro :global(.company-intro__image:hover img) {
-      filter: grayscale(.63) brightness(.94) contrast(1.05);
-    }
-  }
-
-  .company-list__rows {
-    list-style: none;
-    border-block-start: 1px solid var(--utility-edge-light);
-    margin: 0;
-    padding: 0;
-  }
-
-  .company-list__rows li {
-    border-block-end: 1px solid var(--utility-rule);
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .58fr);
-    gap: .62rem clamp(1rem, 4vw, 3.9rem);
-    padding-block: clamp(1.05rem, 2.1vw, 2rem);
-  }
-
-  .company-list h3 {
-    font-size: clamp(1.7rem, 3.2vw, 3.55rem);
-    line-height: 1;
-    letter-spacing: -.027em;
-    text-wrap: initial;
-    margin-block-end: .38rem;
-  }
-
-  .company-list__description {
-    color: var(--muted);
-    max-inline-size: 34ch;
-  }
-
-  .company-list__links {
-    display: grid;
-    justify-items: start;
-    align-content: center;
-    gap: .03rem;
-    font-size: .94rem;
-  }
-
-  .company-list__links a {
-    min-block-size: 44px;
-    justify-content: start;
-  }
-
-  .company-history {
-    padding-block: var(--utility-space);
-    display: grid;
-    align-items: start;
-    gap: 1.1rem var(--utility-gap);
-    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
-  }
-
-  .company-history h2 { max-inline-size: 15ch; }
-  .company-history header a { margin-block-start: .7rem; }
-  .company-history article {
-    display: grid;
-    grid-template-columns: minmax(5rem, .29fr) minmax(0, 1fr);
-    gap: .7rem 1.2rem;
-    padding-block: .85rem;
-    border-block-start: 1px solid var(--utility-rule);
-  }
-
-  .company-history article:last-child { border-block-end: 1px solid var(--utility-rule); }
-
-  .company-history__date {
-    font: 500 clamp(2.1rem, 4.1vw, 4.1rem) / 1 var(--display);
-    color: var(--muted);
-  }
-
-  .company-history h3 {
-    font-size: clamp(1.42rem, 2.35vw, 2rem);
-    text-wrap: initial;
-  }
-
-  .company-history p { color: var(--muted); margin-block-start: .32rem; }
-
-  @media (max-width: 900px) {
-    .company-list__rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .company-list__links { grid-column: 2; }
-  }
-
-  @media (max-width: 690px) {
-    .company-intro, .company-list__rows li, .company-history { grid-template-columns: minmax(0, 1fr); }
-    .company-list h3 { font-size: min(clamp(1.7rem, 3.2vw, 3.55rem), 13vw); }
-    .company-list__links { grid-column: 1; }
-    .company-intro h1 { max-inline-size: none; }
-    .company-intro :global(.company-intro__image) { aspect-ratio: 2.25; }
-  }
-
-  @media (max-width: 390px) {
-    .company-history article { grid-template-columns: minmax(0, 1fr); gap: .42rem; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .company-intro :global(.company-intro__image img) { transition: none; }
+  @media(max-width:40rem) {
+    .company-list { padding-block:0; }
+    .company-list li,.company-history article { grid-template-columns:1fr; gap:.7rem; }
+    .company-list__links { grid-column:auto; gap:.25rem 1.3rem; }
   }
 </style>

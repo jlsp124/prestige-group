@@ -23,306 +23,112 @@ const related = page.related?.filter(({ href }) => href !== directory && href !=
 ---
 {market ? (
   <>
-    <section class="hero market-hero" aria-labelledby="market-title">
-      <div class="wrap market-hero__inner">
-        <div class="market-heading">
-          <a class="market-back" href={directory}>
-            <Arrow size={17} /> All answering locations
-          </a>
-          <h1 id="market-title">
-            <span class="market-heading__service">Telephone answering in </span>
-            <span class="market-heading__city">
-              {market.slug === 'cobourg' ? <>Cobourg <span class="market-heading__paired">and Port Hope</span></> : market.city}
-            </span>
-          </h1>
-          <p class="market-heading__province">{market.province}</p>
-        </div>
+    <section class="hero market-head" aria-labelledby="market-title">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={directory}><Arrow direction="left" size={18} /> All answering locations</a>
+        </nav>
+        <h1 id="market-title">
+          <span class="market-service">Telephone answering in </span>
+          <span>{market.city}</span>
+        </h1>
+        <p class="market-province">{market.province}</p>
+      </div>
+    </section>
 
-        <div class="market-coverage">
-          <section aria-labelledby="market-provider-heading" class="market-provider">
-            <h2 id="market-provider-heading">Existing customers</h2>
-            <p class="market-provider__name">{market.legacyName ?? 'Local answering support'}</p>
-            {phone ? (
-              <a class="market-provider__primary" href={phone.href} aria-label={`Call ${phone.label}, ${provider?.name ?? market.legacyName ?? 'your provider'}`}>
-                <span>Call {phone.label}</span>
-              </a>
-            ) : market.legacyUrl && (
-              <a class="market-provider__primary" href={market.legacyUrl} aria-label={`View contact details for ${market.legacyName}`}>
-                <span>View contact details</span>
-                <span class="market-phone-icon" aria-hidden="true">↗</span>
-              </a>
-            )}
-            <div class="market-provider__secondary">
-              {phone && market.legacyUrl && <a class="text-link" href={market.legacyUrl}>Provider profile <span aria-hidden="true">↗</span></a>}
-              <a class="text-link" href={supportPath}>Find customer support <Arrow size={17} /></a>
-            </div>
-            {serviceInfo && <p class="market-provider__context" id="market-services">{serviceInfo.body}</p>}
-          </section>
+    <div class="market-coverage paper">
+      <div class="wrap">
+        <section aria-labelledby="market-provider-heading" class="market-provider">
+          <h2 id="market-provider-heading">Existing customers</h2>
+          <p class="provider-name">{market.legacyName}</p>
+          {phone ? (
+            <a class="action primary-contact" href={phone.href} aria-label={'Call '+phone.label+', '+(market.legacyName ?? market.city)}>
+              Call {phone.label}
+            </a>
+          ) : market.legacyUrl && (
+            <a class="action primary-contact" href={market.legacyUrl} aria-label={'View contact details for '+market.legacyName}>
+              View contact details <Arrow direction="diagonal" size={18} />
+            </a>
+          )}
+          {serviceInfo && <p class="market-context" id="market-services">{serviceInfo.body}</p>}
+          <div class="action-row">
+            {phone && market.legacyUrl && <a class="text-link" href={market.legacyUrl}>Provider profile <Arrow size={16} direction="diagonal" /></a>}
+            <a class="text-link" href={supportPath}>Find customer support <Arrow size={17} /></a>
+          </div>
+        </section>
 
-          <section aria-labelledby="market-plan-heading" class="market-plan">
-            <h2 id="market-plan-heading">New answering service</h2>
-            <p class="market-plan__lead">{page.lead}</p>
-            <a class="action" href="/quote/?service=answering">Get an answering quote <Arrow size={17} /></a>
+        <section aria-labelledby="market-plan-heading" class="market-plan">
+          <h2 id="market-plan-heading">New answering service</h2>
+          <p class="lead">{page.lead}</p>
+          <a class="action action--secondary" href="/quote/?service=answering">Get an answering quote <Arrow direction="diagonal" size={17} /></a>
+          <div class="local-questions">
             {callPlan && (
-              <details>
+              <details data-disclosure>
                 <summary>{callPlan.heading}<span aria-hidden="true"></span></summary>
                 <p>{callPlan.body}</p>
               </details>
             )}
-            {page.questions?.map(({ question, answer }) => (
-              <details>
+            {page.questions?.map(({ question, answer }) =>
+              <details data-disclosure>
                 <summary>{question}<span aria-hidden="true"></span></summary>
                 <p>{answer}</p>
               </details>
-            ))}
-          </section>
-        </div>
+            )}
+          </div>
+        </section>
       </div>
-    </section>
-
-    {related.length > 0 && (
-      <nav class="wrap market-next" aria-label="Related services">
-        {related.map(({ href, label }) => (
-          <a class="text-link" href={href}>{label} <Arrow size={17} /></a>
-        ))}
-      </nav>
-    )}
+      {related.length > 0 && (
+        <nav class="wrap market-next" aria-label="Related services">
+          {related.map(({ href, label }) => (
+            <a class="text-link" href={href}>{label} <Arrow size={17} /></a>
+          ))}
+        </nav>
+      )}
+    </div>
   </>
 ) : <AnsweringDirectory title="Answering locations" />}
 
 <style>
-  .market-hero__inner { padding-block: clamp(1.4rem, 2.85vw, 3.1rem) clamp(2.1rem, 5vw, 4.85rem); }
-
-  .market-heading {
-    position: relative;
-    isolation: isolate;
-    padding-block-end: clamp(1.55rem, 3.8vw, 4.4rem);
+  .market-head { position:relative; isolation:isolate; padding-block:clamp(1.2rem,2vw,2.5rem) var(--space); }
+  .market-head::after {
+    content:'';
+    position:absolute;
+    inset:0 0 0 42%;
+    background:url('/glass/return-720.webp') 38% 48% / cover;
+    background-image:image-set(url('/glass/return-720.webp') 1x, url('/glass/return-1440.webp') 2x);
+    mask-image:linear-gradient(90deg,transparent 8%,#000 82%);
+    z-index:-1;
+    opacity:.65;
   }
-
-  .market-back {
-    display: inline-flex;
-    align-items: center;
-    gap: .6rem;
-    min-block-size: 44px;
-    color: var(--muted);
-    text-decoration-color: transparent;
-    text-underline-offset: .25em;
-    transition: color var(--quick, 190ms), text-decoration-color var(--quick, 190ms);
-  }
-
-  .market-back :global(svg) {
-    flex: none;
-    transform: rotate(180deg);
-  }
-
-  .market-back:is(:hover, :focus-visible) {
-    color: var(--ink);
-    text-decoration-color: currentColor;
-  }
-
-  .market-heading h1 {
-    margin-block-start: clamp(1.05rem, 3.4vw, 3.5rem);
-    font: 500 clamp(3.8rem, 11.15vw, 13rem)/.88 var(--display);
-    letter-spacing: -.051em;
-    text-wrap: initial;
-    overflow-wrap: anywhere;
-  }
-
-  .market-heading__service {
-    display: block;
-    margin-block-end: clamp(.85rem, 1.2vw, 1.4rem);
-    color: var(--ink);
-    font: 620 clamp(1.1rem, 1.55vw, 1.46rem)/1.2 var(--body);
-    letter-spacing: -.015em;
-  }
-
-  .market-heading__city { display: block; }
-
-  .market-heading__province {
-    display: flex;
-    align-items: center;
-    gap: .65rem;
-    margin-block-start: clamp(.85rem, 1.85vw, 1.8rem);
-    color: var(--muted);
-    font-size: clamp(1rem, 1.42vw, 1.15rem);
-  }
-
-  .market-heading__province::before {
-    content: '';
-    inline-size: .37rem;
-    block-size: .37rem;
-    flex: none;
-    border-radius: 50%;
-    background: var(--signal, #e32936);
-    box-shadow: 0 0 .8rem color-mix(in srgb, var(--signal, #e32936), transparent 65%);
-  }
-
-  .market-coverage {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
-    column-gap: clamp(3.25rem, 9vw, 11rem);
-    row-gap: 2rem;
-    padding-block-start: clamp(1.25rem, 2.6vw, 2.85rem);
-    border-block-start: 1px solid var(--line);
-  }
-
-  .market-coverage::before {
-    content: '';
-    position: absolute;
-    inset-block-start: -1px;
-    inset-inline: 0;
-    block-size: 1px;
-    pointer-events: none;
-    background: linear-gradient(90deg, var(--signal, #e32936), var(--ink) 15%, transparent 42%);
-    animation: market-light 1s var(--ease, ease) both;
-  }
-
-  @keyframes market-light {
-    from { clip-path: inset(0 96% 0 0); opacity: .25; }
-    to { clip-path: inset(0); opacity: 1; }
-  }
-
-  .market-provider,
-  .market-plan { min-inline-size: 0; }
-
-  .market-provider h2,
-  .market-plan h2 {
-    margin-block-end: .7rem;
-    font: 500 clamp(1.58rem, 2.6vw, 2.62rem)/1.05 var(--display);
-    text-wrap: initial;
-  }
-
-  .market-provider__name,
-  .market-provider__context,
-  .market-plan__lead {
-    color: var(--muted);
-    font-size: clamp(1.03rem, 1.28vw, 1.19rem);
-    line-height: 1.48;
-    text-wrap: pretty;
-  }
-
-  .market-provider__name { color: var(--ink); }
-
-  .market-provider__primary {
-    display: inline-flex;
-    align-items: center;
-    gap: .64rem;
-    min-block-size: 48px;
-    margin-block: .5rem .26rem;
-    color: var(--ink);
-    font: 500 clamp(1.7rem, 4.45vw, 3.8rem)/1.05 var(--display);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -.01em;
-    text-decoration: none;
-  }
-
-  .market-provider__primary span:first-child {
-    overflow-wrap: anywhere;
-    text-decoration-line: underline;
-    text-decoration-color: color-mix(in srgb, var(--muted), transparent 47%);
-    text-decoration-thickness: 1px;
-    text-underline-offset: .17em;
-    transition: text-decoration-color var(--quick, 190ms), color var(--quick, 190ms);
-  }
-
-  .market-phone-icon {
-    flex: none;
-    color: var(--muted);
-    font: 400 .5em/1 var(--body);
-    transition: color var(--quick, 190ms), transform var(--quick, 190ms) var(--ease, ease);
-  }
-
-  .market-provider__primary:is(:hover, :focus-visible) .market-phone-icon {
-    color: var(--accent);
-    transform: translate(.12em, -.11em);
-  }
-
-  .market-provider__primary:is(:hover, :focus-visible) span:first-child { text-decoration-color: currentColor; }
-
-  .market-provider__secondary {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.2rem;
-  }
-
-  .market-provider__secondary .text-link { font-size: .96rem; min-block-size: 44px; }
-  .market-provider__secondary .text-link :global(svg) { flex: none; }
-
-  .market-provider__context { max-inline-size: 41ch; margin-block-start: .6rem; }
-  .market-plan__lead { max-inline-size: 45ch; }
-  .market-plan .action { margin-block: 1.15rem clamp(1.3rem, 2.5vw, 2.1rem); max-inline-size: 100%; }
-
-  .market-plan details { border-block-start: 1px solid var(--line); }
-  .market-plan details:last-child { border-block-end: 1px solid var(--line); }
-
-  .market-plan summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .9rem;
-    min-block-size: 49px;
-    padding-block: .53rem;
-    font-weight: 620;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-    transition: color var(--quick, 190ms);
-  }
-
-  .market-plan summary:hover { color: var(--accent); }
-  .market-plan summary::-webkit-details-marker { display: none; }
-
-  .market-plan summary span {
-    position: relative;
-    color: var(--muted);
-    flex: 0 0 15px;
-    block-size: 15px;
-  }
-
-  .market-plan summary span::before,
-  .market-plan summary span::after {
-    content: '';
-    position: absolute;
-    inset-block-start: calc(50% - .5px);
-    inset-inline: 1px;
-    block-size: 1px;
-    background: currentColor;
-  }
-
-  .market-plan summary span::after { transform: rotate(90deg); transition: transform var(--quick, 190ms) var(--ease, ease); }
-  .market-plan details[open] summary span::after { transform: rotate(0); }
-  .market-plan details p { max-inline-size: 49ch; padding-block: .22rem 1rem; color: var(--muted); }
-
-  .market-next {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 1.6rem;
-    padding-block-end: clamp(2.25rem, 4.5vw, 4.5rem);
-  }
-
-  .market-next .text-link { min-block-size: 44px; }
-
-  @media (min-width: 850px) {
-    .market-heading__city { text-wrap: balance; }
-    .market-heading__province {
-      position: absolute;
-      inset-block-start: .58rem;
-      inset-inline-end: 0;
-      margin-block-start: 0;
-    }
-  }
-
-  @media (max-width: 750px) {
-    .market-heading h1 { font-size: clamp(min(3.28rem, 15vw), 12.7vw, 6.25rem); line-height: .92; }
-    .market-heading__paired { display: block; }
-    .market-coverage { grid-template-columns: minmax(0, 1fr); }
-    .market-plan { border-block-start: 1px solid var(--line); padding-block-start: 1.35rem; }
-    .market-provider__primary { font-size: clamp(1.8rem, 7vw, 2.9rem); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .market-coverage::before { animation: none; }
-    .market-hero :is(a, summary, summary span::after, .market-phone-icon) { transition: none; }
-    .market-provider__primary:is(:hover, :focus-visible) .market-phone-icon { transform: none; }
+  .breadcrumb a { gap:.65rem; text-decoration:underline 1px transparent; transition:text-decoration-color var(--quick); }
+  .breadcrumb a:hover { text-decoration-color:currentColor; }
+  h1 { margin-top:clamp(1.5rem,3.4vw,4rem); max-width:68%; }
+  .market-service { display:block; font:450 var(--lead)/1.3 var(--body); color:var(--muted); letter-spacing:-.013em; margin-bottom:.88rem; }
+  .market-province { font-size:var(--lead); margin-top:.82rem; color:var(--muted); }
+  .market-coverage { padding-block:var(--space) clamp(3.8rem,5.7vw,6.5rem); }
+  .market-coverage > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space) 9%; }
+  .market-coverage h2 { font-size:clamp(1.78rem,2.65vw,3rem); letter-spacing:-.035em; line-height:1.15; }
+  .provider-name { font-size:var(--lead); font-weight:460; line-height:1.3; letter-spacing:-.02em; margin-top:1.2rem; }
+  .market-context { color:var(--muted); margin-block:1.55rem .9rem; max-width:45ch; }
+  .market-coverage .action { margin-top:1.35rem; }
+  .market-coverage .action-row { gap:.12rem 1.25rem; }
+  .primary-contact { font-variant-numeric:tabular-nums; }
+  .market-plan .lead { margin-top:1.2rem; max-width:43ch; font-size:clamp(1.12rem,1.37vw,1.45rem); }
+  .local-questions { margin-top:2rem; border-top:1px solid var(--line); }
+  details { border-bottom:1px solid var(--line); }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; line-height:1.35; min-height:48px; padding-block:1.16rem; font-weight:505; }
+  summary span { display:grid; flex:none; place-items:center; width:1.2em; height:1.2em; }
+  summary span::before,summary span::after { content:''; grid-area:1/1; border-top:1.5px solid; width:1em; transition:transform var(--change) var(--ease); }
+  details:not([open]) summary span::after { transform:rotate(90deg); }
+  details[open] span,summary:hover span { color:var(--accent); }
+  details p { padding-bottom:1.26rem; color:var(--muted); max-width:50ch; }
+  .market-next { display:flex; flex-wrap:wrap; gap:.25rem 2rem; margin-top:var(--space); border-top:1px solid var(--line); padding-top:1.4rem; }
+  @media (max-width: 51rem) {
+    .market-head::after { opacity:.3; mask-image:linear-gradient(90deg,transparent,#000); }
+    .market-coverage > div { grid-template-columns:1fr; }
+    .market-plan { border-top:1px solid var(--line); padding-top:var(--space); }
+    h1 { max-width:100%; }
+    .market-context,.market-plan .lead { max-width:56ch; }
+    .market-next { margin-top:1.6rem; border:0; padding:0; }
   }
 </style>

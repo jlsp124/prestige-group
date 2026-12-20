@@ -49,7 +49,7 @@ export const legacyContacts = [
     providerUrl: 'https://amtrak365.com/amtrak-communications-regina/',
     providerLabel: 'View Amtrak contact details',
     servicePath: '/worker-safety/',
-    serviceLabel: 'View workforce safety services',
+    serviceLabel: 'View workforce safety',
   },
 ];
 

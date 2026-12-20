@@ -8,7 +8,7 @@ Give a homeowner, an office manager or someone looking at an old bill a short, r
 
 The current written commission authorizes a dark, architectural, optical direction with restrained infrared light, three rendered alternatives and autonomous selection. It explicitly calls for complete implementation, reversible local commits, independent reviews and at least three revisions. Run limit for this commission is the session deadline of 21 December 03:54 UTC, with the ten planning budgets in the brief used as guides. No new spend. No deployment, publication, account changes, DNS, live redirects or customer submissions. This records the project owner's direction for the private build. The end client has not approved a new identity or a public launch.
 
-This branch starts from the December installation at `017409c` (the descendant of `main` at `fb98dbc`). Preserve the December and November Creative Engine records unchanged. Record this run here and in [the new ledger](cook/optical/ROUNDS.md). The global Creative Engine executable was unavailable on this Windows account. Follow the repository's recorded brief, direction checkpoint, evidence, independent review and revision workflow here. The [Taste Skill version](public/taste/README.txt) matches the installed motion kit. Apply the customer brief where generic defaults conflict, especially on phone contacts, artwork and section length.
+This branch starts from the December installation at `017409c` (the descendant of `main` at `fb98dbc`). Preserve the December and November Creative Engine records unchanged. Record this run here and in [the new ledger](cook/optical/ROUNDS.md). The global Creative Engine executable was unavailable on this Windows account. Follow the repository's recorded brief, direction checkpoint, evidence, independent review and revision workflow here. The [Taste Skill version](experiments/infrared/december/public/taste/README.txt) matches the earlier motion kit. The new build uses original styles. Apply the customer brief where generic defaults conflict, especially on phone contacts, artwork and section length.
 
 ## Research findings and business facts
 
@@ -44,13 +44,15 @@ The [opening](src/components/home/Opening.astro) is complete static HTML. A nati
 
 [Four service openings](src/components/divisions) and [eight guides](src/layouts/DetailLayout.astro) use direct contacts, examples and native disclosures. Installation includes all three planning entries. The monitoring sequence retains its individual step URLs and static image. Answering has a choice of call type. The safety example can switch between a completed and missed check-in. Guide chapter links follow the reading position. Check pointer, keyboard, touch, reduced motion, interruption, history, bad input, empty results, script failure and slow media.
 
+The [regional directory](src/components/AnsweringDirectory.astro) is a complete list by province before scripting. [City pages](src/components/MarketPage.astro) separate account service and new enquiries. [Support](src/pages/support.astro) accepts billing names, phone numbers and cities. No direct link to the untrusted sign-in. The [quote worksheet](src/pages/quote.astro) states its local status and includes an explanation of privacy. Inspected the desktop and 320 px city layouts after correcting line breaks.
+
 ## Search strategy
 
 Preserve established paths. Keep the review private and test any production metadata in isolation. No external submissions.
 
 ## Performance measurements, accessibility and visual review
 
-Baseline build restored after repairing missing optional nested WASI records under npm 11.19.1. Measure the final build on loopback, distinguish lab data from field experience and retain desktop and phone evidence at every review.
+Baseline build restored after repairing missing optional nested WASI records under npm 11.19.1. Interim Chrome tests passed all 30 routes, status and fragment checks, navigation to a missing route, disabled scripting, support, city search and the private worksheet. Measure the final build on loopback, distinguish lab data from field experience and retain desktop and phone evidence at every review.
 
 ## Remaining defects
 
@@ -65,7 +67,7 @@ A source-by-source comparison against the original ignored HTML requires the ori
 - [x] 3. Study live references, timings, licences and interaction patterns
 - [x] 4. Compare rendered openings and type and choose a system
 - [x] 5. Produce and verify original assets and fallbacks
-- [ ] 6. Implement the full private site and preserve functionality
+- [x] 6. Implement the full private site and preserve functionality
 - [ ] 7. Refine motion and interaction, including interruption
 - [ ] 8. Verify intent, metadata, text extraction and indexing boundaries
 - [ ] 9. Test responsive, accessible and performant use

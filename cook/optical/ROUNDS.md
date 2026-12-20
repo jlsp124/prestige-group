@@ -33,3 +33,9 @@ Chrome smoke test at 320, 390, 768, 1024 and 1440. Verified direct links in view
 The four first screens take different forms. The security page uses three full links with an optional photo switch. Monitoring uses a night exterior and the existing station illustration with its static path. On the answering page the choice of a routine or urgent call changes the example and the drawing together. Safety pairs the shift description with a wide worksite and an explicit missed check-in path.
 
 The first full-width review showed an installation photograph cropped through its subject and extra space before questions. Widened the photo and redistributed the three planning topics. The guide group at the left of an equipment photograph sat low on the page, so its two grid tracks now share the available free space. Compared the follow-up at desktop width for security, access control and live dispatch. All four existing focused tests of the station sequence, URL history, failed media and no-script phone workflows passed.
+
+## Directory and utility review
+
+The first desktop capture split the final letter of Answering and some direct numbers. Inspect all 12 city pages plus the directory at 1440 and 320 after moving service and account questions into separate columns. Keep the provider profile as the primary action without a corroborated phone. Make the phone primary when independently verified. Give the lookup and contact pages the same reading surface as the service guides.
+
+The former camera, kit and unused fonts are stored outside the export. Updated the static weight checks and two changed accessible labels in the automated scenarios. Three export tests, the Astro checker and ten focused Chrome checks passed, including 30 live pages with internal fragments, no-script controls, 404 recovery and zero requests or storage while entering worksheet data. Broader layout, motion, browser and accessibility work follows.

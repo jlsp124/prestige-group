@@ -434,7 +434,7 @@ test("customer support offers verified login help and a local market directory",
   await expect(login.locator('a[href="tel:+12503744584"]')).toBeVisible();
   await expect(login.locator('a[href="tel:+13067817111"]')).toBeVisible();
   await expect(page.locator('a[href*="login.fourstarcommunications.com"]')).toHaveCount(0);
-  await page.locator("#amtrak").getByRole("link", { name: "Shared client login", exact: true }).click();
+  await page.locator("#amtrak").getByRole("link", { name: "Client login help", exact: true }).click();
   await expect(page).toHaveURL(/#client-login$/);
   const directoryLink = main.locator(`a[href="${directory}"]`).first();
   await expect(directoryLink).toBeVisible();
@@ -461,7 +461,7 @@ test("quote demonstration validates fields and makes no request or persistence",
   await name.fill("QA Visitor");
   await form.getByLabel("Email address").fill("visitor@example.test");
   await form.getByLabel("Service", { exact: true }).selectOption({ index: 1 });
-  await form.getByLabel("City", { exact: true }).fill("Kamloops");
+  await form.getByLabel("Town or city", { exact: true }).fill("Kamloops");
   await form.getByLabel(/project details/i).fill("Local evaluation only.");
   await submit.click();
 
@@ -480,7 +480,7 @@ test("quote demonstration validates fields and makes no request or persistence",
   expect(state).toEqual({ localStorage: 0, sessionStorage: 0, databases: 0 });
   expect(await page.context().cookies()).toEqual([]);
   expect(requests).toEqual([]);
-  await form.getByLabel("City", { exact: true }).fill("Vernon");
+  await form.getByLabel("Town or city", { exact: true }).fill("Vernon");
   await expect(form.getByRole("region", { name: "Request details" })).toBeHidden();
   await submit.click();
   await expect(form.getByRole("region", { name: "Request details" })).toContainText(/Vernon/i);

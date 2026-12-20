@@ -20,7 +20,7 @@ const marketAliases: Record<string, string> = {
 ---
 
 <div class="provider-finder" id="provider-contacts" data-provider-finder>
-  <form role="search" aria-label="Provider lookup" class="provider-search" data-provider-search hidden>
+  <form role="search" aria-label="Provider lookup" class="provider-search" data-provider-search>
     <label for="provider-search">Company name, city or phone number</label>
     <div class="provider-search__field">
       <input
@@ -33,11 +33,12 @@ const marketAliases: Record<string, string> = {
         spellcheck="false"
         aria-controls="provider-results"
         maxlength="100"
+        disabled
         data-provider-input
       />
       <button type="reset" class="provider-search__clear" data-provider-clear disabled>Clear</button>
     </div>
-    <p class="utility-sr" role="status" data-provider-status></p>
+    <p class="utility-note" role="status" data-provider-status></p>
   </form>
 
   <div id="provider-results" class="provider-results">
@@ -58,7 +59,7 @@ const marketAliases: Record<string, string> = {
             <div class="provider-row__actions">
               <ProviderPhone provider={provider} />
               <div class="utility-links provider-row__links">
-                <a class="text-link" href={provider.providerUrl}>{provider.providerLabel} <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href={provider.providerUrl}>{provider.providerLabel} <Arrow size={16} direction="diagonal" /></a>
                 {(provider.id === 'four-star' || provider.id === 'amtrak') && <a class="text-link" href="#client-login">Client login help <Arrow size={15} /></a>}
               </div>
             </div>
@@ -136,7 +137,7 @@ const marketAliases: Record<string, string> = {
 
       clear.disabled = !input.value;
       empty.hidden = total > 0;
-      const message = query && total ? `${total} ${total === 1 ? 'match' : 'matches'}.` : query ? 'No matches.' : '';
+      const message = query && total ? `${total} ${total === 1 ? 'match' : 'matches'}.` : query ? 'No matches.' : 'Enter a name or city to include regional services.';
       if (status.textContent !== message) status.textContent = message;
     };
 
@@ -165,27 +166,47 @@ const marketAliases: Record<string, string> = {
       if (!event.persisted) revealProviderAnchor();
     });
     filterProviders();
-    form.hidden = false;
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && input.value) {
+        event.preventDefault();
+        form.reset();
+      }
+    });
+    input.disabled = false;
   }
 </script>
 
 <style>
-  .provider-search {
-    margin-block-end: clamp(1.1rem, 2.8vw, 2rem);
+  .provider-finder {
+    padding-block: var(--space) var(--utility-space);
+    display:grid;
+    align-items:start;
+    grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);
+    gap:1.5rem var(--utility-gap);
+  }
+  .provider-search { grid-column:1; }
+  .provider-results { grid-area:1/2/3/3; }
+  .provider-directory-link { grid-column:1; width:fit-content; align-self:start; }
+  @media(scripting:none) { .provider-search { display:none; } }
+  @media(min-width:61rem) {
+    .provider-finder { grid-template-rows:auto 1fr; }
   }
 
   .provider-search label {
     display: block;
     margin-block-end: .48rem;
     color: var(--ink);
-    font-weight: 600;
+    font-size:clamp(1.1rem,1.42vw,1.47rem);
+    font-weight:520;
+    line-height:1.4;
+    margin-bottom:1rem;
   }
 
-  .provider-search__field {
-    display: flex;
-    align-items: stretch;
-    gap: .6rem;
-  }
+  .provider-search__field { position:relative; }
+  .provider-search__field input { padding-inline-end:4.4em; }
+  .provider-search p { color:var(--muted); margin-top:.68rem; font-size:var(--small); }
+  .provider-search__clear { position:absolute; right:.25rem; inset-block:.32rem; }
+  .provider-search__clear:focus-visible { outline-offset:-3px; }
 
   input[type='search']::-webkit-search-cancel-button {
     appearance: none;
@@ -229,13 +250,15 @@ const marketAliases: Record<string, string> = {
     transition: border-color 180ms ease;
   }
 
-  .provider-row:is(:hover, :focus-within, :target) { border-block-end-color: var(--utility-edge-light); }
+  .provider-row:is(:hover, :focus-within) { border-block-end-color: var(--utility-edge-light); }
+  .provider-row:target { border-color:var(--signal); }
+  .provider-row:target .provider-row__name { text-decoration:underline var(--signal) 2px; text-underline-offset:.18em; }
 
   .provider-row__name {
     margin: 0 0 .32rem;
     color: var(--ink);
-    font-size: clamp(1.55rem, 2.65vw, 3.1rem);
-    line-height: 1;
+    font-size: clamp(1.4rem, 1.84vw, 2.2rem);
+    line-height: 1.2;
     letter-spacing: -.024em;
     text-wrap: initial;
   }
@@ -289,15 +312,15 @@ const marketAliases: Record<string, string> = {
   .provider-market :global(svg) {
     flex: none;
     color: var(--muted);
-    transition: transform 170ms ease, color 170ms ease;
+    transition: color var(--quick);
   }
 
   .provider-market:is(:hover, :focus-visible) :global(svg) {
     color: var(--accent);
-    transform: translateX(.22rem);
+
   }
 
-  .provider-directory-link { margin-block-start: 1.1rem; }
+
 
   .provider-empty {
     padding-block: 1rem;
@@ -306,9 +329,14 @@ const marketAliases: Record<string, string> = {
 
   .provider-empty p { color: var(--muted); }
 
+  @media (max-width:61rem) {
+    .provider-finder { display:block; }
+    .provider-search { margin-bottom:1.4rem; }
+    .provider-directory-link { margin-top:1.4rem; }
+  }
   @media (max-width: 640px) {
     .provider-row { grid-template-columns: minmax(0, 1fr); }
-    .provider-row__name { font-size: min(clamp(1.55rem, 2.65vw, 3.1rem), 13vw); }
+    .provider-row__name { font-size: 1.38rem; }
     .provider-row__actions { padding-block-start: .15rem; }
   }
 

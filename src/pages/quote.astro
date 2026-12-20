@@ -40,7 +40,7 @@ const quoteProviders = [
       <form id="project-worksheet" tabindex="-1" action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode" autocomplete="off">
         <div class="quote-form__header">
           <h2 class="utility-heading-title">Project worksheet</h2>
-          <p id="quote-mode">Use example details only. Nothing you enter here is sent to a provider.</p>
+          <p id="quote-mode">Use example details only. This worksheet stays in your browser. Nothing you enter is sent to a provider.</p>
           <noscript><p class="quote-noscript">The worksheet needs JavaScript. You can still <a href="/contact/">call a service team</a>.</p></noscript>
         </div>
 
@@ -103,18 +103,17 @@ const quoteProviders = [
       </form>
     </div>
   </section>
+  <section class="worksheet-info" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Quote worksheet privacy</h2>
+      <p>The worksheet shows an example in this tab. It doesn’t send a request or save your details to an account. Leave out real contact information, alarm codes and access instructions. For a price, <a href="/contact/">call the service team</a>.</p>
+    </div>
+  </section>
 </BaseLayout>
 
 <script>
   type QuoteField = HTMLInputElement | HTMLSelectElement;
   const form = document.querySelector<HTMLFormElement>('[data-quote-demo]');
-  const back = document.querySelector<HTMLAnchorElement>('footer a[href="#project-worksheet"]');
-  const worksheetTitle = form?.querySelector('h2');
-  if (back && worksheetTitle && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      back.style.visibility = entry.isIntersecting ? 'hidden' : 'visible';
-    }).observe(worksheetTitle);
-  }
 
   if (form) {
     const fieldset = form.querySelector<HTMLFieldSetElement>('[data-quote-fields]');
@@ -217,8 +216,7 @@ const quoteProviders = [
 </script>
 
 <style>
-  .quote-request { padding-block: var(--utility-space); }
-
+  .quote-request { padding-block: var(--utility-space); background:linear-gradient(var(--night), var(--navy)); }
   .quote-request__layout {
     display: grid;
     grid-template-columns: minmax(0, .81fr) minmax(0, 1.19fr);
@@ -226,7 +224,11 @@ const quoteProviders = [
     gap: 1.6rem var(--utility-gap);
   }
 
-  .quote-request__intro h1 { max-inline-size: 8.2ch; }
+  .worksheet-info { padding-block:var(--space); }
+  .worksheet-info .wrap { display:grid; grid-template-columns:minmax(0,.81fr) minmax(0,1.19fr); gap:1.05rem var(--utility-gap); align-items:baseline; }
+  .worksheet-info h2 { font-size:clamp(1.35rem,1.84vw,2rem); letter-spacing:-.022em; }
+  .worksheet-info p { max-width:60ch; color:var(--muted); }
+  .quote-request__intro h1 { max-inline-size: 12ch; }
   .quote-request__intro .utility-intro { margin-block-start: 1.02rem; }
   .quote-request__support { margin-block-start: .3rem; }
 
@@ -251,13 +253,10 @@ const quoteProviders = [
   .quote-call__provider p span { color: var(--muted); display: block; font-size: .92rem; }
   .quote-call__provider :global(.utility-phone) { font-size: clamp(1.18rem, 1.5vw, 1.46rem); }
 
-  .quote-form__header {
-    padding-block-start: .78rem;
-    border-block-start: 1px solid var(--utility-edge-light);
-  }
+  .quote-form__header { padding-block-end: .7rem; }
 
   .quote-form__header h2 {
-    font-size: clamp(1.8rem, 3.1vw, 3.6rem);
+    font-size: clamp(1.75rem, 2.72vw, 3.15rem);
     text-wrap: initial;
   }
 
@@ -278,11 +277,11 @@ const quoteProviders = [
   .quote-field { display: grid; align-content: start; gap: .36rem; min-inline-size: 0; }
   :is(.quote-field--wide, .quote-submit-row, .quote-preview) { grid-column: 1 / -1; }
 
-  label { color: var(--ink); font-weight: 570; }
+  label { color: var(--ink); font-weight: 535; font-size: var(--control); }
   label span { color: var(--muted); font-weight: 400; }
   select.utility-field { appearance: auto; }
   textarea.utility-field { resize: vertical; }
-  .quote-error { color: var(--accent); font-size: .92rem; line-height: 1.42; }
+  .quote-error { color: var(--accent); font-size: .95rem; font-weight:480; line-height: 1.42; }
 
   .quote-submit-row {
     display: flex;
@@ -336,7 +335,7 @@ const quoteProviders = [
   }
 
   @media (max-width: 830px) {
-    .quote-request__layout { grid-template-columns: minmax(0, 1fr); }
+    .quote-request__layout, .worksheet-info .wrap { grid-template-columns: minmax(0, 1fr); }
     .quote-request__intro h1 { max-inline-size: none; }
   }
 

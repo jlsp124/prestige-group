@@ -31,81 +31,86 @@ function providerAliases(url?: string) {
 }
 ---
 <section class="hero answering-directory" aria-labelledby="markets-heading" data-answering-directory>
-  <div class="wrap directory-layout">
+  <div class="directory-layout">
     <div class="directory-intro">
-      <div class="directory-intro__copy">
+      <div class="directory-intro__copy wrap">
         <a class="directory-back" href="/answering/">
-          <Arrow size={17} /> Telephone answering
+          <Arrow direction="left" size={17} /> Telephone answering
         </a>
         {title
           ? <h1 id="markets-heading">{title}</h1>
           : <h2 id="markets-heading">Answering locations</h2>}
-        <p>Find your city or look up the company on your bill.</p>
+        <p class="lead">Find your city or the name on your bill. Some teams answer calls for several communities.</p>
       </div>
 
-      <form role="search" aria-label="Answering locations" class="directory-search" hidden data-location-filter>
-        <label for="answering-city-search">City or provider name</label>
-        <div class="directory-field">
-          <span class="directory-field__icon" aria-hidden="true"></span>
-          <input
-            id="answering-city-search"
-            type="search"
-            autocomplete="off"
-            autocapitalize="none"
-            spellcheck="false"
-            placeholder="e.g. Vernon or Replay"
-            aria-controls="answering-city-results"
-          />
-          <button type="reset" aria-label="Clear search">Clear</button>
-        </div>
-        <p class="directory-count" role="status" data-location-count>{answeringMarkets.length} locations</p>
-      </form>
     </div>
-
-    <div class="directory-content">
-      <div id="answering-city-results" class="directory-results">
-        {provinces.map(({ name, code, markets }) => (
-          <section class="directory-province" aria-labelledby={`locations-${code}`} data-location-province>
-            <header class="directory-province__head">
-              <h2 id={`locations-${code}`}>{name}</h2>
-              <span aria-hidden="true">{code}</span>
-            </header>
-            <ul role="list">
-              {markets.map(market => (
-                <li data-market={[
-                  market.city,
-                  market.province,
-                  market.provinceCode,
-                  market.legacyName,
-                  providerAliases(market.legacyUrl),
-                  aliases[market.slug],
-                ].filter(Boolean).join(' ')}>
-                  <a href={`/answering/locations/${market.slug}/`}>
-                    <span class="directory-city">{market.city}</span>
-                    {market.legacyName && <span class="directory-provider">{market.legacyName}</span>}
-                    <Arrow class="directory-arrow" size={20} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-
-      <div class="directory-empty" hidden data-location-empty>
-        <h2>No matching locations</h2>
-        <p>Try a city, a province or the name on your bill.</p>
-        <button class="text-link" type="button" data-location-reset>Show all locations <Arrow size={17} /></button>
-      </div>
-
-      <section class="directory-help" aria-labelledby="directory-help-heading">
-        <div>
-          <h2 id="directory-help-heading">City missing?</h2>
-          <p>Ask us about answering service in your area.</p>
+    <div class="paper">
+      <div class="wrap directory-body">
+        <div class="directory-tools">
+          <form role="search" aria-label="Answering locations" class="directory-search" data-location-filter>
+            <label for="answering-city-search">City or provider name</label>
+            <div class="directory-field">
+              <span class="directory-field__icon" aria-hidden="true"></span>
+              <input
+                id="answering-city-search"
+                disabled
+                maxlength="100"
+                type="search"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Try Vernon or Replay"
+                aria-controls="answering-city-results"
+              />
+              <button type="reset" disabled aria-label="Clear search">Clear</button>
+            </div>
+            <p class="directory-count" role="status" data-location-count>{answeringMarkets.length} locations</p>
+          </form>
+          <div class="directory-help">
+            <p>Can’t find your city?</p>
+            <a class="text-link" href="/contact/#four-star">Ask about answering <Arrow size={18} /></a>
+            <a class="text-link" href="/support/">Find customer support <Arrow size={18} /></a>
+          </div>
         </div>
-        <a class="text-link" href="/contact/">Contact us <Arrow size={18} /></a>
-      </section>
-      <a class="text-link directory-support" href="/support/">Find customer support <Arrow size={18} /></a>
+
+        <div class="directory-content">
+          <div id="answering-city-results" class="directory-results">
+            {provinces.map(({ name, code, markets }) => (
+              <section class="directory-province" aria-labelledby={`locations-${code}`} data-location-province>
+                <header class="directory-province__head">
+                  <h2 id={`locations-${code}`}>{name}</h2>
+                  <span aria-hidden="true">{code}</span>
+                </header>
+                <ul role="list">
+                  {markets.map(market => (
+                    <li data-market={[
+                      market.city,
+                      market.province,
+                      market.provinceCode,
+                      market.legacyName,
+                      providerAliases(market.legacyUrl),
+                      aliases[market.slug],
+                    ].filter(Boolean).join(' ')}>
+                      <a href={`/answering/locations/${market.slug}/`}>
+                        <span class="directory-city">{market.city}</span>
+                        {market.legacyName && <span class="directory-provider">{market.legacyName}</span>}
+                        <Arrow class="directory-arrow" size={20} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+
+          <div class="directory-empty" hidden data-location-empty>
+            <h2>No matching locations</h2>
+            <p>Try a city, a province or the name on your bill.</p>
+            <button class="text-link" type="button" data-location-reset>Show all locations <Arrow size={17} /></button>
+          </div>
+
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -182,280 +187,63 @@ function providerAliases(url?: string) {
     reset.addEventListener('click', clearSearch);
     window.addEventListener('pageshow', filterLocations);
     filterLocations();
-    form.hidden = false;
+    input.disabled = false;
+    const clear = form.querySelector('button');
+    if (clear) clear.disabled = false;
   }
 </script>
 
 <style>
-  .answering-directory [hidden] { display: none !important; }
-
-  .directory-layout {
-    display: grid;
-    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
-    align-items: start;
-    column-gap: clamp(2.4rem, 7vw, 8.5rem);
-    padding-block: clamp(2rem, 5.75vw, 6.7rem) clamp(3rem, 7vw, 7rem);
+  .directory-intro__copy { display:grid; grid-template-columns:1.1fr 1fr; align-items:end; gap:1.7rem 7%; padding-block: clamp(1.2rem,2vw,2.5rem) var(--space); }
+  .directory-back { grid-column:1/-1; display:flex; align-items:center; gap:.65rem; width:fit-content; min-height:44px; font-size:1rem; color:var(--muted); text-decoration-color:transparent; }
+  .directory-back:hover { text-decoration-color:currentColor; }
+  h1 { font-size:clamp(2.35rem,5.4vw,5.75rem); }
+  .directory-intro .lead { max-width:36ch; margin-bottom:.4rem; }
+  .directory-body { display:grid; align-items:start; gap:var(--space) 9%; grid-template-columns:minmax(0,.8fr) minmax(0,1.32fr); padding-block:var(--space) var(--section-space); }
+  .directory-tools { position:sticky; top:calc(var(--scroll-offset) + 2rem); }
+  .directory-search { margin-bottom:1.4rem; }
+  .directory-search label,.directory-help p { display:block; font-size:clamp(1.12rem,1.42vw,1.47rem); font-weight:510; line-height:1.32; letter-spacing:-.018em; }
+  .directory-field { margin-top:.95rem; position:relative; display:flex; background:#fff; border:1px solid var(--outline); border-radius:.4rem; }
+  .directory-field:focus-within { outline:3px solid var(--focus); outline-offset:3px; }
+  .directory-field__icon { position:absolute; left:1rem; top:50%; translate:0 -60%; width:1rem; height:1rem; border:1.5px solid; border-radius:50%; pointer-events:none; }
+  .directory-field__icon::after { content:''; position:absolute; width:.48rem; height:1.5px; background:currentColor; bottom:-.18rem; right:-.3rem; rotate:45deg; }
+  .directory-field input { padding:.85rem 0 .85rem 2.72rem; border:0; outline:0; background:transparent; font-size:max(16px,1rem); width:100%; min-width:0; min-height:54px; }
+  .directory-field input::placeholder { color:var(--subtle); opacity:1; }
+  input::-webkit-search-cancel-button { appearance:none; }
+  .directory-field button, .directory-empty button { min-height:44px; color:var(--ink); background:transparent; border:0; font:490 1rem/1.3 var(--body); text-decoration:underline; text-underline-offset:.24em; padding-inline:.9rem; }
+  .directory-field button:focus-visible { outline-offset:-6px; }
+  .directory-field:has(input:placeholder-shown) button { display:none; }
+  .directory-count { color:var(--muted); margin-top:.7rem; font-size:var(--small); }
+  .directory-help { border-top:1px solid var(--line); padding-top:1.65rem; display:flex; flex-direction:column; align-items:start; }
+  .directory-help p { margin-bottom:.5rem; }
+  .directory-province + .directory-province { margin-top:var(--space); }
+  .directory-province__head { display:flex; align-items:baseline; justify-content:space-between; gap:.6em; border-bottom:1px solid var(--outline); padding-bottom:1.15rem; }
+  .directory-province__head h2,.directory-empty h2 { font-size:clamp(1.58rem,2.42vw,2.8rem); letter-spacing:-.031em; }
+  .directory-province__head span { font-size:var(--small); color:var(--muted); }
+  ul { list-style:none; margin:0; padding:0; }
+  li { border-bottom:1px solid var(--line); }
+  li a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto; gap:.45rem 1.1rem; align-items:center; padding-block:1.32rem; min-height:52px; text-decoration:none; }
+  .directory-city { font-size:clamp(1.14rem,1.54vw,1.6rem); font-weight:495; letter-spacing:-.019em; line-height:1.27; }
+  .directory-provider { font-size:var(--control); color:var(--muted); line-height:1.4; }
+  li a:is(:hover,:focus-visible) .directory-city { text-decoration:underline 1px; }
+  li a:is(:hover,:focus-visible) :global(svg) { color:var(--accent); }
+  .directory-empty p { margin-block:1rem .75rem; }
+  .directory-empty button { padding-inline:0; }
+  @media(scripting:none) { .directory-search { display:none; } }
+  @media(max-height:38rem) { .directory-tools { position:static; } }
+  @media(max-width:58rem) {
+    .directory-body,.directory-intro__copy { column-gap:5%; }
+    li a { grid-template-columns:1fr auto; }
+    li :global(svg) { grid-area:1/2/3/3; }
+    .directory-provider { grid-area:2/1; }
   }
-
-  .directory-back, .directory-support {
-    display: inline-flex;
-    align-items: center;
-    gap: .65rem;
-    min-block-size: 44px;
-  }
-
-  .directory-back {
-    color: var(--muted);
-    text-decoration-color: transparent;
-    text-underline-offset: .26em;
-    transition: color var(--quick, 190ms), text-decoration-color var(--quick, 190ms);
-  }
-
-  .directory-back :global(svg) {
-    flex: none;
-    transform: rotate(180deg);
-  }
-
-  .directory-back:is(:hover, :focus-visible) {
-    color: var(--ink);
-    text-decoration-color: currentColor;
-  }
-
-  #markets-heading {
-    margin-block: .6rem 1.1rem;
-    max-inline-size: 10ch;
-    font: 500 clamp(3.65rem, 8vw, 8.8rem)/.9 var(--display);
-    letter-spacing: -.042em;
-    text-wrap: initial;
-    overflow-wrap: anywhere;
-  }
-
-  .directory-intro__copy p {
-    max-inline-size: 31ch;
-    color: var(--muted);
-    font-size: clamp(1.07rem, 1.4vw, 1.3rem);
-  }
-
-  .directory-search {
-    margin-block-start: clamp(1.55rem, 3.7vw, 3.9rem);
-    max-inline-size: 33rem;
-  }
-
-  .directory-search label {
-    display: block;
-    margin-block-end: .55rem;
-    color: var(--ink);
-    font-weight: 620;
-  }
-
-  .directory-field {
-    position: relative;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    isolation: isolate;
-    border: 1px solid color-mix(in srgb, var(--muted), transparent 57%);
-    border-radius: .45rem;
-    background: var(--panel);
-    transition: border-color var(--quick, 190ms), background-color var(--quick, 190ms);
-  }
-
-  .directory-field:focus-within {
-    border-color: var(--ink);
-    background: color-mix(in srgb, var(--panel), var(--ink) 4%);
-  }
-
-  .directory-field:has(input:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  .directory-field::after {
-    content: '';
-    position: absolute;
-    inset-inline: .7rem;
-    inset-block-end: -1px;
-    block-size: 1px;
-    background: linear-gradient(90deg, transparent, var(--signal, #e32936), transparent);
-    transform: scaleX(0);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform .3s var(--ease, ease), opacity .18s linear;
-  }
-
-  .directory-field:focus-within::after { transform: scaleX(1); opacity: 1; }
-
-  .directory-field__icon {
-    position: relative;
-    margin-inline: .98rem 0;
-    inline-size: .83rem;
-    block-size: .83rem;
-    border: 1.5px solid var(--muted);
-    border-radius: 50%;
-  }
-
-  .directory-field__icon::after {
-    content: '';
-    position: absolute;
-    inset-block-end: -.2rem;
-    inset-inline-end: -.22rem;
-    inline-size: .36rem;
-    block-size: 1.5px;
-    background: var(--muted);
-    transform: rotate(46deg);
-  }
-
-  .directory-field input {
-    inline-size: 100%;
-    min-inline-size: 0;
-    min-block-size: 55px;
-    padding: .8rem .65rem .8rem .85rem;
-    border: 0;
-    border-radius: 0;
-    outline: 0;
-    background: transparent;
-    color: var(--ink);
-    font-size: max(16px, 1rem);
-  }
-
-  .directory-field input::placeholder { color: var(--muted); opacity: 1; }
-  .directory-field input::-webkit-search-cancel-button { appearance: none; }
-
-  .directory-field button {
-    min-block-size: 44px;
-    min-inline-size: 44px;
-    margin-inline-end: .25rem;
-    padding: .38rem .67rem;
-    border: 0;
-    border-radius: .28rem;
-    background: transparent;
-    color: var(--ink);
-    text-underline-offset: .23em;
-  }
-
-  .directory-field input:placeholder-shown + button { visibility: hidden; }
-  .directory-field button:is(:hover, :focus-visible) { text-decoration: underline; }
-  .directory-field button:focus-visible { outline-offset: -2px; }
-
-  .directory-count {
-    margin-block-start: .58rem;
-    color: var(--muted);
-    font-size: .94rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .directory-content { min-inline-size: 0; border-block-start: 1px solid var(--line); }
-
-  .directory-province { padding-block: clamp(1.15rem, 2.5vw, 2rem); }
-  .directory-province + .directory-province { border-block-start: 1px solid var(--line); }
-
-  .directory-province__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    margin-block-end: .45rem;
-  }
-
-  .directory-province__head h2 {
-    font: 500 clamp(1.87rem, 3vw, 3.15rem)/1 var(--display);
-    text-wrap: initial;
-    overflow-wrap: anywhere;
-  }
-
-  .directory-province__head span {
-    color: var(--muted);
-    font-size: .84rem;
-    font-weight: 620;
-    letter-spacing: .07em;
-  }
-
-  .directory-province ul { list-style: none; margin: 0; padding: 0; }
-  .directory-province li + li { border-block-start: 1px solid var(--line); }
-
-  .directory-province a {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) auto;
-    align-items: center;
-    gap: .3rem clamp(.7rem, 2vw, 1.6rem);
-    min-block-size: 56px;
-    padding-block: .7rem;
-    text-decoration: none;
-  }
-
-  .directory-city {
-    font-size: clamp(1.11rem, 1.6vw, 1.36rem);
-    font-weight: 620;
-    line-height: 1.24;
-    overflow-wrap: anywhere;
-    text-decoration-line: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: .21em;
-    text-decoration-thickness: 1px;
-    transition: text-decoration-color var(--quick, 190ms);
-  }
-
-  .directory-provider {
-    grid-column: 2;
-    color: var(--muted);
-    font-size: .94rem;
-    line-height: 1.25;
-    overflow-wrap: anywhere;
-  }
-
-  .directory-province a :global(.directory-arrow) {
-    grid-column: 3;
-    justify-self: end;
-    color: var(--muted);
-    transition: color var(--quick, 190ms), transform var(--quick, 190ms) var(--ease, ease);
-  }
-
-  .directory-province a:is(:hover, :focus-visible) .directory-city { text-decoration-color: currentColor; }
-  .directory-province a:is(:hover, :focus-visible) :global(.directory-arrow) {
-    color: var(--accent);
-    transform: translateX(3px);
-  }
-
-  .directory-empty { padding-block: clamp(1.8rem, 4vw, 3.45rem); }
-  .directory-empty h2 { font: 500 clamp(1.95rem, 3.5vw, 3.3rem)/1 var(--display); }
-  .directory-empty p { margin-block: .68rem 1rem; color: var(--muted); }
-  .directory-empty button { background: transparent; border: 0; padding: 0; min-block-size: 44px; }
-
-  .directory-help {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: .6rem 1.4rem;
-    border-block: 1px solid var(--line);
-    padding-block: 1.45rem;
-  }
-
-  .directory-help h2 { font: 500 clamp(1.62rem, 2.1vw, 2rem)/1.1 var(--display); }
-  .directory-help p { margin-block-start: .32rem; color: var(--muted); }
-  .directory-help a { min-block-size: 44px; }
-  .directory-support { margin-block-start: .6rem; }
-
-  @media (min-width: 850px) and (min-height: 690px) {
-    .directory-intro { position: sticky; inset-block-start: 1.75rem; }
-  }
-
-  @media (max-width: 849px) {
-    .directory-layout { grid-template-columns: minmax(0, 1fr); gap: clamp(1.45rem, 4vw, 2.5rem); }
-    .directory-intro { max-inline-size: 42rem; }
-    #markets-heading { max-inline-size: none; }
-  }
-
-  @media (max-width: 630px) {
-    #markets-heading { font-size: clamp(2.88rem, 10vw, 4.4rem); }
-    .directory-province a { grid-template-columns: minmax(0, 1fr) auto; }
-    .directory-provider { grid-column: 1; }
-    .directory-province a :global(.directory-arrow) { grid-column: 2; grid-row: 1 / span 2; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .answering-directory :is(a, .directory-city, .directory-field, .directory-field::after) { transition: none; }
-    .directory-province a :global(.directory-arrow) { transition: none; transform: none; }
-    .directory-province a:is(:hover, :focus-visible) :global(.directory-arrow) { transform: none; }
+  @media(max-width:48rem) {
+    .directory-intro__copy { grid-template-columns:1fr; gap:1.1rem; padding-block:.65rem 2rem; }
+    h1 { font-size:clamp(2.28rem,10.5vw,3.4rem); }
+    .directory-body { grid-template-columns:1fr; gap:1.25rem; padding-top:2rem; }
+    .directory-tools { display:contents; }
+    .directory-help { order:1; margin-top:.85rem; border:0; padding:0; }
+    .directory-search { margin-bottom:.5rem; }
+    li a { padding-block:1rem; }
   }
 </style>
