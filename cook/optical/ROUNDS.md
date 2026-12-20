@@ -155,3 +155,7 @@ At 200% the narrow name column broke up Communications and phone numbers. Contai
 ### Missing page
 
 The old textured digits alone did little to tie this route to the business. The zero is now a small access fob that turns to show 404, from a hand-built mesh with a pierced eye and two rings. The first noise function left visible bands in the casing, corrected before baking both views. The two recovery links stay static. With no WebGL or under reduced motion the key still flips. Blocking the original image produces a plain zero. [Koto comparison](http://127.0.0.1:4322/docs/optical/motion.html#fob). Verified motion interruption, blocked WebGL, failed art, keyboard handling, support and service links in Chromium, WebKit and Firefox.
+
+### Worksheet
+
+On the dark version the optional fields competed with the phone action. A separate ivory worksheet keeps the provider on the left and first on phones. Eight optical studies narrowed to three in the actual layout. A bright streak crossed Support on the smallest test. It now starts against the paper, independent of errors above it. The tablet choices formerly broke into rows of one, two, two, one. They now use the width of the column. At 320 px and 200% the heading broke the last word. The second review confirms two complete words. Preview scrolls only far enough to show the result and keeps the local-only message visible. [See the comparison](http://127.0.0.1:4322/docs/optical/motion.html#fields).

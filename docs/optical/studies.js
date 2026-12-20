@@ -15,6 +15,7 @@ const credits = {
 };
 
 const sources = {
+  sales: ['Stripe Canada', 'https://stripe.com/en-ca/contact/sales', 'stripe'],
   hotel: ['Koto 404', 'https://koto.com/404', 'koto'],
   koto: ['Koto', 'https://koto.com/contact', 'koto'],
   gsdocs: ['GSAP documentation', 'https://gsap.com/docs/v3/GSAP/gsap.to()/', 'gsap'],
@@ -156,5 +157,11 @@ const studies = [
     'Scroll past the company list. The last two digits count up in 820 ms before the full year appears. The date in each story stays still, including with motion off.'],
   ['fob','Missing page','A small object turns on a ring','hotel','404 page','/lost/',
     'Cross the tag in the centre of 404. The tag swings aside, shows its edge and turns over. The ring turns with it. The pointer can leave while it moves.',
-    'Pass over the fob or activate it with a tap, Space or Enter. The shell swings independently after contact. The reverse reads 404. Motion off switches between two stills. Both sites deliberately return a missing page.']
+    'Pass over the fob or activate it with a tap, Space or Enter. The shell swings independently after contact. The reverse reads 404. Motion off switches between two stills. Both sites deliberately return a missing page.'],
+  ['fields','Field focus','A blue edge settles around the email field','sales','Project worksheet','/quote/',
+    'Hover over Work email and click. A cool rim thickens into a soft ring around the white field. Click its heading to release the ring. The example text comes from the site.',
+    'Use the same gesture on Email address. Watch the outer blue ring change over 185 ms. We keep a darker focus line for contrast on the light worksheet.', 'detail'],
+  ['typing','Moving focus','Carry the light surface between fields','obform','Project worksheet','/quote/',
+    'Click the empty name field, then email. Only the active field turns pale. Its label and border stay put. The form remains empty throughout.',
+    'Click Full name and then Email address, or press Tab. The ivory field turns white within 50 ms and its label darkens. The active border also works in high contrast mode.', 'wide']
 ];

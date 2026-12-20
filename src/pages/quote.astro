@@ -78,55 +78,57 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
       </div>
 
       <div class="quote-example">
-        <div class="quote-form__header">
-          <h2 class="utility-heading-title">Project worksheet</h2>
-          <p id="quote-mode">
-            <span class="quote-instructions">Optional. Use example details only. Your worksheet stays in this tab and sends nothing to the provider.</span>
-            <span class="quote-noscript">The worksheet needs JavaScript. You can still use the questions below when you <a tabindex="0" href="/contact/">call a service team</a>.</span>
-          </p>
-        </div>
+        <div class="quote-paper paper">
+          <div class="quote-form__header">
+            <h2 class="utility-heading-title">Project worksheet</h2>
+            <p id="quote-mode">
+              <span class="quote-instructions">Optional. Use example details only. Your worksheet stays in this tab and sends nothing to the provider.</span>
+              <span class="quote-noscript">The worksheet needs JavaScript. You can still use the questions below when you <a tabindex="0" href="/contact/">call a service team</a>.</span>
+            </p>
+          </div>
 
-        <fieldset disabled data-quote-fields aria-describedby="quote-mode">
-          <legend class="utility-sr">Quote request details</legend>
-          <div class="quote-field">
-            <label for="quote-name">Full name</label>
-            <input class="utility-field" id="quote-name" type="text" required maxlength="100" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-name-error" hidden>Enter a name for this example.</p>
-          </div>
-          <div class="quote-field">
-            <label for="quote-email">Email address</label>
-            <input class="utility-field" id="quote-email" type="email" required maxlength="254" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-email-error" hidden>Enter an email address such as name@example.com.</p>
-          </div>
-          <div class="quote-field quote-field--wide">
-            <label for="quote-city">Town or city</label>
-            <input class="utility-field" id="quote-city" type="text" required maxlength="100" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-city-error" hidden>Enter the town or city for this project.</p>
-          </div>
-          <div class="quote-field quote-field--wide">
-            <label for="quote-details">Project details <span>(optional)</span></label>
-            <textarea class="utility-field" id="quote-details" rows="3" maxlength="1200" autocomplete="off"></textarea>
-          </div>
-          <div class="quote-submit-row">
-            <button class="action action--secondary btn" type="submit">Preview quote request <Arrow size={17} /></button>
-            <p class="form__status" role="status" data-quote-status></p>
-          </div>
-          <section class="quote-preview" aria-labelledby="quote-preview-title" data-quote-preview hidden>
-            <h2 id="quote-preview-title" tabindex="-1">Request details</h2>
-            <dl>
-              <div><dt>Service</dt><dd data-quote-value="quote-service"></dd></div>
-              <div><dt>City</dt><dd data-quote-value="quote-city"></dd></div>
-              <div><dt>Name</dt><dd data-quote-value="quote-name"></dd></div>
-              <div><dt>Email address</dt><dd data-quote-value="quote-email"></dd></div>
-              <div><dt>Project details</dt><dd data-quote-value="quote-details"></dd></div>
-            </dl>
-            <p>Nothing was sent. To ask for a price, call the service team. You can edit your example above.</p>
-            <div class="utility-links quote-preview__actions">
-              <a tabindex="0" class="text-link" href="/contact/" data-quote-next>Choose a service team</a>
-              <button class="text-link" type="button" data-quote-clear>Clear the form</button>
+          <fieldset disabled data-quote-fields aria-describedby="quote-mode">
+            <legend class="utility-sr">Quote request details</legend>
+            <div class="quote-field">
+              <label for="quote-name">Full name</label>
+              <input class="utility-field" id="quote-name" type="text" required maxlength="100" autocomplete="off" data-quote-field />
+              <p class="quote-error" id="quote-name-error" hidden>Enter a name for this example.</p>
             </div>
-          </section>
-        </fieldset>
+            <div class="quote-field">
+              <label for="quote-email">Email address</label>
+              <input class="utility-field" id="quote-email" type="email" required maxlength="254" autocomplete="off" data-quote-field />
+              <p class="quote-error" id="quote-email-error" hidden>Enter an email address such as name@example.com.</p>
+            </div>
+            <div class="quote-field quote-field--wide">
+              <label for="quote-city">Town or city</label>
+              <input class="utility-field" id="quote-city" type="text" required maxlength="100" autocomplete="off" data-quote-field />
+              <p class="quote-error" id="quote-city-error" hidden>Enter the town or city for this project.</p>
+            </div>
+            <div class="quote-field quote-field--wide">
+              <label for="quote-details">Project details <span>(optional)</span></label>
+              <textarea class="utility-field" id="quote-details" rows="3" maxlength="1200" autocomplete="off"></textarea>
+            </div>
+            <div class="quote-submit-row">
+              <button class="action btn" type="submit">Preview quote request <Arrow size={17} /></button>
+              <p class="form__status" role="status" data-quote-status></p>
+            </div>
+            <section class="quote-preview" aria-labelledby="quote-preview-title" data-quote-preview hidden>
+              <h2 id="quote-preview-title" tabindex="-1">Request details</h2>
+              <dl>
+                <div><dt>Service</dt><dd data-quote-value="quote-service"></dd></div>
+                <div><dt>City</dt><dd data-quote-value="quote-city"></dd></div>
+                <div><dt>Name</dt><dd data-quote-value="quote-name"></dd></div>
+                <div><dt>Email address</dt><dd data-quote-value="quote-email"></dd></div>
+                <div><dt>Project details</dt><dd data-quote-value="quote-details"></dd></div>
+              </dl>
+              <p>Nothing was sent. To ask for a price, call the service team. You can edit your example above.</p>
+              <div class="utility-links quote-preview__actions">
+                <a tabindex="0" class="text-link" href="/contact/" data-quote-next>Choose a service team</a>
+                <button class="text-link" type="button" data-quote-clear>Clear the form</button>
+              </div>
+            </section>
+          </fieldset>
+        </div>
       </div>
     </form>
   </section>
@@ -265,7 +267,15 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
         }
         preview.hidden = false;
         status.textContent = 'Quote preview complete. No request was sent.';
-        details.focus();
+        details.focus({preventScroll:true});
+        // A long project note may extend beyond the screen. Start with
+        // the summary and keep the local-only status in view.
+        const end = preview.getBoundingClientRect().bottom + 36;
+        const offset = parseFloat(getComputedStyle(status).scrollMarginTop);
+        const room = status.getBoundingClientRect().top - offset;
+        if (end > innerHeight) {
+          window.scrollBy({top:Math.min(room, end - innerHeight + 28),behavior:'instant'});
+        }
       });
 
       form.addEventListener('input', event => {
@@ -296,12 +306,41 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
 </script>
 
 <style>
-  .quote-request { padding-block: var(--utility-space); background:linear-gradient(var(--night), var(--navy)); }
+  .quote-request {
+    isolation:isolate;
+    overflow:clip;
+    padding-block:clamp(2.75rem,4.9vw,5.25rem) var(--space);
+    background:var(--night);
+  }
+
   .quote-request__layout {
-    display: grid;
-    grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-    align-items: start;
-    gap: 1.6rem var(--utility-gap);
+    display:grid;
+    grid-template-columns:minmax(0,.93fr) minmax(0,1.17fr);
+    align-items:start;
+    gap:3.4rem 7%;
+  }
+  /* Attach the glass to the top of the paper so validation and long
+     entries never slide bright reflections under the service choices. */
+  .quote-example { position:relative; min-width:0; }
+  .quote-example::before {
+    content:"";
+    position:absolute;
+    top:calc(-1 * clamp(2.75rem,4.9vw,5.25rem));
+    right:calc(-1 * var(--gutter));
+    width:min(80rem, 70vw);
+    height:min(62rem,100% + 9rem);
+    z-index:-1;
+    pointer-events:none;
+    background:url('/glass/worksheet-1520.webp') center top/cover no-repeat;
+    mask-image:linear-gradient(to right,transparent 0,#0002 28%,#000 46%),
+      linear-gradient(transparent 0,#000 15%,#000 78%,transparent);
+    mask-composite:intersect;
+  }
+  .quote-paper {
+    container-type:inline-size;
+    padding:clamp(1.8rem,3.18vw,4.55rem);
+    border-radius:1.15rem;
+    box-shadow:0 1.8rem 4rem #01040a66;
   }
 
   .worksheet-info { padding-block:var(--space); }
@@ -309,7 +348,7 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   .worksheet-info h2 { font-size:clamp(1.35rem,1.84vw,2rem); letter-spacing:-.022em; }
   .worksheet-info p { max-width:60ch; color:var(--muted); }
   .quote-request__intro .utility-intro { margin-block:1.1rem 1.55rem; }
-  .quote-request__intro { max-width:33rem; }
+  .quote-request__intro { container:choices / inline-size; max-width:33rem; padding-block:1.6rem; }
   .quote-request__support { margin-top:.35rem; }
   .quote-call { margin-top:1.9rem; }
 
@@ -319,23 +358,22 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   .alternate-contact { display:flex; flex-direction:column; align-items:start; margin-top:.68rem; }
   .alternate-contact a { font-size:var(--control); }
   .quote-options:disabled, form:has(fieldset:disabled) .utility-intro { display:none; }
-  .quote-example { min-width:0; }
 
-  .quote-form__header { padding-block-end: 1.1rem; }
+  .quote-form__header { padding-block-end: .86rem; }
 
   .quote-form__header h2 {
-    font-size: clamp(1.75rem, 2.72vw, 3.15rem);
+    font-size: clamp(1.92rem, 2.78vw, 3.4rem);
     text-wrap: initial;
   }
 
   form { min-inline-size: 0; }
-  form #quote-mode { color: var(--muted); margin-block-start: .36rem; max-inline-size: 47ch; }
+  form #quote-mode { color: var(--muted); margin-block-start: .75rem; font-size: var(--control); max-inline-size: 47ch; }
   form:has(fieldset:disabled) .quote-instructions, form:has(fieldset:enabled) .quote-noscript { display:none; }
 
   fieldset {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.6rem 1.25rem;
+    gap: 1.22rem 1.3rem;
     min-inline-size: 0;
     margin: 1rem 0 0;
     padding: 0;
@@ -343,7 +381,7 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   }
 
   fieldset:disabled { opacity: .65; }
-  .quote-field { display: grid; align-content: start; gap: .55rem; min-inline-size: 0; }
+  .quote-field { display: grid; align-content: start; gap: .48rem; min-inline-size: 0; }
   :is(.quote-field--wide, .quote-submit-row, .quote-preview) { grid-column: 1 / -1; }
 
   label { color: var(--ink); font-weight: 535; font-size: var(--control); }
@@ -352,12 +390,12 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   .quote-options:disabled { display:none; }
   .quote-options legend { padding:0; font-weight:535; font-size:var(--control); }
   .quote-choices {
-    display:flex;
-    flex-wrap:wrap;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
     gap:.65rem .55rem;
     margin-block:.75rem;
   }
-  .quote-option { position:relative; display:block; cursor:pointer; max-width:100%; }
+  .quote-option { position:relative; display:grid; cursor:pointer; max-width:100%; }
   .quote-option input {
     position:absolute;
     margin:0;
@@ -377,9 +415,9 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     min-height:46px;
     align-items:center;
     justify-content:center;
-    padding:.73em 1.09em;
+    padding:.73em .44em;
     color:var(--ink);
-    font-size:clamp(.97rem,.88rem + .22vw,1.13rem);
+    font-size:clamp(.97rem,3.27cqw,1.08rem);
     line-height:1.26;
     font-weight:465;
     text-align:center;
@@ -394,19 +432,30 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   .quote-option input:focus { outline:3px solid var(--focus); outline-offset:3px; }
   .quote-options[aria-invalid] input { border-color:var(--accent); }
   [data-quote-fields] .utility-field {
-    background:linear-gradient(90deg,var(--ink),var(--ink)) 0 100% / 0 2px no-repeat, #070a1099;
-    transition:background-size var(--change) var(--ease),border-color var(--quick);
+    background:var(--surface);
+    transition:border-color var(--quick),background-color 50ms,box-shadow var(--quick) var(--ease);
   }
-  [data-quote-fields] .utility-field:focus { background-size:100% 2px; }
-  [data-quote-fields] .utility-field[aria-invalid="true"] { background-image:linear-gradient(var(--accent),var(--accent)); }
-  [data-quote-fields] .quote-field:focus-within label { color:var(--white); }
+  [data-quote-fields] .utility-field:hover { border-color:var(--ink); }
+  [data-quote-fields] .utility-field:focus {
+    background:white;
+    border-color:var(--focus);
+    box-shadow:0 0 0 5px #254b9b25;
+    outline:2px solid var(--focus);
+    outline-offset:-1px;
+  }
+  [data-quote-fields] .utility-field[aria-invalid="true"] {
+    border-color:var(--accent);
+    outline-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent);
+  }
+  [data-quote-fields] .utility-field[aria-invalid="true"]:focus { outline-offset:3px; }
+  [data-quote-fields] .quote-field:focus-within label { color:var(--ink); }
   .quote-field label { color:var(--muted); transition:color var(--quick); }
-  @media(max-width:30rem) {
-    .quote-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .quote-option span { font-size:1rem; padding:.66em .4em; min-height:100%; }
-    .quote-option { display:grid; min-height:48px; }
+  @container choices (max-width:30.1rem) {
+    .quote-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .quote-option span { font-size:1rem; padding:.66em .4em; min-height:48px; }
   }
-  @media(max-width:21rem) {
+  @container choices (max-width:18.85rem) {
     .quote-choices { grid-template-columns:1fr; }
     .quote-option span { padding:.72em; }
   }
@@ -424,10 +473,10 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     flex-wrap: wrap;
     align-items: center;
     gap: .6rem 1rem;
-    padding-block-start: .1rem;
+    padding-block-start: .32rem;
   }
 
-  .form__status { max-inline-size: 32ch; color: var(--ink); font-size: .955rem; }
+  .form__status { scroll-margin-block-start:calc(var(--scroll-offset) + 1rem); max-inline-size: 32ch; color: var(--ink); font-size: .955rem; }
 
   .form__status:not(:empty) {
     padding: .23rem .65rem;
@@ -441,7 +490,7 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   }
 
   .quote-preview h2 {
-    font-size: clamp(1.75rem, 3vw, 2.95rem);
+    font-size: clamp(1.65rem, 2.15vw, 2.44rem);
     text-wrap: initial;
   }
 
@@ -452,7 +501,24 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
     gap: .3rem 1rem;
     padding-block: .42rem;
-    border-block-start: 1px solid var(--utility-rule);
+    position:relative;
+  }
+  .quote-preview dl div::before {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    background:var(--utility-rule);
+    height:1px;
+    transform-origin:left;
+    animation:print-rule var(--text) var(--ease) both;
+  }
+  .quote-preview dl div:nth-child(2)::before { animation-delay:var(--stagger); }
+  .quote-preview dl div:nth-child(3)::before { animation-delay:calc(2 * var(--stagger)); }
+  .quote-preview dl div:nth-child(4)::before { animation-delay:calc(3 * var(--stagger)); }
+  .quote-preview dl div:nth-child(5)::before { animation-delay:calc(4 * var(--stagger)); }
+  @keyframes print-rule {
+    from { transform:scaleX(0); }
+    to { transform:scaleX(1); }
   }
 
   .quote-preview p, .quote-preview dt { color: var(--muted); }
@@ -470,15 +536,34 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     text-underline-offset: .22em;
   }
 
-  @media (max-width: 830px) {
-    .quote-request__intro { max-width:40rem; }
-    .quote-example { border-top:1px solid var(--line); padding-top:2rem; }
-    .quote-request__layout, .worksheet-info .wrap { grid-template-columns: minmax(0, 1fr); }
-    .quote-request__intro h1 { max-inline-size: none; }
+  @media (max-width:62rem) {
+    .quote-request__layout { grid-template-columns:minmax(0,1fr) minmax(0,1.17fr); column-gap:5%; }
   }
-
-  @media (max-width: 540px) {
-    fieldset { grid-template-columns: minmax(0, 1fr); }
-    .quote-preview dl div:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width:52rem) {
+    .quote-request__intro { max-width:40rem; padding:0; }
+    .quote-request__layout, .worksheet-info .wrap { grid-template-columns:minmax(0,1fr); }
+    .quote-request__intro h1 { max-inline-size:none; }
+    .quote-paper { padding:clamp(min(1.2rem,6.5vw),5.8vw,3.15rem); }
+    .quote-example::before {
+      width:100vw;
+      top:-3.38rem;
+      max-height:50rem;
+      right:calc(-1 * var(--edge));
+      background-image:url('/glass/worksheet-740.webp');
+      mask-image:linear-gradient(transparent,#000 7rem,#000 80%,transparent);
+    }
+  }
+  @container (max-width:24.75rem) {
+    [data-quote-fields], .quote-preview dl div:not([hidden]) { grid-template-columns:minmax(0,1fr); }
+    .quote-form__header h2 { font-size:clamp(1.5rem,9.65cqw,2.2rem); }
+    .quote-paper .quote-submit-row button { padding:.94em 1.2em; gap:.91em; }
+  }
+  @container (max-width:8.25rem) {
+    .quote-form__header h2, .quote-preview h2 { font-size:1.34rem; }
+    .quote-paper .quote-submit-row button { padding:.9em .62em; gap:.42em; }
+    .quote-paper .quote-submit-row button :global(svg) { display:none; }
+  }
+  @media (forced-colors:active) {
+    [data-quote-fields] .utility-field:focus { outline:3px solid Highlight; outline-offset:3px; }
   }
 </style>

@@ -154,3 +154,12 @@ node experiments/optical/dials.mjs
 ## A key for the error page
 
 Start the local Astro development server. Run `node experiments/optical/fob.mjs http://127.0.0.1:4334/` if development is on 4334, or pass its loopback address. This command renders the two resting views with WebGL2 in isolated Chromium at 1320 square and exports transparent 880 px stills. It requires a dev server to import [the drawing code](../../src/scripts/fob-render.ts). The scene is a pierced centre body, two rolled faces, a red seam, polished edges and interlocking rings. Positions and normals are generated once. Altering the viewing angle changes the reflections. At rest the site displays only the still.
+
+### Worksheet
+
+Run from the project root with Blender on PATH and the ignored output directory available.
+
+```sh
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/studio.py -- vault --light atelier --roll -31 --tilt 36 --turn 2 --lens 56 --scale 5.45 --dx -0.18 --dz 0 --dof .65 --focus -.68 --rough .018 --fog .067 --signal 1.19 --bloom .12 --coat --aspect 1.15 --out cook/checkpoints/local/print --label formfinal --size 1520 --samples 38 --save
+node -e "const sharp=require('sharp'); for(const n of [740,1520]) sharp('cook/checkpoints/local/print/formfinal.png').resize(n).webp({quality:80, effort:6}).toFile('public/glass/worksheet-'+n+'.webp')"
+```

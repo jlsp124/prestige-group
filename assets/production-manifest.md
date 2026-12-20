@@ -126,3 +126,7 @@ The large shield uses the same original vector paths, larger rounded rim, clear 
 ## Missing key
 
 Original decorative access fob modelled in [parametric geometry](../src/scripts/fob-geometry.ts) on 20 December 2026. The front uses the site’s proposed shield paths. The reverse carries the error code in Onest and three hand-drawn arcs. The side strip, two steel rings and material lighting are calculated in [the renderer](../src/scripts/fob-render.ts). The model and shaders use no external textures, libraries or product assets. The commissioned services do not imply supply of this model. Both 880 px transparent WebP stills in `public/optics/key*.webp` come from the same two resting poses.
+
+## Worksheet glass
+
+The bevel behind the worksheet is an original Blender render from 20 December 2026. Eight framings of three solids were tested. The chosen clear vault has one red thread and a soft blue reflection. See the [render settings](../experiments/optical/README.md#worksheet). Decorative background at 740 × 644 (36 KiB) and 1520 × 1322 (87 KiB) in `public/glass/worksheet-*.webp`. No borrowed scene, lighting map, product or third-party assets.
