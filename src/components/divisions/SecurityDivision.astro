@@ -34,7 +34,7 @@ const options: { image: ImageKey; href: string; name: string; text: string }[] =
     <nav class="installation-types" aria-label="Installation services">
       {options.map(({image,href,name,text}) => (
         <><a href={href} data-choice={image}>
-          <span><strong>{name}</strong>{' '}<span>{text}</span></span>
+          <span><strong data-label>{name}</strong>{' '}<span>{text}</span></span>
           <Arrow size={24} />
         </a>{' '}</>
       ))}

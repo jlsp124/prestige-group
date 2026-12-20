@@ -9,6 +9,7 @@ const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 const controls = [
   '.action:not([href^="tel:"])', '.nav-link', '.service-index a',
   '.service-choice', '.teams .direct', '.menu-services a', '.menu-second a', '.text-link:not([href^="tel:"])',
+  '.installation-types a', '.monitoring-options__links a',
   '.site-footer .foot-link:not([href^="tel:"])',
 ].join(', ');
 

@@ -1,4 +1,5 @@
 ---
+import ShiftExample from './ShiftExample.astro';
 import Arrow from '../Arrow.astro';
 import Photo from '../Photo.astro';
 import ServiceIntro from '../ServiceIntro.astro';
@@ -19,38 +20,17 @@ const { page } = Astro.props;
 <section class="safety-checks paper" id="check-ins" aria-labelledby="safety-checks-title">
   <div class="wrap safety-checks__grid">
     <div class="safety-checks__copy">
-      <h2 id="safety-checks-title">Check-ins during a shift</h2>
+      <h2 id="safety-checks-title" data-reveal="left">Check-ins during a shift</h2>
       <p class="lead">{page.sections[0].body}</p>
       <h3>{page.sections[1].heading}</h3>
       <p>{page.sections[1].body}</p>
     </div>
-    <div class="shift-example" role="group" aria-labelledby="shift-example-title">
-      <h3 id="shift-example-title">Example check-in</h3>
-      <ol class="shift-example__steps">
-        <li><span>Check-in due</span></li>
-        <li>
-          <span class="shift-example__normal">Worker confirms</span>{' '}
-          <span class="shift-example__missed">Try to reach the worker</span>
-        </li>
-        <li>
-          <span class="shift-example__normal">Check-in recorded</span>{' '}
-          <span class="shift-example__missed">Call the on-duty contact</span>
-        </li>
-      </ol>
-      <details class="shift-example__switch" data-disclosure>
-        <summary>
-          <span class="shift-example__normal">See a missed check-in</span>{' '}
-          <span class="shift-example__missed">Show a completed check-in</span>
-          <span class="shift-example__sign" aria-hidden="true"></span>
-        </summary>
-        <p>If the operator can’t reach the worker, they follow the contact order you’ve set for that shift.</p>
-      </details>
-    </div>
+    <ShiftExample />
   </div>
 </section>
 <section class="equipment-route" aria-labelledby="equipment-route-title">
   <div class="wrap equipment-route__inner">
-    <h2 id="equipment-route-title">Equipment and elevator alerts</h2>
+    <h2 id="equipment-route-title" data-reveal="right">Equipment and elevator alerts</h2>
     <div>
       <p class="lead">{page.sections[2].body}</p>
       <a class="text-link" href="/worker-safety/industrial-monitoring/">Industrial and elevator monitoring <Arrow size={20} /></a>

@@ -171,7 +171,11 @@ function installStationStory(root: HTMLElement) {
 
     if (!motionEnabled() || contextLost || !pen || !dots || stage.dataset.stationScene !== "alert" || !frameScale) return;
     const mapRect = canvas.getBoundingClientRect();
-    const arrival = clamp((screen * .93 - mapRect.top) / Math.min(screen * .57, mapRect.height * .95));
+    // Uncover the lens first. The old timing spent most of the signal
+    // underneath the bottom of the viewport, before the shop was visible.
+    const start = screen - Math.min(screen * .43, mapRect.height * .68);
+    const distance = Math.max(92, Math.min(screen * .36, mapRect.height * .54));
+    const arrival = clamp((start - mapRect.top) / distance);
     const first = steps[0]?.getBoundingClientRect();
     const second = steps[1]?.getBoundingClientRect();
     const travel = first && second

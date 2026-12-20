@@ -1214,3 +1214,34 @@ test("installation questions keep the shop and its caption in sync", async ({ pa
     await expect(door).toBeFocused();
   }
 });
+
+test("example calls and shift changes keep their destinations through interruption", async ({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/answering/');
+  const destination = page.locator('.call-destination');
+  await expect(destination.getByText('Office email')).toBeVisible();
+  await page.getByRole('radio',{name:'Urgent call',exact:true}).focus();
+  await page.keyboard.press('Space');
+  await expect(destination.getByText('Technician')).toBeVisible();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  await expect(destination.getByText('Office email')).toBeVisible();
+  await expect(page.locator('.call-example__story--routine')).toBeVisible();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect.poll(()=>page.locator('.call-example').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/worker-safety/#check-ins');
+  const summary=page.locator('.shift-example summary');
+  const text=page.locator('.safety-checks__copy');
+  await summary.focus();
+  const position=()=>text.evaluate(el=>Math.round(el.getBoundingClientRect().top+scrollY));
+  const before=await position();
+  for(let i=0;i<3;i++)await page.keyboard.press('Space');
+  await expect(page.getByText('Call the on-duty contact')).toBeVisible();
+  await expect(summary).toHaveAccessibleName('Show a completed check-in');
+  await expect.poll(position).toBe(before);
+  await expect(page.locator('.shift-example').evaluate(el=>el.getAnimations({subtree:true}).length)).resolves.toBe(0);
+  await page.keyboard.press('Enter');
+  await expect(summary).toHaveAccessibleName('See a missed check-in');
+});
