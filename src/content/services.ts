@@ -3,6 +3,8 @@ import type { DetailPage } from './schema';
 export const servicePages: DetailPage[] = [
   {
     path: '/security/',
+    questionTitle: 'Before installation',
+    nextStep: 'Ask about installation',
     title: 'Security systems and installation',
     description: 'Hewberry Alarms in Vernon installs alarms, cameras and door access systems for homes and businesses. Ask about prewiring, repairs or an upgrade.',
     lead: 'Hewberry Alarms in Vernon installs alarms, cameras and door access systems for homes and businesses.',
@@ -45,6 +47,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/security/alarm-systems/',
+    questionTitle: 'New and existing alarms',
+    nextStep: 'Plan an alarm installation',
     title: 'Alarm systems and prewiring',
     description: 'Talk to Hewberry Alarms in Vernon about a new alarm, wiring for a construction project or changes to an existing system.',
     lead: 'A side door added during a renovation can change what your alarm covers. Hewberry Alarms can help with a new installation, a repair or an upgrade.',
@@ -89,6 +93,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/security/video-surveillance/',
+    questionTitle: 'Choosing cameras',
+    nextStep: 'Talk through the camera views',
     title: 'Video surveillance',
     description: 'Plan security cameras for a home or business with Hewberry Alarms. Compare camera views, recording and alarm-triggered video review.',
     lead: 'Can you see both parcels after dark? Compare the light at this entrance, then think about what a camera needs to show at your door.',
@@ -132,6 +138,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/security/access-control/',
+    questionTitle: 'Doors and access cards',
+    nextStep: 'Plan your first door',
     title: 'Access control',
     description: 'Plan electronic door access for staff, tenants and contractors with Hewberry Alarms in Vernon. Discuss cards, keypads, schedules and existing locks.',
     lead: 'A tenant needs the front door every day. A contractor may only need the mechanical room on Tuesdays. Electronic access lets you plan for both.',
@@ -174,6 +182,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/',
+    questionTitle: 'Coverage and costs',
+    nextStep: 'Talk to the station',
     title: 'Alarm and video monitoring',
     description: 'Prestige Monitoring Station in Kamloops offers 24-hour alarm monitoring for homes and businesses, with video checks and environmental alerts.',
     lead: 'Prestige Monitoring Station in Kamloops monitors home and business alarms 24\u00a0hours a day. An operator follows the instructions for your property.',
@@ -220,6 +230,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/alarm-monitoring/',
+    questionTitle: 'Getting connected',
+    nextStep: 'Check your alarm panel',
     title: 'Alarm monitoring',
     description: 'See how operators in Kamloops handle home and business alarms. Ask about switching providers, connecting a panel or updating your contacts.',
     lead: 'Your alarm panel reports an event to Prestige Monitoring Station. In Kamloops, an operator checks the signal and follows the instructions for your property.',
@@ -262,6 +274,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/remote-video-monitoring/',
+    questionTitle: 'What the station can see',
+    nextStep: 'Discuss video verification',
     title: 'Remote video monitoring',
     description: 'See how Prestige Monitoring Station checks a camera when an alarm comes in. Ask about existing equipment and the view your operator needs.',
     lead: 'When an alarm comes in, an operator at Prestige Monitoring Station can check a camera to see what’s happening at the property.',
@@ -304,6 +318,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/fire-flood/',
+    questionTitle: 'Sensors and contacts',
+    nextStep: 'Discuss a sensor alert',
     title: 'Fire and water detection',
     description: 'Ask Prestige Monitoring Station about monitoring fire detectors, water sensors and temperature alarms at home, at work or at a seasonal property.',
     lead: 'A leak near a water heater or a heating failure at a cabin can go unnoticed for days. Monitored sensors can report the change while you’re away.',
@@ -342,6 +358,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/worker-safety/',
+    questionTitle: 'Planning check-ins',
+    nextStep: 'Plan for a shift',
     title: 'Workforce and industrial safety',
     description: 'Arrange scheduled check-ins for people working alone. Compare phone and device options, missed check-ins, and equipment or elevator monitoring.',
     lead: 'Agree on when a person working alone will check\u00a0in. If they miss a check-in, an operator follows the steps you’ve set for that shift.',
@@ -387,6 +405,8 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/worker-safety/industrial-monitoring/',
+    questionTitle: 'Alerts across sites',
+    nextStep: 'Discuss an equipment alarm',
     title: 'Industrial and elevator monitoring',
     description: 'Amtrak Communications handles elevator emergency phones and equipment alarms, including building systems and oil and gas well sites.',
     lead: 'Amtrak Communications answers elevator emergency phones and monitors equipment alarms. The operator needs to know which building, elevator or piece of equipment needs attention.',

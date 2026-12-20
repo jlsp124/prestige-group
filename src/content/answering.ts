@@ -222,6 +222,8 @@ const quoteLink = { label: 'Get a quote', href: '/quote/' }
 export const answeringPages: DetailPage[] = [
   {
     path: '/answering/',
+    questionTitle: 'Setting up your line',
+    nextStep: 'Arrange call coverage',
     title: 'Telephone answering',
     description: 'Arrange live telephone answering, after-hours transfers and messages through Four Star or Amtrak Communications. Find an answering service by city.',
     lead: 'When your line is busy or the office is closed, a live operator can take a message or put the caller through to the person on duty.',
@@ -264,6 +266,8 @@ export const answeringPages: DetailPage[] = [
   },
   {
     path: '/answering/live-answering/',
+    questionTitle: 'After-hours calls',
+    nextStep: 'Plan a call transfer',
     title: 'Live answering and dispatch',
     description: 'Decide which calls should go through to your team and which can wait for a message. Plan dispatch, after-hours answering and appointment calls.',
     lead: 'A caller wants to move an appointment. Another needs a technician tonight. You decide which calls an operator should put through and which messages can wait.',

@@ -1,69 +1,40 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
-import Industrial from '../components/guides/Industrial.astro';
-import Guide from '../components/guides/Guide.astro';
-import DivisionPage from '../components/DivisionPage.astro';
-import StreetTransition from '../components/StreetTransition.astro';
-import MarketPage from '../components/MarketPage.astro';
 import Questions from '../components/Questions.astro';
 import { legacyContacts } from '../components/utility/legacyContacts';
 import { divisions, quoteFor } from '../content/site';
 import type { DetailPage } from '../content/schema';
-import '../styles/detail.css';
+import '../styles/next-step.css';
 
 interface Props { page: DetailPage }
 const { page } = Astro.props;
 const division = divisions[page.division];
 const overview = page.path === division.href;
-const isMarket = page.path.startsWith('/answering/locations/');
 const provider = legacyContacts.find(({servicePath}) => servicePath === division.href)!;
 const related = page.related?.filter(({href}) => {
   if (['/support/','/quote/',division.href].includes(href)) return false;
   return !overview || !href.startsWith(division.href);
 }) ?? [];
-// The question and the call next to it should name the actual decision.
-const tasks: Record<string,[string,string]> = {
-  '/security/': ['Before installation', 'Ask about installation'],
-  '/security/alarm-systems/': ['New and existing alarms', 'Plan an alarm installation'],
-  '/security/video-surveillance/': ['Choosing cameras', 'Talk through the camera views'],
-  '/security/access-control/': ['Doors and access cards', 'Plan your first door'],
-  '/monitoring/': ['Coverage and costs', 'Talk to the station'],
-  '/monitoring/alarm-monitoring/': ['Getting connected', 'Check your alarm panel'],
-  '/monitoring/remote-video-monitoring/': ['What the station can see', 'Discuss video verification'],
-  '/monitoring/fire-flood/': ['Sensors and contacts', 'Discuss a sensor alert'],
-  '/answering/': ['Setting up your line', 'Arrange call coverage'],
-  '/answering/live-answering/': ['After-hours calls', 'Plan a call transfer'],
-  '/worker-safety/': ['Planning check-ins', 'Plan for a shift'],
-  '/worker-safety/industrial-monitoring/': ['Alerts across sites', 'Discuss an equipment alarm'],
-};
-const [questionTitle,next] = tasks[page.path] ?? ['Common questions', 'Call a service team'];
 ---
 <BaseLayout title={page.title} description={page.description} className={'division-'+page.division}>
-  <Fragment slot="head">{isMarket && <StreetTransition />}</Fragment>
-  {isMarket ? <MarketPage page={page} /> : (
-    <>
-      {overview ? <DivisionPage page={page} /> : (
-        page.image==='intercom' ? <Industrial page={page} /> : <Guide page={page} questionTitle={questionTitle} />
-      )}
-      {!!page.questions?.length && <Questions title={questionTitle} questions={page.questions} light />}
-      <section class="next-step" aria-labelledby="next-title">
-        <div class="wrap next-grid">
-          <div>
-            <h2 id="next-title">{next}</h2>
-            <p>{provider.name} · {provider.location}</p>
-            <div class="action-row">
-              {overview ? <a href={quoteFor(page.path)} class="action">Get a quote <Arrow direction="diagonal" size={19} /></a>
-                : <a href={'tel:'+provider.telephone} class="action" aria-label={'Call '+provider.phone+', '+provider.name}>Call {provider.phone}</a>}{' '}
-              <a class="text-link" href={'/support/#'+provider.id}>Customer support <Arrow size={18} /></a>
-            </div>
-          </div>
-          {related.length>0 && <nav aria-label="Related services">
-            <p class="kicker">Related services</p>
-            {related.map(item => <><a class="direct" href={item.href}>{item.label}<Arrow direction="diagonal" size={21} /></a>{' '}</>)}
-          </nav>}
+  <slot />
+  {!!page.questions?.length && <Questions title={page.questionTitle ?? 'Common questions'} questions={page.questions} light />}
+  <section class="next-step" aria-labelledby="next-title">
+    <div class="wrap next-grid">
+      <div>
+        <h2 id="next-title">{page.nextStep ?? 'Call a service team'}</h2>
+        <p>{provider.name} · {provider.location}</p>
+        <div class="action-row">
+          {overview ? <a href={quoteFor(page.path)} class="action">Get a quote <Arrow direction="diagonal" size={19} /></a>
+            : <a href={'tel:'+provider.telephone} class="action" aria-label={'Call '+provider.phone+', '+provider.name}>Call {provider.phone}</a>}{' '}
+          <a class="text-link" href={'/support/#'+provider.id}>Customer support <Arrow size={18} /></a>
         </div>
-      </section>
-    </>
-  )}
+      </div>
+      {related.length>0 && <nav aria-label="Related services">
+        <p class="kicker">Related services</p>
+        {related.map(item => <><a class="direct" href={item.href}>{item.label}<Arrow direction="diagonal" size={21} /></a>{' '}</>)}
+      </nav>}
+    </div>
+  </section>
 </BaseLayout>

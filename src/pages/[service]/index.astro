@@ -1,0 +1,19 @@
+---
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import DivisionPage from '../../components/DivisionPage.astro';
+import { overviews } from '../../content/site';
+import type { DetailPage } from '../../content/schema';
+
+export function getStaticPaths() {
+  return overviews.map(page => ({
+    params: { service: page.path.slice(1, -1) },
+    props: { page },
+  }));
+}
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+---
+<DetailLayout page={page}>
+  <DivisionPage page={page} />
+</DetailLayout>

@@ -1,16 +1,28 @@
 # Working on Prestige Group
 
-Astro generates 30 ordinary pages and a custom 404. The app has no account, API, tracking script, live feed, microphone, map service or quote endpoint. It serves its own media and typefaces. Use the [root setup](../README.md) and [browser instructions](../tests/README.md).
+Astro generates 30 ordinary pages and a custom 404. The build serves local fonts, illustrations, video and shaders. There is no account, analytics tag, live map service, microphone, camera or quote endpoint. Start with [local setup](../README.md) and [verification](../tests/README.md).
 
-| Change | Start here |
+## Editing map
+
+Paths in this table start under `src/` unless specified.
+
+| Task | Files and constraints |
 | --- | --- |
-| Header, contact sheet, footer and logo | `src/components/Header.astro`, `Brand.astro`, `Footer.astro`, `src/styles/site.css`, `src/layouts/BaseLayout.astro`. Keep the phone sheet destinations and dialog fallback consistent with the page routes. |
-| Home | `src/pages/index.astro`, `Camera.astro`, `DivisionIndex.astro`, `src/styles/home.css`, `src/scripts/optics.ts`, `optical-light.ts` and `glass.frag`. Server HTML owns links and the title. |
-| Services | `src/content/services.ts` and `answering.ts` feed the dynamic route and `DetailLayout.astro`. `DivisionPage.astro` selects an overview in `components/divisions`. The stylesheet for each family lives in `src/styles`. |
-| Station | `StationStory.astro` holds all articles, links and fallback art. `station-story.ts` handles loading, pointer, visibility, fragments and restoration. `station-render.ts` projects land and draws a single arc. `scripts/build-station-assets.mjs` shares that projection for static art. |
-| Existing customers | `src/components/utility/legacyContacts.ts` supplies four providers. `ProviderFinder.astro` matches city, provider, account aliases and phone digits. The login section links to provider help while the direct address fails trust checks. |
-| Locations | `AnsweringDirectory.astro` provides search and the complete list. `MarketPage.astro` serves the directory and twelve regional pages. Preserve the existing customer route before new service on a city page. |
-| Quote | `src/pages/quote.astro` accepts only service keys `security`, `monitoring`, `answering` or `safety` in the query. The preview has no submitted field names. Fields start disabled. The local listener validates and displays a summary, and Clear removes it. Never place visitor data in the URL. |
-| Inventory | `src/content/site.ts` supplies the site inventory. `tests/route-inventory.ts` independently checks [source coverage](page-coverage.md). The sitemap is loopback by default. |
+| Layout and identity | `layouts/BaseLayout.astro`, `components/Brand.astro`, `styles/site.css` and `styles/navigation.css`. Reuse the same two shield exposures and underlying vector. Keep real label text. |
+| Header, menu and Call | `components/Header.astro`, `Footer.astro` and `scripts/navigation.ts`. Ordinary links and disclosure controls work first. Call can open a dialog with a Back entry and restore the original scroll position. Keep all four provider routes in step with the contact page. |
+| Motion | `components/MotionSwitch.astro`, `scripts/motion.ts`, `letter-roll.ts`, `chapters.ts`, `choices.ts`, `switch.ts` and `styles/motion.css`. Respect the current preference on every activation. Reset temporary attributes and renderers on interruption. The [interaction guide](motion.md) records timing and fallbacks. |
+| Opening and return | `pages/index.astro`, `components/home/` and `styles/home.css`. `scripts/glass.ts` waits for input before loading `relight.ts`, `pressure.ts` and `specular.glsl`. The fallback uses a registered reflection image. Real links and the opening image exist in HTML. |
+| Services | `content/services.ts` and `content/answering.ts` supply `pages/[service]/index.astro` and `pages/[service]/[guide].astro` through `content/site.ts`. The two routes share `layouts/DetailLayout.astro` for questions and next steps. See `components/DivisionPage.astro`, `components/divisions/` and `components/guides/`. Keep the provider, ongoing support, example and preparation for a call consistent with the source register. |
+| Monitoring | `components/StationStory.astro` contains all chapters, anchors and fallback art. `scripts/station-story.ts` handles visibility, fragments and restoration. `station-render.ts` and the root `scripts/build-station-assets.mjs` use the same projection on screen and in the poster. |
+| Moving objects | `scripts/property.ts` handles play, pause, replay and recovery. `turn.ts` seeks frames for `companies.ts` and `intercom.ts`. `fob.ts` loads the missing-page renderer on demand. Retain a labelled static view if a resource or graphics context fails. |
+| Existing customers | `components/utility/legacyContacts.ts`, `ProviderFinder.astro`, `Lookup.astro` and `scripts/lookup.ts`. Check city, provider, aliases and phone digits. Keep the direct login address out until the owner verifies the portal. |
+| Locations | `pages/answering/locations/[...market].astro` shares the inventory and loads the directory and city styles separately from the guides. See `components/AnsweringDirectory.astro`, `MarketPage.astro`, `CityLens.astro`, `StreetTransition.astro`, `scripts/streets.ts` and `content/market-contacts.ts`. Keep an existing customer's team ahead of new enquiries. Preserve the road licence notice. |
+| Contact | `pages/contact.astro` and `scripts/directory.ts`. Direct phone links remain available when copying is unsupported or fails. Check the number and active photo on hash arrival, focus and pointer input. |
+| Quote | `pages/quote.astro` and `content/site.ts`. The six service keys are `security`, `monitoring`, `answering`, `safety`, `equipment` and `unsure`. A recognised `market` can select the local answering contact. Fields start disabled. Only the service radio has a name. Submission stays in memory, including validation, preview, editing and Clear. Never put personal details in the URL. |
+| Routes and search | `content/site.ts`, `search.ts`, `shares.ts` and `layouts/BaseLayout.astro`. Root `tests/route-inventory.ts` independently checks [page coverage](page-coverage.md). Follow [search testing](search.md) for the isolated proposed-origin build. |
 
-The only first-party session marker is `prestige:glass` for the opening. It contains no form values. Robots and per-page metadata discourage indexing. Keep the repository private and bind the preview to loopback. A separate hosting, privacy and domain decision is needed before any release. See [client review](client-review.md), [migration](seo-migration.md), [motion](motion.md) and [assets](../assets/production-manifest.md).
+## Local state and boundaries
+
+Two optional session keys are used. `prestige:light` remembers the opening exposure. `prestige:motion` records a per-tab motion override. The Call dialog stores an index, scroll offset and flag in browser history. Quote details stay on the page. Calls and copying are deliberate user actions. No personal data belongs in the review media.
+
+Keep both the site and the [allowlisted gallery server](../scripts/serve-review.mjs) bound to loopback. The review player has access only to selected files and the named local comparison clips. Keep `docs/` and `references/` out of `public/`. Robots and per-page metadata discourage indexing. See [client decisions](client-review.md), [migration](seo-migration.md) and [asset rights](../assets/production-manifest.md) before any release.

@@ -12,6 +12,14 @@ export const divisions: Record<Division, SiteLink> = {
 
 export const detailPages = [...servicePages, ...answeringPages];
 
+// Each route family loads its own set of styles. Share the inventory and
+// keep the customer's original address even when the presentation changes.
+export const marketRoot = '/answering/locations/';
+const services = detailPages.filter(page => !page.path.startsWith(marketRoot));
+export const markets = detailPages.filter(page => page.path.startsWith(marketRoot));
+export const overviews = services.filter(page => page.path === divisions[page.division].href);
+export const guides = services.filter(page => page.path !== divisions[page.division].href);
+
 export const pagePaths = [
   '/',
   ...detailPages.map((page) => page.path),

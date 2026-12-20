@@ -19,6 +19,8 @@ export interface DetailPage {
   division: Division;
   image: ImageKey;
   sections: { heading: string; body: string; points?: string[]; link?: SiteLink }[];
+  questionTitle?: string;
+  nextStep?: string;
   questions?: { question: string; answer: string }[];
   related?: SiteLink[];
   sourceIds?: string[];

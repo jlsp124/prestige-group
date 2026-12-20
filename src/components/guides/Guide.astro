@@ -12,8 +12,8 @@ import SidePlan from './SidePlan.astro';
 import Passes from './Passes.astro';
 import Entrance from './Entrance.astro';
 
-interface Props { page: DetailPage; questionTitle: string }
-const { page, questionTitle } = Astro.props;
+interface Props { page: DetailPage }
+const { page } = Astro.props;
 const division = divisions[page.division];
 const art = page.image;
 const isVideo = art==='verification';
@@ -50,7 +50,7 @@ const Illustration = examples[art];
       <nav aria-label="On this page" class="guide-topics">
         <p>On this page</p>
         {page.sections.map((part,i) => <><a href={'#topic-'+(i+1)}>{part.heading}</a>{' '}</>)}
-        {!!page.questions?.length && <a href="#questions">{questionTitle}</a>}
+        {!!page.questions?.length && <a href="#questions">{page.questionTitle ?? 'Common questions'}</a>}
       </nav>
     </div>}
     <div class="guide-answers">
