@@ -10,7 +10,7 @@ The artwork occupies one side of the opening. Live words have the other side. On
 
 ## Composition tests
 
-All six studies were rendered in Chrome, both at 1440 × 900 and at 390 × 844, prior to building the new pages. These are design proofs with local placeholder controls. The original mark, real service names and reusable explanatory text make the alternatives comparable.
+The six main studies were rendered in Chrome, both at 1440 × 900 and at 390 × 844, prior to building the new pages. These are design proofs with local placeholder controls. The original mark, real service names and reusable explanatory text make the alternatives comparable.
 
 | Study | Desktop / mobile | Decision |
 | --- | --- | --- |
@@ -20,6 +20,8 @@ All six studies were rendered in Chrome, both at 1440 × 900 and at 390 × 844, 
 | A with longer words | [Wide](docs/optical/studies/direction-d-1440.webp) / [Phone](docs/optical/studies/direction-d-390.webp) | The word systems gives security a specific meaning. The second line is long and its join with the arc is tight. |
 | A with a shorter second line | [Wide](docs/optical/studies/direction-e-1440.webp) / [Phone](docs/optical/studies/direction-e-390.webp) | Develop this setting. The ampersand gives the second line a strong start. The shorter introduction leaves room for the button. A fine edge lifts the original shield off the background. |
 | A with separate disks | [Wide](docs/optical/studies/direction-f-1440.webp) / [Phone](docs/optical/studies/direction-f-390.webp) | Attractive in isolation. The object ends abruptly in the middle of the phone and suggests a product. Use the rising arch. |
+
+The existing site also offered one-tap service choices on small screens. Keep that advantage. In a second pass I tested short, legible names in two columns on [320](docs/optical/studies/direction-g-320.webp), [375](docs/optical/studies/direction-g-375.webp), [390](docs/optical/studies/direction-g-390.webp) and [430](docs/optical/studies/direction-g-430.webp). Keep 44 px targets and separate the picture from navigation on short phones. With large text, allow the page to lengthen before shrinking any label.
 
 ## Type selection
 

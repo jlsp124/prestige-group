@@ -30,3 +30,17 @@ spire --light gallery-low --tilt 19 --roll 128 --scale 5.7 --lens 44 --label len
 ```
 
 Use `node experiments/optical/directions.mjs a,hanken-grotesk,entrance,d,long a,onest,entrance,e,amp a,instrument-sans,lens,f,short` for the refinement tests.
+
+## Final exposures and thumbnails
+
+Use the same portable Blender build and `python experiments/optical/render.py $blender --film --resume`. The Blender script uses no file textures. Remove the resume flag after a change of lighting or geometry. The optional film produces 45 physical frames. Frame 44 has the same angle as the high resolution still. The glint and infrared files isolate contributions from the studio and internal filament.
+
+Run a separate Blender pass for the closing view with these arguments after the double hyphen.
+
+```
+undefined
+```
+
+The production command `node experiments/optical/export.mjs lights arches return` writes the browser plates. The optional `scenes` target requires the local, original [apartment illustration](../../assets/illustration.md) at `cook/checkpoints/local/after-hours.png`. The static website builds without Blender or any private source file. Rerun the [contact sheet](../../docs/optical/studies/light.webp) with `node experiments/optical/lighting.mjs $blender`.
+
+The extra phone [shortcut proof](../../docs/optical/studies/direction-g-390.webp) uses `node experiments/optical/directions.mjs a,onest,main-test,g,amp`. The source is the same wave as the final master at 890 px, 12 samples and signal 1.25, named main-test inside `cook/checkpoints/local/studio`.

@@ -32,6 +32,10 @@ The [editorial guide](docs/editorial.md) sets the voice and control language. [H
 
 Selected [the optical opening and Onest](DESIGN.md) after three concepts, three refinements and eleven type proofs at two sizes. The original navy shield remains. [Wide](docs/optical/studies/direction-e-1440.webp) and [narrow](docs/optical/studies/direction-e-390.webp) studies set the direction for production. Keep the curved glass, headline in two lines where space allows, service shortcuts and immediate support. See [product context](PRODUCT.md).
 
+## Visual assets
+
+[Studio decisions](research/optical-production.md), [lighting contact sheet](docs/optical/studies/light.webp) and [rights register](assets/production-manifest.md). Four original glass guides, a close view for the end of the page and a rendering trial at 30 fps. Separate stills, an infrared pass and a moving light leave static access intact. One [generated apartment](assets/illustration.md) belongs only to the invented after-hours example. All other property and people photography is licensed illustrative stock. Hold final usage and identity clearance.
+
 ## Motion specifications and component inventory
 
 Retain native scrolling, browser navigation, usable server-rendered content and a static first view. Keep the shared header, call and menu paths, service and company links, support finder, regional search, FAQ controls and the editable, local-only quote.
@@ -50,6 +54,8 @@ Baseline build restored after repairing missing optional nested WASI records und
 
 ## Remaining defects
 
+Preserve desktop and phone service shortcuts from the baseline. The first phone composition left them below the fold. The [revised phone proof](docs/optical/studies/direction-g-390.webp) restores all four. Adjust top separation at 320.
+
 A source-by-source comparison against the original ignored HTML requires the original file. Keep a record of any additional unverified work here.
 
 ## Completion checklist
@@ -58,7 +64,7 @@ A source-by-source comparison against the original ignored HTML requires the ori
 - [x] 2. Write and edit the entire site and its task states
 - [x] 3. Study live references, timings, licences and interaction patterns
 - [x] 4. Compare rendered openings and type and choose a system
-- [ ] 5. Produce and verify original assets and fallbacks
+- [x] 5. Produce and verify original assets and fallbacks
 - [ ] 6. Implement the full private site and preserve functionality
 - [ ] 7. Refine motion and interaction, including interruption
 - [ ] 8. Verify intent, metadata, text extraction and indexing boundaries

@@ -19,12 +19,12 @@ const studies=options.length ? options.map(v=>v.split(',')) : [['a','onest','ent
 try {
  for (const [code,font,image,id=code,variant=''] of studies) {
   const face=await src('references/captures/faces/'+font+'/files/'+font+'-latin-wght-normal.woff2','font/woff2');
-  for(const [w,h] of [[1440,900],[390,844]]){
+  for(const [w,h] of (id==='g'?[[390,844],[320,568],[430,932],[375,667]]:[[1440,900],[390,844]])){
    await page.setViewportSize({width:w,height:h});
    const art=code==='b'?await src('public/images/night-'+(w<700?'compact':'wide')+'.webp','image/webp'):await src(stage+'/'+image+'.png');
    await page.setContent(`<!doctype html><html lang="en-CA"><meta charset="utf-8"><title>Prestige Group</title>
     <style>@font-face{font-family:Trial;src:url('${face}') format('woff2');font-weight:100 900}${style}</style>
-    <body class="${code} ${variant}">
+    <body class="${code} ${variant} proof-${id}">
      <figure><img src="${art}" alt=""></figure>
      <header>
       <div class="brand">${shield}Prestige Group</div>
@@ -35,7 +35,7 @@ try {
      <main><h1>${variant==='long'?'Security systems<br>and live answering':variant==='amp'?'Security systems<br>&amp; live answering':'Security and<br>live answering'}</h1>
      <div class="body"><p>${variant?'We install alarms and cameras, monitor your property, answer calls and check in on staff working alone.':'Get an alarm installed, connect to 24-hour monitoring or arrange for an operator to answer calls and check in on staff working alone.'}</p>
      <div class="cta">Explore services ${arrow(90)}</div></div></main>
-     <footer>${['Security systems','Alarm and video monitoring','Telephone answering','Workforce safety'].map(x=>'<span>'+x+arrow(-45)+'</span>').join('')}</footer>
+     <footer>${(id==='g'?['Security systems','Monitoring','Live answering','Worker safety']:['Security systems','Alarm and video monitoring','Telephone answering','Workforce safety']).map(x=>'<span>'+x+arrow(-45)+'</span>').join('')}</footer>
     </body></html>`);
    await page.evaluate(async()=>{await document.fonts.ready;await document.querySelector('img').decode()});
    const pic = await page.screenshot();

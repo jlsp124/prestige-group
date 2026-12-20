@@ -9,7 +9,7 @@ interface Props {
   alt?: string;
 }
 const { image, class: className, priority, alt } = Astro.props;
-const { wide, compact, alt: defaultAlt, compactAvif } = images[image];
+const { wide, compact, alt: defaultAlt, compactAvif, wideAvif, widePath } = images[image];
 ---
 <picture
   class:list={['photo', className]}
@@ -17,8 +17,9 @@ const { wide, compact, alt: defaultAlt, compactAvif } = images[image];
 >
   {compactAvif && <source media="(max-width: 767px)" type="image/avif" srcset={`/images/${image}-compact.avif`} width={compact[0]} height={compact[1]} />}
   <source media="(max-width: 767px)" srcset={`/images/${image}-compact.webp`} width={compact[0]} height={compact[1]} />
+  {wideAvif && <source type="image/avif" srcset={`/images/${image}-wide.avif`} width={wide[0]} height={wide[1]} />}
   <img
-    src={`/images/${image}-wide.webp`}
+    src={widePath ?? `/images/${image}-wide.webp`}
     width={wide[0]} height={wide[1]} alt={alt ?? defaultAlt}
     loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ?? 'auto'}
     decoding={priority === 'high' ? 'auto' : 'async'}

@@ -3,15 +3,15 @@ import type { Division, ImageKey } from './schema';
 // The evidence key in research/optical-business.md applies to these editorial examples.
 // An illustration describes a possible plan. It never reports a customer's event.
 export const opening = {
-  title: 'Security and live answering',
-  description: 'Get an alarm installed, connect to 24-hour monitoring or arrange for an operator to answer calls and check in on staff working alone.',
+  title: 'Security systems & live answering',
+  description: 'Have alarms and cameras installed, arrange 24-hour monitoring or get help answering calls and checking in on staff working alone.',
 };
 
 export const serviceIndex: { division: Division; summary: string; image: ImageKey }[] = [
-  { division: 'security', summary: 'Install an alarm, see who’s at the door or give staff access to a building.', image: 'access' },
-  { division: 'monitoring', summary: 'Have an operator check an alarm and look at the camera covering that area.', image: 'night' },
-  { division: 'answering', summary: 'Give callers a person to speak to after hours or when your line is busy.', image: 'answering' },
-  { division: 'safety', summary: 'Schedule check-ins and decide who gets a call if a worker misses one.', image: 'field' },
+  { division: 'security', summary: 'Install an alarm, see who’s at the door or give staff access to a building.', image: 'equipment' },
+  { division: 'monitoring', summary: 'Have an operator check an alarm and look at the camera covering that area.', image: 'station' },
+  { division: 'answering', summary: 'Give callers a person to speak to after hours or when your line is busy.', image: 'operator' },
+  { division: 'safety', summary: 'Schedule check-ins and decide who gets a call if a worker misses one.', image: 'worksite' },
 ];
 
 export const afterHours = [
@@ -21,9 +21,9 @@ export const afterHours = [
 ];
 
 export const settings = [
-  { label: 'At home', image: 'night', heading: 'A basement while you’re away', body: 'A water sensor near the hot water tank can alert the station to a leak. Who has a key and could check the house?', href: '/monitoring/fire-flood/', action: 'Fire and water detection' },
-  { label: 'At a business', image: 'equipment', heading: 'A delivery after closing', body: 'A wide view shows a truck arriving. A closer view helps you see who came through the door. Plan each camera around the question it needs to answer.', href: '/security/video-surveillance/', action: 'Security cameras' },
-  { label: 'On a job site', image: 'worksite', heading: 'A technician out on a call', body: 'If a technician visits a site alone, agree on when they’ll check in and who should hear from the operator if they miss a call.', href: '/worker-safety/', action: 'Worker check-ins' },
+  { label: 'At home', image: 'property', heading: 'A basement while you’re away', body: 'A water sensor near the hot water tank can alert the station to a leak. Who has a key and could check the house?', href: '/monitoring/fire-flood/', action: 'Fire and water detection' },
+  { label: 'At a business', image: 'day', heading: 'A delivery after closing', body: 'A wide view shows a truck arriving. A closer view helps you see who came through the door. Plan each camera around the question it needs to answer.', href: '/security/video-surveillance/', action: 'Security cameras' },
+  { label: 'On a job site', image: 'field', heading: 'A technician out on a call', body: 'If a technician visits a site alone, agree on when they’ll check in and who should hear from the operator if they miss a call.', href: '/worker-safety/', action: 'Worker check-ins' },
 ] as const;
 
 export const commonQuestions = [

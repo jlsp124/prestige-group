@@ -78,3 +78,24 @@ footer svg { width:19px; color:#adb2bb }
  .amp h1 { font-size:11.9vw }
  .short h1 { font-size:13.4vw }
 }
+
+.proof-g { --pad:clamp(17px,5.45vw,24px) }
+.proof-g header { min-height:clamp(62px,9svh,77px) }
+.proof-g footer { display:grid; grid-template-columns:1fr 1fr; column-gap:5vw; padding:6px 0 18px }
+.proof-g footer span { justify-content:space-between; gap:2px; font-size:clamp(14px,3.98vw,17px); min-height:48px }
+.proof-g footer svg { width:17px; height:17px }
+.proof-g main { margin-top:auto; margin-bottom:clamp(26px,4.2svh,45px) }
+.proof-g figure { top:5svh; height:42svh }
+.proof-g figure img { top:-2%; width:122%; left:-18% }
+.proof-g h1 { font-size:11.55vw }
+.proof-g p { margin-top:17px; font-size:clamp(16px,4.45vw,19px); line-height:1.46 }
+.proof-g .cta { margin-top:22px }
+@media(max-height:710px) {
+ .proof-g figure { top:2.7svh; height:36svh }
+ .proof-g p { margin-top:12px; font-size:16px; line-height:1.4 }
+ .proof-g .cta { margin-top:17px; height:46px }
+ .proof-g footer { padding:2px 0 8px }
+ .proof-g footer span { min-height:44px }
+ .proof-g main { margin-bottom:20px }
+ .proof-g figure img { top:-19% }
+}

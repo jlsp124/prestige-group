@@ -1,9 +1,13 @@
 import type { ImageKey } from './schema';
 
 type ImageSize = readonly [number, number];
-interface SiteImage { wide: ImageSize; compact: ImageSize; alt: string; compactAvif?: boolean; }
+interface SiteImage { wide: ImageSize; compact: ImageSize; alt: string; compactAvif?: boolean; wideAvif?: boolean; widePath?: string; }
 
 export const images: Record<ImageKey, SiteImage> = {
+  apartment: { wide: [1536, 1024], compact: [852, 568], alt: 'A warm kitchen light behind rain-flecked windows at night', compactAvif: true, wideAvif: true },
+  property: { wide: [1400, 788], compact: [800, 450], alt: 'The roofline and entrance of a house at dusk', widePath: '/optics/property.webp' },
+  day: { wide: [1440, 612], compact: [720, 900], alt: 'Afternoon light across the loading doors of a warehouse' },
+  operator: { wide: [1440, 940], compact: [720, 820], alt: 'A person listening to a call on a headset' },
   station: { wide: [1600, 1067], compact: [780, 780], alt: 'An operator at a desk surrounded by video monitors' },
   equipment: { wide: [1440, 980], compact: [720, 780], alt: 'A surveillance camera mounted on a concrete wall', compactAvif: true },
   night: { wide: [1440, 840], compact: [720, 750], alt: 'An industrial building with its exterior lights on after dark' },

@@ -27,12 +27,22 @@ cli.add_argument('--sweep', type=float, default=0)
 cli.add_argument('--rough', type=float, default=.022)
 cli.add_argument('--ior', type=float, default=1.5)
 cli.add_argument('--exposure', type=float, default=0)
+cli.add_argument('--coat', action='store_true')
+cli.add_argument('--moment', type=float, default=1)
+cli.add_argument('--pass-name', choices=('image','infrared','glint','pale'), default='image')
 cli.add_argument('--bloom', type=float, default=0)
 cli.add_argument('--dof', type=float, default=0)
 cli.add_argument('--focus', type=float, default=0)
 cli.add_argument('--fog', type=float, default=0)
 cli.add_argument('--save', action='store_true')
 args = cli.parse_args(sys.argv[sys.argv.index('--')+1:])
+progress = min(1,max(0,args.moment))
+travel = (1-progress)**2.5
+args.tilt -= 6.2*travel
+args.roll += 4.9*travel
+args.scale *= 1-.089*travel
+args.dx += .055*travel
+args.dz += .06*travel
 root = Path(args.out).resolve()
 root.mkdir(parents=True, exist_ok=True)
 name = args.label or args.design + '-' + args.light
@@ -116,6 +126,21 @@ def glass(name, tint, strength, rough):
     refract = graph.nodes.new('ShaderNodeBsdfGlass')
     refract.inputs['Roughness'].default_value = rough
     refract.inputs['IOR'].default_value = args.ior
+    if args.coat:
+        texture = graph.nodes.new('ShaderNodeTexNoise')
+        texture.inputs['Scale'].default_value = 742
+        texture.inputs['Detail'].default_value = 1.5
+        texture.inputs['Roughness'].default_value = .47
+        bump = graph.nodes.new('ShaderNodeBump')
+        bump.inputs['Strength'].default_value = .021
+        bump.inputs['Distance'].default_value = .000064
+        graph.links.new(texture.outputs['Fac'],bump.inputs['Height'])
+        graph.links.new(bump.outputs['Normal'],refract.inputs['Normal'])
+        micro = graph.nodes.new('ShaderNodeMapRange')
+        micro.inputs['To Min'].default_value = rough*.47
+        micro.inputs['To Max'].default_value = rough*1.8
+        graph.links.new(texture.outputs['Fac'],micro.inputs['Value'])
+        graph.links.new(micro.outputs['Result'],refract.inputs['Roughness'])
     tint_node = graph.nodes.new('ShaderNodeVolumeAbsorption')
     tint_node.inputs['Color'].default_value = (*tint,1)
     tint_node.inputs['Density'].default_value = strength
@@ -130,6 +155,17 @@ def radiant(name, colour, energy, softness=0):
     emit = graph.nodes.new('ShaderNodeEmission')
     graph.links.new(emit.outputs[0],out.inputs[0])
     emit.inputs['Color'].default_value = (*colour,1)
+    infrared = colour[1] < .01
+    # Independently expose the warm filament, photographic plate and moving card.
+    if args.pass_name == 'infrared' and not infrared:
+        energy = .00003
+    if args.pass_name == 'glint' and not name.startswith('Runner'):
+        energy = .00003
+    if args.pass_name == 'pale' and infrared:
+        energy = 0
+    if not infrared and name != 'Background':
+        key = min(1,progress*1.85)
+        energy *= .009+.991*(key*key*(3-2*key))
     emit.inputs['Strength'].default_value = energy
     if softness:
         coords = graph.nodes.new('ShaderNodeTexCoord')
@@ -232,6 +268,22 @@ elif args.light == 'gallery-low':
     softbox('Back',(.5,5,1.75),(10,.41),paper,3.4,-25,1)
     softbox('Glint',(4.25,-2,3.35),(6,.25),paper,7,10,.5)
     softbox('Red edge',(-3,2,-2),(.05,1.2),red,2*args.signal,-24,1)
+elif args.light == 'atelier':
+    softbox('North',(-1.4,2,5),(8,4),(.55,.65,.84),1.3,-20,1)
+    softbox('South',(2.55,1.5,-4.2),(8,2.7),(.5,.64,.95),.56,-32,1)
+    softbox('Left',(-4.8,-2,1.1+move),(11,2.2),ice,1.12,-75,1)
+    softbox('Blade',(-4.6,-2.4,1.4+move),(9,.105),paper,6.1,-75,.85)
+    softbox('Back',(.5,5,1.75),(10,.51),paper,3.5,-25,1)
+    softbox('Glint',(4.25,-2,3.35),(6,.21),paper,7,10,.5)
+    softbox('Ink',(-3.4,-2.1,-2.4),(7,.56),(.25,.47,.84),.58,-33,1)
+    softbox('Red edge',(-3,2,-2),(.064,1.65),red,2.2*args.signal,-24,1)
+    kick = (sin(progress*pi)**2)*2.4
+    if args.pass_name == 'glint' or args.sweep:
+        kick = 3.7
+    if kick > .0001:
+        p = (progress-.5)*5+move
+        softbox('Runner',(3.7,.6+1.25*p,2.7-p*.85),(6,.8),ice,kick,57,1)
+        softbox('Runner tint',(-3.7,-3.54,1.3+p),(9,.34),paper,kick,22,1)
 if args.fog:
     # A distant sweep diffuses up-light behind the optics. It stays behind the set.
     screen = softbox('Background',(0,7,1),(42,12),(.24,.35,.61),args.fog,0,1,(0,0,1))
@@ -417,6 +469,8 @@ elif args.design == 'halo':
             tracer(1.88,.08,.006,tr)
 else:
     raise ValueError(args.design)
+if args.pass_name in ('infrared','glint'):
+    scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0
 if args.save:
     bpy.ops.wm.save_as_mainfile(filepath=str(root/(name+'.blend')))
 bpy.ops.render.render(write_still=True)

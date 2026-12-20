@@ -1,49 +1,31 @@
-# Assets and licences for the private review
+# Private optical build · asset register
 
-## Shield and lettering
+Checked 20 December 2026. These are **review assets**. Confirm identity, releases, applicable terms and intended placement with the client before any public export. No person, building, client event, monitoring room, installed unit or customer project in these pictures is evidence of work by an operating company. Do not use the illustrations as staff portraits, project case studies or reviews. Prefer cleared company material when available.
 
-The client review supplied the outline and the two signal arcs. The new [vector](../public/prestige.svg) redraws those features in black glass, a silver bevel and a ruby-red emitter. [The small icon](../public/mark-small.svg) uses fewer strokes. The [full lockup](identity/Prestige-Group.svg) uses outlined Newsreader at weight 465. The [original review artwork](../experiments/infrared/retired/review-mark.svg) stays outside the build. The redesign was requested by the project owner. Terry still needs to approve use of the artwork as an official identity.
+## Identity and typography
 
-The transparent [name and shield](identity/Prestige-Group.png) and [shield alone](identity/Prestige-shield.png) are intended for dark backgrounds. [Preview on black](identity/Preview.png). Run `python scripts/build-identity.py` from the root after installing the optional packages named in the script and running `npm ci`. The script shapes and outlines the local font. The exported SVG has no external dependencies.
+- [Signage shield](../public/shield.svg) is the existing [client review vector](../experiments/infrared/retired/review-mark.svg). The same navy path, two arcs and circular emitter are preserved. A subtle CSS edge helps the mark survive on black. Local use only. Confirm the original approved vector and the new live name setting separately. Earlier digital variations are recorded in the [previous manifest](infrared-manifest.md).
+- [Onest](../public/fonts/onest.woff2) by the Onest Project Authors. [Fontsource Variable 5.3.2](https://www.npmjs.com/package/@fontsource-variable/onest/v/5.3.2), normal Latin weight axis 100–900, 33,760 bytes, no local changes. SHA-256 `052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828`. Distribute the [SIL OFL 1.1 and attribution](../public/font-licenses/onest-OFL.txt) alongside the font. The [other type proofs](../DESIGN.md) are screenshots. Trial package versions and handling are listed in [the studio README](../experiments/optical/README.md).
 
-## Camera, signal and globe
+## Original work and generated material
 
-- [Camera source](../experiments/infrared/README.md) builds the optics and two studio exposures. The checked-in `public/optics/lens-*.webp` and `light-*.webp` feed an original [fragment shader](../src/scripts/glass.frag). The 640, 1024 and 1600 pixel stills also work independently. The earlier `public/images/glass-800.webp` gives the globe its reflected opening. No outside model, material pack or environment image is required.
-- [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [builder](../scripts/build-station-assets.mjs) samples 6,189 land points and exports the packed coordinates and four WebPs in `public/station`. Supply a WGS84 GeoJSON conversion of the land polygons to regenerate them. The city is approximate. The property sits outside the geography. The connection is illustrative.
-- The answering preview in `public/optics/call.svg` and the two full [call diagrams](../src/components/divisions/CallWave.astro) are original drawings. Neither contains customer audio.
-- The older infrared studies, index crops, unused photographs and first shield are preserved in `experiments/infrared/retired`. The photo credits below cover these historical stills too.
-
-## Video
-
-The following silent clips were adapted from the local Hewberry media library. Both are illustrative stock under the [Pexels licence](https://www.pexels.com/license/). There is no implied association with a person, customer property or employee.
-
-| Output | Source and use |
+| File or family | Origin and appropriate use |
 | --- | --- |
-| `public/optics/door.mp4` | Nazar Matveichev, [Person opening and closing the door](https://www.pexels.com/video/person-opening-and-closing-the-door-2108274/). A short, silent H.264 crop from the existing door study appears inside the Security preview. |
-| `public/optics/property.mp4` and `property.webp` | Alef Morais, [Luxurious modern home exterior at sunset](https://www.pexels.com/video/luxurious-modern-home-exterior-at-sunset-40807486/). Short H.264 view and matching poster for the remote video page. |
+| `public/glass/arches-*`, `infrared.webp`, `glint.webp` and the return view | Project-specific, computer-generated optical sculpture and studio illumination in [Blender Python](../experiments/optical/studio.py). No external model, HDRI, texture or reference image. Decorative on the group site. Never describe the sculpture as a product. [Process and tool review](../research/optical-production.md). |
+| `public/images/apartment-{wide,compact}.{avif,webp}` | Original AI-generated scene. [Prompt, source hash and applicable OpenAI terms](illustration.md). Label it as an illustration of an invented after-hours call beside the example. The 1536 × 1024 AVIF and WebP weigh 130,052 and 247,950 bytes, the 852 × 568 pair 44,108 and 84,378 bytes. |
+| `public/station/*`, `images/glass-800.webp` | [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [project builder](../scripts/build-station-assets.mjs) samples the polygons. Approximate point, diagrammatic path and a fictional property. This demonstrates an example signal to Kamloops. It cannot establish territorial coverage. Original reflected-glass study. |
+| Call traces, arrows and interface symbols | Drawn in the project. [Sample call paths](../src/components/divisions/CallWave.astro) illustrate routing choices and contain no voice data. |
+| Direction and test evidence | Browser captures of this private build and its authored design studies. The third-party pages and videos reviewed to inform decisions are excluded. |
 
-## Typography and code
+## Video and photography
 
-The three normal Latin families in `public/fonts` are self-hosted under SIL OFL 1.1. The local 3,396 byte `prestige-letters.woff2` file is a subset of Newsreader generated by the identity script from the included variable font. It shares the same licence. Extra historical font notices are retained.
+A silent, 4.33-second local H.264 view of a home and the [poster](../public/optics/property.webp) come from Alef Morais, [Luxurious modern home exterior at sunset](https://www.pexels.com/video/luxurious-modern-home-exterior-at-sunset-40807486/), via the earlier local library. The 800 × 450 compact still uses the same source. See [the archived register](infrared-manifest.md) for the earlier door crop.
 
-| Typeface | Package | Licence |
-| --- | --- | --- |
-| Newsreader, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/newsreader/v/5.3.1) | [OFL](../public/font-licenses/newsreader-OFL.txt) |
-| Atkinson Hyperlegible Next, variable | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource-variable/atkinson-hyperlegible-next/v/5.3.1) | [OFL](../public/font-licenses/atkinson-OFL.txt) |
-| Barlow Semi Condensed, medium 500 | [Fontsource 5.3.1](https://www.npmjs.com/package/@fontsource/barlow-semi-condensed/v/5.3.1) | [OFL](../public/font-licenses/barlow-OFL.txt) |
-
-- The local [Taste motion layer](../public/taste/README.txt) provides press and hover behaviour under its [included licence](../public/taste/LICENSE.txt). Other motion, controls, arrow paths, layout and website code are maintained locally.
-- Direct packages and transitive records are pinned in the [lockfile](../package-lock.json). Astro 7.4.13 and @astrojs/check 0.9.12 use MIT. TypeScript 5.9.3, Playwright Test 1.65.1 and sharp 0.35.5 use Apache-2.0. @axe-core/playwright 4.14.1 uses MPL-2.0. Test and build tooling stays outside the client bundle. Blender and FFmpeg are external production tools.
-- Reference sites, recordings and open-source project pages informed decisions. Their content and third-party artwork remain outside the deliverable.
-
-## Illustrative photography
-
-The photographs in `public/images` and the retired studies are locally served, art-directed WebP stills. Each pair has a landscape `-wide.webp` and a separately cropped `-compact.webp`. The setup, verification and manual alarm photographs use the standard Unsplash License. Remaining photographs use the Pexels License. The people, equipment and workplaces illustrate the tasks on the site. Visitor-facing copy should avoid linking them to Prestige employees, operating sites or actual installations. [Pexels license](https://www.pexels.com/license/) · [Unsplash license](https://unsplash.com/license)
+All entries below are **illustrative stock**. The older selected crops are reused byte-for-byte. Files use `public/images/{key}-{wide,compact}.webp`, with an additional compact AVIF for equipment. Setup, verification and fire are standard [Unsplash](https://unsplash.com/license) images. Others use the [Pexels licence](https://www.pexels.com/license/). Both permit commercial illustration and modification without mandatory photographer credit. [Pexels explains commercial use](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project). Other rights in depicted people, marks and property require separate consideration. No licence to imply endorsement.
 
 | Image key | Wide / compact size | Wide / compact weight | Crop and subject | Photographer and original |
 | --- | --- | --- | --- | --- |
-| `station` | 1600 × 1067 / 780 × 780 | 69 / 34 KiB | The Monitoring opening and index. An operator among live screen views. | AMORIE SAM, [Security Control Room with Diverse Team Monitoring](https://www.pexels.com/photo/security-control-room-with-diverse-team-monitoring-30481728/) |
-| `voice` | 1024 × 1536 / 780 × 900 | 99 / 53 KiB | The wider headset portrait for Telephone answering. | Ron Lach, [A Call Center Agent Wearing a Headset](https://www.pexels.com/photo/a-call-center-agent-wearing-a-headset-8681878/) |
+| `station` | 1600 × 1067 / 780 × 780 | 69 / 34 KiB | A person at a desk surrounded by monitors. | AMORIE SAM, [Security Control Room with Diverse Team Monitoring](https://www.pexels.com/photo/security-control-room-with-diverse-team-monitoring-30481728/) |
 | `day` | 1440 × 612 / 720 × 900 | 56 / 41 KiB | Sunlit loading bays with a central concrete pillar. The phone crop holds the column and red bollards. | Thomas balabaud. [Exterior of an Industrial Building in Sunlight](https://www.pexels.com/photo/exterior-of-an-industrial-building-in-sunlight-20021122/) |
 | `equipment` | 1440 × 980 / 720 × 780 | 159 / 60 KiB | A surveillance camera and its shadow on a concrete wall. The compact crop puts more emphasis on the camera and its mount. | Leandro Henrique. [Minimalist Surveillance Camera on Concrete Wall](https://www.pexels.com/photo/minimalist-surveillance-camera-on-concrete-wall-37116690/) |
 | `night` | 1440 × 840 / 720 × 750 | 171 / 74 KiB | The amber-lit side of a warehouse at night. The compact crop follows the convergence of the roof and wall. | Erik Mclean. [Warehouse at Night](https://www.pexels.com/photo/warehouse-at-night-9218594/) |
@@ -51,11 +33,13 @@ The photographs in `public/images` and the retired studies are locally served, a
 | `field` | 1440 × 920 / 720 × 800 | 74 / 30 KiB | A person in a hard hat using a handheld radio. The compact crop keeps the face and safety equipment together. | Mikael Blomkvist. [A Woman with a Hard Hat Talking on a Walkie Talkie Radio](https://www.pexels.com/photo/a-woman-with-a-hard-hat-talking-on-a-walkie-talkie-radio-8961010/) |
 | `worksite` | 1440 × 875 / 720 × 800 | 109 / 47 KiB | A worker looking into an industrial building, photographed from behind. | Bence Szemerey. [A Man in Green Collared Shirt Wearing Hard Hat](https://www.pexels.com/photo/a-man-in-green-collared-shirt-wearing-hard-hat-6804255/) |
 | `operator` | 1440 × 940 / 720 × 820 | 76 / 42 KiB | A person wearing a telephone headset, seen in profile. The wide crop isolates the headset and microphone. | Ron Lach. [A Call Center Agent Wearing a Headset](https://www.pexels.com/photo/a-call-center-agent-wearing-a-headset-8681878/) |
-| `region` | 1440 × 780 / 720 × 760 | 180 / 89 KiB | Vancouver’s Harbour Centre in front of the mountains. Use for British Columbia context. Coverage and locations come from the directory data. | Kobe. [Vancouver Skyline with Harbour Centre and Mountains](https://www.pexels.com/photo/vancouver-skyline-with-harbour-centre-and-mountains-30245140/) |
 | `setup` | 1440 × 640 / 720 × 560 | 40 / 19 KiB | A technician working on a surveillance camera with a screwdriver. Both crops show the visible unit and hands. | Bermix Studio. [Technician working with a surveillance camera](https://unsplash.com/photos/a-man-working-on-a-wall-with-a-screwdriver-bAGo7O4prtY) |
 | `verification` | 1440 × 640 / 720 × 560 | 66 / 34 KiB | The tighter crop keeps the operators’ silhouettes and monitoring screens while reducing the foreground partition. This stands in for the work of reviewing camera images. | Adhitya Sibikumar. [People working at desks behind a wooden partition](https://unsplash.com/photos/people-working-at-desks-behind-a-wooden-partition-ShqcKtEveZQ) |
 | `access` | 1440 × 980 / 720 × 780 | 38 / 20 KiB | A hand pressing a keypad attached to a wooden door. The frame directly supports the access-control service. | Andrei Kotovikov. [A Person Holding Brown Door](https://www.pexels.com/photo/a-person-holding-brown-door-9593267/) |
 | `wiring` | 1440 × 980 / 720 × 780 | 166 / 86 KiB | A helmeted electrician working on an open cabinet. The subject illustrates installation planning generally. | Shameer Vayalakkad Hydrose. [Electrician Working with Cables](https://www.pexels.com/photo/electrician-working-with-cables-21812143/) |
 | `fire` | 1440 × 980 / 720 × 780 | 30 / 19 KiB | A red manual fire alarm on grey concrete. The image shows the fire side of the page's combined detection scope. | Jakub Żerdzicki. [Fire alarm system, ready to be triggered](https://unsplash.com/photos/fire-alarm-system-ready-to-be-triggered-v2WdGv6n_mc) |
 
-The new station and portrait variants were encoded from the licensed 1600px and 1350px Pexels downloads. Existing WebP and compact AVIF derivatives remain available for detail pages and historical studies. Confirm the current photo approvals before publication. The private preview uses stock illustrations and makes no endorsement or employment claim.
+
+## Dependencies
+
+Astro and its checker use MIT. TypeScript, Playwright and sharp use Apache-2.0. The Playwright axe integration uses MPL-2.0. Pinned sources are listed in the [lockfile](../package-lock.json). See [the technique review](../research/optical-production.md) for Blender, FFmpeg, the browser platform and considered alternatives. No runtime calls to a hosted font service, stock library, rendering service or model API. The project does not distribute the research libraries or binary production tools.

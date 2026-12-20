@@ -1,0 +1,58 @@
+// Repackage local art for the browser. No external services, credentials or uploads.
+import sharp from 'sharp';
+import { mkdir, copyFile, stat } from 'node:fs/promises';
+import { resolve, relative } from 'node:path';
+
+const finalDir = resolve('cook/checkpoints/local/final-studio');
+const images = resolve('public/images');
+const glass = resolve('public/glass');
+const flags = new Set(process.argv.slice(2));
+const use = flag => flags.size===0 || flags.has(flag);
+sharp.concurrency(3);
+
+async function encode(source, dest, width, quality, avif = false) {
+  const path = dest + (avif ? '.avif' : '.webp');
+  const image = sharp(source).resize({width, withoutEnlargement:true});
+  const options = avif
+    ? image.avif({quality, effort:6, chromaSubsampling:'4:4:4'})
+    : image.webp({quality,effort:6,smartSubsample:true});
+  const {width:w, height:h, size} = await options.toFile(path);
+  console.log(relative('.',path), w, h, size);
+}
+if (use('scenes')) {
+  for(const id of ['day','operator']) {
+    for(const crop of ['wide','compact']) {
+      const file=id+'-'+crop+'.webp';
+      await copyFile(resolve('experiments/infrared/retired',file), resolve(images,file));
+    }
+  }
+  const after = resolve('cook/checkpoints/local/after-hours.png');
+  await encode(after,resolve(images,'apartment-wide'),1536,88);
+  await encode(after,resolve(images,'apartment-compact'),852,88);
+  await encode(after,resolve(images,'apartment-wide'),1536,63,true);
+  await encode(after,resolve(images,'apartment-compact'),852,62,true);
+  await encode(resolve('public/optics/property.webp'),resolve(images,'property-compact'),800,86);
+}
+if (use('lights')) {
+  await mkdir(glass,{recursive:true});
+  for(const id of ['infrared','glint']) {
+    const source=resolve(finalDir,id+'.png');
+    await encode(source,resolve(glass,id),id==='infrared'?650:900,85);
+  }
+}
+if (use('return')) {
+  await mkdir(glass,{recursive:true});
+  const source=resolve(finalDir,'return.png');
+  for(const width of [720,1440]) {
+    await encode(source,resolve(glass,'return-'+width),width,88);
+  }
+}
+if (use('arches')) {
+  await mkdir(glass,{recursive:true});
+  const source=resolve(finalDir,'arches.png');
+  await stat(source);
+  for(const width of [640,960,1440,1920,2400]) {
+    await encode(source,resolve(glass,'arches-'+width),width,91);
+    await encode(source,resolve(glass,'arches-'+width),width,69,true);
+  }
+}
