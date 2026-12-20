@@ -98,3 +98,9 @@ These are measurements of movement in the browser. A sampling interval of about 
 On [GSAP UI](https://gsap.com/ui/) scroll to the first blue card under Flip, above the more detailed examples. Click in the centre under the heading about the impossible. The description retracts first. The profile circle moves to the left of a wide, flat row in about 650 ms. Click again to reverse it. This recording shows the live foreground graphic on [GSAP’s Webby-winning site](https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/280302/gsap).
 
 [Compare the two recordings](http://127.0.0.1:4322/docs/optical/motion.html#roster). Change the signal in [Alarm monitoring](http://127.0.0.1:4321/monitoring/alarm-monitoring/). Our equivalent starts as soon as the selection changes. The key moves to the left of the new backup row over 645 ms. A wrench comes up along a separate path. The two roles, their physical badges and double movement were designed here. The prototype does not connect to any account.
+
+## Taking turns
+
+At [Stripe Issuing](https://stripe.com/en-ca/issuing) scroll to the example about agents spending on the internet. At 10.9 s the upper right line enters. A small three-dot reply arrives on the left at 11.6 s and opens to full width by roughly 13.3 s. The letters follow. [The Stripe award](https://www.cssawards.org/sites/stripe) applies to the company’s main site.
+
+[Compare the motion](http://127.0.0.1:4322/docs/optical/motion.html#speech). At [Live answering](http://127.0.0.1:4321/answering/live-answering/) choose Next example. The operator’s bubble unfolds from three small dots. The answer appears about a second after the caller arrives and is available at once to assistive technology. Both voices are part of an example. Neither a reply field nor a network connection exists here.

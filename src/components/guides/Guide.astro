@@ -4,6 +4,7 @@ import { divisions } from '../../content/site';
 import Arrow from '../Arrow.astro';
 import Photo from '../Photo.astro';
 import ServiceIntro from '../ServiceIntro.astro';
+import Conversation from './Conversation.astro';
 import CallOrder from './CallOrder.astro';
 import Water from './Water.astro';
 import Property from './Property.astro';
@@ -23,6 +24,7 @@ const sensors = art==='fire';
 const alarm = art==='station';
 const examples: Partial<Record<DetailPage['image'], typeof Entrance>> = {
   equipment:Entrance, access:Passes, verification:Property, fire:Water, station:CallOrder,
+  answering:Conversation,
 };
 const Illustration = examples[art];
 ---

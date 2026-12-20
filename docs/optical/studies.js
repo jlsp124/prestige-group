@@ -131,5 +131,8 @@ const studies = [
     'Move onto the water, tap the image or tab to the station number. The red reflection travels outwards once. The falling drop and central point of impact belong to Prestige.'],
   ['roster','Contact priority','Fold the same profile into a row','gsui','Alarm monitoring','/monitoring/alarm-monitoring/',
     'Scroll to Flip and click the blue profile just below “Makes the Impossible, Possible.” The circle in the centre moves to the left of a compact row. Click again to expand it.',
-    'Select Heat fails. Watch the key move from the main role into the backup row as the caretaker takes the first call. Door opens reverses it. Nothing changes on an account.']
+    'Select Heat fails. Watch the key move from the main role into the backup row as the caretaker takes the first call. Door opens reverses it. Nothing changes on an account.'],
+  ['speech','Two speakers','Bring a reply in from the other side','issuing','Live answering','/answering/live-answering/',
+    'Scroll to Enable your agents to spend on the internet. The first message comes from the right. Three dots expand on the left, then the words appear inside that shape.',
+    'Choose Next example. Here the reply takes about a second. Both lines can be read immediately with motion off. The booking and repair calls are written examples.']
 ];

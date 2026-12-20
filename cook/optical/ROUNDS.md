@@ -129,3 +129,7 @@ The interaction in [Monet 100](../../research/optical-gestures.md#water-on-conta
 The list used to be a paragraph. A keyholder and a caretaker now trade places when the signal changes. Both ordered lists work as HTML with CSS and a real pair of radio inputs. [The production reference](http://127.0.0.1:4322/docs/optical/motion.html#roster) keeps an object in view as it moves into a row.
 
 The first screen capture showed squeezed circles because the intrinsic image height had won. Another at 1,015 ms showed a caption crossing one icon. Preserving the square ratio and letting the icons clear the centre before letterforms return solved both problems. At twice the type size on a narrow screen there is no room for the paths, so the change is immediate. Chromium, Firefox and WebKit passed keyboard, reversal, reduced motion and script-free touch checks.
+
+### Live answering
+
+The booking and repair examples now have a caller and an operator. A neutral wall behind the telephone gives the exchange a place to emerge. The full-size first pass at 1280 × 720 put the control on the lower edge. A shallower crop at that height and a shorter opening gap brought it higher. A narrow phone at 200% split one long word. More natural wording and smaller side padding helped. Keyboard, rapid reversal, stable phone control position and reduced motion passed in Chromium, WebKit and Firefox. See [both recordings](http://127.0.0.1:4322/docs/optical/motion.html#speech).

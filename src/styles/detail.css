@@ -15,7 +15,7 @@
 .guide-visual :is(video,picture) { position:absolute; inset:0; }
 .guide-visual :is(video,img,picture) { width:100%; height:100%; object-fit:cover; }
 .guide-visual :is(video,img) { filter:saturate(.72); }
-.guide-visual--answering img { object-position:68% 40%; }
+
 .guide-visual--intercom { display:grid; grid-template-rows:1fr auto; background:transparent; }
 .guide-visual--intercom picture { position:relative; min-height:0; }
 .guide-visual--intercom img { position:absolute; object-position:40% 55%; filter:none; }
@@ -115,7 +115,7 @@
   .guide-visual--intercom picture { aspect-ratio:1.2; height:auto; }
   .guide-visual--intercom figcaption { padding:.8rem var(--edge) 1rem; }
   .guide-visual--wiring img { object-position:50% 10%; }
-  .guide-visual--answering img { object-position:center 30%; }
+
   .guide-steps .wrap { display:block; max-width:39rem; }
   .guide-topics { display:none; }
   .guide-views .guide-answers section + section { margin-top:var(--space); }
@@ -293,4 +293,8 @@
 @media (max-width:49rem) {
   .guide-log { padding-top:0; }
   .dispatch-photo { margin:0 calc(-1 * var(--gutter)) var(--space); }
+}
+
+@media (min-width:49.01rem) and (max-height:50rem) {
+  .guide:has(.conversation) .breadcrumb { margin-bottom:1rem; }
 }

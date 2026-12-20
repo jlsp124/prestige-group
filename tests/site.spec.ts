@@ -1550,3 +1550,29 @@ test("the example signal needs no script and the order remains readable on a nar
   await expect(p.locator('#calls-1 strong')).toHaveText(['Caretaker','Keyholder']);
   await ctx.close();
 });
+
+test("sample conversations stay together, even when skipping the reply",async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto("/answering/live-answering/");
+  const figure=page.locator('[data-conversation]');
+  const next=figure.getByRole('button',{name:'Next example'});
+  const active=figure.locator('[data-call][aria-hidden=false]');
+  await expect(active).toHaveCount(1);
+  await expect(active).toContainText(/Monday/);
+  await next.focus();
+  await page.keyboard.press('Enter');
+  await expect(active).toContainText(/shop address/);
+  await expect(next).toBeFocused();
+  await next.click();
+  await expect(active).toContainText(/Monday/);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:390,height:844});
+  await next.scrollIntoViewIfNeeded();
+  const position=await next.boundingBox();
+  await next.click();
+  await expect(active).toContainText(/walk-in cooler/);
+  await expect(active).toContainText(/technician/);
+  expect(await next.boundingBox()).toEqual(position);
+  expect(await active.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
+  await expect(figure.locator('a[href^="tel:"]')).toHaveCount(0);
+});

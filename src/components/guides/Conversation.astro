@@ -1,0 +1,198 @@
+---
+import Photo from '../Photo.astro';
+import Arrow from '../Arrow.astro';
+
+const calls = [
+  {
+    caller:'I’m booked for Monday. Could I come in on Thursday instead?',
+    reply:'May I have your name and the best number to call you back?',
+  },
+  {
+    caller:'Our walk-in cooler is warm. Can someone come tonight?',
+    reply:'What’s the shop address? I’ll put you through to the technician.',
+  },
+];
+---
+<figure class="conversation" data-conversation>
+  <div class="conversation-photo">
+    <Photo image="answering" priority="high" />
+  </div>
+  <div class="speakers" id="call-lines" aria-live="polite" aria-atomic="true">
+    {calls.map(({caller,reply},i)=>(
+      <div class="exchange" data-call={i} aria-hidden={i===0 ? 'false' : 'true'}>
+        <p class="line caller"><strong>Caller</strong> {caller}</p>
+        <p class="line reply"><span><strong>Operator</strong> {reply}</span></p>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    <span>Example call</span>
+    <button class="text-link" type="button" aria-controls="call-lines" hidden>Next example <Arrow size={19} /></button>
+  </figcaption>
+</figure>
+<script>
+  import { motionEnabled } from '../../scripts/motion';
+  const figure=document.querySelector<HTMLElement>('[data-conversation]');
+  const next=figure?.querySelector('button');
+  if (figure && next) {
+    const calls=Array.from(figure.querySelectorAll<HTMLElement>('[data-call]'));
+    const paused=matchMedia('(forced-colors:active)');
+    let current=0;
+    let played=false;
+    const cancel=()=>figure.removeAttribute('data-speaking');
+    const answer=()=>{
+      if (!motionEnabled() || document.hidden || paused.matches) return;
+      figure.setAttribute('data-speaking','');
+    };
+    next.hidden=false;
+    next.addEventListener('click',()=>{
+      played=true;
+      calls[current].setAttribute('aria-hidden','true');
+      current=(current+1)%calls.length;
+      calls[current].setAttribute('aria-hidden','false');
+      answer();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer=new IntersectionObserver(([entry])=>{
+        if (!entry.isIntersecting) return;
+        if (!played) answer();
+        played=true;
+        observer.disconnect();
+      },{threshold:.25});
+      observer.observe(figure.querySelector('.speakers')!);
+    }
+    window.addEventListener('prestige:motion',cancel);
+    window.addEventListener('pagehide',cancel);
+    paused.addEventListener('change',cancel);
+  }
+</script>
+<style>
+  .conversation {
+    grid-area:1/2/3;
+    align-self:center;
+    min-width:0;
+  }
+  .conversation-photo {
+    position:relative;
+    margin-left:8%;
+  }
+  .conversation-photo :global(img) {
+    width:100%;
+    aspect-ratio:1.7;
+    height:auto;
+    object-fit:cover;
+    object-position:68% 6%;
+    filter:saturate(.48);
+  }
+  .conversation-photo::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,var(--night),transparent 52%);
+  }
+  .speakers { display:grid; position:relative; margin-top:clamp(-6.75rem,-6vw,-3.5rem); }
+  .exchange {
+    display:grid;
+    gap:1rem;
+    grid-area:1/1;
+    align-content:start;
+    max-width:100%;
+  }
+  .exchange[aria-hidden=true] { visibility:hidden; }
+  .line {
+    border-radius:1.45rem;
+    padding:1.15rem 1.46rem 1.28rem;
+    max-width:min(79%,40ch);
+    font-size:clamp(1.0625rem,.93rem + .34vw,1.375rem);
+    font-weight:455;
+    letter-spacing:-.015em;
+    line-height:1.41;
+    text-wrap:pretty;
+    box-shadow:0 .44rem 1.5rem #02050d29;
+  }
+  .line strong { display:block; font-size:var(--small); font-weight:550; margin-bottom:.3rem; }
+  .caller {
+    justify-self:end;
+    color:var(--night);
+    background:var(--white);
+    border-bottom-right-radius:.32rem;
+  }
+  .caller strong { color:#465165; }
+  .reply {
+    position:relative;
+    justify-self:start;
+    border-bottom-left-radius:.32rem;
+    background:#191f2b;
+    border:1px solid #8b9bb039;
+  }
+  .reply strong { color:var(--accent); }
+  .reply span { display:block; }
+  figcaption {
+    margin-top:1rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:.25rem .85rem;
+    min-height:48px;
+    font-size:var(--control);
+    color:var(--muted);
+  }
+  button { border:0; padding:0; color:var(--white); background:transparent; }
+  [data-speaking] .exchange[aria-hidden=false] .caller { animation:voice-in 310ms var(--ease); }
+  [data-speaking] .exchange[aria-hidden=false] .reply {
+    animation:answer-in 780ms var(--ease) 215ms backwards;
+  }
+  [data-speaking] .exchange[aria-hidden=false] .reply span {
+    animation:answer-words 370ms var(--ease) 622ms backwards;
+  }
+  [data-speaking] .exchange[aria-hidden=false] .reply::after {
+    content:'';
+    position:absolute;
+    left:1.12rem;
+    top:calc(50% - .14rem);
+    width:.34rem;
+    height:.34rem;
+    border-radius:50%;
+    background:var(--muted);
+    box-shadow:.54rem 0 var(--muted),1.08rem 0 var(--muted);
+    opacity:0;
+    animation:turn 363ms linear 236ms;
+  }
+  @keyframes voice-in {
+    from { opacity:0; translate:.56rem 0; }
+  }
+  @keyframes answer-in {
+    0% { opacity:0; clip-path:inset(calc(50% - 1.52rem) calc(100% - 3.65rem) calc(50% - 1.52rem) 0 round 1.37rem); }
+    44% { opacity:1; clip-path:inset(calc(50% - 1.52rem) calc(100% - 3.65rem) calc(50% - 1.52rem) 0 round 1.37rem); }
+    100% { clip-path:inset(0 0 0 0 round 0); }
+  }
+  @keyframes turn {
+    0%, 100% { opacity:0; }
+    30%, 76% { opacity:1; }
+  }
+  @keyframes answer-words {
+    from { opacity:0; clip-path:inset(0 96% 0 0); }
+    to { opacity:1; clip-path:inset(0); }
+  }
+  @media(min-width:49.01rem) and (max-height:50rem) {
+    .conversation-photo :global(img) { aspect-ratio:2; }
+    .conversation-photo { max-width:max(83%,72vh); margin-left:auto; }
+    .speakers { margin-top:clamp(-4.4rem,-5vw,-3.1rem); }
+  }
+  @media(max-width:65rem) {
+    .line { max-width:88%; }
+  }
+  @media(max-width:49rem) {
+    .conversation { width:100%; margin:1.6rem auto 2rem; max-width:34rem; }
+    .line { max-width:90%; padding:1rem min(1.18rem,5vw) 1.2rem; }
+    .conversation-photo { margin-inline:0; }
+    .conversation-photo :global(img) { aspect-ratio:1.44; object-position:60% 9%; }
+  }
+  @media(max-width:26rem) {
+    .speakers { margin-top:-12vw; }
+  }
+  @media(forced-colors:active) {
+    .line { border:1px solid CanvasText; }
+  }
+</style>
