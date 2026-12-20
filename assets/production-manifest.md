@@ -87,3 +87,7 @@ The seven JPEGs in `public/share/` use only the original studio views, Onest and
 ## Access cards
 
 `public/passes/*.webp`. Three blank studio models, original Blender geometry, 20 December 2026. Anodised blue, light aluminium and charcoal studies with a hanging slot, clear coat and foil curves. Each blade of the curve is a different bevelled spline. No vendor device, personal data, identifier or encoded access information. The schedules are fictional examples and the lettering is HTML. [Reproduction](../experiments/optical/README.md#access-cards).
+
+## Shop plan
+
+The [original line drawing](../src/components/guides/SidePlan.astro) uses inline SVG geometry and a CSS hinge. The layout is fictional. It contains no property plan, security specification, customer or manufacturer information.

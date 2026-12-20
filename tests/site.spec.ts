@@ -1408,3 +1408,25 @@ test("access cards and the fixed role selector update one illustrative schedule"
     await expect(p.locator('#rule-staff')).toBeHidden();
   }finally {await touch.close();}
 });
+
+test("the renovation switch redraws the side wall in place without a script",async ({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:390,height:844},hasTouch:true});
+  try{
+    await blockOffSite(ctx,baseURL);
+    const p=await ctx.newPage();
+    await p.goto("/security/alarm-systems/");
+    const toggle=p.getByRole('checkbox',{name:'Show the side door'});
+    const wall=p.locator('.closed-wall'),door=p.locator('.new-door');
+    const y=()=>p.locator('#topic-2').evaluate(el=>Math.round(el.getBoundingClientRect().top+scrollY));
+    const position=await y();
+    await expect(door).toHaveCSS('opacity','0');
+    await toggle.tap();
+    await expect(toggle).toBeChecked();
+    await expect(door).toHaveCSS('opacity','1');
+    await expect(wall).toHaveCSS('opacity','0');
+    await toggle.press('Space');
+    await expect(wall).toHaveCSS('opacity','1');
+    await expect(door).toHaveCSS('opacity','0');
+    await expect.poll(y).toBe(position);
+  }finally { await ctx.close(); }
+});

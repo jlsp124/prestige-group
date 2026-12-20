@@ -75,4 +75,10 @@ On [Stripe Issuing](https://stripe.com/en-ca/issuing), watch the card fan above 
 
 In [the matched recording](http://127.0.0.1:4322/docs/optical/motion.html#passes), the [access schedule](http://127.0.0.1:4321/security/access-control/) uses that same angle and a 900 ms sweep. The fan moves only on a new selection. A card tap, a fixed name or native radio keys choose a role. The door and day change together. The choices remain in one place under the moving cards. The two extra positions use the same three assets. Forced colours keep the schedule and the fixed labelled choices. On a phone, the tilt is omitted.
 
+## A light switch and a drawn arc
+
+Use the period selector on [Webflow Pricing](https://webflow.com/pricing). Its 42 × 24 px track and moving handle change over 300 ms. The computed colour transition uses cubic-bezier(.455,.03,.515,.955). [Niika won Website of the Day with Webflow credited as collaborator](https://www.cssdesignawards.com/sites/webflow-web-design-art-history/34866/). The award belongs to their design history project. The comparison records the control on the company's current pricing page.
+
+[The alarm guide](http://127.0.0.1:4321/security/alarm-systems/#topic-1) uses the same timing, a larger hit target and Prestige’s own paper and dark red. [Watch both switches](http://127.0.0.1:4322/docs/optical/motion.html#lever). The [second comparison](http://127.0.0.1:4322/docs/optical/motion.html#wall) shows the first traced curve on [GSAP SVG](https://gsap.com/svg/) alongside a 724 ms drawn swing arc. The door rotates about the same hinge and its arrow settles after the opening. The native checkbox also works with scripts off.
+
 These are measurements of movement in the browser. A sampling interval of about 16.7 ms, capture cost and application scheduling limit precision. They do not establish a third-party easing function. Direct element positions and full image captures were checked independently. The raw observations stay inside the ignored local `references/captures/encore/` directory.

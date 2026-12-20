@@ -4,6 +4,7 @@ import { divisions } from '../../content/site';
 import Arrow from '../Arrow.astro';
 import Photo from '../Photo.astro';
 import ServiceIntro from '../ServiceIntro.astro';
+import SidePlan from './SidePlan.astro';
 import Passes from './Passes.astro';
 import Entrance from './Entrance.astro';
 
@@ -11,6 +12,7 @@ interface Props { page: DetailPage; questionTitle: string }
 const { page, questionTitle } = Astro.props;
 const division = divisions[page.division];
 const isVideo = page.path === '/monitoring/remote-video-monitoring/';
+const wiring = page.path === '/security/alarm-systems/';
 const access = page.path === '/security/access-control/';
 const cameras = page.path === '/security/video-surveillance/';
 const art = isVideo ? 'property' : page.image;
@@ -34,7 +36,7 @@ const wide = ['wiring','station'].includes(art);
     </div>
   </div>
 </section>
-<section class:list={['guide-steps','paper',{'guide-views':cameras || access, 'guide-entries':access}]} aria-label={page.title + ' guide'}>
+<section class:list={['guide-steps','paper',{'guide-views':cameras || access, 'guide-entries':access,'guide-spread':wiring}]} aria-label={page.title + ' guide'}>
   <div class="wrap">
     <div class="guide-margin">
       <nav aria-label="On this page" class="guide-topics">
@@ -46,13 +48,14 @@ const wide = ['wiring','station'].includes(art);
     <div class="guide-answers">
       {page.sections.map((part,i) => (
         <>
+          {wiring && i===1 && <SidePlan />}
           {(cameras || access) && i===1 && (
             <div class="installation-photo" data-reveal={access ? 'right' : 'left'}>
               <Photo image={access ? 'access' : 'setup'} />
             </div>
           )}
           <section id={'topic-'+(i+1)} data-topic tabindex="-1">
-            <h2 data-reveal={access ? 'left' : 'right'}>{part.heading}</h2>
+            <h2 data-reveal={access || (wiring && i!==2) ? 'left' : 'right'}>{part.heading}</h2>
             <p>{part.body}</p>
             {part.points && <ul>{part.points.map(point => <li>{point}</li>)}</ul>}
             {part.link && <a class="text-link" href={part.link.href}>{part.link.label} <Arrow /></a>}

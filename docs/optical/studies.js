@@ -1,6 +1,7 @@
 // Each recording is identified by a stable shared filename on both sides.
 // Award credits distinguish a particular website from work by the same studio.
 const credits = {
+  webflow: ['CSSDA · Niika with Webflow','https://www.cssdesignawards.com/sites/webflow-web-design-art-history/34866/'],
   nasa: ['Webby Awards · NASA.gov','https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/government-associations/323048/nasagov'],
   stripe: ['CSS Awards · Stripe, 2020', 'https://www.cssawards.org/sites/stripe'],
   off: ['CSS Design Awards · Lando Norris', 'https://www.cssdesignawards.com/sites/lando-norris/48899/', 'https://www.itsoffbrand.com/our-work/lando-norris'],
@@ -12,6 +13,7 @@ const credits = {
 };
 
 const sources = {
+  webflow: ['Webflow Pricing','https://webflow.com/pricing','webflow'],
   issuing: ['Stripe Issuing','https://stripe.com/en-ca/issuing','stripe'],
   nasa: ['NASA Earth Observatory','https://science.nasa.gov/earth/earth-observatory/a-shot-of-smoke-for-delhi-149086/','nasa'],
   appleSupport: ['Apple Support','https://support.apple.com/en-ca','apple'],
@@ -111,5 +113,11 @@ const studies = [
     'Slide across the entrance to see where the wall light falls. Arrow keys and two buttons also work. Selecting the same button again restores the split. Both views are original illustrations.'],
   ['passes','Access cards','Move a card to the centre','issuing','Access control','/security/access-control/',
     'Watch the cards at the top. After a short hold they rotate together, moving the next one upright. Moving over a card gives it a slight tilt.',
-    'Choose Contractor. The pass turns into the middle and the example changes to Tuesdays. The schedule waits for your choice. You can tap a visible card or use the fixed selector.','square']
+    'Choose Contractor. The pass turns into the middle and the example changes to Tuesdays. The schedule waits for your choice. You can tap a visible card or use the fixed selector.','square'],
+  ['lever','Side door switch','Keep the switch steady','webflow','Shop renovation','/security/alarm-systems/#topic-1',
+    'Change the billing period at the top of the page. The handle travels to the opposite end while the track changes colour.',
+    'Toggle Show the side door. The change uses the same 300 ms curve. Only the drawing and the switch change. Webflow is credited as a collaborator on the winning Niika project.'],
+  ['wall','Drawing a door','Trace an arc from a hinge','signal','Alarm systems','/security/alarm-systems/#topic-1',
+    'Reload and watch the first loop of the line draw itself.',
+    'Show the side door. The small arc traces the swing of the door. Its hatching and arrow hold while the switch is on. The moving hinge is specific to this example.']
 ];

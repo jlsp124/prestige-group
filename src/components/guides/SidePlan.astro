@@ -1,0 +1,151 @@
+<figure class="side-plan">
+  <figcaption>Example shop floor plan</figcaption>
+  <svg viewBox="0 0 556 412" fill="none" stroke="currentColor" stroke-width="2"
+    role="img" aria-label="A small shop with a front entrance and space for an additional door in the right wall.">
+    <defs>
+      <pattern id="paper-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M18 0H0V18" stroke="currentColor" stroke-opacity=".112" />
+      </pattern>
+      <pattern id="side-stripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <path d="M0 0V7" stroke="var(--accent)" stroke-width="2.5" opacity=".8"/>
+      </pattern>
+      <g id="seat">
+        <rect x="-12" y="-11" width="24" height="23" rx="5" />
+        <path d="M-12 7c4 1 18 1 24 0" />
+      </g>
+      <g id="rack">
+        <rect width="132" height="28" rx="1"/>
+        <path d="M0 14h132M32 0v28M66 0v28M100 0v28"/>
+      </g>
+    </defs>
+    <rect width="556" height="412" fill="url(#paper-grid)" stroke="none" />
+    <g stroke-width="1.2" opacity=".48">
+      <path d="M55 26h436M68 11v36m409-36v36M62 32l12-12m397 12 12-12M24 46v325M8 56h46M8 355h46M17 63l14-14M17 362l14-14" />
+      <path stroke-dasharray="9 6 1 6" d="M235 23v351M34 191h469" opacity=".55"/>
+    </g>
+    <g class="fittings" stroke-width="1.6" stroke="#76808c" stroke-linejoin="round">
+      <path d="M86 75h131v30H86zM120 75v30m60-30v30M86 146h56v27H86zM96 152h22v15H96zM105 152v6"/>
+      <use href="#seat" transform="translate(159 119)" />
+      <path d="M89 220h35v112H89zM89 260h35m-35 34h35"/>
+      <rect x="173" y="249" width="71" height="56" rx="8"/>
+      <use href="#seat" transform="translate(208 232) rotate(180)" />
+      <use href="#seat" transform="translate(208 322)" />
+      <use href="#seat" transform="translate(156 277) rotate(90)" />
+      <use href="#seat" transform="translate(261 277) rotate(-90)" />
+      <use href="#rack" x="295" y="81"/>
+      <use href="#rack" x="295" y="144"/>
+      <path d="M271 270h37v47h37v20h-74ZM279 280h20v28h-20z"/>
+    </g>
+    <g stroke-width="10">
+      <path d="M68 156V56h212m121 0h76v143m0 76v80h-59m-72 0H68V235"/>
+      <path d="M68 191h90m58 0h19V56m0 135h31" stroke-width="6"/>
+    </g>
+    <g>
+      <path d="M63 156v79m10 0v-79M68 156v79M280 51h121m0 10H280m0-5h121m-60-5v10"/>
+      <path d="M346 355v-72" stroke-width="4"/>
+      <path d="M346 283a72 72 0 0 1 72 72"/>
+      <path d="M216 191v-58m0 0a58 58 0 0 0-58 58"/>
+    </g>
+    <g class="closed-wall">
+      <path d="M477 198v78" stroke-width="10"/>
+    </g>
+    <g class="new-door" stroke="var(--accent)">
+      <path d="M477 199v76h-76a76 76 0 0 1 76-76" fill="url(#side-stripe)" stroke="none" />
+      <path d="M477 275h-76" class="swing" stroke-width="5"/>
+      <path d="M477 199a76 76 0 0 0-76 76" pathLength="1" class="arc"/>
+      <path d="M465 199h24m-24 76h24" stroke-width="6"/>
+      <path d="M537 237h-37m14-14-14 14 14 14" class="mark" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <label class="plan-switch">
+    <input type="checkbox" />
+    <span>Show the side door</span>
+  </label>
+</figure>
+<style>
+  .side-plan {
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    grid-area:1/2;
+  }
+  figcaption {
+    order:2;
+    margin-block:.7rem 1rem;
+    color:var(--muted);
+    font-weight:465;
+  }
+  svg {
+    order:1;
+    width:100%;
+    max-width:35rem;
+    height:auto;
+    color:var(--ink);
+    display:block;
+  }
+  .plan-switch {
+    order:3;
+    display:flex;
+    align-items:center;
+    gap:.84rem;
+    cursor:pointer;
+    font-weight:505;
+    font-size:var(--control);
+    min-height:48px;
+    color:var(--ink);
+  }
+  input {
+    appearance:none;
+    margin:0;
+    flex:none;
+    width:3.125rem;
+    height:1.94rem;
+    background:var(--muted);
+    color:var(--paper);
+    border-radius:3rem;
+    padding:.25rem;
+    cursor:pointer;
+    transition:background-color .3s cubic-bezier(.455,.03,.515,.955);
+  }
+  input::before {
+    content:'';
+    display:block;
+    width:1.44rem;
+    aspect-ratio:1;
+    border-radius:100%;
+    background:currentColor;
+    box-shadow:0 1px 3px #02071045;
+    transition:translate .3s cubic-bezier(.455,.03,.515,.955),scale var(--quick);
+  }
+  input:focus-visible { outline-offset:3px; }
+  input:checked { background:var(--accent); }
+  input:checked::before { translate:1.185rem 0; }
+  .plan-switch:active input::before { scale:.88; }
+  .plan-switch:hover { color:var(--accent); }
+  .new-door { opacity:0; transition:opacity var(--quick); }
+  .closed-wall { transition:opacity 165ms 90ms; }
+  .side-plan:has(:checked) .closed-wall { opacity:0; transition-delay:0ms; }
+  .side-plan:has(:checked) .new-door { opacity:1; }
+  .side-plan:has(:checked) .arc { animation:ink-arc 724ms var(--ease); }
+  .side-plan:has(:checked) .swing {
+    transform-origin:477px 275px;
+    animation:open-door 724ms var(--ease);
+  }
+  .side-plan:has(:checked) .mark { animation:point 425ms 410ms var(--ease) backwards; }
+  @keyframes ink-arc {
+    from { stroke-dasharray:1; stroke-dashoffset:1; }
+    to { stroke-dasharray:1; stroke-dashoffset:0; }
+  }
+  @keyframes open-door { from { transform:rotate(90deg); } to { transform:rotate(0); } }
+  @keyframes point { from { translate:12px 0; opacity:0; } to { translate:0; opacity:1; } }
+  @supports not selector(:has(*)) {
+    .plan-switch,.closed-wall { display:none; }
+    .new-door { opacity:1; }
+  }
+  @media(forced-colors:active) {
+    input { appearance:auto; }
+    .fittings { stroke:CanvasText; }
+    .new-door { stroke:Highlight; }
+  }
+</style>

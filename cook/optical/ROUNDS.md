@@ -107,3 +107,7 @@ Tested drag, Home, End, arrows, touch buttons, motion off, failure of one exposu
 ### Door schedules
 
 The first attempt cropped the left role and lowered the schedule past the bottom of a typical phone. The revised 15-degree fan moves around a lower radius with three complete names. The shorter quotation link uses the same words as the destination. An accessibility inspection also exposed a decorative dot inside the spoken radio description. It is now a drawn separator. Repeated arrow changes, an alternative touch target on each card and a no-script schedule were checked in three engines. WebKit stops at the first radio while Chromium wraps. The test now keeps the rapid changes inside the group.
+
+### A renovation
+
+Adding an entrance is easier to understand in a drawing. This guide now opens with a technician photograph, a row of section links, a shop plan and a shorter pair of topics. The first horizontal index orphaned a single link at 1024 px. It now resolves to two columns at that size. On mobile the first draft placed the next heading immediately under the switch. Giving the illustration a full lower margin separates the two actions. Tap and Space work without script in Chromium, WebKit and Firefox.
