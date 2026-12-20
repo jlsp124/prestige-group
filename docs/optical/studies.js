@@ -1,6 +1,7 @@
 // Each recording is identified by a stable shared filename on both sides.
 // Award credits distinguish a particular website from work by the same studio.
 const credits = {
+  giverny: ['Awwwards · Monet 100','https://www.awwwards.com/sites/monet-100'],
   webflow: ['CSSDA · Niika with Webflow','https://www.cssdesignawards.com/sites/webflow-web-design-art-history/34866/'],
   nasa: ['Webby Awards · NASA.gov','https://winners.webbyawards.com/2025/websites-and-mobile-sites/general-desktop-mobile-sites/government-associations/323048/nasagov'],
   stripe: ['CSS Awards · Stripe, 2020', 'https://www.cssawards.org/sites/stripe'],
@@ -13,6 +14,7 @@ const credits = {
 };
 
 const sources = {
+  monet: ['Monet 100', 'https://100yearsmonet.com/', 'giverny'],
   webflow: ['Webflow Pricing','https://webflow.com/pricing','webflow'],
   issuing: ['Stripe Issuing','https://stripe.com/en-ca/issuing','stripe'],
   nasa: ['NASA Earth Observatory','https://science.nasa.gov/earth/earth-observatory/a-shot-of-smoke-for-delhi-149086/','nasa'],
@@ -122,5 +124,8 @@ const studies = [
     'Show the side door. The small arc traces the swing of the door. Its hatching and arrow hold while the switch is on. The moving hinge is specific to this example.'],
   ['film','Video control','Show the next available action','iphone','Video monitoring','/monitoring/remote-video-monitoring/',
     'Pause the gallery using the small circular control. The symbol switches immediately. Play again to resume.',
-    'Pause the short property film. Play resumes at the same frame. At the end the button offers replay. Reduced motion and data saving start with a still.','detail']
+    'Pause the short property film. Play resumes at the same frame. At the end the button offers replay. Reduced motion and data saving start with a still.','detail'],
+  ['water','Water on contact','Let the reflection carry the impact','monet','Fire and water detection','/monitoring/fire-flood/',
+    'Choose Enter, skip the opening film and move once onto the water below the paintings. Wait with the pointer still. Reflections spread away from the contact.',
+    'Move onto the water, tap the image or tab to the station number. The red reflection travels outwards once. The falling drop and central point of impact belong to Prestige.']
 ];

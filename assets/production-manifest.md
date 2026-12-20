@@ -91,3 +91,7 @@ The seven JPEGs in `public/share/` use only the original studio views, Onest and
 ## Shop plan
 
 The [original line drawing](../src/components/guides/SidePlan.astro) uses inline SVG geometry and a CSS hinge. The layout is fictional. It contains no property plan, security specification, customer or manufacturer information.
+
+## Water
+
+`public/water/impact-*.webp` and `impact.mp4`. Original Blender illustration for Fire and water detection made on 20 December 2026. Analytical surface of revolution with one periodic impact, a glass interface, red and blue studio lights. [Scene and reproducible settings](../experiments/optical/README.md#water). No camera footage, brand, stock textures, audio or third-party animation frames. The wall-mounted fire alarm below uses the separate credited photograph above.

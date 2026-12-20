@@ -121,3 +121,15 @@ foreach ($surface in @('staff','tenant','contractor')) {
 }
 node experiments/optical/badges.mjs
 ```
+
+## Water
+
+The [surface](water.py) is a radial mesh around a moving cavity, rebound and two travelling wave packets. The residual wave of the previous impact meets the next one. A 1.333 refractive index and strips of light put motion into the reflection. The 53-frame study begins and ends at the same phase. It is an illustration, with no claim of fluid simulation. The plate is decorative. Every fact about the detectors is in the text.
+
+Use Blender 4.5, Cycles, Sharp from this checkout and a local FFmpeg with libx264. Set `$env:FFMPEG` to the path to FFmpeg for the video pass.
+
+```powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/water.py -- poster --size 1620 --samples 45 --save
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/water.py -- drop --size 960 --samples 17 --frames 53 --from-t .41 --to-t 1.076
+node experiments/optical/encode-water.mjs
+```

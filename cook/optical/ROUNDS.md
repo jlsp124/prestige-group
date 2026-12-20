@@ -117,3 +117,9 @@ Adding an entrance is easier to understand in a drawing. This guide now opens wi
 The former opening cropped the entrance into a narrow portrait and offered no way to freeze a frame. The new wide opening shades its left edge for reading and moves the film below the copy on small screens. The first laptop view cut into Pause. Aligning the button with the phone action and checking visibility before autoplay keeps it accessible at 1280 × 720. After its 4.33 seconds it stops on the last frame. No repeat until requested.
 
 Chromium, Firefox and WebKit passed the separate pause, replay, reduced motion, data saving and missing-file checks. On Windows some native media requests continued past a Playwright request interception. The test now points the actual element at a missing local file. The visible message and stable poster were verified from the media error event.
+
+### Fire and water
+
+The detector image cropped the bottom of the alarm at 390 px and the flat water reflected two hard rectangular edges. The fire photo now retains its whole composition at either ratio. The water study uses feathered light sources and a periodic impact to put the precise same frame at the entrance and exit. At 820 px two pairs of topics replace a row that left one link alone. The original 1,153,308 byte motion plate was reduced to 417,715 bytes after inspecting three encodes. The still at 580 px is 23,796 bytes.
+
+The interaction in [Monet 100](../../research/optical-gestures.md#water-on-contact) appears in a [paired recording](http://127.0.0.1:4322/docs/optical/motion.html#water). The control tests passed on the final encode in Chromium, WebKit and Firefox. Entry, keyboard focus, return to the original frame, reduced motion, motion changes mid-shot and data saving were checked.

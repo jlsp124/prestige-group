@@ -16,7 +16,6 @@
 .guide-visual :is(video,img,picture) { width:100%; height:100%; object-fit:cover; }
 .guide-visual :is(video,img) { filter:saturate(.72); }
 .guide-visual--answering img { object-position:68% 40%; }
-.guide-visual--fire img { object-position:41% center; }
 .guide-visual--intercom { display:grid; grid-template-rows:1fr auto; background:transparent; }
 .guide-visual--intercom picture { position:relative; min-height:0; }
 .guide-visual--intercom img { position:absolute; object-position:40% 55%; filter:none; }
@@ -113,7 +112,6 @@
   .guide .service-intro { padding-top:0; }
   .guide h1 { align-self:auto; font-size:clamp(2.22rem,10vw,4rem); }
   .guide-visual,.guide-wide .guide-visual { margin-top:.7rem; margin-left:calc(-1 * var(--edge)); width:100vw; min-height:0; aspect-ratio:1.56; }
-  .guide-visual--equipment, .guide-visual--fire { aspect-ratio:1.12; }
   .guide-visual--intercom { display:block; aspect-ratio:auto; }
   .guide-visual--intercom picture { aspect-ratio:1.2; height:auto; }
   .guide-visual--intercom figcaption { padding:.8rem var(--edge) 1rem; }
@@ -242,4 +240,35 @@
   .guide-reading .guide-answers section { display:block; }
   .guide-reading .guide-answers h2 { max-width:none; }
   .guide-reading .guide-answers p { margin-top:1rem; }
+}
+
+.guide-water { overflow:clip; }
+.guide-sensors .detector img { width:100%; height:auto; }
+@media (min-width:49.01rem) {
+  .guide-water { padding-bottom:calc(.6 * var(--space)); }
+  .guide-water .breadcrumb { margin-bottom:0; }
+  .guide-water h1 { max-width:14ch; }
+  .guide-sensors .wrap { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space) 8%; }
+  .guide-sensors .guide-margin, .guide-sensors .guide-answers { display:contents; }
+  .guide-sensors .guide-topics {
+    position:static;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.25rem 1.5rem;
+    grid-column:1/-1;
+    margin-top:calc(-.65 * var(--section-space));
+    padding:0 0 1.2rem;
+    border-bottom:1px solid var(--line);
+  }
+  .guide-sensors .guide-topics p { display:none; }
+  .guide-sensors .guide-answers section + section { margin:0; }
+  .guide-sensors .guide-answers section:first-of-type { align-self:center; }
+}
+@media (min-width:49.01rem) and (max-width:67rem) {
+  .guide-sensors .guide-topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:8%; }
+}
+@media (max-width:49rem) {
+  .guide-sensors .detector { margin-bottom:2rem; }
 }

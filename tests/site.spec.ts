@@ -1480,3 +1480,38 @@ test("reduced motion and data saving require deliberate play and preserve the st
   await expect(page.locator('[data-film] img')).toBeVisible();
   await expect(page.locator('.division-phone__link')).toBeVisible();
 });
+
+test("a single water ripple waits for a gesture and hands back to the still",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/monitoring/fire-flood/");
+  const pool=page.locator('[data-impact]');
+  const film=pool.locator('video');
+  await expect(pool.locator('img')).toBeVisible();
+  await expect(film).not.toHaveAttribute('src',/.+/);
+  await pool.hover();
+  await expect(film).toBeVisible();
+  await expect(film).toBeHidden({timeout:7000});
+  expect(await film.evaluate((el:HTMLVideoElement)=>el.ended && !el.loop)).toBe(true);
+  await page.mouse.move(1,1);
+  await page.locator('.service-intro a').first().focus();
+  await expect(film).toBeVisible();
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(film).toBeHidden();
+  await expect(pool.locator('img')).toBeVisible();
+});
+
+test("the water plate stays still for data saving and reduced motion",async({page})=>{
+  const route="/monitoring/fire-flood/";
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(route);
+  const pool=page.locator('[data-impact]');
+  const film=pool.locator('video');
+  await pool.hover();
+  await expect(film).not.toHaveAttribute('src',/.+/);
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>Object.defineProperty(navigator,"connection",{value:{saveData:true}}));
+  await page.reload();
+  await pool.click();
+  await expect(film).not.toHaveAttribute('src',/.+/);
+  await expect(pool.locator('img')).toBeVisible();
+});

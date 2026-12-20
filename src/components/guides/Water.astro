@@ -1,0 +1,61 @@
+<div class="pool" aria-hidden="true" data-impact>
+  <img src="/water/impact-1000.webp" width="1620" height="1393" alt="" fetchpriority="high"
+    srcset="/water/impact-580.webp 580w, /water/impact-1000.webp 1000w, /water/impact-1620.webp 1620w"
+    sizes="(max-width:49rem) 100vw, (min-width:120rem) 61rem, 52vw" />
+  <video muted playsinline preload="none" hidden></video>
+</div>
+
+<script>
+  import { motionEnabled } from '../../scripts/motion';
+
+  const pool = document.querySelector<HTMLElement>('[data-impact]');
+  const film = pool?.querySelector('video');
+  if (pool && film && film.canPlayType('video/mp4')) {
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string }
+    }).connection;
+    function reset() {
+      if (!film) return;
+      film.hidden=true;
+      film.pause();
+    }
+    const drop = () => {
+      if (film.error || !film.paused || !motionEnabled() || document.hidden ||
+          connection?.saveData || /2g|3g/.test(connection?.effectiveType ?? '')) return;
+      if (!film.src) {
+        film.muted=true;
+        film.src='/water/impact.mp4';
+      }
+      if (film.currentTime>0) film.currentTime=0;
+      void film.play().catch(reset);
+    };
+    film.addEventListener('playing',()=>{ if (!film.paused && motionEnabled()) film.hidden=false; });
+    for (const event of ['error','ended']) film.addEventListener(event,reset);
+    pool.addEventListener('pointerenter',drop);
+    pool.addEventListener('pointerdown',drop);
+    pool.closest('.guide')?.querySelector('.service-intro')?.addEventListener('focusin',event=>{
+      if ((event.target as HTMLElement).matches(':focus-visible')) drop();
+    });
+    window.addEventListener('prestige:motion',reset);
+    window.addEventListener('pagehide',reset);
+    document.addEventListener('visibilitychange',reset);
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting) reset();
+    }).observe(pool);
+  }
+</script>
+<style>
+  .pool {
+    grid-area:1/2/3;
+    align-self:center;
+    justify-self:center;
+    width:122%;
+    aspect-ratio:1/.86;
+    position:relative;
+    mask-image:radial-gradient(ellipse 51% 49% at 50% 50%,#000 58%,transparent);
+  }
+  img, video { position:absolute; inset:0; width:100%; height:100%; }
+  @media(max-width:49rem) {
+    .pool { flex:none; width:min(110vw,37rem); margin:-1rem 0; }
+  }
+</style>
