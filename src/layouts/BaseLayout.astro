@@ -35,6 +35,28 @@ const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/shield.svg" />
     <link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Some WebKit history returns restore the reading position, then focus
+      // the original fragment at load. Keep the first, browser-restored offset.
+      if (location.hash) addEventListener('pagereveal', () => {
+        const nav = performance.getEntriesByType('navigation')[0];
+        if (nav?.type !== 'back_forward' || !scrollY) return;
+        const y = scrollY;
+        const hash = location.hash;
+        addEventListener('pageshow', event => {
+          if (!event.persisted && hash === location.hash && y !== scrollY &&
+            document.activeElement === document.getElementById(hash.slice(1))) {
+            const fragmentY = scrollY;
+            const restore = () => {
+              if (location.hash === hash && scrollY === fragmentY) scrollTo(0,y);
+            };
+            restore();
+            // A second layout can reapply the same fragment position.
+            requestAnimationFrame(() => requestAnimationFrame(restore));
+          }
+        }, {once:true});
+      }, {once:true});
+    </script>
     <slot name="head" />
   </head>
   <body class={className}>

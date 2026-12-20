@@ -38,6 +38,8 @@ Selected [the optical opening and Onest](DESIGN.md) after three concepts, three 
 
 ## Motion specifications and component inventory
 
+[Motion decisions and controls](docs/motion.md) retain the physical camera test as a [comparison](docs/optical/studies/entrance-options.webp). One still with independently exposed reflections was sharper and needed fewer bytes. The image itself triggers the opening. The supporting interactions use a connected timing scale and ordinary links. See the [phone study](docs/optical/studies/entrance-phone.webp).
+
 The [opening](src/components/home/Opening.astro) is complete static HTML. A native menu, call dialog and shared directory lead to ordinary links, the account finder and the editable local worksheet. Four independent links work on the opening view. [Full service descriptions](src/components/home/Services.astro) follow, with a separate picture on each phone link. The desktop image follows focus or pointer entry. An example call, three settings, team directory, native disclosures and a separate view of the arches connect the rest of the page.
 
 ## Interaction inventory
@@ -56,7 +58,7 @@ Baseline build restored after repairing missing optional nested WASI records und
 
 ## Remaining defects
 
-The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored four visible shortcuts. In the build the artwork uses the height left by the title, action and direct links. A second inspection at 320 × 568 and 768 × 844 confirmed the picture no longer intersects the words. Include focus and pointer changes under the stationary pointer in the interruption pass.
+The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored four visible shortcuts. In the build the artwork uses the height left by the title, action and direct links. A second inspection at 320 × 568 and 768 × 844 confirmed the picture no longer intersects the words. The interruption tests caught translucent menu copy, a delayed focusable state and displaced scroll positions. The [updated controls](src/styles/motion.css) and scroll targets now preserve legibility and keyboard operation.
 
 A source-by-source comparison against the original ignored HTML requires the original file. Keep a record of any additional unverified work here.
 
@@ -68,7 +70,7 @@ A source-by-source comparison against the original ignored HTML requires the ori
 - [x] 4. Compare rendered openings and type and choose a system
 - [x] 5. Produce and verify original assets and fallbacks
 - [x] 6. Implement the full private site and preserve functionality
-- [ ] 7. Refine motion and interaction, including interruption
+- [x] 7. Refine motion and interaction, including interruption
 - [ ] 8. Verify intent, metadata, text extraction and indexing boundaries
 - [ ] 9. Test responsive, accessible and performant use
 - [ ] 10. Independent review, three revisions, final comparisons, recordings and build

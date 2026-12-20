@@ -1,0 +1,116 @@
+/* A press is brief. A picture settles more slowly. Only the first
+   homepage exposure uses the full studio timing. All controls work at rest. */
+:where(a,button,summary):active:not(:disabled,.action) { text-decoration-color:currentColor; }
+:where(.call-close,.mobile-menu summary,button[type="reset"],[data-location-reset]) {
+  transition:color var(--feedback), background-color var(--quick), transform var(--press);
+}
+button[type="reset"]:is(:hover,:focus-visible):enabled, [data-location-reset]:hover,
+.mobile-menu summary:is(:hover,:focus-visible), .call-trigger:is(:hover,:focus-visible) svg,
+:is(.menu-list,.call-list,.footer-body) a:active, [data-disclosure] summary:active { color:var(--accent); }
+button[type="reset"]:disabled { opacity:.56; }
+.call-list strong { transition:color var(--quick); }
+[data-disclosure] summary { transition:color var(--feedback); }
+.menu-services a .arrow { transition:transform var(--change) var(--ease), color var(--quick); }
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration:var(--route);
+    animation-timing-function:ease-in-out;
+  }
+  @media (min-height:31.01rem) and (min-width:18.01rem) {
+    .masthead { view-transition-name:header; }
+    ::view-transition-group(header), ::view-transition-old(header), ::view-transition-new(header) {
+      animation-duration:var(--feedback);
+    }
+  }
+  html[data-explore] { scroll-behavior:smooth; }
+  :where(.mobile-menu summary,.call-close,button[type="reset"]):active:not(:disabled),
+  :is(.call-option,.applications label):active span { transform:scale(.965); }
+  :is(.menu-services,.installation-types,.monitoring-options__links,.next-step) a:is(:hover,:focus-visible) .arrow--right,
+  .service-choice:is(:hover,:focus-visible) .arrow { transform:translateX(3px); }
+  [data-menu] .menu-panel {
+    transform:translateY(-8px);
+    transition:transform var(--exit) var(--ease);
+    pointer-events:none;
+  }
+  [data-menu][open] .menu-panel {
+    transform:none;
+    transition-duration:var(--navigation);
+    pointer-events:auto;
+  }
+  [data-menu] .menu-shade { opacity:0; transition:opacity var(--exit); }
+  [data-menu][open] .menu-shade { opacity:1; }
+  [data-menu] .menu-list {
+    clip-path:inset(0 -5rem 100%);
+    transition:clip-path var(--exit) ease-in;
+  }
+  [data-menu][open] .menu-list { clip-path:inset(-1rem -5rem -4rem); transition:clip-path var(--navigation) var(--ease); }
+  [data-menu]::details-content { transition:content-visibility var(--exit) allow-discrete; }
+  /* Discrete closing must never defer the first keyboard focus on open. */
+  [data-menu][open]::details-content { transition:none; }
+  [data-menu]:not([open]) .menu-list { interactivity:inert; }
+  [data-menu][open] .menu-list:has(:focus-visible) { transition:none; }
+  [data-menu][open] .menu-services li { animation:menu-line var(--navigation) var(--ease) backwards; }
+  [data-menu][open] .menu-services li:nth-child(2) { animation-delay:calc(var(--stagger) * .5); }
+  [data-menu][open] .menu-services li:nth-child(3) { animation-delay:var(--stagger); }
+  [data-menu][open] .menu-services li:nth-child(4) { animation-delay:calc(var(--stagger) * 1.5); }
+  @keyframes menu-line { from { opacity:.86; translate:0 -4px; } }
+  .call-sheet {
+    opacity:0;
+    transform:translateY(.7rem);
+    transition:opacity var(--exit), transform var(--exit), display var(--exit) allow-discrete, overlay var(--exit) allow-discrete;
+  }
+  .call-sheet[open] { opacity:1; transform:none; transition-duration:var(--navigation); transition-timing-function:var(--ease); }
+  .call-sheet::backdrop {
+    opacity:0;
+    transition:opacity var(--exit), display var(--exit) allow-discrete, overlay var(--exit) allow-discrete;
+  }
+  .call-sheet[open]::backdrop { opacity:1; }
+  .call-sheet:not([open]),.call-sheet:not([open])::backdrop { pointer-events:none; }
+  @starting-style {
+    .call-sheet[open] { opacity:1; transform:translateY(.7rem); }
+    .call-sheet[open]::backdrop { opacity:0; }
+    [data-menu][open] .menu-panel { transform:translateY(-8px); }
+    [data-menu][open] .menu-shade { opacity:0; }
+    [data-menu][open] .menu-list { clip-path:inset(0 -5rem 55%); }
+  }
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    [data-disclosure]::details-content {
+      interpolate-size:allow-keywords;
+      height:0;
+      opacity:.88;
+      overflow:clip;
+      overflow-clip-margin:8px;
+      transition:height var(--quick) var(--ease), opacity var(--exit), content-visibility var(--quick) allow-discrete;
+    }
+    [data-disclosure][open]::details-content {
+      height:auto;
+      opacity:1;
+      transition:height var(--change) var(--ease), opacity var(--quick);
+    }
+    [data-disclosure][open]:has(a:focus-visible)::details-content { transition:none; }
+    [data-disclosure]:not([open])::details-content { interactivity:inert; }
+  }
+  :is([data-provider-empty],[data-location-empty],[data-quote-preview],[data-quote-provider]):not([hidden]) {
+    animation:resolve var(--navigation) var(--ease) both;
+  }
+  @keyframes resolve { from { opacity:.86; } to { opacity:1; } }
+  @keyframes settle-image { from { scale:1.045; } to { scale:1; } }
+  @keyframes catch-light { from { opacity:.64; scale:1.035; } to { opacity:1; scale:1; } }
+  @keyframes return-light { from { opacity:.6; } to { opacity:1; } }
+  @supports (animation-timeline:view()) {
+    /* Scale changes on the leading part of the photograph. Reversing the
+       scroll reverses the movement. Reading stays in ordinary flow. */
+    :is(.planning-body,.safety-hero__photo,.after-scene) .photo img,
+    .safety-hero__photo > img {
+      animation:settle-image var(--section) var(--ease) both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 96%;
+    }
+    .closing img, .footer-head .brand__shield {
+      animation:return-light var(--section) linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+  }
+}

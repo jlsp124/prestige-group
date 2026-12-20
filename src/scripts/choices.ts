@@ -19,6 +19,9 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
       await image.decode();
       frame.dataset.state = 'ready';
       if (id !== last) return;
+      // Keep an opaque backing until the replacement covers it.
+      root.querySelector('[data-previous]')?.removeAttribute('data-previous');
+      active?.setAttribute('data-previous','');
       active?.removeAttribute('data-selected');
       active = frame;
       frame.setAttribute('data-selected','');
@@ -26,11 +29,19 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
       frame.dataset.state = 'failed';
     }
   }
+  let lastLink: HTMLAnchorElement | undefined;
+  const select = (link: HTMLAnchorElement) => {
+    if (link === lastLink) return;
+    lastLink = link;
+    void choose(link);
+  };
   for (const link of links) {
-    link.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch') void choose(link);
-    });
-    link.addEventListener('focus', () => void choose(link));
+    const point = (event: PointerEvent) => {
+      if (event.pointerType !== 'touch') select(link);
+    };
+    link.addEventListener('pointerenter', point);
+    link.addEventListener('pointermove', point, {passive:true});
+    link.addEventListener('focus', () => select(link));
   }
 }
 export {};

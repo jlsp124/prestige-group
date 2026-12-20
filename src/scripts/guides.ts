@@ -1,10 +1,10 @@
 const video = document.querySelector<HTMLVideoElement>('[data-property-motion]');
 if (video && 'IntersectionObserver' in window) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   let visible = false;
   const sync = () => {
-    if (reduced.matches || connection?.saveData || document.hidden || !visible) {
+    if (reduced.matches || connection?.saveData || /2g|3g/.test(connection?.effectiveType ?? '') || document.hidden || !visible) {
       video.pause();
       if (reduced.matches) video.hidden = true;
       return;

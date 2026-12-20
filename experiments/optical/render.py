@@ -35,7 +35,7 @@ def run(label, size, samples, *options):
 
 
 run("infrared", 800, 16, "--pass-name", "infrared")
-run("glint", 960, 18, "--pass-name", "glint", "--sweep", "-2.5")
+run("glint", 960, 24, "--pass-name", "glint", "--sweep", ".55")
 run("arches", 2400, 64, "--coat", "--save")
 if args.film:
     for index in range(45):

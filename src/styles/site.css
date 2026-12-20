@@ -1,4 +1,5 @@
 @import './navigation.css';
+@import './motion.css';
 
 @font-face {
   font-family: Onest;
@@ -39,10 +40,18 @@
   --control: clamp(1rem, .92rem + .15vw, 1.125rem);
   --ease: cubic-bezier(.2,.68,.22,1);
   --settle: cubic-bezier(.28,.02,.16,1);
-  --press: 100ms;
-  --quick: 190ms;
-  --change: 340ms;
-  --reveal: 600ms;
+  --feedback: 120ms;
+  --press: 95ms;
+  --quick: 185ms;
+  --change: 320ms;
+  --navigation: 275ms;
+  --exit: 145ms;
+  --route: 180ms;
+  --text: 480ms;
+  --reveal: 680ms;
+  --section: 730ms;
+  --cinema: 1340ms;
+  --stagger: 44ms;
 }
 .paper {
   color-scheme: light;
@@ -67,10 +76,15 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  scroll-padding: calc(var(--scroll-offset) + .75rem) 0 1rem;
+  scroll-padding-bottom: 1rem;
   background: var(--night);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+/* Offset content targets only. Top padding on the root moves the document
+   underneath the sticky header when a keyboard user focuses a menu link. */
+:where(main,main [id],main [tabindex],main a,main button,main summary,main input,main select,main textarea,footer a) {
+  scroll-margin-top:calc(var(--scroll-offset) + .75rem);
 }
 body {
   margin: 0;

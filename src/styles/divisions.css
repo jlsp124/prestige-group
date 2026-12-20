@@ -35,7 +35,8 @@
   overflow:clip;
 }
 .security-view__frame { position:absolute; inset:0; opacity:0; transition:opacity var(--change); }
-.security-view__frame[data-selected] { opacity:1; z-index:1; }
+.security-view__frame:is([data-selected],[data-previous]) { opacity:1; }
+.security-view__frame[data-selected] { z-index:1; }
 .security-view :is(.photo,img) { width:100%; height:100%; }
 .security-view img { filter:saturate(.76); }
 .security-view [data-picture="wiring"] img { object-position:61% center; }
@@ -134,7 +135,7 @@
   color:var(--ink);
   font-size:var(--control);
   line-height:1.25;
-  transition:background var(--quick),color var(--quick);
+  transition:border-color var(--quick),transform var(--press);
 }
 .call-option:hover span { border-color:var(--ink); }
 .call-option input:checked + span { background: var(--ink); color:var(--night); border-color:transparent; font-weight:540; }
@@ -258,4 +259,19 @@
 }
 @media(max-width:22rem) {
   .call-option span { padding-inline:.83em; }
+}
+
+.call-wave__mode--urgent .call-wave__trace { stroke-dashoffset:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .call-wave__mode { transition:opacity var(--change); }
+  .call-example:has([value="routine"]:checked) .call-example__story--routine,
+  .call-example:has([value="urgent"]:checked) .call-example__story--urgent {
+    animation:resolve var(--navigation) var(--ease);
+  }
+  .call-example:has([value="urgent"]:checked) .call-wave__mode--urgent .call-wave__trace {
+    animation:connect var(--reveal) var(--settle);
+  }
+  @keyframes connect { from { stroke-dashoffset:.5; } to { stroke-dashoffset:0; } }
+  .shift-example__sign::after { transition:transform var(--change) var(--ease); }
+  .shift-example__steps li::before { transition:color var(--quick); }
 }

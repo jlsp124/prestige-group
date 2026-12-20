@@ -12,7 +12,7 @@ const short: Record<Division, string> = {
 ---
 <nav class="service-index" aria-label="Choose a service">
   {Object.entries(divisions).map(([key,{label,href}]) => (
-    <a class="direct" href={href} data-service={key}>
+    <a tabindex="0" class="direct" href={href} data-service={key}>
       <span class="service-index__title">{label}</span>
       <span class="service-index__short">{short[key as Division]}</span>
       <Arrow direction="diagonal" size={18} />

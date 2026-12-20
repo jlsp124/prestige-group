@@ -14,13 +14,58 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (max-width:
         <img src="/glass/arches-1440.webp" srcset={srcset('webp')} sizes={sizes} width="1440" height="1440" fetchpriority="high" alt="" />
       </picture>
     </div>
+    <script is:inline>
+      // Set the initial exposure during parsing. Even if the deferred module fails,
+      // this plate develops on its own. Without scripts it starts at full brightness.
+      (() => {
+        const art = document.currentScript.parentElement;
+        const image = art.querySelector('img');
+        const connection = navigator.connection;
+        if (connection?.saveData || /2g|3g/.test(connection?.effectiveType)
+          || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2) return;
+        art.dataset.responsive = '';
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        if (motion.matches || document.hidden || location.hash
+          || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+        const key = 'prestige:light';
+        try { if (sessionStorage.getItem(key)) return; } catch { return; }
+        const opening = art.parentElement;
+        const finish = () => {
+          delete opening.dataset.entrance;
+          removeEventListener('pagehide', finish);
+          document.removeEventListener('visibilitychange', finish);
+          motion.removeEventListener('change', finish);
+        };
+        if (!motion.addEventListener || !image.decode) return;
+        addEventListener('pagehide', finish);
+        document.addEventListener('visibilitychange', finish);
+        motion.addEventListener('change', finish);
+        opening.dataset.entrance = 'waiting';
+        image.decode().then(() => requestAnimationFrame(() => {
+          if (!opening.dataset.entrance || scrollY > 16) return finish();
+          opening.dataset.entrance = 'lit';
+          try { sessionStorage.setItem(key, '1'); } catch {}
+          const settle = event => {
+            if (event.animationName === 'develop-glass') {
+              finish();
+              art.removeEventListener('animationend', settle);
+            }
+          };
+          art.addEventListener('animationend', settle);
+        }), finish);
+      })();
+    </script>
   </div>
   <div class="wrap opening__content">
     <div class="opening__copy">
       <h1 id="opening-title">{line1} <br/>&amp; {line2}</h1>
       <p>{opening.description}</p>
-      <a href="#services" class="action">Explore services <Arrow direction="down" size={22} /></a>
+      <a tabindex="0" href="#services" class="action">Explore services <Arrow direction="down" size={22} /></a>
     </div>
     <DivisionIndex />
   </div>
 </section>
+
+<script>
+  import '../../scripts/glass';
+</script>

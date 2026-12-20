@@ -56,6 +56,8 @@ test("the artwork, station, type, property film and installation photos stay wit
     ["glass/arches-1440.webp", 190],
     ["glass/arches-1920.webp", 270],
     ["glass/arches-2400.webp", 350],
+    ["glass/infrared.webp", 27],
+    ["glass/glint.webp", 34],
     ["glass/return-720.webp", 30],
     ["glass/return-1440.webp", 60],
     ["images/apartment-compact.avif", 50],

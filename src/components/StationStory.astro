@@ -187,7 +187,7 @@ const steps = [
     padding-block: clamp(1.75rem, 4.1vw, 3.5rem);
     min-block-size: clamp(15rem, 34vh, 21.5rem);
     border-bottom: 1px solid var(--station-grid);
-    scroll-margin-block-start: var(--station-step-offset);
+    scroll-margin-block-start: calc(var(--scroll-offset) + .75rem + var(--station-step-offset));
   }
 
   .station-story__step:focus-visible {

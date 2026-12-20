@@ -62,4 +62,24 @@ if (sheet && typeof sheet.showModal === 'function') {
   addEventListener('pageshow',restore);
 }
 
+// Preserve normal anchor focus and history. Only the short, intentional move from
+// the opening into the comparison benefits from smooth scrolling.
+document.querySelector('.opening__copy a[href="#services"]')?.addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.explore = '';
+  requestAnimationFrame(() => { delete root.dataset.explore; });
+});
+
+// A history restore or a fragment should land directly at its final position.
+interface PageSwap extends Event {
+  viewTransition?: { skipTransition():void };
+  activation?: { navigationType?:string };
+}
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+window.addEventListener('pageswap', (event:PageSwap) => {
+  if (event.activation?.navigationType === 'traverse' || sheet?.open) event.viewTransition?.skipTransition();
+});
+window.addEventListener('pagereveal', (event:PageSwap) => {
+  if (location.hash || reducedMotion.matches) event.viewTransition?.skipTransition();
+});
 export {};

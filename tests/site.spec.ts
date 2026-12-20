@@ -4,7 +4,7 @@ import { expectedRoutes, sourceRoutes } from "./route-inventory.ts";
 
 const directory = "/answering/locations/";
 const divisions = ["/security/", "/monitoring/", "/answering/", "/worker-safety/"];
-const viewportWidths = [320, 375, 390, 402, 430, 768, 1024, 1440, 1920];
+const viewportWidths = [320, 375, 390, 402, 430, 768, 1024, 1280, 1440, 1920, 2560];
 
 function localPath(pathname: string) {
   return pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -136,12 +136,12 @@ test("every primary choice is a first-screen tap target even with motion disable
     await page.goto("/");
     await page.evaluate(()=>document.fonts.ready);
     for (const path of divisions) {
-      const link=page.locator('main a[href="'+path+'"]');
+      const link=page.locator('.service-index a[href="'+path+'"]');
       await expect(link, path+" at "+width).toBeInViewport({ratio:.99});
       expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
     expect((await measureLayout(page)).documentWidth).toBeLessThanOrEqual(width+1);
-    await expect(page.locator('[data-optics] canvas')).toBeHidden();
+    await expect(page.locator('[data-glass] canvas')).toBeHidden();
   }
 });
 
@@ -210,7 +210,7 @@ test("mobile navigation supports the skip link and Escape before opening a servi
   await page.keyboard.press("Enter");
   await details.getByRole("link").last().focus();
   await page.keyboard.press("Tab");
-  const serviceAction = page.locator('[data-service="security"]');
+  const serviceAction = page.locator('.opening__copy a[href="#services"]');
   await expect(serviceAction).toBeFocused();
   await expect(details).toHaveJSProperty("open", false);
   expect(await serviceAction.evaluate((link) => {
@@ -255,14 +255,14 @@ test("desktop menu and shared brand preserve service and quote navigation", asyn
   const head=page.getByRole('banner');
   await expect(head.locator('a[href="/support/"]')).toBeVisible();
   await expect(head.getByRole('link',{name:'Get a quote',exact:true})).toBeVisible();
-  await head.locator('summary').click();
+  await head.locator('.service-menu summary').click();
   await expect(head.getByRole('link',{name:"Get a quote",exact:true})).toHaveCount(1);
   await page.keyboard.press('Escape');
   await head.getByRole('link',{name:"Get a quote",exact:true}).click();
   await expect(page).toHaveURL(/\/quote\/$/);
   const brand=head.getByRole('link',{name:"Prestige Group",exact:true});
   await expect(brand).toHaveAttribute('href','/');
-  await expect(brand.locator('img[src="/prestige.svg"]')).toHaveAttribute('alt','');
+  await expect(brand.locator('img[src="/shield.svg"]')).toHaveAttribute('alt','');
   await brand.click();
   await expect(page).toHaveURL(/\/$/);
 });
@@ -272,7 +272,7 @@ test("call dialog has four named numbers, closes on Escape and restores history"
   const open=page.locator('header [data-call]');
   const dlg=page.getByRole('dialog');
   await open.focus();await page.keyboard.press('Enter');
-  await expect(dlg).toHaveAccessibleName('Who do you need?');
+  await expect(dlg).toHaveAccessibleName('Call a service team');
   await expect(dlg.locator('a[href^="tel:"]')).toHaveCount(4);
   await expect(dlg.locator('li a').first()).toHaveAttribute("href","tel:+12503740916");
   await expect(dlg.locator('a[href="tel:+17784754320"]')).toContainText('Hewberry');
@@ -294,14 +294,14 @@ test("call dialog has four named numbers, closes on Escape and restores history"
 test("the badge and name remain stationary on a fresh reduced-motion visit",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  const badge=page.locator('.brand img');
-  await expect(badge).toHaveAttribute('src','/prestige.svg');
-  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','/mark-small.svg');
-  await expect(page.locator('h1 span')).toHaveCSS('opacity','1');
-  await expect(page.locator('.skip-reveal')).toBeHidden();
+  const badge=page.locator('header .brand img');
+  await expect(badge).toHaveAttribute('src','/shield.svg');
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','/shield.svg');
+  await expect(page.locator('h1')).toHaveCSS('opacity','1');
+  await expect(page.locator('[data-entrance]')).toHaveCount(0);
   await badge.hover();
   await page.locator('[data-service=answering]').focus();
-  await expect(page.locator('.lens-preview.open')).toHaveCount(0);
+  await expect(page.locator('header .brand__text')).toHaveCSS('opacity','1');
   expect(await page.evaluate(()=>document.getAnimations().filter(animation=>animation.playState==="running").length)).toBe(0);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/answering\/$/);
@@ -390,18 +390,30 @@ test("missing station data and failed footage preserve the poster and instructio
 test("a stale preview cannot replace the most recent service choice",async({page})=>{
   let release!:()=>void;
   const gate=new Promise<void>(go=>{release=go;});
-  let mark!:()=>void;
-  const requested=new Promise<void>(go=>{mark=go});
-  await page.route("**/station/signal-480.webp",async r=>{ mark();await gate;await r.continue().catch(()=>{}) });
-  await page.goto('/');
+  const requested = page.waitForRequest('**/images/wiring-wide.webp');
+  await page.route("**/images/wiring-wide.webp",async r=>{await gate;await r.continue().catch(()=>{})});
+  await page.goto('/security/');
+  const selected=page.locator('[data-picture][data-selected]');
   try {
-    await page.locator('[data-service=monitoring]').focus();
+    await page.locator('[data-choice=wiring]').focus();
     await requested;
-    await page.locator('[data-service=safety]').focus();
-    await expect(page.locator('.lens-preview.open img')).toHaveAttribute('src','/images/field-compact.webp');
+    await page.locator('[data-choice=equipment]').focus();
+    await expect(selected).toHaveAttribute('data-picture','equipment');
   } finally {release()}
-  await page.waitForLoadState('networkidle');
-  await expect(page.locator('.lens-preview.open img')).toHaveAttribute('src','/images/field-compact.webp');
+  await expect(page.locator('[data-picture=wiring]')).toHaveAttribute('data-state','ready');
+  await expect(selected).toHaveAttribute('data-picture','equipment');
+});
+
+test("the latest input wins when a keyboard user switches back to the mouse", async ({page})=>{
+  await page.goto('/#services');
+  const hit = page.locator('[data-choice=operator]');
+  await hit.hover();
+  const selected = page.locator('[data-picture][data-selected]');
+  await expect(selected).toHaveAttribute('data-picture','operator');
+  await page.locator('[data-choice=station]').focus();
+  await expect(selected).toHaveAttribute('data-picture','station');
+  await hit.hover({position:{x:50,y:50}});
+  await expect(selected).toHaveAttribute('data-picture','operator');
 });
 
 test("ordinary links and examples work with touch and no scripting", async ({browser,baseURL})=>{
@@ -579,58 +591,57 @@ test("unknown routes return a recoverable 404 with a link to the service index",
 
 test("the entrance resolves once and reverse navigation preserves the home choices",async ({page})=>{
   await page.goto('/');
-  const root=page.locator('html');
-  await expect(page.locator('[data-optics]')).toHaveAttribute('data-ready','',{timeout:7000});
-  await expect(root).not.toHaveAttribute('data-exposing',/.+/);
-  await expect(page.locator('.wordmark span')).toHaveCSS('opacity','1');
-  await page.locator('main a[href="/security/"]').click();
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('prestige:light'))).toBe('1');
+  await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
+  await expect(page.locator('header .brand__text')).toHaveCSS('opacity','1');
+  await page.locator('[data-service=security]').click();
   await expect(page).toHaveURL(/\/security\/$/);
   await page.goBack();
   await expect(page.locator('[data-service=security]')).toBeInViewport();
   await page.goForward();
   await expect(page).toHaveURL(/\/security\/$/);
   await page.locator('header .brand').click();
-  await expect(root).not.toHaveAttribute('data-exposing',/.+/);
+  await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
   await expect(page.locator('[data-service=monitoring]')).toBeInViewport();
 });
 
-test("without WebGL, the camera remains visible and the directory works",async ({page})=>{
+test("without WebGL, the optical still remains visible and the directory works",async ({page})=>{
   await page.addInitScript(()=>{
     Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:()=>null});
   });
   await page.goto('/#services');
-  await expect(page.locator('.optics-still')).toBeVisible();
-  expect(await page.locator('.optics-still').evaluate((el: HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator('[data-optics] canvas')).toBeHidden();
-  await page.locator('[data-service=answering]').click();
+  await expect(page.locator('.glass-piece img')).toBeVisible();
+  expect(await page.locator('.glass-piece img').evaluate((el: HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('[data-glass] canvas')).toBeHidden();
+  await page.locator('[data-choice=operator]').click();
   await expect(page).toHaveURL(/\/answering\/$/);
 });
 
-test("a loading or blocked lens never gates support, skip or service links",async({page})=>{
+test("a loading or blocked image never gates support, skip or service links",async({page})=>{
   let release!:()=>void;
   const delayed=new Promise<void>(resolve=>{release=resolve});
-  await page.route('**/optics/*.webp',async r=>{await delayed;await r.abort().catch(()=>{})});
+  await page.route('**/glass/arches-*',async r=>{await delayed;await r.abort().catch(()=>{})});
   try{
     await page.goto('/',{waitUntil:'domcontentloaded'});
     await expect(page.locator('header a[href="/support/"]')).toBeInViewport();
     await expect(page.locator('[data-service=security]')).toBeInViewport();
     await page.keyboard.press('Tab');
     await expect(page.locator('.skip')).toBeFocused();
-    await expect(page.locator('html')).not.toHaveAttribute('data-exposing',/.+/);
+    await expect(page.locator('.opening__copy h1')).toHaveCSS('opacity','1');
   }finally{release()}
   await page.waitForLoadState('load');
   await page.locator('[data-service=security]').click();
   await expect(page.locator('main a[href="tel:+17784754320"]').first()).toBeVisible();
 });
 
-test("navigation stays open when the lens finishes loading after a tap", async ({browser,baseURL})=>{
+test("navigation stays open when the image finishes loading after a tap", async ({browser,baseURL})=>{
   const context=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   let release!:()=>void;
   const delayed=new Promise<void>(go=>{release=go});
   try {
     await blockOffSite(context,baseURL);
     const page=await context.newPage();
-    await page.route("**/optics/still-*.webp",async route=>{await delayed;await route.continue().catch(()=>{})});
+    await page.route("**/glass/arches-*",async route=>{await delayed;await route.continue().catch(()=>{})});
     await page.goto("/",{waitUntil:"domcontentloaded"});
     await page.evaluate(()=>window.addEventListener("pageshow",()=>document.body.setAttribute("data-shown",""),{once:true}));
     const menu=page.locator(".mobile-menu");
@@ -644,13 +655,13 @@ test("navigation stays open when the lens finishes loading after a tap", async (
   } finally {release();await context.close()}
 });
 
-test("reduced motion skips lens lighting resources and reveals all words",async({page})=>{
+test("reduced motion skips studio lighting resources and reveals all words",async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const requests:string[]=[];
-  page.on('request',r=>{if(/\/optics\/(lens|light)-/.test(r.url()))requests.push(r.url())});
+  page.on('request',r=>{if(/\/glass\/(glint|infrared)/.test(r.url()))requests.push(r.url())});
   await page.goto('/');
-  await expect(page.locator('[data-optics] canvas')).toBeHidden();
-  await expect(page.locator('.wordmark span')).toHaveCSS('opacity','1');
+  await expect(page.locator('[data-glass] canvas')).toBeHidden();
+  await expect(page.locator('header .brand__text')).toHaveCSS('opacity','1');
   expect(requests).toEqual([]);
 });
 
@@ -692,4 +703,53 @@ test("city search recognises legacy providers and recovers from empty results", 
   await filter.fill("kamloops");
   await matches.first().click();
   await expect(page.locator("main h1")).toContainText("Kamloops");
+});
+
+test("sticky controls preserve the reading position through keyboard focus and history", async ({ page }) => {
+  for (const width of [390,1440]) {
+    await page.setViewportSize({width,height:844});
+    await page.goto("/#services");
+    await page.evaluate(()=>document.fonts.ready);
+    await page.locator("#questions").evaluate(el=>el.scrollIntoView());
+    const y=await page.evaluate(()=>scrollY);
+    const menu=page.locator(width<600?".mobile-menu":".service-menu");
+    await menu.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    const destination = menu.locator('a[href="/answering/"]');
+    await destination.focus();
+    await expect(destination).toBeFocused();
+    expect(Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(2);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/answering\/$/);
+    await page.goBack();
+    await page.evaluate(()=>document.fonts.ready);
+    await expect.poll(async()=>Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(2);
+    await expect(menu).toHaveJSProperty("open",false);
+  }
+});
+
+test("the studio skips extra lighting on a constrained device", async ({page})=>{
+  await page.addInitScript(()=>{Object.defineProperty(navigator,'hardwareConcurrency',{value:2})});
+  await page.goto('/');
+  await expect(page.locator('[data-responsive]')).toHaveCount(0);
+  expect(await page.evaluate(()=>performance.getEntriesByType('resource').some(x=>/glass\/(infrared|glint)/.test(x.name)))).toBe(false);
+  await expect(page.locator('.glass-piece img')).toHaveCSS('opacity','1');
+});
+
+test("an interrupted entrance and repeated disclosure changes leave their final state usable", async ({page})=>{
+  await page.goto('/');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
+  await expect(page.locator('.glass-piece img')).toHaveCSS('opacity','1');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
+  await page.locator('#questions').evaluate(el=>el.scrollIntoView());
+  const first=page.locator('.questions summary').first();
+  await first.focus();
+  for(let i=0;i<5;i++) await page.keyboard.press('Enter');
+  const link=page.locator('.questions details[open] a');
+  await expect(link).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
 });
