@@ -33,6 +33,8 @@ Use `node experiments/optical/directions.mjs a,hanken-grotesk,entrance,d,long a,
 
 ## Final exposures and thumbnails
 
+`node experiments/optical/service-sizes.mjs` builds the on-demand camera window and service thumbnails from the registered WebP pictures. Keep the landscape fallback for wide windows. The maximum height of the phone picture determines which thumbnail to download. See [dimensions and credits](../../assets/production-manifest.md#responsive-copies).
+
 Use the same portable Blender build and `python experiments/optical/render.py $blender --film --resume`. The Blender script uses no file textures. Remove the resume flag after a change of lighting or geometry. The optional film produces 45 physical frames. Frame 44 has the same angle as the high resolution still. The glint and infrared files isolate contributions from the studio and internal filament.
 
 The closing image views the same four pieces of glass from the other side. Rebuild that exposure with `python experiments/optical/render.py $blender --only-turn`. The script writes `turn.png` and a scene file at 2400 × 1538 px. The former crop remains available from revision one, commit `18317dd`.
@@ -166,7 +168,7 @@ node -e "const sharp=require('sharp'); for(const n of [740,1520]) sharp('cook/ch
 
 ### Footer
 
-After the identity, water and worksheet exports, run `node experiments/optical/signature.mjs`. [Five slices and two shield sizes](signature.mjs) use the original light studies and the 19 and 20 master exposures. Letterforms are live site type. The motion layer paints only while the signature is exposed or in focus, with a soft light backing between the image and the type.
+After the identity, water and worksheet exports, run `node experiments/optical/signature.mjs`. [Two sizes of the five slices and the large shields](signature.mjs) use the original light studies and the 19 and 20 master exposures. Letterforms are live site type. The motion layer paints only while the signature is exposed or in focus, with a soft light backing between the image and the type.
 
 ### Menu
 

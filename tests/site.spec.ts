@@ -804,6 +804,35 @@ test("only the chosen desktop service fetches its large alternate photo", async 
   expect(requests).toHaveLength(1);
 });
 
+test("service photographs change size without losing the chosen subject",async ({page})=>{
+  const frames:string[]=[];
+  page.on('request',r=>{if(/\/glass\/signature(?:-small)?\.avif/.test(r.url()))frames.push(new URL(r.url()).pathname);});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/#services');
+  const row=page.locator('.home-services .choice-photo img');
+  await expect(row).toHaveCount(4);
+  await page.locator('.service-list').scrollIntoViewIfNeeded();
+  await expect.poll(()=>row.evaluateAll(list=>list.filter(item=>{
+    const image=item as HTMLImageElement;
+    return image.complete && image.naturalWidth && /-(224|288)\.webp$/.test(image.currentSrc);
+  }).length)).toBe(4);
+  await page.locator('.home-services [data-choice=station]').focus();
+  const station=page.locator('.home-services [data-picture=station]');
+  await expect(station).toHaveAttribute('data-selected','');
+  await page.setViewportSize({width:1440,height:900});
+  await expect(station).toBeVisible();
+  await expect.poll(()=>station.locator('img').evaluate(el=>el.currentSrc)).toContain('station-wide');
+  await page.locator('.home-services [data-choice=equipment]').focus();
+  await expect(page.locator('.home-services [data-picture=equipment]')).toHaveAttribute('data-selected','');
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator('.home-services .choice-photo:visible')).toHaveCount(4);
+  expect(frames).toEqual([]);
+  await page.locator('.signature .brand').focus();
+  await expect.poll(()=>frames.length).toBeGreaterThan(0);
+  expect([...new Set(frames)]).toEqual(['/glass/signature-small.avif']);
+});
+
 test("the data-saving station keeps the poster and the links without drawing a map", async ({page})=>{
   await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
   const requests:string[]=[];
@@ -1822,7 +1851,7 @@ test("footer keeps each number paired with its team and has a finite keyboard re
 
 test("reduced motion leaves a readable footer with no sequence request",async({page})=>{
   const frames:string[]=[];
-  page.on('request',r=>{if(r.url().includes('signature.avif'))frames.push(r.url());});
+  page.on('request',r=>{if(/\/glass\/signature(?:-small)?\.avif/.test(r.url()))frames.push(r.url());});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
   await page.route('**/glass/shield*.webp',route=>route.abort());

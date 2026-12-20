@@ -8,19 +8,20 @@ const stack=[
   ['glass/worksheet-1520.webp',.49],
   ['optics/shield-1260.webp',.52],
 ];
-const width=1176, height=216;
-const layers=await Promise.all(stack.map(async ([file,center], i)=>{
-  const {width:w,height:h}=await sharp('public/'+file).metadata();
-  const crop=Math.round(w*height/width);
-  const input=await sharp('public/'+file)
-    .extract({width:w,height:crop,left:0,top:Math.round(center*h-crop/2)})
-    .resize(width,height)
-    .modulate({brightness:1.14,saturation:1.32})
-    .png().toBuffer();
-  return {input,left:0,top:i*height};
-}));
-const view=sharp({create:{width,height:height*layers.length,channels:3,background:'#070a10'}}).composite(layers);
-console.log(await view.clone().avif({quality:50,effort:6}).toFile('public/glass/signature.avif'));
+for (const [width,height,name] of [[1176,216,'signature'],[480,88,'signature-small']]) {
+  const layers=await Promise.all(stack.map(async ([file,center], i)=>{
+    const {width:w,height:h}=await sharp('public/'+file).metadata();
+    const crop=Math.round(w*height/width);
+    const input=await sharp('public/'+file)
+      .extract({width:w,height:crop,left:0,top:Math.round(center*h-crop/2)})
+      .resize(width,height)
+      .modulate({brightness:1.14,saturation:1.32})
+      .png().toBuffer();
+    return {input,left:0,top:i*height};
+  }));
+  const view=sharp({create:{width,height:height*layers.length,channels:3,background:'#070a10'}}).composite(layers);
+  console.log(await view.clone().avif({quality:50,effort:6}).toFile('public/glass/'+name+'.avif'));
+}
 
 for(const [source,name] of [['master','shield'],['second','shield-lit']]) {
   const image='cook/checkpoints/local/identity/'+source+'.png';

@@ -31,9 +31,14 @@ const backing = preview ? {
   class:list={['photo', className]}
   style={backing}
 >
-  {choice && <source media="(max-width: 54rem)" srcset={thumb} type="image/webp" />}
+  {choice && <source media="(max-width: 54rem)" type="image/webp"
+    srcset={`/images/${image}-224.webp 224w, /images/${image}-288.webp 288w, ${thumb} 366w`}
+    sizes="(max-width: 40rem) 8.5rem, 10rem" />}
   {compactAvif && <source media="(max-width: 767px)" type="image/avif" srcset={`/images/${image}-compact.avif`} width={compact[0]} height={compact[1]} />}
   <source media="(max-width: 767px)" srcset={`/images/${image}-compact.webp`} width={compact[0]} height={compact[1]} />
+  {choice === 'first' && image === 'equipment' &&
+    <source media="(max-aspect-ratio: 19/10)" type="image/avif"
+      srcset="/images/equipment-window.avif" width="1080" height="980" />}
   {wideAvif && !pending && <source type="image/avif" srcset={`/images/${image}-wide.avif`} width={wide[0]} height={wide[1]} />}
   <img
     src={pending ? thumb : full}

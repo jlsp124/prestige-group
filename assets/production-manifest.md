@@ -45,7 +45,7 @@ All entries below are **illustrative stock**. The retained WebP originals use `p
 
 ### Responsive copies
 
-[Build the service sizes](../experiments/optical/service-sizes.mjs) from the licensed crops above. Same framing and credit. The first four are 366 px WebP copies for small illustrations. A wide service image only replaces the thumbnail when requested. Both equipment and the warehouse retain their WebP fallbacks.
+[Build the service sizes](../experiments/optical/service-sizes.mjs) from the licensed crops above. The 366 px WebP copies serve the menu and dense screens. The two smaller sizes keep the same crop and credit for phones. The camera window removes 180 px from each side of the wide image, preserving the complete vertical resolution in a tall panel. A desktop alternate loads on selection. Both equipment and the warehouse retain WebP fallbacks.
 
 | Derivative in public/images | Dimensions | Bytes |
 | --- | --- | ---: |
@@ -53,6 +53,15 @@ All entries below are **illustrative stock**. The retained WebP originals use `p
 | station-thumb.webp | 366 × 366 | 11,450 |
 | operator-thumb.webp | 366 × 417 | 12,982 |
 | worksite-thumb.webp | 366 × 407 | 15,372 |
+| equipment-224.webp | 224 × 243 | 1,922 |
+| equipment-288.webp | 288 × 312 | 4,388 |
+| station-224.webp | 224 × 224 | 6,282 |
+| station-288.webp | 288 × 288 | 9,952 |
+| operator-224.webp | 224 × 255 | 6,528 |
+| operator-288.webp | 288 × 328 | 10,954 |
+| worksite-224.webp | 224 × 249 | 7,998 |
+| worksite-288.webp | 288 × 320 | 13,046 |
+| equipment-window.avif | 1080 × 980 | 85,425 |
 | equipment-wide.avif | 1440 × 980 | 111,182 |
 | night-wide.avif | 1440 × 840 | 87,237 |
 | night-compact.avif | 720 × 750 | 40,641 |
@@ -133,7 +142,7 @@ The bevel behind the worksheet is an original Blender render from 20 December 20
 
 ## Footer
 
-[Signature exporter](../experiments/optical/signature.mjs), 20 December 2026. `public/glass/signature.avif` stores five 1176 × 216 detail crops in a vertical strip. In order they are the arch, its reverse, the water plate, worksheet glass and the shield. Each is original to this redesign. Only the sequence with motion enabled requests this file. Larger versions of both shield exposures at 336 × 368 are `shield-large.webp` and `shield-lit-large.webp` in the same folder. The fallback remains the three-path inline mark. The two chevrons are new stroke geometry.
+[Signature exporter](../experiments/optical/signature.mjs), 20 December 2026. `public/glass/signature.avif` stores five 1176 × 216 detail crops in a vertical strip. `signature-small.avif` uses five 480 × 88 crops on small displays. In order they are the arch, its reverse, the water plate, worksheet glass and the shield. Each is original to this redesign. Only the sequence with motion enabled requests a strip. Larger versions of both shield exposures at 336 × 368 are `shield-large.webp` and `shield-lit-large.webp` in the same folder. The fallback remains the three-path inline mark. The two chevrons are new stroke geometry.
 
 ## Menu
 

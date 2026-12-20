@@ -13,12 +13,12 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
     if (template) template.replaceWith(template.content);
     const image = frame.querySelector('img');
     if (!image) return;
-    frame.dataset.state = 'loading';
-    image.loading = 'eager';
     if (image.dataset.full) {
       image.src = image.dataset.full;
       delete image.dataset.full;
     }
+    image.loading = 'eager';
+    frame.dataset.state = 'loading';
     try {
       await image.decode();
       frame.dataset.state = 'ready';

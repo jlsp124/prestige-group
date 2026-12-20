@@ -325,17 +325,21 @@ button[type="reset"]:disabled { opacity:.56; }
       background-clip:text;
     }
     [data-effects=on] .signature .brand__text {
+      --signature-frames:url('/glass/signature.avif');
       background-image:linear-gradient(118deg,#fff9,transparent 66%,#fff4),linear-gradient(var(--signature-light,#c4cfdf),var(--signature-light,#c4cfdf));
     }
     [data-effects=on] :is(.signature[data-exposed] .brand,.signature .brand:is(:hover,:focus-visible)) .brand__text {
       background-image:linear-gradient(118deg,#fff9,transparent 66%,#fff4),
         linear-gradient(var(--signature-light,#dce8fb99),var(--signature-light,#dce8fb99)),
-        url('/glass/signature.avif');
+        var(--signature-frames);
       background-size:100% 100%,100% 100%,100% 500%;
       background-color:var(--ink);
       animation:project-frames 1190ms step-end both, project-light 1250ms var(--ease) both;
     }
   }
+}
+@media (max-width: 32rem) and (max-resolution: 2.1dppx) {
+  [data-effects=on] .signature .brand__text { --signature-frames:url('/glass/signature-small.avif'); }
 }
 @keyframes project-frames {
   0% { background-position:0 0,0 0,0 0; }

@@ -36,9 +36,11 @@ async function inspect(page,selector,view,width,threshold,times=[null]) {
     await new Promise(ready=>requestAnimationFrame(()=>requestAnimationFrame(ready)));
   });
   const signature=view==='signature';
-  if(signature) await page.evaluate(async()=>{
+  if(signature) await target.evaluate(async el=>{
+    const url = getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+    if(!url) throw Error('The signature has no active film');
     const image=new Image();
-    image.src='/glass/signature.avif';
+    image.src=url;
     await image.decode();
   });
   const image=async()=>sharp(await target.screenshot()).removeAlpha().raw().toBuffer();

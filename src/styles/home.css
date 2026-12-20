@@ -307,6 +307,9 @@
     max-height:max(30rem, min(69vw,100svh - var(--scroll-offset) - 3rem));
     display:block;
   }
+  /* The desktop view needs one picture until a link is picked. Narrow
+     layouts keep all four thumbnails visible, even with scripts off. */
+  .choice-photo:not([data-selected],[data-previous],[data-state="loading"]) { display:none; }
   .choice-photo { background:none; transition:none; }
   .choice-photo .photo { background:#c8c5c1; }
   .service-choice {
