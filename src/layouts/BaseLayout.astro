@@ -56,8 +56,10 @@ const indexable = import.meta.env.PROD && __PRESTIGE_INDEXABLE__ && Astro.site?.
         const sync = (value, fromButton = false) => {
           const changed = root.dataset.effects !== value;
           root.dataset.effects = value;
-          document.querySelectorAll('[data-motion-toggle]').forEach(button =>
-            button.setAttribute('aria-pressed', String(value === 'on')));
+          // The visible state changes. Keep that exact phrase first for
+          // voice input, then name the available command for icon-only views.
+          const name = value === 'on' ? 'Motion on. Disable animations' : 'Motion off. Enable animations';
+          document.querySelectorAll('[data-motion-toggle]').forEach(button => button.setAttribute('aria-label',name));
           if (changed) dispatchEvent(new CustomEvent('prestige:motion', { detail: { fromButton } }));
         };
         const read = () => {

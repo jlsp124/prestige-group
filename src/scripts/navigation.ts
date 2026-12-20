@@ -64,7 +64,7 @@ if ('ResizeObserver' in window) {
     document.documentElement.style.setProperty('--header-box', height + 'px');
     dismissHidden();
   }).observe(header,{box:'border-box'});
-} else window.addEventListener('resize', dismissHidden);
+} else addEventListener('resize', dismissHidden);
 function markHeader() { header.toggleAttribute('data-scrolled', window.scrollY > 8); }
 markHeader();
 window.addEventListener('scroll', markHeader, {passive: true});

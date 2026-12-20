@@ -177,3 +177,7 @@ Compared five title entrances against a recording of OFF+BRAND's contact page. A
 A pixel comparison at 1440 and 390 caught a WebKit fallback face roughly 20 px narrower than the settled heading. WebKit could answer true to the font check while its actual face still reported an error. After layout the face must be loaded. Twenty-four comparisons of temporary and final letters showed the width jump resolved. Minor antialiasing and rounding differences remain, most visible in single-pixel edges in WebKit. A new regression covers the unavailable typeface.
 
 The 200% menu test also caught a race when resizing across 1024 px. A late viewport event closed the open menu even though the actual header container kept its phone layout at both widths. The header now closes only a menu that has left the layout. All twelve focused cases passed in Chromium, WebKit and Firefox.
+
+### The label a voice command can use
+
+The full suite flagged both Motion commands because their short accessible name omitted “on” or “off”. Kept the visible wording first in the name and followed it with the available action. The button now behaves as a command with a changing name. The [W3C button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) distinguishes that case from a toggle with a constant name and a pressed state. The tab preference itself is unchanged. The failed font, menu, preference and WCAG rule tests passed in the three browsers. Additional keyboard paths now cover all eight guides and the error page.

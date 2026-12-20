@@ -5,7 +5,10 @@ import {context,lab,launch,local,save,visit} from './preview-audit.mjs';
 const base = local(process.argv[2]);
 const browser = await launch();
 const paths = ['/','/security/','/monitoring/','/answering/','/worker-safety/',
-  '/security/video-surveillance/','/answering/locations/','/answering/locations/regina/',
+  '/security/video-surveillance/','/security/access-control/','/security/alarm-systems/',
+  '/monitoring/alarm-monitoring/','/monitoring/remote-video-monitoring/','/monitoring/fire-flood/',
+  '/answering/live-answering/','/worker-safety/industrial-monitoring/','/invalid-location/',
+  '/answering/locations/','/answering/locations/regina/',
   '/support/','/quote/','/our-companies/','/contact/'];
 const rows = [], errors = [], partial = [];
 function focusInfo(index) {
