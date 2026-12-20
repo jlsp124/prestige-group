@@ -1,22 +1,16 @@
 ---
 import Arrow from '../Arrow.astro';
-import { answeringMarkets } from '../../content/answering';
+import { marketContacts } from '../../content/market-contacts';
 import ProviderPhone from './ProviderPhone.astro';
 import { legacyContacts } from './legacyContacts';
 
 const providerAliases: Record<string, string> = {
-  hewberry: 'Hewbury H A Burglar alarm install installation repair camera CCTV access control keypad',
+  hewberry: 'Hewbury H A Burglar alarm install installation repair camera cameras CCTV access control keypad',
   'prestige-monitoring': 'Prestige Monitoring Central Station alarm video account',
-  'four-star': '4 Star Fourstar telephone answering reception dispatch',
-  amtrak: 'Amtrak Answering Saskatchewan worker check in equipment elevator',
+  'four-star': '4 Star Fourstar telephone answering reception dispatch worker check in safety',
+  amtrak: 'Amtrak Answering Saskatchewan workforce safety worker check in equipment elevator',
 };
 
-const marketAliases: Record<string, string> = {
-  'fort-st-john': 'Fort Saint John FSJ',
-  'prince-george': 'Replay PG',
-  lloydminster: 'Lloyd Alberta Saskatchewan',
-  cobourg: 'Port Hope CPH',
-};
 ---
 
 <div class="provider-finder" id="provider-contacts" data-provider-finder>
@@ -59,8 +53,8 @@ const marketAliases: Record<string, string> = {
             <div class="provider-row__actions">
               <ProviderPhone provider={provider} />
               <div class="utility-links provider-row__links">
-                <a class="text-link" href={provider.providerUrl}>{provider.providerLabel} <Arrow size={16} direction="diagonal" /></a>
-                {(provider.id === 'four-star' || provider.id === 'amtrak') && <a class="text-link" href="#client-login">Client login help <Arrow size={15} /></a>}
+                <a tabindex="0" class="text-link" href={provider.providerUrl}>{provider.providerLabel} <Arrow size={16} direction="diagonal" /></a>
+                {(provider.id === 'four-star' || provider.id === 'amtrak') && <a tabindex="0" class="text-link" href="#client-login">Client login help <Arrow size={15} /></a>}
               </div>
             </div>
           </li>
@@ -71,15 +65,15 @@ const marketAliases: Record<string, string> = {
     <section class="provider-regions" aria-labelledby="answering-matches-title" data-provider-section data-provider-regions hidden>
       <h2 id="answering-matches-title">Answering by city</h2>
       <ul class="provider-list" role="list">
-        {answeringMarkets.map(({ legacyName, city, province, provinceCode, slug, publishedPhone }) => (
+        {marketContacts.map(({ legacyName, city, provinceCode, path, match, digits }) => (
           <li
-            data-provider-match={[legacyName, city, province, provinceCode, marketAliases[slug], publishedPhone?.label].filter(Boolean).join(' ')}
-            data-provider-phone={publishedPhone?.href.replace('tel:', '')}
+            data-provider-match={match}
+            data-provider-phone={digits}
           >
-            <a class="provider-market" href={`/answering/locations/${slug}/`}>
+            <a tabindex="0" class="provider-market" href={path}>
               <span>
-                <strong>{legacyName ?? city}</strong>
-                <span>{legacyName ? `${city} · ${provinceCode}` : province}</span>
+                <strong>{legacyName}</strong>
+                <span>{city} · {provinceCode}</span>
               </span>
               <Arrow size={19} />
             </a>
@@ -89,16 +83,15 @@ const marketAliases: Record<string, string> = {
     </section>
 
     <div class="provider-empty" data-provider-empty hidden>
-      <p>No matches. Check the name on your bill or choose a service.</p>
-      <a class="text-link" href="/#services">Browse services <Arrow size={16} /></a>
+      <p>Try a shorter name or a phone number from your bill.</p>
+      <a tabindex="0" class="text-link" href="/#services">Browse services <Arrow size={16} /></a>
     </div>
   </div>
-  <a class="text-link provider-directory-link" href="/answering/locations/">Browse answering locations <Arrow size={16} /></a>
+  <a tabindex="0" class="text-link provider-directory-link" href="/answering/locations/">Browse answering locations <Arrow size={16} /></a>
 </div>
 
 <script>
-  const normalize = (value: string) =>
-    value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  import { queryFor, searchable } from '../../scripts/lookup';
 
   for (const finder of document.querySelectorAll('[data-provider-finder]')) {
     const form = finder.querySelector<HTMLFormElement>('[data-provider-search]');
@@ -112,32 +105,27 @@ const marketAliases: Record<string, string> = {
       section,
       regional: section.hasAttribute('data-provider-regions'),
       records: Array.from(section.querySelectorAll<HTMLElement>('[data-provider-match]'), item => {
-        const text = normalize(item.dataset.providerMatch ?? '');
-        return { item, text, words: text.split(' '), phone: item.dataset.providerPhone?.replace(/\D/g, '') ?? '' };
+        return { item, record:searchable(item.dataset.providerMatch, item.dataset.providerPhone) };
       }),
     }));
 
     const filterProviders = () => {
-      const fromPhone = /^[+()\-\d\s]+$/.test(input.value.trim()) ? input.value.replace(/\D/g, '') : '';
-      const query = normalize(input.value);
-      const terms = query ? query.split(' ') : [];
+      const query = queryFor(input.value);
       let total = 0;
       for (const { section, regional, records } of sections) {
         let count = 0;
-        for (const { item, text, words, phone } of records) {
-          const match = (fromPhone && phone.includes(fromPhone)) || terms.every(term =>
-            term.length < 3 ? words.some(word => word.startsWith(term)) : text.includes(term)
-          );
+        for (const { item, record } of records) {
+          const match = query.matches(record);
           item.hidden = !match;
           if (match) count++;
         }
-        section.hidden = (regional && !query) || !count;
+        section.hidden = (regional && !query.active) || !count;
         if (!section.hidden) total += count;
       }
 
       clear.disabled = !input.value;
       empty.hidden = total > 0;
-      const message = query && total ? `${total} ${total === 1 ? 'match' : 'matches'}.` : query ? 'No matches.' : 'Enter a name or city to include regional services.';
+      const message = query.active && total ? `${total} ${total === 1 ? 'match' : 'matches'}.` : query.active ? 'No matches.' : 'Search to include regional answering services.';
       if (status.textContent !== message) status.textContent = message;
     };
 
@@ -320,8 +308,6 @@ const marketAliases: Record<string, string> = {
     color: var(--accent);
 
   }
-
-
 
   .provider-empty {
     padding-block: 1rem;

@@ -58,6 +58,8 @@ Baseline build restored after repairing missing optional nested WASI records und
 
 [Performance measurements](docs/performance.md) cover 72 Chrome lab loads at desktop and throttled phone settings, frame timing, background and offscreen activity, memory after repeated navigation and asset sizes. Cold phone LCP at the 75th percentile across the 24 tests was 1,488 ms. The corresponding INP was 120 ms. No measured layout shift. These results do not predict field percentiles. [Repeat the checks](tests/README.md) after the final revisions.
 
+[Independent critique and revisions](docs/optical/review.md) includes three separate reviewers covering twelve perspectives. The first comparison retained the new phone-first pricing path, service-specific preparation, matching provider in the menu and worksheet, scoped guidance and fallback navigation. 62 desktop and phone pairs reviewed. The actual preview accepts canonical and slashless inputs.
+
 ## Remaining defects
 
 The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored four visible shortcuts. In the build the artwork uses the height left by the title, action and direct links. A second inspection at 320 × 568 and 768 × 844 confirmed the picture no longer intersects the words. The interruption tests caught translucent menu copy, a delayed focusable state and displaced scroll positions. The [updated controls](src/styles/motion.css) and scroll targets now preserve legibility and keyboard operation.

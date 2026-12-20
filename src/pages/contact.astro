@@ -9,8 +9,8 @@ import '../styles/utility.css';
 const callReasons = [
   { id: 'hewberry', title: 'Security installation' },
   { id: 'prestige-monitoring', title: 'Alarm and video monitoring' },
-  { id: 'four-star', title: 'Telephone answering' },
-  { id: 'amtrak', title: 'Worker safety and equipment alerts' },
+  { id: 'four-star', title: 'Telephone answering and worker check-ins' },
+  { id: 'amtrak', title: 'Answering, worker safety and equipment alerts' },
 ].map(({ id, title }) => {
   const provider = legacyContacts.find(contact => contact.id === id);
   if (!provider) throw new Error(`Missing public phone for ${id}`);

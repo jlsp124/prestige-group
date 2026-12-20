@@ -59,3 +59,9 @@ At 568 × 320 the fourth service link originally dropped below the fold. Reduced
 The resource trace showed Chrome requesting large pictures from invisible choices. Limited the initial set with small thumbnails and two additional AVIF encodes. Initial phone traffic through the first interaction fell by about 124 KB on home. Keep the GPU process and heap observations in [the performance report](../../docs/performance.md). The device here prefers reduced motion by default. Preserve it. Exercise motion in isolated contexts for review.
 
 Caught a WebKit event after changing keyboard focus. The same unmoved pointer could restore an old photograph. Ignore an identical coordinate pair. Repeated the transition ten times and verified the scripted path with keyboard then mouse in all three engines. The [accessibility report](../../docs/accessibility.md) separates checks completed here from the remaining human testing.
+
+## Independent review and revision one
+
+Three independent reviewers covered all twelve requested perspectives. The first build was the draft. Read [their findings and the responses](../../docs/optical/review.md). The high-impact issues affected the correct contact, the clarity of the next step, billing-name search and the keyboard path. The same two reviewers caught the Regina handoff separately. Both profiles and telephone numbers now follow a server-defined market rather than untrusted URL data. Existing contact numbers and policy on direct login remain unchanged. Retained 20 changed views across the 62 comparisons. Confirmed that the second set of release-configuration and local search checks still passed.
+
+The three remaining film observations concern menu transitions, the business image and restoring the scroll when closing Call from the footer. The visual pass will tackle short last lines and edge lighting first.

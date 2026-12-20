@@ -1,6 +1,6 @@
 ---
 import Arrow from './Arrow.astro';
-import { answeringMarkets } from '../content/answering';
+import { marketContacts } from '../content/market-contacts';
 
 interface Props {
   title?: string;
@@ -14,27 +14,15 @@ const provinces = [
   { name: 'Ontario', code: 'ON' },
 ].map(province => ({
   ...province,
-  markets: answeringMarkets.filter(market => market.provinceCode === province.code),
+  markets: marketContacts.filter(market => market.provinceCode === province.code),
 }));
 
-const aliases: Record<string, string> = {
-  'fort-st-john': 'Fort Saint John FSJ',
-  'prince-george': 'PG',
-  estevan: 'Estevan Communications',
-};
-
-function providerAliases(url?: string) {
-  const host = url ? new URL(url).hostname : '';
-  if (host === 'fourstarcommunications.com') return 'Four Star Communications 4 Star Fourstar';
-  if (host === 'amtrak365.com') return 'Amtrak Communications';
-  return '';
-}
 ---
 <section class="hero answering-directory" aria-labelledby="markets-heading" data-answering-directory>
   <div class="directory-layout">
     <div class="directory-intro">
       <div class="directory-intro__copy wrap">
-        <a class="directory-back" href="/answering/">
+        <a tabindex="0" class="directory-back" href="/answering/">
           <Arrow direction="left" size={17} /> Telephone answering
         </a>
         {title
@@ -64,13 +52,8 @@ function providerAliases(url?: string) {
               />
               <button type="reset" disabled aria-label="Clear search">Clear</button>
             </div>
-            <p class="directory-count" role="status" data-location-count>{answeringMarkets.length} locations</p>
+            <p class="directory-count" role="status" data-location-count>{marketContacts.length} locations</p>
           </form>
-          <div class="directory-help">
-            <p>Can’t find your city?</p>
-            <a class="text-link" href="/contact/#four-star">Ask about answering <Arrow size={18} /></a>
-            <a class="text-link" href="/support/">Find customer support <Arrow size={18} /></a>
-          </div>
         </div>
 
         <div class="directory-content">
@@ -83,15 +66,8 @@ function providerAliases(url?: string) {
                 </header>
                 <ul role="list">
                   {markets.map(market => (
-                    <li data-market={[
-                      market.city,
-                      market.province,
-                      market.provinceCode,
-                      market.legacyName,
-                      providerAliases(market.legacyUrl),
-                      aliases[market.slug],
-                    ].filter(Boolean).join(' ')}>
-                      <a href={`/answering/locations/${market.slug}/`}>
+                    <li data-market={market.match} data-digits={market.digits}>
+                      <a tabindex="0" href={market.path}>
                         <span class="directory-city">{market.city}</span>{' '}
                         {market.legacyName && <span class="directory-provider">{market.legacyName}</span>}
                         <Arrow class="directory-arrow" size={20} />
@@ -108,7 +84,11 @@ function providerAliases(url?: string) {
             <p>Try a city, a province or the name on your bill.</p>
             <button class="text-link" type="button" data-location-reset>Show all locations <Arrow size={17} /></button>
           </div>
-
+          <div class="directory-help">
+            <p>Can’t find your city?</p>
+            <a tabindex="0" class="text-link" href="/quote/?service=answering">Ask about answering <Arrow size={18} /></a>
+            <a tabindex="0" class="text-link" href="/support/">Find customer support <Arrow size={18} /></a>
+          </div>
         </div>
       </div>
     </div>
@@ -116,15 +96,7 @@ function providerAliases(url?: string) {
 </section>
 
 <script>
-  function normalize(value: string) {
-    return value
-      .normalize('NFD')
-      .replace(/\p{M}/gu, '')
-      .toLowerCase()
-      .replace(/[.'’]/g, '')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ')
-      .trim();
-  }
+  import { queryFor, searchable } from '../scripts/lookup';
 
   const directory = document.querySelector('[data-answering-directory]');
   const form = directory?.querySelector<HTMLFormElement>('[data-location-filter]');
@@ -134,23 +106,20 @@ function providerAliases(url?: string) {
   const reset = empty?.querySelector('button');
   const groups = Array.from(directory?.querySelectorAll<HTMLElement>('[data-location-province]') ?? [], section => {
     const markets = Array.from(section.querySelectorAll<HTMLElement>('[data-market]'), market => {
-      const searchableText = normalize(market.dataset.market ?? '');
-      return { market, searchableText, words: searchableText.split(' ') };
+      return { market, record:searchable(market.dataset.market, market.dataset.digits) };
     });
     return { section, markets };
   });
 
   if (form && input && count && empty && reset) {
     const filterLocations = () => {
-      const terms = normalize(input.value).split(' ').filter(Boolean);
+      const query = queryFor(input.value);
       let total = 0;
 
       for (const { section, markets } of groups) {
         let visible = 0;
-        for (const { market, searchableText, words } of markets) {
-          const matches = terms.every(term => term.length < 3
-            ? words.some(word => word.startsWith(term))
-            : searchableText.includes(term));
+        for (const { market, record } of markets) {
+          const matches = query.matches(record);
           market.hidden = !matches;
           if (matches) visible += 1;
         }
@@ -211,11 +180,12 @@ function providerAliases(url?: string) {
   .directory-field input::placeholder { color:var(--subtle); opacity:1; }
   input::-webkit-search-cancel-button { appearance:none; }
   .directory-field button, .directory-empty button { min-height:44px; color:var(--ink); background:transparent; border:0; font:490 1rem/1.3 var(--body); text-decoration:underline; text-underline-offset:.24em; padding-inline:.9rem; }
+  .directory-field button { flex:none; white-space:nowrap; }
   .directory-field button:focus-visible { outline-offset:-6px; }
   .directory-field:has(input:placeholder-shown) button { display:none; }
   .directory-count { color:var(--muted); margin-top:.7rem; font-size:var(--small); }
-  .directory-help { border-top:1px solid var(--line); padding-top:1.65rem; display:flex; flex-direction:column; align-items:start; }
-  .directory-help p { margin-bottom:.5rem; }
+  .directory-help { margin-top:2.15rem; display:flex; flex-wrap:wrap; column-gap:1.45rem; align-items:center; }
+  .directory-help p { width:100%; margin-bottom:.5rem; }
   .directory-province + .directory-province { margin-top:var(--space); }
   .directory-province__head { display:flex; align-items:baseline; justify-content:space-between; gap:.6em; border-bottom:1px solid var(--outline); padding-bottom:1.15rem; }
   .directory-province__head h2,.directory-empty h2 { font-size:clamp(1.58rem,2.42vw,2.8rem); letter-spacing:-.031em; }
@@ -243,7 +213,7 @@ function providerAliases(url?: string) {
     h1 { font-size:clamp(2.28rem,10.5vw,3.4rem); }
     .directory-body { grid-template-columns:1fr; gap:1.25rem; padding-top:2rem; }
     .directory-tools { display:contents; }
-    .directory-help { order:1; margin-top:.85rem; border:0; padding:0; }
+    .directory-help { margin-top:1.85rem; }
     .directory-search { margin-bottom:.5rem; }
     li a { padding-block:1rem; }
   }

@@ -815,3 +815,114 @@ test("the data-saving station keeps the poster and the links without drawing a m
   await expect(page.locator('[data-station-live]')).toHaveCount(0);
   expect(requests).toHaveLength(0);
 });
+
+test("all regional quote and phone paths retain the named market contact",async ({page})=>{
+  test.setTimeout(75000);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.setViewportSize({width:390,height:844});
+  const cities = sourceRoutes.filter(p=>p.startsWith(directory) && p!==directory);
+  expect(cities).toHaveLength(12);
+  for(const path of cities) {
+    await page.goto(path);
+    const slug = path.split("/").at(-2)!;
+    const title = await page.title();
+    expect(title).toMatch(/answering/i);
+    const contact=await page.locator(".market-provider .primary-contact").getAttribute("href");
+    const name=await page.locator(".provider-name").innerText();
+    expect(contact).toMatch(/^(?:tel:\+1\d{10}|https:\/\/(?:amtrak365|fourstarcommunications)\.com\/)/);
+    const quote="/quote/?service=answering&market="+slug;
+    for (const target of [".quote-direct",".market-plan > a",".foot-quote"])
+      await expect(page.locator(target)).toHaveAttribute("href",quote);
+    await page.locator("header [data-call]").click();
+    const first=page.locator("dialog li:visible a").first();
+    await expect(first).toContainText(name);
+    await expect(first).toHaveAttribute("href",contact!);
+    await page.keyboard.press("Escape");
+    await expect.poll(()=>page.evaluate(()=>!!history.state?.prestigeCall)).toBe(false);
+    await page.locator(".market-plan > a").click();
+    await expect(page.locator("#quote-service")).toHaveValue("answering");
+    await expect(page.locator(".quote-call a.action:visible")).toHaveAttribute("href",contact!);
+    await expect(page.locator(".quote-provider:visible")).toContainText(name);
+    await page.locator("header [data-call]").click();
+    await expect(first).toHaveAttribute("href",contact!);
+    const targets=await page.locator("dialog li:visible a").evaluateAll(rows=>rows.map(a=>a.getAttribute("href")));
+    expect(new Set(targets).size).toBe(targets.length);
+    await page.keyboard.press("Escape");
+    await expect.poll(()=>page.evaluate(()=>!!history.state?.prestigeCall)).toBe(false);
+    await page.locator("#quote-service").selectOption("security");
+    await expect(page.locator(".quote-call a.action:visible")).toHaveAttribute("href","tel:+17784754320");
+  }
+});
+
+test("equipment enquiries, unknown markets and regional worksheet previews keep the correct action",async ({page})=>{
+  await page.goto("/worker-safety/industrial-monitoring/");
+  await page.locator(".service-intro a[href^='/quote/']").click();
+  await expect(page.locator("#quote-service")).toHaveValue("equipment");
+  await expect(page.locator(".quote-call a.action:visible")).toHaveAttribute("href","tel:+13067817111");
+  await page.goto("/quote/?service=answering&market=unknown-town");
+  await expect(page.locator(".quote-call a:visible")).toHaveCount(3);
+  await expect(page.locator("main")).not.toContainText("unknown-town");
+  // Let the browser finish requesting its favicon before measuring form input.
+  await page.goto("/quote/?service=answering&market=prince-george",{waitUntil:"networkidle"});
+  const data:string[]=[];
+  page.on("request",r=>data.push(r.url()));
+  await page.locator("#quote-name").fill("Example");
+  await page.locator("#quote-email").fill("sample@example.test");
+  await page.locator("#quote-city").fill("Prince George");
+  await page.locator(".quote-submit-row button").click();
+  await expect(page.locator("[data-quote-next]")).toHaveAttribute("href","tel:+12505647711");
+  await expect(page.locator("[data-quote-preview]")).toContainText("Nothing was sent");
+  expect(data).toEqual([]);
+});
+
+test("support recognises full billing names and both search tools match public regional aliases",async ({page})=>{
+  await page.setViewportSize({ width:320,height:568 });
+  await page.goto("/support/");
+  for(const [term,id] of [["Hewberry Alarms Ltd.","hewberry"],["Prestige Monitoring Station Inc.","prestige-monitoring"],["Workforce safety","amtrak"]]) {
+    await page.locator("#provider-search").fill(term);
+    await expect(page.locator("#"+id)).toBeVisible();
+  }
+  for(const [path,selector] of [["/support/","#provider-search"],[directory,"#answering-city-search"]]) {
+    await page.goto(path);
+    for(const [term,city] of [
+      ["Replay Message Center","prince-george"],["250.564.7711","prince-george"],["+1 (250) 564 7711","prince-george"],
+      ["Amtrak Saskatoon","saskatoon"],["306-373-7275","saskatoon"],["CPH Port Hope","cobourg"],["4 Star Vernon","vernon"]
+    ]) {
+      await page.locator(selector).fill(term);
+      await expect(page.locator('main a[href="'+directory+city+'/"]')).toBeVisible();
+    }
+  }
+  const query=page.locator("#answering-city-search");
+  await query.fill("");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#answering-city-results a").first()).toBeFocused();
+  await query.fill("Replay");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button",{name:"Clear search"})).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("#answering-city-results a:visible")).toBeFocused();
+});
+
+test("without scripts an open menu cannot cover the next focus target or login fragment",async ({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,javaScriptEnabled:false,reducedMotion:'reduce',viewport:{width:390,height:844}});
+  try {
+    await blockOffSite(ctx,baseURL);
+    const page=await ctx.newPage();
+    await page.goto("/support/");
+    const menu=page.locator("details.mobile-menu");
+    await menu.locator("summary").click();
+    await menu.locator(".menu-quote").focus();
+    await page.keyboard.press("Tab");
+    const login=page.locator("main a[href='#client-login']").first();
+    await expect(login).toBeFocused();
+    const topmost=async (sel:string)=>page.locator(sel).first().evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      const target=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      return !!target && el.contains(target);
+    });
+    expect(await topmost("main a[href='#client-login']")).toBe(true);
+    await menu.locator("a[href$='#client-login']").click();
+    await expect(page.locator("#portal-title")).toBeInViewport();
+    expect(await topmost("#portal-title")).toBe(true);
+  } finally {await ctx.close();}
+});

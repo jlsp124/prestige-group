@@ -4,6 +4,13 @@ import Arrow from '../components/Arrow.astro';
 import ProviderPhone from '../components/utility/ProviderPhone.astro';
 import { legacyContacts } from '../components/utility/legacyContacts';
 import '../styles/utility.css';
+
+const reasons: Record<string,string> = {
+  hewberry: 'Call about an installation, a repair or a change to a door, camera or alarm. For an existing system, have the panel model handy if you know it.',
+  'prestige-monitoring': 'Call the station if it monitors your property and you need to change who gets called after an alarm. Ask how to update the list on your account.',
+  'four-star': 'Call about your answering hours, message delivery or changes to your on-call schedule. If your bill shows another name, look it up under Support.',
+  amtrak: 'Call about live answering or scheduled worker check-ins. For an equipment alert or elevator phone, have the site address and service company’s name ready.',
+};
 ---
 
 <BaseLayout
@@ -34,10 +41,10 @@ import '../styles/utility.css';
             <p class="utility-note">{company.location}</p>
             <ProviderPhone provider={company}/>
           </div>
-          <p class="company-list__description">{company.description}</p>
+          <p class="company-list__description">{reasons[company.id]}</p>
           <div class="company-list__links">
             <a class="text-link" href={company.servicePath}>{company.serviceLabel} <Arrow size={16} /></a>
-            <a class="text-link" href={`/support/#${company.id}`} aria-label={`Contact the team at ${company.name}`}>Contact the team <Arrow size={16} /></a>
+            <a class="text-link" href={company.providerUrl} aria-label={`Contact details for ${company.name}`}>Contact details <Arrow size={16} direction="diagonal" /></a>
           </div>
         </li>
       ))}

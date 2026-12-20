@@ -25,6 +25,7 @@ The first pass uses the installed Chrome channel on Windows outside CI. Set `PRE
 Keep `npm run preview -- --host 127.0.0.1 --port 4321` running in a second terminal. Use the first terminal for the checks. Rebuild after source edits. Do not rebuild while a scan is running.
 
 ```powershell
+npm run audit:routes
 npm run audit:search
 npm run audit:layout
 npm run audit:access
@@ -32,6 +33,7 @@ npm run audit:contrast
 npm run audit:performance
 ```
 
+- [Preview checks](../scripts/check-preview.mjs) inspect the actual built server with and without trailing slashes, intact service choices and branded errors.
 - [Search](../docs/search.md) reads the HTML and browser text with styling, scripts and media blocked. A separate build uses a reserved invalid domain in the ignored test folder to exercise the production switch. No submissions.
 - [Layout and accessibility](../docs/accessibility.md) cover three engines, phone and wide layouts, text changes, real browser zoom, keyboard traversals, menu taps, axe, contrast and device or network fallbacks. The zoom probe creates a temporary Chromium profile with a local extension for tab zoom. It does not install an extension in a personal browser. On both sweeps `AUDIT_BROWSERS` accepts a comma-separated subset of `chromium,webkit,firefox` for debugging the matrix or reflow. Zoom, axe, contrast, focus and resilience use Chromium.
 - [Performance](../docs/performance.md) uses separate static bundle, load, background activity and scroll probes. Run this alone. The lifecycle probe starts an isolated local testing browser so it can observe real hidden-tab behaviour. Browser downloads and raw outputs remain in `cook/checkpoints/local/` with the setup above.

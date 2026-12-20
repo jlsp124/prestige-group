@@ -1,52 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
-import ProviderPhone from '../components/utility/ProviderPhone.astro';
 import { legacyContacts } from '../components/utility/legacyContacts';
+import { marketContacts } from '../content/market-contacts';
 import '../styles/utility.css';
 
-const quoteProviders = [
-  { service: 'security', provider: legacyContacts.find(({ id }) => id === 'hewberry') },
-  { service: 'monitoring', provider: legacyContacts.find(({ id }) => id === 'prestige-monitoring') },
-  { service: 'answering', provider: legacyContacts.find(({ id }) => id === 'four-star') },
-  { service: 'safety', provider: legacyContacts.find(({ id }) => id === 'amtrak') },
+const options = [
+  { service:'security', label:'Security systems and installation', team:'hewberry',
+    advice:'Mention your town, what you want to protect and any equipment you already have. For a new build, have the floor plan and construction schedule handy.' },
+  { service:'monitoring', label:'Alarm and video monitoring', team:'prestige-monitoring',
+    advice:'Have your town, alarm panel model and connection type handy if you know them. Say whether you want an operator to check video when an alarm comes in.' },
+  { service:'answering', label:'Telephone answering', team:'four-star',
+    advice:'Estimate how many calls you get, when you need help and which calls should go straight to someone on duty.' },
+  { service:'safety', label:'Workforce safety', team:'amtrak',
+    advice:'Count the people on each shift. Describe where they work, how often they’ll check in and whether they have cell coverage.' },
+  { service:'equipment', label:'Industrial and elevator monitoring', team:'amtrak',
+    advice:'List the sites and the equipment or elevator phones involved. Explain the alerts you need to receive and who is on duty.' },
 ];
+const offices = new Map(legacyContacts.map(contact=>[contact.id,contact]));
+const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
+  slug,city,provider:legacyName,link:phone?.href ?? legacyUrl,number:phone?.label,
+}));
 ---
 
 <BaseLayout
   title="Get a quote"
   className="utility-page quote-page"
-  description="Find the number to call for an estimate. Try a private quote worksheet for security, monitoring, telephone answering or worker check-ins."
+  description="Choose a service, find the right phone number and see what to have ready for a price. You can also try a private example worksheet."
 >
   <section class="quote-request" aria-labelledby="quote-title">
-    <div class="wrap quote-request__layout">
-      <header class="quote-request__intro">
+    <form class="wrap quote-request__layout" id="project-worksheet" tabindex="-1" action="/quote/" method="get" data-quote-demo novalidate autocomplete="off">
+      <div class="quote-request__intro">
         <h1 id="quote-title" class="utility-title">Get a quote</h1>
-        <p class="utility-intro">Call the team that handles your service for a price. You can try the worksheet first to see which details to have ready.</p>
-
-        <div class="quote-call">
-          {quoteProviders.map(({ service, provider }) => provider && (
-            <div class="quote-call__provider" data-quote-provider={service} hidden>
-              <p><strong>{provider.name}</strong><span>{provider.location}</span></p>
-              <ProviderPhone provider={provider} />
-            </div>
-          ))}
-          <a class="text-link" href="/contact/">Call a service team <Arrow size={17} /></a>
+        <p class="utility-intro">Call for a price. Choose a service to see who to contact and what to have ready.</p>
+        <div class="quote-field quote-select">
+          <label for="quote-service">Service</label>
+          <select class="utility-field" id="quote-service" required disabled data-quote-field>
+            <option value="">Choose a service</option>
+            {options.map(o=><option value={o.service}>{o.label}</option>)}
+            <option value="unsure">I’m not sure yet</option>
+          </select>
+          <p class="quote-error" id="quote-service-error" hidden>Choose a service or select “I’m not sure yet”.</p>
         </div>
 
-        <a class="text-link quote-request__support" href="/support/">Find customer support <Arrow size={16} /></a>
-      </header>
+        <div class="quote-call" data-areas={JSON.stringify(areas)} aria-live="polite" aria-atomic="true">
+          <div data-quote-general>
+            <a tabindex="0" class="action" data-call href="/contact/">Call a service team <Arrow size={18} /></a>
+            <p class="quote-advice">Start with your town and what you’d like help with. The team can confirm availability and discuss costs.</p>
+          </div>
+          {options.map(({service,team,advice}) => {
+            const provider=offices.get(team)!;
+            return (
+              <div class="quote-call__provider" data-quote-provider={service} data-team-id={team} hidden>
+                <p class="quote-provider"><strong>{provider.name}</strong>{' '}<span>{provider.location}</span></p>
+                <a tabindex="0" class="action" href={'tel:'+provider.telephone} aria-label={'Call '+provider.name+' at '+provider.phone}>Call {provider.phone}</a>
+                {service==='answering' && <div class="alternate-contact">
+                  <a tabindex="0" class="text-link" href={'tel:'+offices.get('amtrak')!.telephone}>Amtrak in Regina · {offices.get('amtrak')!.phone}</a>
+                  <a tabindex="0" class="text-link" href="/answering/locations/">Find your city <Arrow size={16}/></a>
+                </div>}
+                {service==='safety' && <div class="alternate-contact">
+                  <a tabindex="0" class="text-link" href={'tel:'+offices.get('four-star')!.telephone}>Four Star in Kamloops · {offices.get('four-star')!.phone}</a>
+                </div>}
+                <p class="quote-advice">{advice}</p>
+              </div>
+            );
+          })}
+        </div>
+        <a tabindex="0" class="text-link quote-request__support" href="/support/">Help with an existing account <Arrow size={16} /></a>
+      </div>
 
-      <form id="project-worksheet" tabindex="-1" action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode" autocomplete="off">
+      <div class="quote-example">
         <div class="quote-form__header">
           <h2 class="utility-heading-title">Project worksheet</h2>
           <p id="quote-mode">
-            <span class="quote-instructions">Use example details only. This worksheet stays in your browser. Nothing you enter is sent to a provider.</span>
-            <span class="quote-noscript">The worksheet needs JavaScript. You can still use the questions below when you <a href="/contact/">call a service team</a>.</span>
+            <span class="quote-instructions">Optional. Use example details only. Your worksheet stays in this tab and sends nothing to the provider.</span>
+            <span class="quote-noscript">The worksheet needs JavaScript. You can still use the questions below when you <a tabindex="0" href="/contact/">call a service team</a>.</span>
           </p>
         </div>
 
-        <fieldset disabled data-quote-fields>
+        <fieldset disabled data-quote-fields aria-describedby="quote-mode">
           <legend class="utility-sr">Quote request details</legend>
           <div class="quote-field">
             <label for="quote-name">Full name</label>
@@ -58,19 +90,7 @@ const quoteProviders = [
             <input class="utility-field" id="quote-email" type="email" required maxlength="254" autocomplete="off" data-quote-field />
             <p class="quote-error" id="quote-email-error" hidden>Enter an email address such as name@example.com.</p>
           </div>
-          <div class="quote-field">
-            <label for="quote-service">Service</label>
-            <select class="utility-field" id="quote-service" required data-quote-field>
-              <option value="">Choose a service</option>
-              <option value="security">Security systems and installation</option>
-              <option value="monitoring">Alarm and video monitoring</option>
-              <option value="answering">Telephone answering</option>
-              <option value="safety">Workforce safety</option>
-              <option value="unsure">I’m not sure yet</option>
-            </select>
-            <p class="quote-error" id="quote-service-error" hidden>Choose a service or select “I’m not sure yet”.</p>
-          </div>
-          <div class="quote-field">
+          <div class="quote-field quote-field--wide">
             <label for="quote-city">Town or city</label>
             <input class="utility-field" id="quote-city" type="text" required maxlength="100" autocomplete="off" data-quote-field />
             <p class="quote-error" id="quote-city-error" hidden>Enter the town or city for this project.</p>
@@ -80,7 +100,7 @@ const quoteProviders = [
             <textarea class="utility-field" id="quote-details" rows="3" maxlength="1200" autocomplete="off"></textarea>
           </div>
           <div class="quote-submit-row">
-            <button class="action btn" type="submit">Preview quote request <Arrow size={17} /></button>
+            <button class="action action--secondary btn" type="submit">Preview quote request <Arrow size={17} /></button>
             <p class="form__status" role="status" data-quote-status></p>
           </div>
           <section class="quote-preview" aria-labelledby="quote-preview-title" data-quote-preview hidden>
@@ -94,21 +114,18 @@ const quoteProviders = [
             </dl>
             <p>Nothing was sent. To ask for a price, call the service team. You can edit your example above.</p>
             <div class="utility-links quote-preview__actions">
-              {quoteProviders.map(({ service, provider }) => provider && (
-                <span data-quote-provider={service} hidden><ProviderPhone provider={provider} /></span>
-              ))}
-              <a class="text-link" href="/contact/" data-quote-choose-team>Choose a service team <Arrow size={16} /></a>
+              <a tabindex="0" class="text-link" href="/contact/" data-quote-next>Choose a service team</a>
               <button class="text-link" type="button" data-quote-clear>Clear the form</button>
             </div>
           </section>
         </fieldset>
-      </form>
-    </div>
+      </div>
+    </form>
   </section>
   <section class="worksheet-info" id="privacy" aria-labelledby="privacy-title">
     <div class="wrap">
       <h2 id="privacy-title">Quote worksheet privacy</h2>
-      <p>The worksheet shows an example in this tab. It doesn’t send a request or save your details to an account. Leave out real contact information, alarm codes and access instructions. For a price, <a href="/contact/">call the service team</a>.</p>
+      <p>The worksheet shows an example in this tab. It doesn’t send a request or save your details to an account. Leave out real contact information, alarm codes and access instructions. For a price, <a tabindex="0" href="/contact/">call the service team</a>.</p>
     </div>
   </section>
 </BaseLayout>
@@ -128,16 +145,61 @@ const quoteProviders = [
 
     if (fieldset && status && service && preview && details && clear) {
       const outputs = Array.from(preview.querySelectorAll<HTMLElement>('[data-quote-value]'));
-      const providers = Array.from(document.querySelectorAll<HTMLElement>('[data-quote-provider]'));
-      const chooseTeam = preview.querySelector<HTMLAnchorElement>('[data-quote-choose-team]');
-      const requested = new URLSearchParams(location.search).get('service');
-      const startService = Array.from(service.options).find(option => option.value === requested)?.value ?? '';
+      const providers = Array.from(form.querySelectorAll<HTMLElement>('[data-quote-provider]'));
+      const general = form.querySelector<HTMLElement>('[data-quote-general]')!;
+      const nextCall = preview.querySelector<HTMLAnchorElement>('[data-quote-next]')!;
+      const params = new URLSearchParams(location.search);
+      const startService = Array.from(service.options).find(option => option.value === params.get('service'))?.value ?? '';
+      type Area = {slug:string;city:string;provider:string;link:string;number?:string};
+      const areas: Area[] = JSON.parse(form.querySelector<HTMLElement>('[data-areas]')?.dataset.areas ?? '[]');
+      // Resolve only an inventory slug. Never use a query string as text,
+      // a telephone number, a URL or a value in the local worksheet.
+      const area = startService === 'answering' && areas.find(item => item.slug === params.get('market'));
+      const callList=document.querySelector<HTMLElement>('[data-call-sheet] .call-list');
+      const entries=Array.from(callList?.querySelectorAll<HTMLElement>('[data-team]') ?? []);
+      let region: HTMLLIElement | undefined;
+      if (area) {
+        const target = providers.find(el => el.dataset.quoteProvider==='answering')!;
+        target.querySelector('strong')!.textContent=area.provider;
+        target.querySelector('.quote-provider span')!.textContent=area.city;
+        const link=target.querySelector<HTMLAnchorElement>('a.action')!;
+        link.href=area.link;
+        link.textContent=area.number ? 'Call '+area.number : 'View contact details';
+        link.setAttribute('aria-label',area.number ? 'Call '+area.provider+' at '+area.number : 'Contact details for '+area.provider);
+        target.querySelector('.alternate-contact a')?.remove();
+        if (callList) {
+          region=document.createElement('li');
+          const call=document.createElement('a');
+          call.href=area.link;
+          const title=document.createElement('span');
+          title.textContent=area.provider;
+          const number=document.createElement('strong');
+          number.textContent=area.number ?? 'Contact details';
+          call.append(title,number);
+          region.append(call);
+        }
+      }
       service.value = startService;
       let attempted = false;
 
       const showProvider = () => {
-        for (const provider of providers) provider.hidden = provider.dataset.quoteProvider !== service.value;
-        if (chooseTeam) chooseTeam.hidden = providers.some(provider => !provider.hidden);
+        const active = providers.find(el=>el.dataset.quoteProvider===service.value);
+        for (const el of providers) el.hidden=el!==active;
+        general.hidden=!!active;
+        const priceLink=active?.querySelector<HTMLAnchorElement>('a.action');
+        const regional=!!region && service.value==='answering';
+        if (callList) {
+          region?.remove();
+          for (const entry of entries) {
+            entry.hidden=regional && entry.querySelector('a')?.href===priceLink?.href;
+            callList.append(entry);
+          }
+          const preferred=regional ? region : entries.find(entry=>entry.dataset.team===active?.dataset.teamId);
+          if (preferred) callList.prepend(preferred);
+        }
+        nextCall.href=priceLink?.href ?? '/contact/';
+        nextCall.textContent=priceLink?.textContent ?? 'Choose a service team';
+        nextCall.setAttribute('aria-label',priceLink?.getAttribute('aria-label') ?? 'Choose a service team');
       };
 
       const clearPreview = () => {
@@ -207,12 +269,13 @@ const quoteProviders = [
         for (const field of fields) showInvalid(field, false);
         showProvider();
         clearPreview();
-        fields[0]?.focus();
+        form.querySelector<HTMLInputElement>('#quote-name')?.focus();
       });
 
       window.addEventListener('pageshow', showProvider);
       showProvider();
       fieldset.disabled = false;
+      service.disabled = false;
     }
   }
 </script>
@@ -230,30 +293,18 @@ const quoteProviders = [
   .worksheet-info .wrap { display:grid; grid-template-columns:minmax(0,.81fr) minmax(0,1.19fr); gap:1.05rem var(--utility-gap); align-items:baseline; }
   .worksheet-info h2 { font-size:clamp(1.35rem,1.84vw,2rem); letter-spacing:-.022em; }
   .worksheet-info p { max-width:60ch; color:var(--muted); }
-  .quote-request__intro h1 { max-inline-size: 12ch; }
-  .quote-request__intro .utility-intro { margin-block-start: 1.02rem; }
-  .quote-request__support { margin-block-start: .3rem; }
-
-  .quote-call {
-    max-inline-size: 26rem;
-    margin-block-start: 1.25rem;
-    padding-block: .55rem .25rem;
-    border-block: 1px solid var(--utility-rule);
-  }
-
-  .quote-call__provider {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: .1rem 1rem;
-    color: var(--muted);
-    padding-block-start: .3rem;
-  }
-
-  .quote-call strong { color: var(--ink); font-weight: 600; }
-  .quote-call__provider p span { color: var(--muted); display: block; font-size: .92rem; }
-  .quote-call__provider :global(.utility-phone) { font-size: clamp(1.18rem, 1.5vw, 1.46rem); }
+  .quote-request__intro .utility-intro { margin-block:1.1rem 1.55rem; }
+  .quote-request__intro { max-width:29rem; }
+  .quote-request__support { margin-top:.3rem; }
+  .quote-call { margin-top:1.35rem; }
+  .quote-select { max-width:100%; }
+  .quote-provider { margin-bottom:.75rem; line-height:1.45; }
+  .quote-provider span { color:var(--muted); display:block; font-size:var(--small); }
+  .quote-advice { margin-block:1.45rem .8rem; color:var(--muted); line-height:1.52; font-size:clamp(1rem,1.2vw,1.2rem); }
+  .alternate-contact { display:flex; flex-direction:column; align-items:start; margin-top:.68rem; }
+  .alternate-contact a { font-size:var(--control); }
+  .quote-select:has(select:disabled), form:has(fieldset:disabled) .utility-intro { display:none; }
+  .quote-example { min-width:0; }
 
   .quote-form__header { padding-block-end: .7rem; }
 
@@ -338,6 +389,8 @@ const quoteProviders = [
   }
 
   @media (max-width: 830px) {
+    .quote-request__intro { max-width:40rem; }
+    .quote-example { border-top:1px solid var(--line); padding-top:2rem; }
     .quote-request__layout, .worksheet-info .wrap { grid-template-columns: minmax(0, 1fr); }
     .quote-request__intro h1 { max-inline-size: none; }
   }

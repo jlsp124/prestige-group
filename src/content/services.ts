@@ -11,7 +11,7 @@ export const servicePages: DetailPage[] = [
     sections: [
       {
         heading: 'Before the walls close',
-        body: 'If you’re building or renovating, bring the floor plan to the installer before the electrical rough-in. A cable for a future camera is easier to run while the wall is open.',
+        body: 'If you’re building or renovating, take your floor plan to the installer before the electrician starts wiring. A cable for a future camera is easier to run while the wall is open.',
       },
       {
         heading: 'After dark',
@@ -54,7 +54,7 @@ export const servicePages: DetailPage[] = [
     sections: [
       {
         heading: 'Wiring a new building',
-        body: 'Mark the doors and windows on your plans and decide where you’ll put the keypad. Before the walls close, ask the installer about cable routes back to the panel and any additions you expect later.',
+        body: 'Talk to Hewberry while you’re drawing up the plans, before the electrician runs the wiring. Mark doors, windows and the keypad on your floor plan. Decide where you might want cameras later, while it’s easy to run cable.',
       },
       {
         heading: 'Keeping parts of an old system',
@@ -62,13 +62,14 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'Connecting to a station',
+        link: { label:'How alarm monitoring works', href:'/monitoring/alarm-monitoring/' },
         body: 'When you want someone to act on an alarm while you’re away, ask which signals can go to a monitoring station. Confirm how the panel will send them before choosing the equipment.',
       },
     ],
     questions: [
       {
         question: 'When should I bring in the installer?',
-        answer: 'For new construction, involve Hewberry during design or before the electrical rough-in. Give the team your town and building schedule so they can confirm availability.',
+        answer: 'For new construction, call during the design stage. Give Hewberry your town and building schedule so the team can confirm availability.',
       },
       {
         question: 'How do I get a price for an upgrade?',
@@ -105,7 +106,8 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'An operator’s view',
-        body: 'If you want someone to look at a camera when an alarm comes in, ask about video verification. The station needs a compatible system and a clear view of the area that set off the alarm.',
+        link: { label:'How video monitoring works', href:'/monitoring/remote-video-monitoring/' },
+        body: 'Hewberry can help you choose the camera and where it goes. For video verification, ask Prestige Monitoring Station whether an operator can see the area that triggered the alarm. The station needs a compatible system.',
       },
     ],
     questions: [

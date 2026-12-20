@@ -34,7 +34,7 @@ export function searchPage(site:URL, path:string, title:string, description:stri
     ? answeringMarkets.find(m => path === directory + m.slug + '/') : undefined;
   const localName = market?.legacyName;
   const topic = market && localName
-    ? (localName.includes(market.city) ? localName : localName + ' in ' + market.city)
+    ? (localName.includes(market.city) ? localName : /answering/i.test(localName) ? localName + ' in ' + market.city : market.city + ' answering | ' + localName)
     : topicTitles[path];
   const fullTitle = path === '/' ? topicTitles['/'] : (topic ?? title) + ' | ' + name;
   const card = shareFor(path);

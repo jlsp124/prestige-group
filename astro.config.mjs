@@ -6,7 +6,9 @@ export default defineConfig({
   site: target.site,
   outDir: target.outDir,
   output: 'static',
-  trailingSlash: 'always',
+  // Canonical links use the slash. Preview must also recover a pasted URL
+  // without it, and serve the site's own 404 on unknown paths.
+  trailingSlash: 'ignore',
   devToolbar: { enabled: false },
   build: { format: 'directory', inlineStylesheets: 'never' },
   server: { host: '127.0.0.1', port: 4321 },

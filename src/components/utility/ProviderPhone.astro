@@ -8,6 +8,6 @@ interface Props {
 const { provider, class: className } = Astro.props;
 ---
 
-<a class:list={['utility-phone', className]} href={`tel:${provider.telephone}`}>
+<a tabindex="0" class:list={['utility-phone', className]} href={`tel:${provider.telephone}`}>
   <span class="utility-sr">Call {provider.name} at </span>{provider.phone}
 </a>

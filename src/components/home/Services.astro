@@ -8,11 +8,11 @@ import { divisions } from '../../content/site';
   <div class="wrap">
     <div class="intro-pair">
       <h2 id="services-title">Find the right service</h2>
-      <p class="lead">Prestige Group connects you with installers and live operators. Already a customer? <a href="/support/">Look up the name on your bill.</a></p>
+      <p class="lead">Prestige Group connects you with installers in Vernon and operators in Kamloops and Regina. Already a customer? <a tabindex="0" href="/support/">Look up the name on your bill.</a></p>
     </div>
     <nav class="service-list" data-choices aria-label="Compare services">
       {serviceIndex.map(({division,image,summary}, i) => (
-        <><a class="service-choice" href={divisions[division].href} data-choice={image}>
+        <><a tabindex="0" class="service-choice" href={divisions[division].href} data-choice={image}>
           <span class="choice-photo" aria-hidden="true" data-picture={image} data-selected={i===0 || undefined}>
             <Photo image={image} alt="" choice={i===0 ? 'first' : 'alternate'} />
           </span>

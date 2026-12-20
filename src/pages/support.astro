@@ -16,17 +16,17 @@ const portalProviders = legacyContacts.filter(({ id }) => id === 'four-star' || 
   className="utility-page support-page"
 >
   <UtilityHeading title="Customer support" introduction="Look for the name on your bill or service agreement. The team that manages your account can help you make changes.">
-    <a class="text-link" href="#client-login">Get help with client login <Arrow direction="down" size={17} /></a>
+    <a tabindex="0" class="text-link" href="#client-login">Get help with client login <Arrow direction="down" size={17} /></a>
   </UtilityHeading>
   <div class="paper">
     <div class="wrap"><ProviderFinder /></div>
   </div>
   <section class="wrap support-login" id="client-login" aria-labelledby="portal-title">
     <div>
-      <h2 class="utility-heading-title" id="portal-title">Client login</h2>
-      <p class="utility-intro">Direct sign-in is unavailable here. For help getting into your account, call the provider on your bill.</p>
-      <a class="text-link" href={clientLoginHelp}>Visit Amtrak’s website <Arrow direction="diagonal" size={18} /></a>
+      <h2 class="utility-heading-title" id="portal-title">Answering service login help</h2>
+      <p class="utility-intro">You can’t sign in on this site. For help with your answering account, call the provider on your bill.</p>
     </div>
+    <div>
     <ul class="support-login__numbers" role="list">
       {portalProviders.map(provider => (
         <li>
@@ -35,6 +35,8 @@ const portalProviders = legacyContacts.filter(({ id }) => id === 'four-star' || 
         </li>
       ))}
     </ul>
+    <a tabindex="0" class="text-link" href={clientLoginHelp}>Visit Amtrak’s website <Arrow direction="diagonal" size={18} /></a>
+    </div>
   </section>
 </BaseLayout>
 
@@ -47,7 +49,7 @@ const portalProviders = legacyContacts.filter(({ id }) => id === 'four-star' || 
     padding-block:var(--utility-space);
   }
   .support-login p { margin-block:1.15rem .65rem; font-size:clamp(1.05rem,1.26vw,1.24rem); }
-  .support-login__numbers { margin:0; padding:0; list-style:none; }
+  .support-login__numbers { margin:0 0 .86rem; padding:0; list-style:none; }
   .support-login__numbers li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; padding-block:1rem; border-bottom:1px solid var(--line); }
   .support-login__numbers li:first-child { padding-top:0; }
   .support-login__numbers h3 { font-size:clamp(1.21rem,1.57vw,1.68rem); letter-spacing:-.018em; }

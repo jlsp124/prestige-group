@@ -4,7 +4,7 @@ import type { Division, ImageKey } from './schema';
 // An illustration describes a possible plan. It never reports a customer's event.
 export const opening = {
   title: 'Security systems & live answering',
-  description: 'Find a team to install alarms and cameras, monitor your property, answer calls or check in on staff working alone.',
+  description: 'Find an installer for alarms and cameras. Arrange 24-hour monitoring, after-hours answering or worker check-ins.',
 };
 
 export const serviceIndex: { division: Division; summary: string; image: ImageKey }[] = [

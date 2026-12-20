@@ -29,6 +29,7 @@ window.addEventListener('popstate', dismissAll);
 matchMedia('(min-width: 64rem)').addEventListener('change', dismissAll);
 
 const header = document.querySelector<HTMLElement>('.masthead')!;
+header.setAttribute('data-menu-ready','');
 // Labels can wrap onto a second row at large text sizes. Use the real banner
 // height for in-page links, focus targets and the scrollable mobile menu.
 if ('ResizeObserver' in window) {

@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "audit:routes": "node scripts/check-preview.mjs",
     "audit:layout": "node scripts/check-layout-matrix.mjs && node scripts/check-zoom.mjs",
     "audit:access": "node scripts/check-access.mjs && node scripts/check-focus.mjs && node scripts/check-resilience.mjs",
     "audit:contrast": "node scripts/check-text-contrast.mjs && node scripts/check-text-contrast.mjs --lighting",

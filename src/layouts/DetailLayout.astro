@@ -64,6 +64,7 @@ const next = {
                     <h2>{part.heading}</h2>
                     <p>{part.body}</p>
                     {part.points && <ul>{part.points.map(point => <li>{point}</li>)}</ul>}
+                    {part.link && <a class="text-link" href={part.link.href}>{part.link.label} <Arrow /></a>}
                     {isVideo && i===0 && <a class="text-link" href="/monitoring/#response">See an example alarm <Arrow /></a>}
                   </section>
                 ))}

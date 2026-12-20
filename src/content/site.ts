@@ -1,3 +1,4 @@
+import { marketContacts } from './market-contacts';
 import { answeringPages } from './answering';
 import { servicePages } from './services';
 import type { Division, SiteLink } from './schema';
@@ -25,6 +26,9 @@ export function serviceFor(path: string) {
 }
 
 export function quoteFor(path: string) {
+  const market = marketContacts.find(contact=>contact.path===path);
+  if (market) return '/quote/?service=answering&market=' + market.slug;
+  if (path==='/worker-safety/industrial-monitoring/') return '/quote/?service=equipment';
   const service = serviceFor(path);
   return service ? '/quote/?service=' + service : '/quote/';
 }

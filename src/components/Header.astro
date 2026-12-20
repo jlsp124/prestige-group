@@ -2,6 +2,7 @@
 import Brand from './Brand.astro';
 import Arrow from './Arrow.astro';
 import { divisions, quoteFor, serviceFor } from '../content/site';
+import { marketContacts } from '../content/market-contacts';
 import { legacyContacts } from './utility/legacyContacts';
 
 const path = Astro.url.pathname;
@@ -12,14 +13,17 @@ const secondary = [
   ['Our companies','/our-companies/'], ['Contact','/contact/'],
   ['Client login help','/support/#client-login'], ['Answering locations','/answering/locations/'],
 ];
-const quote = quoteFor(path);
+const worksheet = path === '/quote/';
+const quote = worksheet ? '#project-worksheet' : quoteFor(path);
+const market = marketContacts.find(m=>m.path === path);
 const callTeams = [
   ['hewberry','Security installation'], ['prestige-monitoring','Alarm monitoring'],
-  ['four-star','Telephone answering'], ['amtrak','Workforce safety'],
+  ['four-star','Answering and worker check-ins'], ['amtrak','Answering, worker safety and equipment alerts'],
 ].map(([id,job]) => {
   const provider = legacyContacts.find(contact => contact.id === id)!;
   return {...provider, job};
-}).sort((a,b) => Number(path.startsWith(b.servicePath)) - Number(path.startsWith(a.servicePath)));
+}).filter(team=>market?.phone?.href !== 'tel:'+team.telephone)
+  .sort((a,b) => Number(path.startsWith(b.servicePath)) - Number(path.startsWith(a.servicePath)));
 ---
 <header class="masthead">
   <div class="wrap masthead__inner">
@@ -53,7 +57,7 @@ const callTeams = [
         </svg>
         <span>Call</span>
       </a>
-      {path !== '/quote/' && <a tabindex="0" class="action action--secondary quote-direct" href={quote}>Get a quote <Arrow direction="diagonal" size={17}/></a>}
+      <a tabindex="0" class="action action--secondary quote-direct" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote <Arrow direction={worksheet ? 'down' : 'diagonal'} size={17}/></a>
       <details class="mobile-menu" data-menu>
         <summary aria-label="Menu" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span></summary>
         <div class="menu-panel" id="site-menu">
@@ -67,7 +71,7 @@ const callTeams = [
             <ul class="menu-second" role="list">
               {secondary.map(([label,href]) => <li><a tabindex="0" href={href} aria-current={current(href)}>{label}</a></li>)}
             </ul>
-            {path !== '/quote/' && <a tabindex="0" class="action menu-quote" href={quote}>Get a quote <Arrow direction="diagonal" size={17}/></a>}
+            <a tabindex="0" class="action menu-quote" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote <Arrow direction={worksheet ? 'down' : 'diagonal'} size={17}/></a>
           </div>
         </div>
       </details>
@@ -82,9 +86,19 @@ const callTeams = [
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4" stroke="currentColor" stroke-width="1.6"/></svg>
       </button></form>
     </div>
+    <a tabindex="0" class="text-link call-support" href="/support/">Help with an existing account <Arrow size={19}/></a>
     <ul role="list" class="call-list">
-      {callTeams.map(team => (
+      {market && (
         <li>
+          <a tabindex="0" href={market.phone?.href ?? market.legacyUrl}>
+            <span>Answering in {market.city}<small>{market.legacyName}</small></span>
+            <strong>{market.phone?.label ?? 'Contact details'}</strong>
+            {!market.phone && <Arrow direction="diagonal" size={17} />}
+          </a>
+        </li>
+      )}
+      {callTeams.map(team => (
+        <li data-team={team.id}>
           <a tabindex="0" href={'tel:'+team.telephone}>
             <span>{team.job}<small>{team.name} · {team.location}</small></span>
             <strong>{team.phone}</strong>
@@ -92,7 +106,6 @@ const callTeams = [
         </li>
       ))}
     </ul>
-    <a tabindex="0" class="text-link" href="/support/">Help with an existing account <Arrow size={19}/></a>
   </div>
 </dialog>
 
