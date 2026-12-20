@@ -1,52 +1,26 @@
-# Prestige Group concept and review
+# Prestige Group · black glass review
 
-`GATE: OPEN 66 (rounds used up)`
+[Opening film](../docs/preview/opening.mp4) · [Desktop](../docs/preview/desktop.mp4) · [Phone](../docs/preview/phone.mp4) · [Review gallery](../docs/preview/README.md) · [Logo files](../assets/identity/README.md)
 
-## Concept
+## Delivered
 
-The private website covers all 23 pages in Terry's review and seven additional division or utility routes. It builds 30 content pages plus a 404. The four-division index, 12 answering markets, legacy companies, support and quote demonstration are usable locally.
+The site opens with a dark front element, eighteen red emitters and a travelling light on the name. Four service links are available before the lighting finishes. On desktop a focus or hover changes the image in the lens. Phones open a service immediately. The revised shield keeps the outline and paired signal arcs, with a silver rim and a red centre. The client-facing version is a proposed digital mark.
 
-The daylight recut combines a camera and its shadow with a stepped paper inset. The photograph carries its shape into the phone layout. The operational chapter introduces an operator, then lets visitors inspect setup, verification and response using original crop motion and licensed photographs. The industries, location finder, companies and customer exits have separate compositions. The company chapter includes a direct path to the shared Four Star and Amtrak client login. [Per-control and section provenance](../research/implementation-provenance.md)
+All 23 original destinations have working paths. Seven additional pages cover the other service overviews, company information and customer tasks. A separate 404 offers recovery. Security leads with a provider and service options. Monitoring follows one illustrative signal into Kamloops. Answering compares two call paths. Workforce safety shows a missed check-in. The directory and Support can match an existing name to a contact.
 
-## What was verified
+The [local instructions](../README.md) build the site from checked-in exports. The digital identity, camera generator, globe data, original graphics, local fonts, illustrative media and licences are described in [the asset inventory](../assets/production-manifest.md). [Reference research](../research/black-glass.md) links the design decisions to the award sites, downloaded code studies and earlier creator research.
 
-- Astro type check across 27 files, build of 31 HTML files and all three static checks. A clean tracked-file archive installed, compiled and built without the client review bundle.
-- The normal layout matrix covered 30 routes, nine widths and two browser engines. An additional 120 checks covered 200% text at 320 and 390px. The targeted suite ran 20 checks in Chrome and 19 in Windows WebKit, covering mobile navigation, failure and rapid-response states, layout links, and local quote editing. The separate full Tab-order check ran in Chrome.
-- Six automated WCAG states, additional accessibility-tree and focused-link evidence, responsive picture selection and a current HTML 404 on Astro preview. Browser checks are scoped to the tested states. Apple-device Safari, an actual screen reader session and field metrics remain unmeasured.
-- Quote validation, edit and clear flows were tested with invented example information and zero requests or persistence. Existing provider links were checked without signing in or contacting anyone.
-- The delivery lab sample put median LCP at 204ms desktop home, 1,204ms simulated phone home, and 780ms simulated phone quote. Maximum observed CLS was 0.000331, 0 and 0 respectively. The wide photograph is 159 KiB. Supported phones use a 42 KiB AVIF with a 60 KiB WebP fallback. [Full browser evidence](../tests/evidence.md) · [Asset evidence](../assets/production-manifest.md)
+## Verification
 
-## Reference, motion and review
+- [The evidence report](../tests/evidence.md) distinguishes the clean export, browser journeys, phone simulation, timing, enlarged text and assisted navigation checks. The final application revision is [11f3ad9](https://github.com/jlsp124/prestige-group/tree/11f3ad94081c95731f66d099ed181bc87b6c65b2).
+- [The review record](ROUNDS.md) covers four rounds with three independent reviewers per round. The panel’s stretch target was not reached. [The design audit](audits/r04/design-slop.md) and [all open Taste findings](audits/r04/taste-gate.md) record the remaining trade-offs.
+- All sampled LCP and CLS values met the local goals. The worst final interaction exceeded the 200 ms aim. An early first swipe can still pause on a graphics-cold browser. Three cold loads per page cannot establish field performance. No conversion rate is claimed.
+- The dependency report includes four moderate npm audit entries in the SVG tooling chain. The recommended automatic downgrade was not applied.
 
-The project examined professional sites and studios, recorded live annual winners and equivalents, and kept timing and access limitations with their captures. The eight additional videos have timestamped notes from ordinary playback and public transcript evidence. Two have longer visual close reads. Full runtimes were outside the observed coverage. The checked GitHub revision of the private Design Intelligence repository matched the clean local checkout. [Research index](../references/README.md) · [Longer video close reads](../research/video-close-read.md)
+## Before launch
 
-Reanimate ran locally against verified reference clips and the recorded Prestige scenes. It informed a fixed photographic aperture, a visible seam, and a tested move from 640ms to 420ms to 280ms. Links stay outside the motion and reduced motion uses a complete still. A cross-document trial exposed a temporary hit-test interruption around a destination quote button. The production route uses immediate navigation. The offline Blender comparison remains available as an original experiment. [Frame evidence](../research/reanimate-workflow.md) · [Motion ledger](../docs/motion.md) · [Blender camera study](../experiments/blender/README.md)
+Keep this branch private. The original version remains on [main at fb98dbc](https://github.com/jlsp124/prestige-group/tree/fb98dbc32d9625747d6342e20bc940d039c6aa41). No production host, redirect, DNS, form service or live customer account was changed.
 
-The user rated the first presentation around 4/10 against the annual winners and requested a recut. The first panel's 8.395 came from two available reviewers before the award-anchor recalibration. It is a historical baseline. That round reported 68,568 tokens against the then-estimated 60,000 cap. The user then lifted the estimate. Three calibrated panels returned 8.03, 8.365 and **8.34/10**. The 9.5 target remains unmet. [Second panel findings](audits/r02/panel-findings.md) · [Third panel findings](audits/r03/panel-findings.md) · [Fourth panel findings](audits/r04/panel-findings.md)
+The worksheet validates locally. The direct Four Star sign-in address failed a normal HTTPS trust check, so the site offers telephone help and the official Amtrak website. The map explains a scenario. It does not expose a customer property or assert a live voice warning service.
 
-After the last panel, a slow phone scroll verified that the three apparently empty photos in its full-page still had loaded before they entered the viewport. The final full-page capture explicitly decoded them. The subsequent pass synchronized the response caption and photo, eliminated movement in the next section, tightened the Verify crop and company chapter, and completed the local quote summary. The fourth panel score predates those changes. The four approved reviews are exhausted.
-
-## Development time
-
-Active time through local verification was **3 hours, 1 minute**. This includes 4 minutes and 51 seconds for initial project setup and 2 hours, 56 minutes, and 12 seconds on the Creative Engine timer. The approval pause is excluded. Work stayed within the approved four-hour cap and used no new paid services. [Project ledger](ROUNDS.md)
-
-## Taste checks
-
-The separate copy lint reported zero warnings or failures across all 31 pages. After three passes, the Taste finish gate retained 66 open findings and accepted five documented exceptions. Its open checks include fixed viewport heights, aligned split geometry, a full-screen phone hero, and the expectation for images in otherwise practical text sections. The design uses the shallow phone crop, full-width service links, text-first city finder and compact footer described above. The open checker result remains part of the record. [Taste gate details](audits/r04/taste-gate.md)
-
-## Delivery paths
-
-- [Open the local concept](http://127.0.0.1:4321/) or [start the preview from source](../README.md)
-- [Private GitHub repository](https://github.com/jlsp124/prestige-group)
-- [Full desktop screenshot](stills/delivery/desktop.png) and [full mobile screenshot](stills/delivery/mobile.png)
-- [Desktop walkthrough](recordings/delivery/surfaces/desktop.webm) and [phone walkthrough](recordings/delivery/surfaces/phone.webm)
-- [Phone response chapter](recordings/delivery/response-final/motion.webm) and [reduced-motion keyboard recording](recordings/delivery/response-final/reduced.webm)
-- [Phone menu at 320px](stills/delivery/320-menu.png), [service detail](stills/delivery/mobile-service.png), [support](stills/delivery/mobile-support.png) and [local quote result](stills/delivery/mobile-quote-review.png)
-- [Architecture](../docs/architecture.md), [design system](../design-system/production.md), [asset manifest](../assets/production-manifest.md) and [page coverage](../docs/page-coverage.md)
-- [Provisional migration map](../docs/seo-migration.md) and [client review questions](../docs/client-review.md)
-
-The private repository contains the build inputs, research notes and review summaries. The rendered stills, video and raw award captures stay on this machine. Hosted Actions are configured for manual verification. Public hosting depends on the publication, form and release decisions described in the [deployment handoff](../docs/deployment.md).
-
-## Highest-impact next improvement
-
-Replace the response chapter's three stand-in photos with a cleared series from one installation, monitoring review and response. Compare the resulting first-visit comprehension on phone and desktop. Run the menu, chapter and quote paths using a physical iPhone and VoiceOver before handoff to an approved host. [Client questions and decisions](../docs/client-review.md)
+[Terry’s approval list](../docs/client-review.md) covers the digital mark, imagery, business relationships, service claims, account access, quote handling, domains and device testing. Real photography and field testing remain the strongest next sources of evidence.

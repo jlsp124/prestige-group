@@ -1,0 +1,3812 @@
+{
+  "source": "e643ebff79e64c662cbd894b3b98c7f3abf0f564",
+  "measured": "December 20, 2026, Pacific time",
+  "scope": "Loopback preview on Windows. Browser simulation, no calls or external submissions. Performance numbers are lab observations only.",
+  "export": {
+    "node": "24.22.1",
+    "npm": "11.19.1",
+    "packages": 275,
+    "pages": 31,
+    "identicalFiles": 270,
+    "audit": 0,
+    "parser": "css-what@8.1.0 under svgo@4.1.0"
+  },
+  "checks": {
+    "astro": {
+      "errors": 0,
+      "warnings": 0,
+      "hints": 0
+    },
+    "static": 3,
+    "cleanChromium": 89,
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "159.0.8154.108",
+        "passed": 89
+      },
+      {
+        "name": "webkit",
+        "version": "27.2",
+        "passed": 89
+      },
+      {
+        "name": "firefox",
+        "version": "159.0",
+        "passed": 89
+      }
+    ],
+    "previewResponses": 66
+  },
+  "search": {
+    "routes": 30,
+    "service": 12,
+    "breadcrumbs": 21,
+    "shareCards": 7,
+    "missingStatus": 404,
+    "private": true,
+    "checkedIsolatedOrigin": true,
+    "mostSharedPhrases": {
+      "pages": [
+        "/contact/",
+        "/our-companies/"
+      ],
+      "overlap": 0.11075949367088607
+    },
+    "mostSharedCityPhrases": {
+      "pages": [
+        "/answering/locations/estevan/",
+        "/answering/locations/swift-current/"
+      ],
+      "overlap": 0.04119850187265917
+    }
+  },
+  "access": {
+    "widths": [
+      [
+        320,
+        568
+      ],
+      [
+        375,
+        812
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2560,
+        1440
+      ],
+      [
+        568,
+        320
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1366,
+        600
+      ]
+    ],
+    "layouts": 1209,
+    "shortTargets": 51,
+    "zoom": 124,
+    "zoomWidths": [
+      1262,
+      841,
+      631,
+      315
+    ],
+    "textReflow": 558,
+    "menuTaps": 54,
+    "keyboardStops": 12080,
+    "axeRuns": 71,
+    "axeViolations": 0,
+    "manualAxeChecks": [
+      "color-contrast",
+      "form-field-multiple-labels"
+    ],
+    "resilience": 29,
+    "issues": 0,
+    "moduleDelay": {
+      "description": "Held external modules while fonts and stills settled. Compared existing links, controls and headings before and after releasing scripts. Directory and guide comparisons also used 11 widths.",
+      "originalPhoneOffsetPx": [
+        {
+          "path": "/support/",
+          "before": 153.5,
+          "after": 0
+        },
+        {
+          "path": "/answering/locations/",
+          "before": 160,
+          "after": 0
+        }
+      ],
+      "allPages": {
+        "views": 62,
+        "controlsDisplaced": 0,
+        "errorsOrOverflow": 0
+      },
+      "directories": [
+        {
+          "name": "chromium",
+          "views": 22,
+          "controlsDisplaced": 0,
+          "errorsOrOverflow": 0
+        },
+        {
+          "name": "webkit",
+          "views": 22,
+          "controlsDisplaced": 0,
+          "errorsOrOverflow": 0
+        },
+        {
+          "name": "firefox",
+          "views": 22,
+          "controlsDisplaced": 0,
+          "errorsOrOverflow": 0
+        }
+      ],
+      "cameraCaptions": {
+        "views": 22,
+        "controlsDisplaced": 0,
+        "errorsOrOverflow": 0
+      }
+    }
+  },
+  "contrast": {
+    "whole": {
+      "views": 403,
+      "regions": 28784,
+      "minimum": 5.6496,
+      "large": 5.6496,
+      "failures": 0
+    },
+    "light": {
+      "views": 30,
+      "regions": 4362,
+      "minimum": 8.0875,
+      "large": 8.0875,
+      "failures": 0
+    },
+    "surfaces": {
+      "cases": 40,
+      "minimum": 5.8864
+    },
+    "transitions": {
+      "cases": 10,
+      "minimum": 6.6487
+    },
+    "caption": {
+      "cases": 4,
+      "minimum": 7.2472,
+      "frames": 416
+    },
+    "dialog": {
+      "visits": 135,
+      "states": [
+        "open",
+        "focus",
+        "end"
+      ],
+      "routes": [
+        "/",
+        "/answering/locations/regina/",
+        "/answering/locations/cobourg/"
+      ],
+      "widths": [
+        320,
+        375,
+        390,
+        430,
+        768,
+        1024,
+        1280,
+        1440,
+        1920,
+        2560,
+        568,
+        844,
+        1366,
+        783,
+        784
+      ],
+      "regions": 1953,
+      "normal": 7.5242,
+      "large": 15.6176,
+      "failures": 0
+    }
+  },
+  "design": {
+    "openingViews": 62,
+    "fullViews": 62,
+    "matchedComparisons": 44,
+    "contactSheets": 8,
+    "pairedStudies": 48,
+    "localSourceClips": 48,
+    "reviewChecks": 21,
+    "reviewErrors": 0,
+    "reviewAccessibility": 5,
+    "largestScrubDifferenceMs": 0,
+    "gate": {
+      "open": 65,
+      "warnings": 18,
+      "waivers": 4,
+      "rounds": 3,
+      "details": "docs/optical/taste.md"
+    },
+    "manualReview": [
+      "color-contrast",
+      "label-content-name-mismatch",
+      "video-caption"
+    ],
+    "galleryRevision": "7b58ec74f034fac9e7c3b64be11221a2d8fff514",
+    "freshCopy": {
+      "checks": 21,
+      "axeRuns": 5,
+      "standaloneStudies": 48,
+      "externalStudyFiles": 0
+    },
+    "playback": [
+      {
+        "device": "desktop",
+        "chapters": 33,
+        "width": 1440,
+        "height": 900,
+        "bytes": 32509049,
+        "changedFrames": 6873,
+        "timestampReversals": 12,
+        "omitted": 0,
+        "durationMs": 196883,
+        "elapsedMs": 196976,
+        "totalVideoFrames": 11813,
+        "dropped": 36,
+        "callbacks": 10699,
+        "samples": 934,
+        "blank": 0,
+        "largestCallbackGapMs": 438,
+        "largestMediaGapMs": 433,
+        "waitingAtMs": [
+          592,
+          616
+        ]
+      },
+      {
+        "device": "phone",
+        "chapters": 33,
+        "width": 780,
+        "height": 1688,
+        "bytes": 32877206,
+        "changedFrames": 6114,
+        "timestampReversals": 16,
+        "omitted": 1,
+        "durationMs": 180100,
+        "elapsedMs": 180188,
+        "totalVideoFrames": 10806,
+        "dropped": 8,
+        "callbacks": 9242,
+        "samples": 854,
+        "blank": 0,
+        "largestCallbackGapMs": 87,
+        "largestMediaGapMs": 67,
+        "waitingAtMs": [
+          172
+        ]
+      }
+    ],
+    "menuFrames": [
+      {
+        "name": "chromium",
+        "identical": 25,
+        "openingMs": [
+          0,
+          56,
+          92,
+          115,
+          152,
+          186,
+          231,
+          279,
+          300,
+          352,
+          428,
+          500,
+          600,
+          680,
+          832,
+          1130
+        ],
+        "closingMs": [
+          0,
+          68,
+          117,
+          182,
+          238,
+          295,
+          360,
+          404,
+          505
+        ]
+      },
+      {
+        "name": "webkit",
+        "identical": 25,
+        "openingMs": [
+          0,
+          56,
+          92,
+          115,
+          152,
+          186,
+          231,
+          279,
+          300,
+          352,
+          428,
+          500,
+          600,
+          680,
+          832,
+          1130
+        ],
+        "closingMs": [
+          0,
+          68,
+          117,
+          182,
+          238,
+          295,
+          360,
+          404,
+          505
+        ]
+      },
+      {
+        "name": "firefox",
+        "identical": 25,
+        "openingMs": [
+          0,
+          56,
+          92,
+          115,
+          152,
+          186,
+          231,
+          279,
+          300,
+          352,
+          428,
+          500,
+          600,
+          680,
+          832,
+          1130
+        ],
+        "closingMs": [
+          0,
+          68,
+          117,
+          182,
+          238,
+          295,
+          360,
+          404,
+          505
+        ]
+      }
+    ],
+    "captureComparison": {
+      "sizes": [
+        "390x844",
+        "1440x900"
+      ],
+      "fullPagePairs": 62,
+      "openings": 62,
+      "matchingHeights": 62,
+      "identicalFullFiles": 42,
+      "identicalOpeningFiles": 50,
+      "changedPhoneFiles": 0,
+      "maximumChannelDifferenceFull": 13,
+      "maximumChannelDifferenceOpening": 10,
+      "fullPagePixelsAbove12": 1,
+      "largestMeanPixelDifferenceFull": 0.0075
+    },
+    "callChecks": {
+      "description": "Matched position and size of each open dialog, link and scrollable list. Compared visible pixels at rest across a 12 px inset, with system motion reduction on.",
+      "compared": 36,
+      "sizes": [
+        [
+          "/",
+          390,
+          844
+        ],
+        [
+          "/answering/locations/regina/",
+          390,
+          844
+        ],
+        [
+          "/answering/locations/regina/",
+          1440,
+          900
+        ],
+        [
+          "/",
+          1440,
+          900
+        ],
+        [
+          "/answering/locations/cobourg/",
+          375,
+          812
+        ],
+        [
+          "/answering/locations/cobourg/",
+          568,
+          320
+        ],
+        [
+          "/",
+          320,
+          568
+        ],
+        [
+          "/support/",
+          768,
+          1024
+        ],
+        [
+          "/our-companies/",
+          1024,
+          640
+        ],
+        [
+          "/monitoring/",
+          1920,
+          1080
+        ],
+        [
+          "/security/",
+          430,
+          932
+        ],
+        [
+          "/contact/",
+          844,
+          390
+        ]
+      ],
+      "scrolledToLastNumber": 12,
+      "maximumChannelDifferenceInside": 5,
+      "largestMeanDifferenceInside": 2.7623,
+      "maximumChannelDifferenceOverall": 23
+    }
+  },
+  "lab": {
+    "browser": "159.0.8154.108",
+    "motion": "no-preference",
+    "visits": 279,
+    "conditions": {
+      "desktop": {
+        "count": 93,
+        "LCPms": {
+          "p75": 140,
+          "max": 828
+        },
+        "INPms": {
+          "p75": 48,
+          "max": 112
+        },
+        "CLS": {
+          "p75": 0,
+          "max": 0
+        },
+        "over": {
+          "LCP": 0,
+          "INP": 0,
+          "CLS": 0
+        }
+      },
+      "mobile": {
+        "count": 93,
+        "LCPms": {
+          "p75": 1544,
+          "max": 1936
+        },
+        "INPms": {
+          "p75": 120,
+          "max": 192
+        },
+        "CLS": {
+          "p75": 0,
+          "max": 0
+        },
+        "over": {
+          "LCP": 0,
+          "INP": 0,
+          "CLS": 0
+        }
+      },
+      "repeat": {
+        "count": 93,
+        "LCPms": {
+          "p75": 580,
+          "max": 620
+        },
+        "INPms": {
+          "p75": 120,
+          "max": 184
+        },
+        "CLS": {
+          "p75": 0,
+          "max": 0
+        },
+        "over": {
+          "LCP": 0,
+          "INP": 0,
+          "CLS": 0
+        }
+      }
+    },
+    "routeMedians": [
+      {
+        "path": "/",
+        "desktop": {
+          "LCPms": 168,
+          "INPms": 40,
+          "initialBytes": 353901
+        },
+        "mobile": {
+          "LCPms": 1760,
+          "INPms": 120,
+          "initialBytes": 293843
+        },
+        "repeat": {
+          "LCPms": 504,
+          "INPms": 136,
+          "initialBytes": 6600
+        }
+      },
+      {
+        "path": "/monitoring/remote-video-monitoring/",
+        "desktop": {
+          "LCPms": 140,
+          "INPms": 32,
+          "initialBytes": 687660
+        },
+        "mobile": {
+          "LCPms": 1460,
+          "INPms": 136,
+          "initialBytes": 119403
+        },
+        "repeat": {
+          "LCPms": 588,
+          "INPms": 152,
+          "initialBytes": 4442
+        }
+      },
+      {
+        "path": "/monitoring/alarm-monitoring/",
+        "desktop": {
+          "LCPms": 120,
+          "INPms": 40,
+          "initialBytes": 277276
+        },
+        "mobile": {
+          "LCPms": 1452,
+          "INPms": 120,
+          "initialBytes": 214316
+        },
+        "repeat": {
+          "LCPms": 496,
+          "INPms": 120,
+          "initialBytes": 5942
+        }
+      },
+      {
+        "path": "/security/alarm-systems/",
+        "desktop": {
+          "LCPms": 136,
+          "INPms": 32,
+          "initialBytes": 284017
+        },
+        "mobile": {
+          "LCPms": 1588,
+          "INPms": 120,
+          "initialBytes": 175795
+        },
+        "repeat": {
+          "LCPms": 588,
+          "INPms": 120,
+          "initialBytes": 4142
+        }
+      },
+      {
+        "path": "/security/video-surveillance/",
+        "desktop": {
+          "LCPms": 124,
+          "INPms": 32,
+          "initialBytes": 284510
+        },
+        "mobile": {
+          "LCPms": 1500,
+          "INPms": 120,
+          "initialBytes": 236276
+        },
+        "repeat": {
+          "LCPms": 580,
+          "INPms": 120,
+          "initialBytes": 24054
+        }
+      },
+      {
+        "path": "/security/access-control/",
+        "desktop": {
+          "LCPms": 136,
+          "INPms": 64,
+          "initialBytes": 202983
+        },
+        "mobile": {
+          "LCPms": 1684,
+          "INPms": 120,
+          "initialBytes": 156973
+        },
+        "repeat": {
+          "LCPms": 608,
+          "INPms": 120,
+          "initialBytes": 5642
+        }
+      },
+      {
+        "path": "/monitoring/fire-flood/",
+        "desktop": {
+          "LCPms": 128,
+          "INPms": 32,
+          "initialBytes": 194562
+        },
+        "mobile": {
+          "LCPms": 1452,
+          "INPms": 120,
+          "initialBytes": 156506
+        },
+        "repeat": {
+          "LCPms": 580,
+          "INPms": 120,
+          "initialBytes": 24592
+        }
+      },
+      {
+        "path": "/worker-safety/industrial-monitoring/",
+        "desktop": {
+          "LCPms": 144,
+          "INPms": 32,
+          "initialBytes": 193992
+        },
+        "mobile": {
+          "LCPms": 1492,
+          "INPms": 120,
+          "initialBytes": 118197
+        },
+        "repeat": {
+          "LCPms": 588,
+          "INPms": 120,
+          "initialBytes": 20624
+        }
+      },
+      {
+        "path": "/answering/",
+        "desktop": {
+          "LCPms": 120,
+          "INPms": 64,
+          "initialBytes": 195045
+        },
+        "mobile": {
+          "LCPms": 1528,
+          "INPms": 152,
+          "initialBytes": 133699
+        },
+        "repeat": {
+          "LCPms": 500,
+          "INPms": 152,
+          "initialBytes": 47956
+        }
+      },
+      {
+        "path": "/answering/live-answering/",
+        "desktop": {
+          "LCPms": 144,
+          "INPms": 48,
+          "initialBytes": 181624
+        },
+        "mobile": {
+          "LCPms": 1580,
+          "INPms": 120,
+          "initialBytes": 118422
+        },
+        "repeat": {
+          "LCPms": 584,
+          "INPms": 120,
+          "initialBytes": 4442
+        }
+      },
+      {
+        "path": "/answering/locations/",
+        "desktop": {
+          "LCPms": 160,
+          "INPms": 32,
+          "initialBytes": 148765
+        },
+        "mobile": {
+          "LCPms": 1456,
+          "INPms": 120,
+          "initialBytes": 132821
+        },
+        "repeat": {
+          "LCPms": 492,
+          "INPms": 128,
+          "initialBytes": 67744
+        }
+      },
+      {
+        "path": "/answering/locations/cobourg/",
+        "desktop": {
+          "LCPms": 112,
+          "INPms": 32,
+          "initialBytes": 166856
+        },
+        "mobile": {
+          "LCPms": 1388,
+          "INPms": 120,
+          "initialBytes": 139768
+        },
+        "repeat": {
+          "LCPms": 508,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/edmonton/",
+        "desktop": {
+          "LCPms": 108,
+          "INPms": 32,
+          "initialBytes": 223868
+        },
+        "mobile": {
+          "LCPms": 1440,
+          "INPms": 120,
+          "initialBytes": 196780
+        },
+        "repeat": {
+          "LCPms": 500,
+          "INPms": 104,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/estevan/",
+        "desktop": {
+          "LCPms": 88,
+          "INPms": 32,
+          "initialBytes": 181422
+        },
+        "mobile": {
+          "LCPms": 1436,
+          "INPms": 120,
+          "initialBytes": 154334
+        },
+        "repeat": {
+          "LCPms": 476,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/fort-st-john/",
+        "desktop": {
+          "LCPms": 92,
+          "INPms": 32,
+          "initialBytes": 201649
+        },
+        "mobile": {
+          "LCPms": 1440,
+          "INPms": 120,
+          "initialBytes": 174561
+        },
+        "repeat": {
+          "LCPms": 504,
+          "INPms": 104,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/kamloops/",
+        "desktop": {
+          "LCPms": 88,
+          "INPms": 32,
+          "initialBytes": 195698
+        },
+        "mobile": {
+          "LCPms": 1424,
+          "INPms": 120,
+          "initialBytes": 168610
+        },
+        "repeat": {
+          "LCPms": 492,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/kindersley/",
+        "desktop": {
+          "LCPms": 104,
+          "INPms": 32,
+          "initialBytes": 179132
+        },
+        "mobile": {
+          "LCPms": 1420,
+          "INPms": 120,
+          "initialBytes": 152044
+        },
+        "repeat": {
+          "LCPms": 504,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/lloydminster/",
+        "desktop": {
+          "LCPms": 108,
+          "INPms": 32,
+          "initialBytes": 194643
+        },
+        "mobile": {
+          "LCPms": 1428,
+          "INPms": 120,
+          "initialBytes": 167555
+        },
+        "repeat": {
+          "LCPms": 500,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/prince-george/",
+        "desktop": {
+          "LCPms": 108,
+          "INPms": 32,
+          "initialBytes": 199517
+        },
+        "mobile": {
+          "LCPms": 1440,
+          "INPms": 120,
+          "initialBytes": 172429
+        },
+        "repeat": {
+          "LCPms": 504,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/regina/",
+        "desktop": {
+          "LCPms": 112,
+          "INPms": 32,
+          "initialBytes": 220279
+        },
+        "mobile": {
+          "LCPms": 1424,
+          "INPms": 104,
+          "initialBytes": 193191
+        },
+        "repeat": {
+          "LCPms": 504,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/saskatoon/",
+        "desktop": {
+          "LCPms": 92,
+          "INPms": 32,
+          "initialBytes": 219349
+        },
+        "mobile": {
+          "LCPms": 1472,
+          "INPms": 120,
+          "initialBytes": 192261
+        },
+        "repeat": {
+          "LCPms": 496,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/swift-current/",
+        "desktop": {
+          "LCPms": 92,
+          "INPms": 32,
+          "initialBytes": 187628
+        },
+        "mobile": {
+          "LCPms": 1392,
+          "INPms": 120,
+          "initialBytes": 160540
+        },
+        "repeat": {
+          "LCPms": 508,
+          "INPms": 120,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/answering/locations/vernon/",
+        "desktop": {
+          "LCPms": 112,
+          "INPms": 32,
+          "initialBytes": 198417
+        },
+        "mobile": {
+          "LCPms": 1456,
+          "INPms": 104,
+          "initialBytes": 171329
+        },
+        "repeat": {
+          "LCPms": 500,
+          "INPms": 104,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/security/",
+        "desktop": {
+          "LCPms": 128,
+          "INPms": 32,
+          "initialBytes": 253703
+        },
+        "mobile": {
+          "LCPms": 1492,
+          "INPms": 120,
+          "initialBytes": 108721
+        },
+        "repeat": {
+          "LCPms": 576,
+          "INPms": 120,
+          "initialBytes": 213196
+        }
+      },
+      {
+        "path": "/monitoring/",
+        "desktop": {
+          "LCPms": 168,
+          "INPms": 32,
+          "initialBytes": 530587
+        },
+        "mobile": {
+          "LCPms": 1660,
+          "INPms": 120,
+          "initialBytes": 132803
+        },
+        "repeat": {
+          "LCPms": 588,
+          "INPms": 120,
+          "initialBytes": 285016
+        }
+      },
+      {
+        "path": "/worker-safety/",
+        "desktop": {
+          "LCPms": 128,
+          "INPms": 64,
+          "initialBytes": 225763
+        },
+        "mobile": {
+          "LCPms": 1556,
+          "INPms": 120,
+          "initialBytes": 135333
+        },
+        "repeat": {
+          "LCPms": 600,
+          "INPms": 120,
+          "initialBytes": 4142
+        }
+      },
+      {
+        "path": "/our-companies/",
+        "desktop": {
+          "LCPms": 104,
+          "INPms": 48,
+          "initialBytes": 187152
+        },
+        "mobile": {
+          "LCPms": 1484,
+          "INPms": 136,
+          "initialBytes": 160064
+        },
+        "repeat": {
+          "LCPms": 504,
+          "INPms": 120,
+          "initialBytes": 4442
+        }
+      },
+      {
+        "path": "/contact/",
+        "desktop": {
+          "LCPms": 128,
+          "INPms": 40,
+          "initialBytes": 301893
+        },
+        "mobile": {
+          "LCPms": 1344,
+          "INPms": 120,
+          "initialBytes": 100934
+        },
+        "repeat": {
+          "LCPms": 480,
+          "INPms": 120,
+          "initialBytes": 4742
+        }
+      },
+      {
+        "path": "/support/",
+        "desktop": {
+          "LCPms": 88,
+          "INPms": 32,
+          "initialBytes": 110308
+        },
+        "mobile": {
+          "LCPms": 1476,
+          "INPms": 120,
+          "initialBytes": 83220
+        },
+        "repeat": {
+          "LCPms": 492,
+          "INPms": 120,
+          "initialBytes": 4442
+        }
+      },
+      {
+        "path": "/quote/",
+        "desktop": {
+          "LCPms": 120,
+          "INPms": 48,
+          "initialBytes": 199260
+        },
+        "mobile": {
+          "LCPms": 1508,
+          "INPms": 152,
+          "initialBytes": 119984
+        },
+        "repeat": {
+          "LCPms": 608,
+          "INPms": 168,
+          "initialBytes": 3842
+        }
+      },
+      {
+        "path": "/invalid-location/",
+        "desktop": {
+          "LCPms": 124,
+          "INPms": 32,
+          "initialBytes": 279087
+        },
+        "mobile": {
+          "LCPms": 1204,
+          "INPms": 120,
+          "initialBytes": 251999
+        },
+        "repeat": {
+          "LCPms": 492,
+          "INPms": 104,
+          "initialBytes": 9872
+        }
+      }
+    ],
+    "lifecycle": 26,
+    "lifecycleVersion": "159.0.8154.6",
+    "renderers": [
+      "default",
+      "reduce",
+      "save",
+      "loss"
+    ],
+    "glass": {
+      "renderer": "WebGL2",
+      "side": 1007,
+      "source": "arches-1440.avif"
+    },
+    "callbacks": [
+      {
+        "rate": 1,
+        "run": 1,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 183.4,
+        "long": 3
+      },
+      {
+        "rate": 1,
+        "run": 2,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 33.8,
+        "long": 0
+      },
+      {
+        "rate": 1,
+        "run": 3,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 33.5,
+        "long": 0
+      },
+      {
+        "rate": 4,
+        "run": 1,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 33.5,
+        "long": 0
+      },
+      {
+        "rate": 4,
+        "run": 2,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 33.5,
+        "long": 0
+      },
+      {
+        "rate": 4,
+        "run": 3,
+        "p50": 16.7,
+        "p95": 33.4,
+        "max": 33.5,
+        "long": 0
+      }
+    ],
+    "hardware": {
+      "name": "ANGLE (AMD, AMD Radeon(TM) 840M Graphics (0x00001902) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.22076.10003)",
+      "composite": "enabled",
+      "raster": "enabled",
+      "canvas": "enabled"
+    },
+    "gpuProcess": {
+      "before": {
+        "GPU": 2.325287,
+        "renderer": 1.6301990000000002,
+        "browser": 1.713021
+      },
+      "middle": {
+        "GPU": 2.82974,
+        "renderer": 2.056975,
+        "browser": 1.918213
+      },
+      "after": {
+        "GPU": 3.091636,
+        "renderer": 2.2188679999999996,
+        "browser": 1.937443
+      },
+      "movementMs": 3329.4863000000005,
+      "settleAndIdleMs": 1666.1939000000002
+    },
+    "afterGarbageCollection": [
+      {
+        "label": "home-0",
+        "usedSize": 2499788,
+        "embedderHeapUsedSize": 2552912,
+        "backingStorageSize": 104132,
+        "documents": 1,
+        "nodes": 817,
+        "jsEventListeners": 227
+      },
+      {
+        "label": "home-5",
+        "usedSize": 2619312,
+        "embedderHeapUsedSize": 3614768,
+        "backingStorageSize": 33893,
+        "documents": 2,
+        "nodes": 854,
+        "jsEventListeners": 224
+      },
+      {
+        "label": "home-15",
+        "usedSize": 2639504,
+        "embedderHeapUsedSize": 3536424,
+        "backingStorageSize": 33886,
+        "documents": 2,
+        "nodes": 837,
+        "jsEventListeners": 222
+      },
+      {
+        "label": "home-30",
+        "usedSize": 2665372,
+        "embedderHeapUsedSize": 3538200,
+        "backingStorageSize": 33882,
+        "documents": 2,
+        "nodes": 837,
+        "jsEventListeners": 222
+      },
+      {
+        "label": "routes-1",
+        "usedSize": 2746660,
+        "embedderHeapUsedSize": 6007304,
+        "backingStorageSize": 49118,
+        "documents": 4,
+        "nodes": 2634,
+        "jsEventListeners": 588
+      },
+      {
+        "label": "routes-4",
+        "usedSize": 2803344,
+        "embedderHeapUsedSize": 6057424,
+        "backingStorageSize": 123886,
+        "documents": 4,
+        "nodes": 2634,
+        "jsEventListeners": 588
+      },
+      {
+        "label": "routes-8",
+        "usedSize": 2799280,
+        "embedderHeapUsedSize": 5993864,
+        "backingStorageSize": 123863,
+        "documents": 4,
+        "nodes": 2634,
+        "jsEventListeners": 588
+      }
+    ],
+    "background": [
+      {
+        "label": "home",
+        "hidden": true,
+        "glass": "",
+        "canvas": 0,
+        "drawing": false
+      },
+      {
+        "label": "video",
+        "hidden": true,
+        "video": true,
+        "canvas": 0,
+        "drawing": false
+      },
+      {
+        "label": "water",
+        "hidden": true,
+        "video": true,
+        "canvas": 0,
+        "drawing": false
+      }
+    ],
+    "video": {
+      "duration": 4.333333,
+      "width": 1088,
+      "height": 612,
+      "dropped": 4,
+      "frames": 104
+    },
+    "manualVideo": [
+      {
+        "path": "/our-companies/",
+        "paused": true,
+        "stamp": 0.945,
+        "length": 1.366667,
+        "w": 672,
+        "h": 736
+      },
+      {
+        "path": "/worker-safety/industrial-monitoring/",
+        "paused": true,
+        "stamp": 0.545,
+        "length": 1.566667,
+        "w": 792,
+        "h": 828
+      }
+    ],
+    "exportBytes": {
+      "html": 985294,
+      "txt": 4404,
+      "svg": 1059,
+      "xml": 2204,
+      "js": 55503,
+      "css": 188234,
+      "webp": 10141316,
+      "mp4": 2156134,
+      "bin": 24756,
+      "jpg": 782386,
+      "png": 231609,
+      "avif": 1596812,
+      "woff2": 33760
+    },
+    "bundleNotes": "Raw and individually gzipped byte estimates. JavaScript totals include inline code. The deferred module is separate.",
+    "bundles": [
+      {
+        "path": "/",
+        "css": {
+          "raw": 63082,
+          "gzip": 16218
+        },
+        "js": {
+          "raw": 21986,
+          "gzip": 9016
+        },
+        "deferred": {
+          "raw": 6431,
+          "gzip": 3099
+        }
+      },
+      {
+        "path": "/monitoring/remote-video-monitoring/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 13205,
+          "gzip": 5305
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/monitoring/alarm-monitoring/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 15704,
+          "gzip": 6479
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/alarm-systems/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 11774,
+          "gzip": 4584
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/video-surveillance/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 12802,
+          "gzip": 4968
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/access-control/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 14252,
+          "gzip": 5730
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/monitoring/fire-flood/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 12745,
+          "gzip": 5117
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/worker-safety/industrial-monitoring/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 13113,
+          "gzip": 5400
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/",
+        "css": {
+          "raw": 77635,
+          "gzip": 18236
+        },
+        "js": {
+          "raw": 17105,
+          "gzip": 6826
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/live-answering/",
+        "css": {
+          "raw": 78393,
+          "gzip": 18584
+        },
+        "js": {
+          "raw": 12570,
+          "gzip": 5026
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 18188,
+          "gzip": 7317
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/cobourg/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/edmonton/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/estevan/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/fort-st-john/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/kamloops/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/kindersley/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/lloydminster/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/prince-george/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/regina/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/saskatoon/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/swift-current/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/vernon/",
+        "css": {
+          "raw": 56559,
+          "gzip": 14006
+        },
+        "js": {
+          "raw": 13381,
+          "gzip": 5106
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/",
+        "css": {
+          "raw": 77635,
+          "gzip": 18236
+        },
+        "js": {
+          "raw": 15819,
+          "gzip": 6222
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/monitoring/",
+        "css": {
+          "raw": 77635,
+          "gzip": 18236
+        },
+        "js": {
+          "raw": 25116,
+          "gzip": 10028
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/worker-safety/",
+        "css": {
+          "raw": 77635,
+          "gzip": 18236
+        },
+        "js": {
+          "raw": 14409,
+          "gzip": 5543
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/our-companies/",
+        "css": {
+          "raw": 50242,
+          "gzip": 12878
+        },
+        "js": {
+          "raw": 13973,
+          "gzip": 5862
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/contact/",
+        "css": {
+          "raw": 49196,
+          "gzip": 12568
+        },
+        "js": {
+          "raw": 12716,
+          "gzip": 4910
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/support/",
+        "css": {
+          "raw": 51731,
+          "gzip": 13421
+        },
+        "js": {
+          "raw": 14462,
+          "gzip": 5851
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/quote/",
+        "css": {
+          "raw": 56129,
+          "gzip": 13732
+        },
+        "js": {
+          "raw": 15158,
+          "gzip": 5745
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/404.html",
+        "css": {
+          "raw": 44900,
+          "gzip": 11870
+        },
+        "js": {
+          "raw": 15524,
+          "gzip": 6585
+        },
+        "deferred": {
+          "raw": 6441,
+          "gzip": 2984
+        }
+      }
+    ],
+    "tail": [],
+    "switchComparison": {
+      "scenario": "Separate mobile runs on the Home page. Open Call, close it, open Menu, press Escape, reach the applications and select Business. Event Timing click durations, in ms. Update counts belong to separate instrumented runs.",
+      "before": {
+        "source": "6b61bfa",
+        "clicks": [
+          {
+            "scenario": "Jump and tap",
+            "tapMs": [
+              208,
+              224,
+              224,
+              216
+            ],
+            "medianMs": 220
+          },
+          {
+            "scenario": "Scroll for 965 ms, tap immediately",
+            "tapMs": [
+              176,
+              184,
+              176,
+              184
+            ],
+            "medianMs": 180
+          },
+          {
+            "scenario": "Scroll for 965 ms, wait 600 ms, then tap",
+            "tapMs": [
+              184,
+              128,
+              120,
+              128
+            ],
+            "medianMs": 128
+          }
+        ],
+        "updateElementCountsFirst145ms": [
+          15,
+          15,
+          6,
+          443,
+          443,
+          443,
+          448
+        ]
+      },
+      "after": {
+        "source": "87c9c3b",
+        "clicks": [
+          {
+            "scenario": "Jump and tap",
+            "tapMs": [
+              128,
+              160,
+              144,
+              144
+            ],
+            "medianMs": 144
+          },
+          {
+            "scenario": "Scroll for 965 ms, tap immediately",
+            "tapMs": [
+              104,
+              88,
+              104,
+              104
+            ],
+            "medianMs": 104
+          },
+          {
+            "scenario": "Scroll for 965 ms, wait 600 ms, then tap",
+            "tapMs": [
+              72,
+              88,
+              80,
+              72
+            ],
+            "medianMs": 76
+          }
+        ],
+        "updateElementCountsFirst145ms": [
+          6,
+          122,
+          122,
+          127,
+          12,
+          7,
+          7,
+          12,
+          12,
+          12,
+          11
+        ]
+      }
+    },
+    "menuComparison": {
+      "scenario": "Eight fresh Chrome launches per version on one desktop. Open and close Call, click Services, press Escape, select Business. Alternate build order between rounds. Click duration and animation-frame callback gaps up to 800 ms are separate observations.",
+      "before": {
+        "source": "87c9c3b",
+        "medianClickMs": 256,
+        "maxClickMs": 280,
+        "trials": [
+          {
+            "run": 1,
+            "escape": "after 725 ms",
+            "clickMs": 280,
+            "longestFrameIntervalMs": 233,
+            "wholeVisitINPms": 280
+          },
+          {
+            "run": 1,
+            "escape": "as soon as open",
+            "clickMs": 208,
+            "longestFrameIntervalMs": 167,
+            "wholeVisitINPms": 208
+          },
+          {
+            "run": 2,
+            "escape": "as soon as open",
+            "clickMs": 232,
+            "longestFrameIntervalMs": 183,
+            "wholeVisitINPms": 240
+          },
+          {
+            "run": 2,
+            "escape": "after 725 ms",
+            "clickMs": 232,
+            "longestFrameIntervalMs": 183,
+            "wholeVisitINPms": 232
+          },
+          {
+            "run": 3,
+            "escape": "after 725 ms",
+            "clickMs": 248,
+            "longestFrameIntervalMs": 200,
+            "wholeVisitINPms": 248
+          },
+          {
+            "run": 3,
+            "escape": "as soon as open",
+            "clickMs": 264,
+            "longestFrameIntervalMs": 217,
+            "wholeVisitINPms": 272
+          },
+          {
+            "run": 4,
+            "escape": "as soon as open",
+            "clickMs": 280,
+            "longestFrameIntervalMs": 233,
+            "wholeVisitINPms": 280
+          },
+          {
+            "run": 4,
+            "escape": "after 725 ms",
+            "clickMs": 264,
+            "longestFrameIntervalMs": 216,
+            "wholeVisitINPms": 264
+          }
+        ]
+      },
+      "after": {
+        "source": "98520f2",
+        "medianClickMs": 112,
+        "maxClickMs": 144,
+        "trials": [
+          {
+            "run": 1,
+            "escape": "after 725 ms",
+            "clickMs": 112,
+            "longestFrameIntervalMs": 100,
+            "wholeVisitINPms": 112
+          },
+          {
+            "run": 1,
+            "escape": "as soon as open",
+            "clickMs": 112,
+            "longestFrameIntervalMs": 66,
+            "wholeVisitINPms": 136
+          },
+          {
+            "run": 2,
+            "escape": "as soon as open",
+            "clickMs": 112,
+            "longestFrameIntervalMs": 67,
+            "wholeVisitINPms": 128
+          },
+          {
+            "run": 2,
+            "escape": "after 725 ms",
+            "clickMs": 128,
+            "longestFrameIntervalMs": 133,
+            "wholeVisitINPms": 128
+          },
+          {
+            "run": 3,
+            "escape": "after 725 ms",
+            "clickMs": 128,
+            "longestFrameIntervalMs": 117,
+            "wholeVisitINPms": 128
+          },
+          {
+            "run": 3,
+            "escape": "as soon as open",
+            "clickMs": 112,
+            "longestFrameIntervalMs": 67,
+            "wholeVisitINPms": 112
+          },
+          {
+            "run": 4,
+            "escape": "as soon as open",
+            "clickMs": 144,
+            "longestFrameIntervalMs": 100,
+            "wholeVisitINPms": 160
+          },
+          {
+            "run": 4,
+            "escape": "after 725 ms",
+            "clickMs": 112,
+            "longestFrameIntervalMs": 83,
+            "wholeVisitINPms": 128
+          }
+        ]
+      }
+    },
+    "callComparison": {
+      "scenario": "Each version had eight clean launches with mobile emulation. Open the two pages in separate contexts. Alternate which build runs first and which page opens first. Measured the click on Call, before any other interaction. INP describes the entire visit.",
+      "before": {
+        "source": "98520f2",
+        "first": {
+          "medianMs": 312,
+          "maximumMs": 384,
+          "over200": 8,
+          "trials": [
+            {
+              "trial": 1,
+              "path": "/",
+              "ms": 304,
+              "wait": 19,
+              "work": 70,
+              "presentation": 215,
+              "INP": 304,
+              "LCP": 1936
+            },
+            {
+              "trial": 2,
+              "path": "/answering/locations/regina/",
+              "ms": 320,
+              "wait": 15,
+              "work": 63,
+              "presentation": 243,
+              "INP": 320,
+              "LCP": 1544
+            },
+            {
+              "trial": 3,
+              "path": "/answering/locations/regina/",
+              "ms": 288,
+              "wait": 19,
+              "work": 53,
+              "presentation": 217,
+              "INP": 288,
+              "LCP": 1564
+            },
+            {
+              "trial": 4,
+              "path": "/",
+              "ms": 288,
+              "wait": 19,
+              "work": 59,
+              "presentation": 210,
+              "INP": 288,
+              "LCP": 2116
+            },
+            {
+              "trial": 5,
+              "path": "/",
+              "ms": 328,
+              "wait": 21,
+              "work": 101,
+              "presentation": 206,
+              "INP": 328,
+              "LCP": 1984
+            },
+            {
+              "trial": 6,
+              "path": "/answering/locations/regina/",
+              "ms": 384,
+              "wait": 41,
+              "work": 82,
+              "presentation": 261,
+              "INP": 384,
+              "LCP": 1528
+            },
+            {
+              "trial": 7,
+              "path": "/answering/locations/regina/",
+              "ms": 320,
+              "wait": 30,
+              "work": 51,
+              "presentation": 239,
+              "INP": 320,
+              "LCP": 1548
+            },
+            {
+              "trial": 8,
+              "path": "/",
+              "ms": 304,
+              "wait": 19,
+              "work": 86,
+              "presentation": 199,
+              "INP": 304,
+              "LCP": 2004
+            }
+          ]
+        },
+        "next": {
+          "medianMs": 176,
+          "maximumMs": 256,
+          "over200": 4,
+          "trials": [
+            {
+              "trial": 1,
+              "path": "/answering/locations/regina/",
+              "ms": 256,
+              "wait": 18,
+              "work": 55,
+              "presentation": 184,
+              "INP": 256,
+              "LCP": 1584
+            },
+            {
+              "trial": 2,
+              "path": "/",
+              "ms": 144,
+              "wait": 22,
+              "work": 91,
+              "presentation": 31,
+              "INP": 144,
+              "LCP": 2124
+            },
+            {
+              "trial": 3,
+              "path": "/",
+              "ms": 120,
+              "wait": 22,
+              "work": 75,
+              "presentation": 23,
+              "INP": 136,
+              "LCP": 1872
+            },
+            {
+              "trial": 4,
+              "path": "/answering/locations/regina/",
+              "ms": 248,
+              "wait": 20,
+              "work": 69,
+              "presentation": 159,
+              "INP": 248,
+              "LCP": 1568
+            },
+            {
+              "trial": 5,
+              "path": "/answering/locations/regina/",
+              "ms": 208,
+              "wait": 21,
+              "work": 53,
+              "presentation": 134,
+              "INP": 208,
+              "LCP": 1508
+            },
+            {
+              "trial": 6,
+              "path": "/",
+              "ms": 120,
+              "wait": 20,
+              "work": 73,
+              "presentation": 27,
+              "INP": 144,
+              "LCP": 1856
+            },
+            {
+              "trial": 7,
+              "path": "/",
+              "ms": 112,
+              "wait": 20,
+              "work": 73,
+              "presentation": 19,
+              "INP": 168,
+              "LCP": 2260
+            },
+            {
+              "trial": 8,
+              "path": "/answering/locations/regina/",
+              "ms": 216,
+              "wait": 18,
+              "work": 55,
+              "presentation": 144,
+              "INP": 216,
+              "LCP": 1560
+            }
+          ]
+        }
+      },
+      "after": {
+        "source": "e643ebf",
+        "first": {
+          "medianMs": 144,
+          "maximumMs": 216,
+          "over200": 1,
+          "trials": [
+            {
+              "trial": 1,
+              "path": "/",
+              "ms": 104,
+              "wait": 18,
+              "work": 58,
+              "presentation": 28,
+              "INP": 120,
+              "LCP": 2108
+            },
+            {
+              "trial": 2,
+              "path": "/answering/locations/regina/",
+              "ms": 216,
+              "wait": 37,
+              "work": 58,
+              "presentation": 121,
+              "INP": 216,
+              "LCP": 1656
+            },
+            {
+              "trial": 3,
+              "path": "/answering/locations/regina/",
+              "ms": 168,
+              "wait": 18,
+              "work": 48,
+              "presentation": 103,
+              "INP": 168,
+              "LCP": 1672
+            },
+            {
+              "trial": 4,
+              "path": "/",
+              "ms": 120,
+              "wait": 19,
+              "work": 68,
+              "presentation": 33,
+              "INP": 120,
+              "LCP": 2088
+            },
+            {
+              "trial": 5,
+              "path": "/",
+              "ms": 120,
+              "wait": 18,
+              "work": 67,
+              "presentation": 35,
+              "INP": 120,
+              "LCP": 1940
+            },
+            {
+              "trial": 6,
+              "path": "/answering/locations/regina/",
+              "ms": 200,
+              "wait": 17,
+              "work": 61,
+              "presentation": 122,
+              "INP": 200,
+              "LCP": 1832
+            },
+            {
+              "trial": 7,
+              "path": "/answering/locations/regina/",
+              "ms": 184,
+              "wait": 16,
+              "work": 53,
+              "presentation": 115,
+              "INP": 184,
+              "LCP": 1580
+            },
+            {
+              "trial": 8,
+              "path": "/",
+              "ms": 104,
+              "wait": 19,
+              "work": 65,
+              "presentation": 21,
+              "INP": 128,
+              "LCP": 1900
+            }
+          ]
+        },
+        "next": {
+          "medianMs": 112,
+          "maximumMs": 152,
+          "over200": 0,
+          "trials": [
+            {
+              "trial": 1,
+              "path": "/answering/locations/regina/",
+              "ms": 104,
+              "wait": 19,
+              "work": 55,
+              "presentation": 30,
+              "INP": 120,
+              "LCP": 1580
+            },
+            {
+              "trial": 2,
+              "path": "/",
+              "ms": 120,
+              "wait": 23,
+              "work": 68,
+              "presentation": 30,
+              "INP": 176,
+              "LCP": 1916
+            },
+            {
+              "trial": 3,
+              "path": "/",
+              "ms": 120,
+              "wait": 22,
+              "work": 69,
+              "presentation": 29,
+              "INP": 120,
+              "LCP": 2276
+            },
+            {
+              "trial": 4,
+              "path": "/answering/locations/regina/",
+              "ms": 88,
+              "wait": 19,
+              "work": 50,
+              "presentation": 20,
+              "INP": 104,
+              "LCP": 1552
+            },
+            {
+              "trial": 5,
+              "path": "/answering/locations/regina/",
+              "ms": 104,
+              "wait": 21,
+              "work": 51,
+              "presentation": 31,
+              "INP": 104,
+              "LCP": 1600
+            },
+            {
+              "trial": 6,
+              "path": "/",
+              "ms": 152,
+              "wait": 22,
+              "work": 98,
+              "presentation": 32,
+              "INP": 152,
+              "LCP": 1940
+            },
+            {
+              "trial": 7,
+              "path": "/",
+              "ms": 136,
+              "wait": 18,
+              "work": 81,
+              "presentation": 37,
+              "INP": 144,
+              "LCP": 1984
+            },
+            {
+              "trial": 8,
+              "path": "/answering/locations/regina/",
+              "ms": 104,
+              "wait": 20,
+              "work": 56,
+              "presentation": 28,
+              "INP": 104,
+              "LCP": 1640
+            }
+          ]
+        }
+      }
+    },
+    "independent": {
+      "scenario": "One fresh Windows Chrome launch for every destination, using cold phone emulation and the same full route sequence of inputs. One visit per route. No browser process shared between visits.",
+      "LCPms": {
+        "p75": 1648,
+        "max": 2120
+      },
+      "INPms": {
+        "p75": 232,
+        "max": 312
+      },
+      "CLS": {
+        "p75": 0,
+        "max": 0
+      },
+      "clickOnCallMs": {
+        "p75": 216,
+        "max": 264
+      },
+      "over": {
+        "LCP": 0,
+        "INP": 12,
+        "CLS": 0
+      },
+      "visits": [
+        {
+          "path": "/",
+          "LCP": 2120,
+          "INP": 160,
+          "CLS": 0,
+          "call": 160,
+          "paint": 25,
+          "work": 111,
+          "delay": 24,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/monitoring/remote-video-monitoring/",
+          "LCP": 1752,
+          "INP": 200,
+          "CLS": 0,
+          "call": 192,
+          "paint": 58,
+          "work": 87,
+          "delay": 48,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/monitoring/alarm-monitoring/",
+          "LCP": 1504,
+          "INP": 200,
+          "CLS": 0,
+          "call": 200,
+          "paint": 126,
+          "work": 55,
+          "delay": 19,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/security/alarm-systems/",
+          "LCP": 1576,
+          "INP": 200,
+          "CLS": 0,
+          "call": 200,
+          "paint": 128,
+          "work": 55,
+          "delay": 17,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/security/video-surveillance/",
+          "LCP": 1648,
+          "INP": 248,
+          "CLS": 0,
+          "call": 248,
+          "paint": 145,
+          "work": 68,
+          "delay": 35,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/security/access-control/",
+          "LCP": 1728,
+          "INP": 168,
+          "CLS": 0,
+          "call": 120,
+          "paint": 42,
+          "work": 61,
+          "delay": 17,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/monitoring/fire-flood/",
+          "LCP": 1632,
+          "INP": 200,
+          "CLS": 0,
+          "call": 200,
+          "paint": 119,
+          "work": 61,
+          "delay": 20,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/worker-safety/industrial-monitoring/",
+          "LCP": 1500,
+          "INP": 200,
+          "CLS": 0,
+          "call": 200,
+          "paint": 129,
+          "work": 53,
+          "delay": 18,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/",
+          "LCP": 1452,
+          "INP": 216,
+          "CLS": 0,
+          "call": 216,
+          "paint": 133,
+          "work": 66,
+          "delay": 17,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/live-answering/",
+          "LCP": 1740,
+          "INP": 160,
+          "CLS": 0,
+          "call": 120,
+          "paint": 30,
+          "work": 56,
+          "delay": 35,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/answering/locations/",
+          "LCP": 1504,
+          "INP": 232,
+          "CLS": 0,
+          "call": 216,
+          "paint": 135,
+          "work": 59,
+          "delay": 22,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/answering/locations/cobourg/",
+          "LCP": 1488,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 117,
+          "work": 50,
+          "delay": 18,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/edmonton/",
+          "LCP": 1524,
+          "INP": 200,
+          "CLS": 0,
+          "call": 200,
+          "paint": 121,
+          "work": 62,
+          "delay": 17,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/estevan/",
+          "LCP": 1520,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 110,
+          "work": 56,
+          "delay": 17,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/fort-st-john/",
+          "LCP": 1656,
+          "INP": 200,
+          "CLS": 0,
+          "call": 200,
+          "paint": 129,
+          "work": 53,
+          "delay": 18,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/kamloops/",
+          "LCP": 1548,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 115,
+          "work": 51,
+          "delay": 17,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/kindersley/",
+          "LCP": 1492,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 110,
+          "work": 55,
+          "delay": 19,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/lloydminster/",
+          "LCP": 1568,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 112,
+          "work": 55,
+          "delay": 18,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/prince-george/",
+          "LCP": 1572,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 115,
+          "work": 53,
+          "delay": 17,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/regina/",
+          "LCP": 1536,
+          "INP": 232,
+          "CLS": 0,
+          "call": 232,
+          "paint": 132,
+          "work": 69,
+          "delay": 31,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/saskatoon/",
+          "LCP": 1660,
+          "INP": 264,
+          "CLS": 0,
+          "call": 264,
+          "paint": 148,
+          "work": 81,
+          "delay": 35,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/swift-current/",
+          "LCP": 1544,
+          "INP": 232,
+          "CLS": 0,
+          "call": 232,
+          "paint": 134,
+          "work": 64,
+          "delay": 34,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/vernon/",
+          "LCP": 1556,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 111,
+          "work": 55,
+          "delay": 18,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/security/",
+          "LCP": 1560,
+          "INP": 288,
+          "CLS": 0,
+          "call": 200,
+          "paint": 124,
+          "work": 58,
+          "delay": 17,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/monitoring/",
+          "LCP": 1804,
+          "INP": 312,
+          "CLS": 0,
+          "call": 104,
+          "paint": 28,
+          "work": 56,
+          "delay": 20,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/worker-safety/",
+          "LCP": 1608,
+          "INP": 232,
+          "CLS": 0,
+          "call": 232,
+          "paint": 123,
+          "work": 58,
+          "delay": 52,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/our-companies/",
+          "LCP": 1636,
+          "INP": 232,
+          "CLS": 0,
+          "call": 232,
+          "paint": 135,
+          "work": 61,
+          "delay": 36,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/contact/",
+          "LCP": 1540,
+          "INP": 184,
+          "CLS": 0,
+          "call": 184,
+          "paint": 117,
+          "work": 52,
+          "delay": 16,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/support/",
+          "LCP": 1472,
+          "INP": 240,
+          "CLS": 0,
+          "call": 216,
+          "paint": 140,
+          "work": 58,
+          "delay": 18,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/quote/",
+          "LCP": 1508,
+          "INP": 200,
+          "CLS": 0,
+          "call": 104,
+          "paint": 33,
+          "work": 54,
+          "delay": 18,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/invalid-location/",
+          "LCP": 1232,
+          "INP": 216,
+          "CLS": 0,
+          "call": 216,
+          "paint": 129,
+          "work": 55,
+          "delay": 33,
+          "interaction": [
+            "call"
+          ]
+        }
+      ]
+    }
+  },
+  "finalPass": {
+    "source": "e2b4b870ebe7498b1c7e1605dc913d34bfe86e85",
+    "gallery": "24fdd042984a5fa0721e011df6d3fe6efbff0a2b",
+    "description": "Final window and motion pass. All sibling keys describe the full run at the top-level source before the last request.",
+    "astroErrors": 0,
+    "astroWarnings": 0,
+    "astroHints": 0,
+    "static": 3,
+    "chrome": 89,
+    "webkitSubset": 6,
+    "firefoxSubset": 6,
+    "previewResponses": 66,
+    "searchFullBoth": true,
+    "screenshots": 62,
+    "pairedViews": 62,
+    "heightsMatched": 62,
+    "sizeChecks": 42,
+    "issues": [],
+    "viewportCases": [
+      [
+        390,
+        844
+      ],
+      [
+        659,
+        670
+      ],
+      [
+        688,
+        720
+      ],
+      [
+        720,
+        576
+      ],
+      [
+        740,
+        650
+      ],
+      [
+        759,
+        728
+      ],
+      [
+        774,
+        728
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        820,
+        825
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        864,
+        620
+      ],
+      [
+        875,
+        682
+      ],
+      [
+        1000,
+        711
+      ],
+      [
+        1440,
+        900
+      ]
+    ],
+    "afterHoursBefore": 1098,
+    "afterHoursAfter": 688,
+    "textRegions": 2095,
+    "normalMinimum": 8.087475605286489,
+    "newProcess": {
+      "LCPms": {
+        "p75": 2208,
+        "max": 2740
+      },
+      "INPms": {
+        "p75": 296,
+        "max": 456
+      },
+      "CLS": {
+        "p75": 0,
+        "max": 0
+      },
+      "clickOnCallMs": {
+        "p75": 216,
+        "max": 304
+      },
+      "over": {
+        "LCP": 3,
+        "INP": 20,
+        "CLS": 0
+      },
+      "visits": [
+        {
+          "path": "/",
+          "LCP": 1820,
+          "INP": 168,
+          "CLS": 0,
+          "call": 104,
+          "paint": 29,
+          "work": 58,
+          "delay": 18,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/monitoring/remote-video-monitoring/",
+          "LCP": 1992,
+          "INP": 280,
+          "CLS": 0,
+          "call": 256,
+          "paint": 51,
+          "work": 157,
+          "delay": 48,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/monitoring/alarm-monitoring/",
+          "LCP": 1728,
+          "INP": 248,
+          "CLS": 0,
+          "call": 248,
+          "paint": 56,
+          "work": 128,
+          "delay": 65,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/security/alarm-systems/",
+          "LCP": 2564,
+          "INP": 184,
+          "CLS": 0,
+          "call": 160,
+          "paint": 36,
+          "work": 83,
+          "delay": 41,
+          "interaction": [
+            "menu",
+            "page"
+          ]
+        },
+        {
+          "path": "/security/video-surveillance/",
+          "LCP": 2012,
+          "INP": 176,
+          "CLS": 0,
+          "call": 176,
+          "paint": 45,
+          "work": 86,
+          "delay": 45,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/security/access-control/",
+          "LCP": 1976,
+          "INP": 216,
+          "CLS": 0,
+          "call": 184,
+          "paint": 35,
+          "work": 116,
+          "delay": 34,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/monitoring/fire-flood/",
+          "LCP": 2264,
+          "INP": 296,
+          "CLS": 0,
+          "call": 144,
+          "paint": 51,
+          "work": 58,
+          "delay": 35,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/worker-safety/industrial-monitoring/",
+          "LCP": 2028,
+          "INP": 200,
+          "CLS": 0,
+          "call": 160,
+          "paint": 48,
+          "work": 70,
+          "delay": 42,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/",
+          "LCP": 2016,
+          "INP": 208,
+          "CLS": 0,
+          "call": 152,
+          "paint": 38,
+          "work": 81,
+          "delay": 33,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/live-answering/",
+          "LCP": 1988,
+          "INP": 184,
+          "CLS": 0,
+          "call": 152,
+          "paint": 39,
+          "work": 70,
+          "delay": 43,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/answering/locations/",
+          "LCP": 2216,
+          "INP": 312,
+          "CLS": 0,
+          "call": 128,
+          "paint": 31,
+          "work": 65,
+          "delay": 32,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/answering/locations/cobourg/",
+          "LCP": 2532,
+          "INP": 160,
+          "CLS": 0,
+          "call": 144,
+          "paint": 36,
+          "work": 69,
+          "delay": 39,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/locations/edmonton/",
+          "LCP": 1792,
+          "INP": 168,
+          "CLS": 0,
+          "call": 128,
+          "paint": 30,
+          "work": 63,
+          "delay": 35,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/locations/estevan/",
+          "LCP": 2068,
+          "INP": 216,
+          "CLS": 0,
+          "call": 216,
+          "paint": 49,
+          "work": 114,
+          "delay": 53,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/fort-st-john/",
+          "LCP": 2096,
+          "INP": 152,
+          "CLS": 0,
+          "call": 128,
+          "paint": 36,
+          "work": 61,
+          "delay": 32,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/locations/kamloops/",
+          "LCP": 1780,
+          "INP": 160,
+          "CLS": 0,
+          "call": 128,
+          "paint": 40,
+          "work": 54,
+          "delay": 34,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/locations/kindersley/",
+          "LCP": 1684,
+          "INP": 224,
+          "CLS": 0,
+          "call": 224,
+          "paint": 61,
+          "work": 125,
+          "delay": 38,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/lloydminster/",
+          "LCP": 1812,
+          "INP": 160,
+          "CLS": 0,
+          "call": 160,
+          "paint": 48,
+          "work": 76,
+          "delay": 36,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/prince-george/",
+          "LCP": 2256,
+          "INP": 160,
+          "CLS": 0,
+          "call": 128,
+          "paint": 37,
+          "work": 56,
+          "delay": 35,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/locations/regina/",
+          "LCP": 2156,
+          "INP": 224,
+          "CLS": 0,
+          "call": 224,
+          "paint": 43,
+          "work": 145,
+          "delay": 36,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/saskatoon/",
+          "LCP": 1900,
+          "INP": 432,
+          "CLS": 0,
+          "call": 192,
+          "paint": 55,
+          "work": 99,
+          "delay": 38,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/answering/locations/swift-current/",
+          "LCP": 2024,
+          "INP": 304,
+          "CLS": 0,
+          "call": 304,
+          "paint": 87,
+          "work": 181,
+          "delay": 36,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/answering/locations/vernon/",
+          "LCP": 2224,
+          "INP": 232,
+          "CLS": 0,
+          "call": 208,
+          "paint": 54,
+          "work": 121,
+          "delay": 34,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/security/",
+          "LCP": 2208,
+          "INP": 320,
+          "CLS": 0,
+          "call": 144,
+          "paint": 36,
+          "work": 84,
+          "delay": 24,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/monitoring/",
+          "LCP": 1900,
+          "INP": 352,
+          "CLS": 0,
+          "call": 128,
+          "paint": 30,
+          "work": 77,
+          "delay": 22,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/worker-safety/",
+          "LCP": 2740,
+          "INP": 232,
+          "CLS": 0,
+          "call": 232,
+          "paint": 56,
+          "work": 127,
+          "delay": 50,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/our-companies/",
+          "LCP": 2072,
+          "INP": 224,
+          "CLS": 0,
+          "call": 224,
+          "paint": 47,
+          "work": 126,
+          "delay": 51,
+          "interaction": [
+            "call"
+          ]
+        },
+        {
+          "path": "/contact/",
+          "LCP": 2160,
+          "INP": 456,
+          "CLS": 0,
+          "call": 136,
+          "paint": 42,
+          "work": 68,
+          "delay": 26,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/support/",
+          "LCP": 1808,
+          "INP": 304,
+          "CLS": 0,
+          "call": 216,
+          "paint": 40,
+          "work": 117,
+          "delay": 59,
+          "interaction": [
+            "page"
+          ]
+        },
+        {
+          "path": "/quote/",
+          "LCP": 2192,
+          "INP": 208,
+          "CLS": 0,
+          "call": 160,
+          "paint": 37,
+          "work": 86,
+          "delay": 37,
+          "interaction": [
+            "menu"
+          ]
+        },
+        {
+          "path": "/invalid-location/",
+          "LCP": 1388,
+          "INP": 208,
+          "CLS": 0,
+          "call": 208,
+          "paint": 53,
+          "work": 122,
+          "delay": 34,
+          "interaction": [
+            "call"
+          ]
+        }
+      ]
+    },
+    "bundles": [
+      {
+        "path": "/",
+        "js": {
+          "raw": 21695,
+          "gzip": 8908
+        },
+        "css": {
+          "raw": 65236,
+          "gzip": 16613
+        },
+        "deferred": {
+          "raw": 6431,
+          "gzip": 3099
+        }
+      },
+      {
+        "path": "/monitoring/remote-video-monitoring/",
+        "js": {
+          "raw": 12914,
+          "gzip": 5197
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/monitoring/alarm-monitoring/",
+        "js": {
+          "raw": 15413,
+          "gzip": 6371
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/alarm-systems/",
+        "js": {
+          "raw": 11483,
+          "gzip": 4476
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/video-surveillance/",
+        "js": {
+          "raw": 12511,
+          "gzip": 4860
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/access-control/",
+        "js": {
+          "raw": 13961,
+          "gzip": 5622
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/monitoring/fire-flood/",
+        "js": {
+          "raw": 12454,
+          "gzip": 5009
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/worker-safety/industrial-monitoring/",
+        "js": {
+          "raw": 12822,
+          "gzip": 5292
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/",
+        "js": {
+          "raw": 16814,
+          "gzip": 6718
+        },
+        "css": {
+          "raw": 77954,
+          "gzip": 18309
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/live-answering/",
+        "js": {
+          "raw": 12279,
+          "gzip": 4918
+        },
+        "css": {
+          "raw": 78712,
+          "gzip": 18657
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/",
+        "js": {
+          "raw": 17897,
+          "gzip": 7209
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/cobourg/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/edmonton/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/estevan/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/fort-st-john/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/kamloops/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/kindersley/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/lloydminster/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/prince-george/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/regina/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/saskatoon/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/swift-current/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/answering/locations/vernon/",
+        "js": {
+          "raw": 13090,
+          "gzip": 4998
+        },
+        "css": {
+          "raw": 56878,
+          "gzip": 14079
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/security/",
+        "js": {
+          "raw": 15528,
+          "gzip": 6114
+        },
+        "css": {
+          "raw": 77954,
+          "gzip": 18309
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/monitoring/",
+        "js": {
+          "raw": 24825,
+          "gzip": 9920
+        },
+        "css": {
+          "raw": 77954,
+          "gzip": 18309
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/worker-safety/",
+        "js": {
+          "raw": 14118,
+          "gzip": 5435
+        },
+        "css": {
+          "raw": 77954,
+          "gzip": 18309
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/our-companies/",
+        "js": {
+          "raw": 13682,
+          "gzip": 5754
+        },
+        "css": {
+          "raw": 50561,
+          "gzip": 12951
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/contact/",
+        "js": {
+          "raw": 12425,
+          "gzip": 4802
+        },
+        "css": {
+          "raw": 49515,
+          "gzip": 12641
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/support/",
+        "js": {
+          "raw": 14171,
+          "gzip": 5743
+        },
+        "css": {
+          "raw": 52050,
+          "gzip": 13494
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/quote/",
+        "js": {
+          "raw": 14867,
+          "gzip": 5637
+        },
+        "css": {
+          "raw": 56448,
+          "gzip": 13805
+        },
+        "deferred": {
+          "raw": 0,
+          "gzip": 0
+        }
+      },
+      {
+        "path": "/404.html",
+        "js": {
+          "raw": 15233,
+          "gzip": 6477
+        },
+        "css": {
+          "raw": 45219,
+          "gzip": 11943
+        },
+        "deferred": {
+          "raw": 6441,
+          "gzip": 2984
+        }
+      }
+    ]
+  }
+}

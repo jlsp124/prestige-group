@@ -1,0 +1,31 @@
+---
+import Arrow from '../Arrow.astro';
+import Photo from '../Photo.astro';
+import { serviceIndex } from '../../content/home';
+import { divisions } from '../../content/site';
+---
+<section class="home-services paper" id="services" aria-labelledby="services-title" tabindex="-1">
+  <div class="wrap">
+    <div class="intro-pair">
+      <h2 data-reveal="right" id="services-title">Find the right service</h2>
+      <p class="lead">Prestige Group connects you with installers in Vernon and operators in Kamloops and Regina. Already a customer? <a tabindex="0" href="/support/">Look up the name on your bill.</a></p>
+    </div>
+    <nav class="service-list" data-choices aria-label="Compare services">
+      {serviceIndex.map(({division,image,summary}, i) => (
+        <><a tabindex="0" class="service-choice" href={divisions[division].href} data-choice={image}>
+          <span class="choice-photo" aria-hidden="true" data-picture={image} data-selected={i===0 || undefined}>
+            <Photo image={image} alt="" choice={i===0 ? 'first' : 'alternate'} />
+          </span>
+          <span class="choice-text">
+            <strong data-label>{divisions[division].label}</strong>{' '}
+            <span>{summary}</span>
+          </span>
+          <Arrow size={28} />
+        </a>{' '}</>
+      ))}
+    </nav>
+  </div>
+</section>
+<script>
+  import '../../scripts/choices';
+</script>

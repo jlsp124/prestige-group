@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 32 32">
+  <title>Prestige Group</title>
+  <path d="M16 1.5 28.5 6v8.5C28.5 22 23 28 16 30.5 9 28 3.5 22 3.5 14.5V6Z" fill="#08080A" stroke="#DDD" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M9 12.5a10.3 10.3 0 0 1 14 0M12 16a5.8 5.8 0 0 1 8 0" stroke="#FF3743" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="16" cy="20" r="2.4" fill="#FF3743"/>
+</svg>

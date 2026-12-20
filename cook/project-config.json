@@ -8,16 +8,16 @@
   "category_floor": 9.0,
   "mockups": "yes",
   "exclude_motion": false,
-  "created": "2026-11-28T04:49:34.265036+00:00",
+  "created": "2026-12-12T02:27:31.634312+00:00",
   "running_since": null,
-  "spent_seconds": 10572.365672111511,
-  "pause_reason": "Four approved reviews finished and the local delivery was verified.",
+  "spent_seconds": 9721.98891377449,
+  "pause_reason": "Delivered private black-glass site and matching shield. Four rounds complete. Client decisions and public release remain outside this review.",
   "stop": null,
   "approval": {
-    "note": "The user approved daylight and then asked for the award-winner-calibrated recut, Reanimate capture and expanded experimentation. Prior scores are kept in the ledger outside the reviewer brief.",
-    "date": "2026-11-28T07:00:07.975723+00:00",
-    "brief_sha256": "beddf1098db4eeb45f1551b51710acfc39cb202fc9bf90ece6fff31339aecd7b"
+    "note": "December 11. User asked to implement the dark lens, emitter progression and light over the name, then to redo the logo to fit that theme. Original limits of 240 active minutes, four rounds with three reviewers, no additional spend and private branch delivery remain.",
+    "date": "2026-12-12T06:37:30.230616+00:00",
+    "brief_sha256": "d5be76bc2dd86b65c6141bd0800c988af3aaefc17a08c8c6ae93f48a8f7c63d2"
   },
   "review_token_limit": null,
-  "judge_token_estimate": 34500
+  "judge_token_estimate": 50000
 }

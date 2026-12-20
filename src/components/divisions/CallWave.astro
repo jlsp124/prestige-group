@@ -1,0 +1,67 @@
+---
+// Two illustrative calls. The lines are drawn curves, never recorded speech.
+const calls = [
+  { name: 'routine', line: 'M20 135C180 135 197 134 235 119S289 30 317 134S359 200 387 133S437 24 470 131S530 232 566 133S624 108 662 130S773 135 880 135' },
+  { name: 'urgent', line: 'M20 135C172 135 186 135 234 101S286 232 308 128S351 15 371 135S422 248 448 127S491 5 508 125S551 239 576 134S625 43 651 110S773 135 880 135' },
+];
+// Emit the paths directly. A <use> per stroke adds a shadow tree for the
+// browser to restyle on each frame while a reader taps the header.
+const ribs = Array.from({length:21},(_,i)=>i-10);
+---
+<div class="call-wave" aria-hidden="true">
+  <svg viewBox="0 0 900 298" fill="none" focusable="false">
+    <defs>
+      <linearGradient id="voice-steel">
+        <stop stop-color="#a2acc2" stop-opacity=".24" />
+        <stop offset=".32" stop-color="#d1dff7" />
+        <stop offset=".52" stop-color="#ffffff" />
+        <stop offset=".7" stop-color="#a0aec8" />
+        <stop offset="1" stop-color="#a2acc2" stop-opacity=".38" />
+      </linearGradient>
+      <linearGradient id="voice-ruby">
+        <stop stop-color="#f94550" stop-opacity=".38" />
+        <stop offset=".44" stop-color="#ff6f72" />
+        <stop offset=".56" stop-color="#ffbbb7" />
+        <stop offset=".66" stop-color="#ff4045" />
+        <stop offset="1" stop-color="#f94550" stop-opacity=".5" />
+      </linearGradient>
+    </defs>
+    {calls.map(({name,line})=>(
+      <g class={'call-wave__mode call-wave__mode--'+name}>
+        <g class="voice-fan">
+          {ribs.map((i)=>{
+            const scale = 1 - Math.abs(i)*.031;
+            const skew = i*.105;
+            const ref = name==='urgent' && i > -6 && i < 4 ? 'ruby' : 'steel';
+            return <path
+              d={line} pathLength="1"
+              transform={`matrix(${(1+i*.002).toFixed(3)} 0 ${skew.toFixed(3)} ${scale.toFixed(3)} ${(-i*15.075).toFixed(3)} ${(135*(1-scale)).toFixed(2)})`}
+              stroke={'url(#voice-'+ref+')'}
+              stroke-width={i===0?2.8:1.4}
+              stroke-opacity={i===0?1:(.85-Math.abs(i)*.062).toFixed(2)}
+            />;
+          })}
+        </g>
+        <g class="voice-light" stroke-linecap="round" stroke="#ff5b61">
+          <path d={line} pathLength="1" stroke-dasharray=".035 1" stroke-width="26" stroke-opacity=".13" />
+          <path d={line} pathLength="1" stroke-dasharray=".019 1" stroke-width="12" stroke-opacity=".44" />
+          <path d={line} pathLength="1" stroke-dasharray=".004 1" stroke-width="7" stroke="#fff7ed" />
+        </g>
+        <path d="M20 249H880" stroke="#b2bbcb" stroke-opacity=".36"/>
+        <path d="M20 249H880" stroke={name==='urgent'?'#ff7276':'#acbcd0'} pathLength="1" class="call-wave__trace" />
+        <g fill="#0c1017" stroke-width="2">
+          {[20,450,880].map((x,i)=>(
+            <g transform={'translate('+x+' 249)'} class={'call-stop stop-'+i}>
+              <circle r="10" stroke="currentColor"/>
+              <circle r="4" fill="currentColor"/>
+            </g>
+          ))}
+        </g>
+      </g>
+    ))}
+  </svg>
+  <div class="call-wave__labels">
+    <span>Caller</span>{' '}<span>Operator</span>{' '}
+    <span class="call-destination"><span>Office email</span><span>Technician</span></span>
+  </div>
+</div>

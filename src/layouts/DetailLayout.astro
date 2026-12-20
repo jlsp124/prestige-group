@@ -1,98 +1,40 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
-import AnsweringDirectory from '../components/AnsweringDirectory.astro';
-import Photo from '../components/Photo.astro';
-import { divisions } from '../content/site';
-import { answeringMarkets } from '../content/answering';
+import Questions from '../components/Questions.astro';
+import { legacyContacts } from '../components/utility/legacyContacts';
+import { divisions, quoteFor } from '../content/site';
 import type { DetailPage } from '../content/schema';
-import '../styles/detail.css';
+import '../styles/next-step.css';
 
-interface Props { page: DetailPage; }
+interface Props { page: DetailPage }
 const { page } = Astro.props;
 const division = divisions[page.division];
-const market = page.path.startsWith('/answering/locations/') && page.path !== '/answering/locations/';
-const parent = market ? { label: 'Answering locations', href: '/answering/locations/' } : division;
-const isOverview = page.path === division.href;
-const isDirectory = page.path === '/answering/locations/';
-const localProvider = market ? answeringMarkets.find((record) => page.path.endsWith('/' + record.slug + '/')) : undefined;
-const childLinks = isOverview ? page.related?.filter((link) => link.href !== page.path && link.href.startsWith(page.path)) ?? [] : [];
-const related = page.related?.filter((link) => !childLinks.includes(link)) ?? [];
+const overview = page.path === division.href;
+const provider = legacyContacts.find(({servicePath}) => servicePath === division.href)!;
+const related = page.related?.filter(({href}) => {
+  if (['/support/','/quote/',division.href].includes(href)) return false;
+  return !overview || !href.startsWith(division.href);
+}) ?? [];
 ---
-<BaseLayout title={page.title} description={page.description} shareImage={`/images/${page.image}-wide.webp`} className={`division-${page.division}`}>
-  <section class:list={['hero', 'detail-hero', { 'detail-hero--directory': isDirectory, 'detail-hero--market': !!localProvider }]}>
-    <div class="wrap detail-hero__inner">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span>
-        {isOverview ? <span aria-current="page">{division.label}</span> : <a href={parent.href}>{parent.label}</a>}
-      </nav>
-      <div class="hero-text detail-hero__text">
-        <h1>{page.title}</h1>
-        <p class="hero__lead interior-lead">{page.lead}</p>
-        {isDirectory
-          ? <a class="action btn" href="#markets-heading">Find your city <Arrow class="m-arrow" size={17} /></a>
-          : <a class="action btn" href={`/quote/?service=${page.division}`}>Get a quote <Arrow class="m-arrow" size={17} /></a>}
-        {!!childLinks.length && (
-          <nav class="detail-child-links" aria-label={`${division.label} options`}>
-            {childLinks.map((link) => <a href={link.href}>{link.label}<Arrow size={16} /></a>)}
-          </nav>
-        )}
-      </div>
-      {localProvider ? (
-        <aside class="market-sheet paper-step" aria-labelledby="market-provider-heading">
-          <p class="market-sheet__province">{localProvider.province}</p>
-          <h2 id="market-provider-heading">{localProvider.legacyName ?? 'Local answering support'}</h2>
-          <p>Use the provider name on your account when you reach out.</p>
-          <div class="market-sheet__links">
-            {localProvider.publishedPhone && <a href={localProvider.publishedPhone.href}>Call {localProvider.publishedPhone.label} <Arrow size={17} /></a>}
-            {localProvider.legacyUrl && <a href={localProvider.legacyUrl}>Provider contact details <span aria-hidden="true">↗</span></a>}
-            <a href="/support/">See customer support <Arrow size={17} /></a>
-          </div>
-        </aside>
-      ) : !isDirectory && <Photo class="detail-hero__photo" image={page.image} priority="high" />}
-    </div>
-  </section>
-
-  {isDirectory && <AnsweringDirectory />}
-
-  <section class="detail-body" aria-label="Service information">
-    <div class="wrap">
-      {page.sections.map((section) =>
-        <div class="detail-body__row">
-          <h2>{section.heading}</h2>
-          <div>
-            <p>{section.body}</p>
-            {section.points && <ul>{section.points.map((point) => <li>{point}</li>)}</ul>}
-          </div>
-        </div>
-      )}
-    </div>
-  </section>
-
-  {page.questions?.length && (
-    <section class="detail-faq">
-      <div class="wrap detail-faq__inner">
-        <h2>Common questions</h2>
-        <div class="detail-faq__list">
-          {page.questions.map(({ question, answer }) =>
-            <details>
-              <summary>{question}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="m4 7 5 5 5-5" stroke="currentColor" stroke-width="1.55" /></svg></summary>
-              <p>{answer}</p>
-            </details>
-          )}
+<BaseLayout title={page.title} description={page.description} className={'division-'+page.division}>
+  <slot />
+  {!!page.questions?.length && <Questions title={page.questionTitle ?? 'Common questions'} questions={page.questions} light />}
+  <section class="next-step" aria-labelledby="next-title">
+    <div class="wrap next-grid">
+      <div>
+        <h2 id="next-title">{page.nextStep ?? 'Call a service team'}</h2>
+        <p>{provider.name} · {provider.location}</p>
+        <div class="action-row">
+          {overview ? <a href={quoteFor(page.path)} class="action">Get a quote <Arrow direction="diagonal" size={19} /></a>
+            : <a href={'tel:'+provider.telephone} class="action" aria-label={'Call '+provider.phone+', '+provider.name}>Call {provider.phone}</a>}{' '}
+          <a class="text-link" href={'/support/#'+provider.id}>Customer support <Arrow size={18} /></a>
         </div>
       </div>
-    </section>
-  )}
-
-  {!!related.length && (
-    <section class="detail-related">
-      <div class="wrap detail-related__inner">
-        <h2>Related services and help</h2>
-        <ul>
-          {related.map((item) => <li><a href={item.href}>{item.label}<Arrow size={18} /></a></li>)}
-        </ul>
-      </div>
-    </section>
-  )}
+      {related.length>0 && <nav aria-label="Related services">
+        <p class="kicker">Related services</p>
+        {related.map(item => <><a class="direct" href={item.href}>{item.label}<Arrow direction="diagonal" size={21} /></a>{' '}</>)}
+      </nav>}
+    </div>
+  </section>
 </BaseLayout>

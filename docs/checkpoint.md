@@ -1,6 +1,6 @@
-# Discovery checkpoint
+# Historical discovery checkpoint
 
-**Status.** The source, research, and interactive direction studies are in place. Creative Engine is paused for approval of the overall direction and the proposed implementation limits. The full website and independent quality score remain open.
+The owner subsequently approved implementation and later requested the [optical redesign](../REDESIGN.md). See the [working site](../README.md), [current preview](optical/index.html) and [remaining client approvals](client-review.md). The studies below predate the delivered site.
 
 ## Open the studies
 

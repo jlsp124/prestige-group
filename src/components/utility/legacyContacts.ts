@@ -4,11 +4,11 @@ export const legacyContacts = [
     name: 'Hewberry Alarms',
     location: 'Vernon, B.C.',
     work: 'Alarm systems, video surveillance and access control',
-    description: 'The Vernon installation team is listed for monitored security alarms, cameras, door access and construction pre-wiring.',
+    description: 'Hewberry installs alarms, cameras and door access systems. Ask about wiring before the walls close up on a new build or renovation.',
     phone: '778-475-4320',
     telephone: '+17784754320',
-    providerUrl: 'https://business.vernonchamber.ca/list/member/hewberry-alarms-ltd-prestige-monitoring-station-inc-1700',
-    providerLabel: 'View Chamber listing',
+    providerUrl: 'https://www.hewberryalarms.ca/contact/',
+    providerLabel: 'View Hewberry contact details',
     servicePath: '/security/',
     serviceLabel: 'View security systems',
   },
@@ -17,7 +17,7 @@ export const legacyContacts = [
     name: 'Prestige Monitoring Station',
     location: 'Kamloops, B.C.',
     work: 'Home and business monitoring',
-    description: 'The Kamloops station offers home and business alarm monitoring and video verification.',
+    description: 'Operators in Kamloops monitor home and business alarms around the clock. They can check camera views when a signal comes in.',
     phone: '250-374-0916',
     telephone: '+12503740916',
     providerUrl: 'https://prestigemonitoring.com/contact-us/',
@@ -30,7 +30,7 @@ export const legacyContacts = [
     name: 'Four Star Communications',
     location: 'Kamloops, B.C.',
     work: 'Telephone answering, call handling and worker check-ins',
-    description: 'The Kamloops communications provider offers live answering, message handling and lone-worker services.',
+    description: 'Operators answer business calls, send messages by text or email and make scheduled calls to people working alone.',
     phone: '250-374-4584',
     telephone: '+12503744584',
     providerUrl: 'https://fourstarcommunications.com/contact-us/',
@@ -43,14 +43,20 @@ export const legacyContacts = [
     name: 'Amtrak Communications',
     location: 'Regina, Sask.',
     work: 'Answering, equipment monitoring and worker safety',
-    description: 'The Regina provider offers call management, lone-worker monitoring and elevator emergency phone monitoring.',
+    description: 'The Regina team answers calls and checks in with workers. It also handles equipment alerts and calls from elevator emergency phones.',
     phone: '306-781-7111',
     telephone: '+13067817111',
     providerUrl: 'https://amtrak365.com/amtrak-communications-regina/',
     providerLabel: 'View Amtrak contact details',
     servicePath: '/worker-safety/',
-    serviceLabel: 'View workforce safety services',
+    serviceLabel: 'View workforce safety',
   },
 ];
 
+// Published by Amtrak. Direct links await confirmation of the HTTPS certificate.
 export const clientLogin = 'https://login.fourstarcommunications.com/infinityweb/';
+export type LegacyContact = typeof legacyContacts[number];
+
+// Use Amtrak’s public site for the
+// published navigation while the provider verifies the portal certificate.
+export const clientLoginHelp = 'https://amtrak365.com/';

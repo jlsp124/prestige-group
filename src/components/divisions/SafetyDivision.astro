@@ -1,0 +1,39 @@
+---
+import ShiftExample from './ShiftExample.astro';
+import Arrow from '../Arrow.astro';
+import Photo from '../Photo.astro';
+import ServiceIntro from '../ServiceIntro.astro';
+import type { DetailPage } from '../../content/schema';
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+---
+<section class="hero safety-hero" aria-labelledby="safety-title">
+  <div class="wrap safety-hero__intro">
+    <h1 id="safety-title">Workforce safety</h1>
+    <ServiceIntro page={page}>
+      <a class="text-link" href="#check-ins">See a check-in <Arrow direction="down" size={18} /></a>
+    </ServiceIntro>
+  </div>
+  <Photo class="safety-hero__photo" image="worksite" priority="high" />
+</section>
+<section class="safety-checks paper" id="check-ins" aria-labelledby="safety-checks-title">
+  <div class="wrap safety-checks__grid">
+    <div class="safety-checks__copy">
+      <h2 id="safety-checks-title" data-reveal="left">Check-ins during a shift</h2>
+      <p class="lead">{page.sections[0].body}</p>
+      <h3>{page.sections[1].heading}</h3>
+      <p>{page.sections[1].body}</p>
+    </div>
+    <ShiftExample />
+  </div>
+</section>
+<section class="equipment-route" aria-labelledby="equipment-route-title">
+  <div class="wrap equipment-route__inner">
+    <h2 id="equipment-route-title" data-reveal="right">Equipment and elevator alerts</h2>
+    <div>
+      <p class="lead">{page.sections[2].body}</p>
+      <a class="text-link" href="/worker-safety/industrial-monitoring/">Industrial and elevator monitoring <Arrow size={20} /></a>
+    </div>
+  </div>
+</section>

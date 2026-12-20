@@ -1,84 +1,127 @@
 ---
-import Arrow from './Arrow.astro';
 import Brand from './Brand.astro';
+import Arrow from './Arrow.astro';
+import { divisions, quoteFor, serviceFor } from '../content/site';
+import { marketContacts } from '../content/market-contacts';
+import { legacyContacts } from './utility/legacyContacts';
 
 const path = Astro.url.pathname;
-const on = (target: string) => path === target ? 'page' : undefined;
-const utility = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Locations', href: '/answering/locations/' },
-  { label: 'Our companies', href: '/our-companies/' },
-  { label: 'Support', href: '/support/' },
+const current = (href: string) => path === href ? 'page' : undefined;
+const serviceCurrent = (href: string) => current(href) || (path.startsWith(href) ? 'location' : undefined);
+const service = serviceFor(path);
+const previews = ['equipment','station','operator','worksite'];
+const secondary = [
+  ['Our companies','/our-companies/'], ['Contact','/contact/'],
+  ['Client login help','/support/#client-login'], ['Answering locations','/answering/locations/'],
 ];
-const mobileServices = [
-  { label: 'Security systems and installation', href: '/security/' },
-  { label: 'Alarm and video monitoring', href: '/monitoring/' },
-  { label: 'Telephone answering', href: '/answering/' },
-  { label: 'Workforce safety', href: '/worker-safety/' },
-  ...utility.slice(1, 3),
-];
+const worksheet = path === '/quote/';
+const quote = worksheet ? '#project-worksheet' : quoteFor(path);
+const market = marketContacts.find(m=>m.path === path);
+const callTeams = [
+  ['hewberry','Security installation'], ['prestige-monitoring','Alarm monitoring'],
+  ['four-star','Answering and worker check-ins'], ['amtrak','Answering, worker safety and equipment alerts'],
+].map(([id,job]) => {
+  const provider = legacyContacts.find(contact => contact.id === id)!;
+  return {...provider, job};
+}).filter(team=>market?.phone?.href !== 'tel:'+team.telephone)
+  .sort((a,b) => Number(path.startsWith(b.servicePath)) - Number(path.startsWith(a.servicePath)));
 ---
 <header class="masthead">
   <div class="wrap masthead__inner">
     <Brand />
-    <div class="masthead__actions">
-      <nav class="desktop-nav" aria-label="Main navigation">
-        {utility.map((link) => <a class="nav-link" href={link.href} aria-current={on(link.href)}>{link.label}</a>)}
-        <a class="action" href="/quote/" aria-current={on('/quote/')}>Get a quote <Arrow size={16} /></a>
-      </nav>
-      <nav class="quick-nav" aria-label="Customer and quote links">
-        <a class="nav-link" href="/support/" aria-current={on('/support/')}>Support</a>
-        <a class="action" href="/quote/" aria-current={on('/quote/')}>Get a quote <Arrow size={16} /></a>
-      </nav>
-      <details class="mobile-menu">
-        <summary aria-label="Menu" aria-controls="mobile-menu-panel">
-          <svg class="when-closed" width="21" height="20" viewBox="0 0 21 20" fill="none" aria-hidden="true">
-            <path d="M3 6.5h15M3 13.5h15" stroke="currentColor" stroke-width="1.6" />
-          </svg>
-          <svg class="when-open" width="21" height="21" viewBox="0 0 21 21" fill="none" aria-hidden="true">
-            <path d="m5.5 5.5 10 10m0-10-10 10" stroke="currentColor" stroke-width="1.6" />
-          </svg>
+    <nav class="primary-nav" aria-label="Main">
+      <details class="service-menu" data-menu>
+        <summary class="nav-link" aria-controls="services-menu" aria-current={service ? 'location' : undefined}>
+          <span data-label>Services</span>
+          <span class="menu-icon" aria-hidden="true"></span>
         </summary>
-        <nav id="mobile-menu-panel" class="mobile-menu__panel" aria-label="Main navigation">
-          <div class="wrap mobile-menu__links">
-            {mobileServices.map((link) => <a href={link.href} aria-current={on(link.href)}>{link.label}<Arrow size={17} /></a>)}
+        <div class="menu-panel" id="services-menu">
+          <span class="menu-shade" aria-hidden="true"></span>
+          <div class="menu-list">
+            <div class="wrap service-directory">
+              <ul class="menu-services" role="list">
+                {Object.values(divisions).map(({href,label},i) =>
+                  <li>
+                    <a tabindex="0" href={href} aria-current={serviceCurrent(href)}>
+                      <span class="menu-photo" aria-hidden="true" style={'--image:url(/images/'+previews[i]+'-thumb.webp)'}></span>
+                      <span data-label>{label}</span><Arrow size={28} />
+                    </a>
+                  </li>
+                )}
+              </ul>
+              <a tabindex="0" class="text-link" href="/#services">Compare services <Arrow size={19} /></a>
+            </div>
           </div>
-        </nav>
+        </div>
       </details>
-    </div>
+      {secondary.slice(0,2).map(([label,href]) =>
+        <a tabindex="0" href={href} class="nav-link" aria-current={current(href)}>{label}</a>
+      )}
+    </nav>
+    <nav class="quick-nav" aria-label="Customer service">
+      <a tabindex="0" class="nav-link support-link" href="/support/" aria-current={current('/support/')}>Support</a>
+      <a tabindex="0" class="nav-link call-trigger" href="/contact/" aria-label="Call" data-call>
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+          <path d="M4.6 3h2.7c.7 0 1.24.46 1.4 1.1l.8 3.1a1.6 1.6 0 0 1-.39 1.5L7.6 10.2a16 16 0 0 0 6.2 6.2l1.6-1.6a1.6 1.6 0 0 1 1.45-.4l3 .72A1.5 1.5 0 0 1 21 16.6v2.8a1.5 1.5 0 0 1-1.64 1.6A18.05 18.05 0 0 1 3 4.64 1.5 1.5 0 0 1 4.6 3Z"/>
+        </svg>
+        <span>Call</span>
+      </a>
+      <a tabindex="0" class="action action--secondary quote-direct" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote <Arrow direction={worksheet ? 'down' : 'diagonal'} size={17}/></a>
+      <details class="mobile-menu" data-menu>
+        <summary aria-label="Menu" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <div class="menu-panel" id="site-menu">
+          <span class="menu-shade" aria-hidden="true"></span>
+          <div class="menu-list">
+            <div class="mobile-directory">
+              <ul class="menu-services" role="list">
+                {Object.values(divisions).map(({href,label}) =>
+                  <li><a tabindex="0" href={href} aria-current={serviceCurrent(href)}><span data-label>{label}</span><Arrow size={22} /></a></li>
+                )}
+              </ul>
+              <ul class="menu-second" role="list">
+                {secondary.map(([label,href]) => <li><a tabindex="0" href={href} aria-current={current(href)}>{label}</a></li>)}
+              </ul>
+              <a tabindex="0" class="action menu-quote" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote <Arrow direction={worksheet ? 'down' : 'diagonal'} size={17}/></a>
+            </div>
+          </div>
+        </div>
+      </details>
+    </nav>
   </div>
 </header>
+<dialog class="call-sheet" aria-labelledby="call-title" data-call-sheet>
+  <div class="call-content">
+    <div class="call-top">
+      <p id="call-title">Call a service team</p>
+      <form method="dialog"><button class="call-close" type="submit" aria-label="Close phone numbers" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button></form>
+    </div>
+    <a tabindex="0" class="text-link call-support" href="/support/">Help with an existing account <Arrow size={19}/></a>
+    <ul role="list" class="call-list">
+      {market && (
+        <li>
+          <a tabindex="0" href={market.phone?.href ?? market.legacyUrl}>
+            <span>Answering in {market.city}<small>{market.legacyName}</small></span>
+            <strong>{market.phone?.label ?? 'Contact details'}</strong>
+            {!market.phone && <Arrow direction="diagonal" size={17} />}
+          </a>
+        </li>
+      )}
+      {callTeams.map(team => (
+        <li data-team={team.id}>
+          <a tabindex="0" href={'tel:'+team.telephone}>
+            <span>{team.job}<small>{team.name} · {team.location}</small></span>
+            <strong>{team.phone}</strong>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</dialog>
+
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
-  const trigger = menu?.querySelector('summary');
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu?.open) {
-      menu.open = false;
-      trigger?.focus();
-    }
-  });
-
-  menu?.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('a')) {
-      menu.open = false;
-    }
-  });
-
-  menu?.addEventListener('focusout', (event) => {
-    if (event instanceof FocusEvent && event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
-      menu.open = false;
-    }
-  });
-
-  document.addEventListener('pointerdown', (event) => {
-    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
-      menu.open = false;
-    }
-  });
-
-  const wide = window.matchMedia('(min-width: 941px)');
-  wide.addEventListener('change', ({ matches }) => {
-    if (matches && menu) menu.open = false;
-  });
+  import '../scripts/navigation';
+  import '../scripts/letter-roll';
+  import '../scripts/chapters';
 </script>

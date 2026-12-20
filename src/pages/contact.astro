@@ -1,99 +1,194 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
-import UtilityHeading from '../components/utility/UtilityHeading.astro';
+import ProviderPhone from '../components/utility/ProviderPhone.astro';
+import { legacyContacts } from '../components/utility/legacyContacts';
+import '../styles/utility.css';
 
-const contactRoutes = [
-  {
-    title: 'New service enquiries',
-    description: 'Tell us what you need for a property, a phone line or a team working in the field.',
-    action: 'Get a quote',
-    href: '/quote/',
-  },
-  {
-    title: 'Existing accounts and systems',
-    description: 'Find your current provider’s contact details or open your client login.',
-    action: 'Find customer support',
-    href: '/support/',
-  },
-  {
-    title: 'Regional answering teams',
-    description: 'Browse the city and province directory for local telephone answering services.',
-    action: 'Find an answering location',
-    href: '/answering/locations/',
-  },
-];
+const callReasons = [
+  { id: 'hewberry', title: 'Security installation', view: 'kalamalka', place: 'Kalamalka Lake, B.C.' },
+  { id: 'prestige-monitoring', title: 'Alarm and video monitoring', view: 'river' },
+  { id: 'four-star', title: 'Telephone answering and worker check-ins', view: 'street' },
+  { id: 'amtrak', title: 'Answering, worker safety and equipment alerts', view: 'regina' },
+].map(({ id, title, view, place }) => {
+  const provider = legacyContacts.find(contact => contact.id === id);
+  if (!provider) throw new Error(`Missing public phone for ${id}`);
+  return { title, provider, view, place: place ?? provider.location };
+});
 ---
 
 <BaseLayout
   title="Contact"
-  description="Find the right contact for a new Prestige Group enquiry, an existing service or a regional answering team."
+  description="Find the phone number for security installation, monitoring, telephone answering or worker check-ins."
+  className="utility-page contact-page"
 >
-  <UtilityHeading
-    title="Contact Prestige Group"
-    introduction="Find the right place to talk about a new project or get help with a service you already use."
-  />
+  <div class="wrap contact-lines" id="contact-lines">
+    <header class="contact-intro">
+      <h1 class="utility-title">Contact Prestige Group</h1>
+      <p class="utility-intro">Call the team for your service. If you have an account, start with the company on your bill.</p>
+      <a class="text-link" href="/support/">Find customer support <Arrow size={17} /></a>
+      <div class="views photo" aria-hidden="true">
+        {callReasons.map(({ provider, view, place }, i) => (
+          <figure data-view={provider.id} data-active={i === 0 || undefined}>
+            <picture>
+              <source type="image/avif" media="(min-width:57rem)" srcset={`/places/${view}.avif`} />
+              <img width="912" height="575" alt="" src={`/places/${view}-sm.webp`} decoding="sync" />
+            </picture>
+            <figcaption>{place}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </header>
 
-  <section class="contact-routes" aria-labelledby="contact-paths-title">
-    <div class="wrap contact-routes__inner">
-      <h2 id="contact-paths-title">Contact options</h2>
-      <ul>
-        {contactRoutes.map(route => (
-          <li>
-            <h3>{route.title}</h3>
-            <p>{route.description}</p>
-            <a class="text-link" href={route.href}>{route.action} <Arrow size={16} /></a>
+    <section aria-labelledby="contact-paths-title">
+      <h2 class="utility-sr" id="contact-paths-title">Service phone numbers</h2>
+      <ul class="contact-lines__list" role="list">
+        {callReasons.map(({ title, provider, view }) => (
+          <li data-call-row id={provider.id}>
+            <div class="team">
+              <span class="thumb" aria-hidden="true" style={`--preview:url('/places/${view}-sm.webp')`}></span>
+              <div>
+                <h3>{title}</h3>
+                <p>{provider.name} <span>{provider.location}</span></p>
+              </div>
+            </div>
+            <div class="dial">
+              <ProviderPhone class="contact-lines__number" provider={provider} />
+              <button hidden type="button" data-copy={provider.phone} aria-label={`Copy ${provider.name} phone number`}>
+                <span data-copy-label>Copy</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+                  <g><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9A1.5 1.5 0 0 0 3 4v10A1.5 1.5 0 0 0 4.5 15.5H5"/></g>
+                  <path d="m4 12 5.5 5.5L20 6.5" />
+                </svg>
+              </button>
+            </div>
+            <p class="copy-result utility-sr" role="status"></p>
           </li>
         ))}
       </ul>
-    </div>
-  </section>
+      <nav class="utility-links contact-lines__options" aria-label="More contact options">
+        <a class="text-link" href="/answering/locations/">Find an answering location <Arrow size={17} /></a>
+        <a class="text-link" href="/quote/">Prepare for a quote <Arrow size={17} /></a>
+      </nav>
+    </section>
+  </div>
 </BaseLayout>
 
+<script>
+  import '../scripts/directory';
+</script>
+
 <style>
-  .contact-routes {
-    padding-block: clamp(3rem, 8vw, 7rem);
-    background: var(--panel);
+  .contact-lines {
+    display:grid;
+    grid-template-columns:minmax(0,.86fr) minmax(0,1.32fr);
+    gap:2.6rem 8.5%;
+    padding-block:var(--utility-space) var(--section-space);
   }
-
-  .contact-routes__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-    align-items: start;
-    gap: 1.5rem clamp(2rem, 8vw, 8rem);
+  .contact-intro { align-self:start; }
+  .utility-intro { margin-block:1.5rem .46rem; }
+  .views {
+    position:relative;
+    width:min(100%,28rem);
+    aspect-ratio:1.78;
+    margin-top:clamp(2rem,4vw,5rem);
+    border-radius:.72rem;
+    background:var(--panel);
   }
-
-  h2, h3, p { margin: 0; }
-
-  h2 {
-    font-size: clamp(2.6rem, 5.4vw, 5rem);
-    line-height: 1;
-    letter-spacing: -0.048em;
+  .views figure { position:absolute; inset:0; overflow:hidden; background:var(--panel); }
+  .views img { width:100%; height:100%; }
+  .views figure[data-active] { z-index:1; }
+  .views figcaption {
+    position:absolute;
+    inset:auto 0 0;
+    padding:21% 1.3rem .94rem;
+    color:var(--white);
+    background:linear-gradient(transparent,#04070eaa 70%,#04070ef5);
   }
-
-  ul {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-block-start: 1px solid var(--line);
+  .contact-lines__list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .contact-lines li {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:.7rem;
+    border-bottom:1px solid var(--line);
+    padding-block:clamp(1.3rem,1.95vw,2.65rem);
+    position:relative;
   }
-
-  li {
-    padding-block: clamp(1.25rem, 3vw, 2.5rem);
-    border-block-end: 1px solid var(--line);
+  .contact-lines li::after {
+    content:"";
+    position:absolute;
+    inset:auto 0 -1px;
+    height:1px;
+    background:var(--signal);
+    transform-origin:left;
+    transform:scaleX(0);
+    transition:transform var(--change) var(--ease);
   }
-
-  h3 {
-    font-size: clamp(1.55rem, 3vw, 2.65rem);
-    line-height: 1.08;
-    letter-spacing: -0.035em;
+  .contact-lines li[data-current]::after,
+  .contact-lines__list:not(:has([data-current])) li:is(:target,:focus-within)::after { transform:scaleX(1); }
+  .contact-lines h3 { font-size:clamp(1.35rem,2.07vw,2.34rem); letter-spacing:-.026em; transition:color var(--quick); }
+  .team p { color:var(--muted); font-size:var(--control); line-height:1.42; margin-top:.48rem; }
+  .team p span { color:var(--subtle); display:inline-block; }
+  .team p span::before { content:'·'; margin-inline:.24em .45em; }
+  .dial { display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+  .contact-lines__list :global(.contact-lines__number) { font-size:clamp(1.24rem,1.69vw,1.9rem); }
+  .dial button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:.56rem;
+    min-height:44px;
+    padding:.45rem 0 .45rem .63rem;
+    color:var(--muted);
+    border:0;
+    background:none;
+    font-size:var(--control);
+    transition:color var(--quick);
   }
-
-  p { margin-block-start: 0.65rem; color: var(--muted); max-inline-size: 48ch; }
-  a { margin-block-start: 0.55rem; }
-
-  @media (max-width: 680px) {
-    .contact-routes__inner { grid-template-columns: minmax(0, 1fr); }
+  .dial button:is(:hover,:focus-visible) { color:var(--white); }
+  .dial g,.dial svg > path { transform-origin:center; transition:transform 155ms ease-in; }
+  .dial button:is(:hover,:focus-visible) g { transform:scale(1.09); }
+  .dial button[data-copied] g,.dial svg > path { transform:scale(0); }
+  .dial button[data-copied] svg > path { color:var(--accent); transform:none; }
+  .dial button:not([data-copied]) g,.dial button[data-copied] svg > path { transition:transform 185ms var(--ease) 132ms; }
+  .copy-result:not(.utility-sr) { color:var(--accent); }
+  .contact-lines__options { margin-top:1.28rem; }
+  @media(min-width:57rem) {
+    .contact-intro h1.utility-title { font-size:clamp(2.62rem,4.62vw,5.4rem); }
+    .contact-lines__list:has([data-current]) li:not([data-current]) h3 { color:var(--muted); }
+    :global([data-effects=on]) .views figure[data-active] img { animation:city-in 370ms var(--ease); }
+    @keyframes city-in { from { transform:scale(1.052); } }
+  }
+  @media(min-width:57rem) and (max-height:52rem) {
+    .contact-lines { padding-top:clamp(2.4rem,6vh,3.4rem); }
+    .contact-lines li { padding-block:1.08rem; }
+    .views { margin-top:2.1rem; max-width:42vh; }
+  }
+  @media(min-width:57rem) and (min-height:48rem) {
+    .contact-intro { position:sticky; top:calc(var(--header-box) + 1.2rem); }
+  }
+  @media(max-width:56.999rem) {
+    .contact-lines { grid-template-columns:minmax(0,1fr); }
+    .utility-intro { max-width:46ch; margin-top:1rem; }
+    .views { display:none; }
+    .team { display:flex; flex-direction:row-reverse; justify-content:space-between; gap:1.2rem; }
+    .thumb { flex:none; width:min(23vw,8.5rem); height:min(17vw,6.35rem); background:var(--preview) center/cover; border-radius:.45rem; }
+    .team p span { display:block; }
+    .team p span::before { content:none; }
+  }
+  @media(max-width:32rem) {
+    .contact-lines { gap:1.8rem; }
+    .team { gap:.8rem; }
+    .contact-lines li { padding-block:1.56rem 1.12rem; }
+    .contact-lines__list :global(.contact-lines__number) { font-size:1.33rem; }
+  }
+  .contact-lines__list { container-type:inline-size; }
+  @container (width < 17rem) { .thumb { display:none; } }
+  @container (width < 9.5rem) {
+    .contact-lines__list :global(.contact-lines__number) { font-size:1.16rem; }
+  }
+  @media(forced-colors:active) {
+    .dial button { border:1px solid ButtonText; padding:.6rem; }
+    .views figcaption { background:Canvas; color:CanvasText; padding:.5rem; }
   }
 </style>

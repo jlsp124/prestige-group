@@ -1,43 +1,118 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { searchPage } from '../content/search';
 import '../styles/site.css';
 
 interface Props {
   title: string;
   description: string;
   className?: string;
-  shareImage?: string;
 }
 
-const { title, description, className, shareImage = '/images/day-wide.webp' } = Astro.props;
-const fullTitle = title === 'Prestige Group' ? title + ' | Security and live response' : title + ' | Prestige Group';
-const publicOrigin = Astro.site && !['localhost', '127.0.0.1'].includes(Astro.site.hostname);
-const canonical = publicOrigin ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
+const { title, description, className } = Astro.props;
+const meta = searchPage(Astro.site!, Astro.url.pathname, title, description);
+const indexable = import.meta.env.PROD && __PRESTIGE_INDEXABLE__ && Astro.site?.protocol === 'https:' && !!meta.address;
 ---
 <!doctype html>
-<html lang="en-CA" data-type="service" data-radius="sharp" data-buttons="solid" data-motion="quiet">
+<html lang="en-CA" data-type="service" id="top" data-radius="round" data-buttons="pill" data-motion="quiet">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f5f3ec" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content={indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
+    <meta name="theme-color" content="#070a10" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <title>{fullTitle}</title>
+    <title>{meta.fullTitle}</title>
     <meta name="description" content={description} />
-    {canonical && <link rel="canonical" href={canonical} />}
-    <meta property="og:title" content={fullTitle} />
+    {indexable && <link rel="canonical" href={meta.address} />}
+    <meta property="og:title" content={meta.fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content="Prestige Group" />
+    {meta.address && <meta property="og:url" content={meta.address} />}
+    <meta property="og:image" content={meta.image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.alt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/review-mark.svg" />
-    <link rel="stylesheet" href="/taste/motion/motion.css" />
+    <meta name="twitter:title" content={meta.fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={meta.image} />
+    <meta name="twitter:image:alt" content={meta.alt} />
+    {meta.json && <script is:inline type="application/ld+json" set:html={meta.json} />}
+    <link rel="icon" type="image/svg+xml" href="/shield.svg" />
+    <link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // The OS preference wins until the visitor makes an explicit choice.
+      // It applies only in this tab. No storage access is required to browse.
+      (() => {
+        const root = document.documentElement;
+        const os = matchMedia('(prefers-reduced-motion: reduce)');
+        const key = 'prestige:motion';
+        const system = () => os.matches ? 'off' : 'on';
+        const sync = (value, fromButton = false) => {
+          const changed = root.dataset.effects !== value;
+          root.dataset.effects = value;
+          // The visible state changes. Keep that exact phrase first for
+          // voice input, then name the available command for icon-only views.
+          const name = value === 'on' ? 'Motion on. Disable animations' : 'Motion off. Enable animations';
+          document.querySelectorAll('[data-motion-toggle]').forEach(button => button.setAttribute('aria-label',name));
+          if (changed) dispatchEvent(new CustomEvent('prestige:motion', { detail: { fromButton } }));
+        };
+        const read = () => {
+          let value;
+          try { value = sessionStorage.getItem(key); } catch {}
+          return value === 'on' || value === 'off' ? value : system();
+        };
+        sync(read());
+        document.addEventListener('DOMContentLoaded', () => sync(root.dataset.effects), {once:true});
+        addEventListener('pageshow', e => { if (e.persisted) sync(read()); });
+        os.addEventListener?.('change', () => {
+          try { sessionStorage.removeItem(key); } catch {}
+          sync(system());
+        });
+        document.addEventListener('click', e => {
+          if (!e.target.closest?.('[data-motion-toggle]')) return;
+          const value = root.dataset.effects === 'on' ? 'off' : 'on';
+          try {
+            if (value === system()) sessionStorage.removeItem(key);
+            else sessionStorage.setItem(key, value);
+          } catch {}
+          sync(value, true);
+        });
+      })();
+
+      // WebKit can re-focus the fragment after restoring scroll. Depending
+      // on cache timing the first restored offset is visible at pagereveal,
+      // at the following scroll event, or just before DOMContentLoaded.
+      if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+        const hash = location.hash;
+        let y = 0;
+        const remember = () => { if (!y && scrollY > 0) y = scrollY; };
+        addEventListener('pagereveal', remember, {once:true});
+        addEventListener('scroll', remember, {passive:true});
+        document.addEventListener('DOMContentLoaded', remember, {once:true});
+        addEventListener('pageshow', event => {
+          removeEventListener('scroll',remember);
+          if (!y || event.persisted || hash !== location.hash ||
+              document.activeElement !== document.getElementById(hash.slice(1))) return;
+          const fragmentY = scrollY;
+          const restore = () => {
+            if (location.hash === hash && y !== fragmentY && scrollY === fragmentY) scrollTo(0,y);
+          };
+          restore();
+          requestAnimationFrame(() => requestAnimationFrame(restore));
+        }, {once:true});
+      }
+    </script>
+    <slot name="head" />
   </head>
   <body class={className}>
-    <a class="skip skip-link" href="#main">Skip to content</a>
+    <!-- Keep the bypass link in the keyboard sequence even when WebKit skips implicit links. -->
+    <a tabindex="0" class="skip skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1">
       <slot />

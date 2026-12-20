@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "mode": "professional",
+  "minutes": 240.0,
+  "max_rounds": 4,
+  "judges": 3,
+  "target": 9.5,
+  "category_floor": 9.0,
+  "mockups": "yes",
+  "exclude_motion": false,
+  "created": "2026-11-28T04:49:34.265036+00:00",
+  "running_since": null,
+  "spent_seconds": 10572.365672111511,
+  "pause_reason": "Four approved reviews finished and the local delivery was verified.",
+  "stop": null,
+  "approval": {
+    "note": "The user approved daylight and then asked for the award-winner-calibrated recut, Reanimate capture and expanded experimentation. Prior scores are kept in the ledger outside the reviewer brief.",
+    "date": "2026-11-28T07:00:07.975723+00:00",
+    "brief_sha256": "beddf1098db4eeb45f1551b51710acfc39cb202fc9bf90ece6fff31339aecd7b"
+  },
+  "review_token_limit": null,
+  "judge_token_estimate": 34500
+}

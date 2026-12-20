@@ -1,21 +1,19 @@
-# Comparison presets
+# Comparing the final site
 
-Use the same viewport height and fold position within a comparison. Keep source-site evidence local. The stable initial state and a high-value task state are required where each captures a distinct decision.
+[Current review gallery](../docs/preview/README.md) · [Camera studies](../docs/preview/studies.jpg) · [Reference notes](../research/black-glass.md)
 
-| ID | Reference or state | Transfer and comparison |
+The eight camera compositions precede the logo redesign. Study five separated the letterforms from the active reflections most effectively. The production version revised the tablet crop and spacing. The desktop captures use 1440 × 900 and the phone captures use 390 × 844. The gallery also includes 320 and 768 pixel checks.
+
+| Frame | Inspection | Outcome |
 | --- | --- | --- |
-| R01 | United Carriers after its entry sequence | Single strong operational subject, wide spacing, text scale and direct action before storytelling |
-| R02 | Vast hero at 1440 and 390 | Large typography, controlled line breaks and intentional mobile photograph |
-| R03 | OCI and Breakthrough Energy | Architectural photo crop, quiet palette and shared edges |
-| R04 | Canary service menu | Repeated service names and visible routing |
-| R05 | Ruby and Linear support/sales | Separate quote and support paths before exploration |
-| R06 | Radiant locations and Bregal group identity | Browse by familiar city and company name |
-| R07 | Verkada equipment and personnel detail | Identify the equipment or task at a glance |
-| V01 | United Carriers sequential capture | Compare content continuity across scroll states |
-| V02 | Terminal Industries and Dropbox Motion | A single subject or target carries the transition while navigation stays usable |
-| C01 | Prestige first fold at 1440 × 900 and 390 × 844 | Identifiable business, complete composition, clear entry actions |
-| C02 | Prestige service index open and keyboard focused | Text and destination visibility, photo relevance and no focus movement |
-| C03 | Prestige navigation open at 390 × 844 | All primary tasks reachable by touch and keyboard |
-| C04 | Whole page at 1440 and 390, plus 320 and 768 stress points | Section pacing and no overlap or horizontal scrolling |
+| Fresh arrival | Compare the first lights, glass and lettering against the WRK close-up and Resn’s central object. | Reveal the glass earlier, keep the skip action clear and use the shield at the edge. |
+| Home settled | Turn motion off. Read all four destinations and their short descriptions. | A single choice screen plus a short footer. Phone and support remain in view. |
+| Preview | Move through the four links, reverse quickly and then use Tab. Compare the changing lens centre with the image continuity at Active Theory. | The image changes inside the object. Links stay stable. A late decode cannot win. |
+| Tablet | Compare the first and revised 768px render. | A lower lens and closer name keep the optical group together. |
+| Phone | Inspect 320, 390 and doubled text. Open Menu and Call. | Quick access remains outside the optical layer. The loader is skipped on intentional input. |
+| Security | Compare hand and keypad in the full frame and the tighter low-colour crop. | The illuminated key and the provider number are the two focal details. |
+| Alarm example | Scroll forward and back. Compare camera circumference with the first globe position. | A schematic property sends one signal. The city label stays legible. Three links correspond to three text articles. |
+| Answering and safety | Select the second call and reveal a missed check-in. | Both examples contain real text and can be operated by keyboard. |
+| Support and quote | Search for Replay, enter an unmatched name, use a phone link by inspection, attempt an empty worksheet and clear a filled one. | Direct login remains withheld. A preview never sends a form. |
 
-Find research and capture provenance in [the index](../references/README.md). Capture reduced motion alongside the settled default for any active sequence. Keep the site accessible at all times during replay.
+The side-by-side reference boards and raw measurements stay local under the ignored capture directories. The review gallery in Git contains only Prestige pages and original studies.

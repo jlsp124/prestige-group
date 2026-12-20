@@ -13,6 +13,8 @@ const types = new Map([
   [".avif", "image/avif"],
   [".webp", "image/webp"],
   [".png", "image/png"],
+  [".jpg", "image/jpeg"],
+  [".mp4", "video/mp4"],
   [".woff2", "font/woff2"],
   [".xml", "application/xml; charset=UTF-8"],
   [".txt", "text/plain; charset=UTF-8"],
@@ -50,14 +52,33 @@ function respond(request, response) {
     info = statSync(file);
   }
 
-  response.writeHead(status, {
+  const options = {};
+  const headers = {
     "Content-Type": types.get(extname(file)) ?? "application/octet-stream",
     "Content-Length": info.size,
-  });
+  };
+  if (extname(file) === ".mp4") {
+    headers["Accept-Ranges"] = "bytes";
+    const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
+    if (range) {
+      const start = Number(range[1]);
+      const end = Math.min(Number(range[2] || info.size - 1), info.size - 1);
+      if (start > end) {
+        response.writeHead(416, { "Content-Range": "bytes */" + info.size }).end();
+        return;
+      }
+      status = 206;
+      options.start = start;
+      options.end = end;
+      headers["Content-Length"] = end - start + 1;
+      headers["Content-Range"] = `bytes ${start}-${end}/${info.size}`;
+    }
+  }
+  response.writeHead(status, headers);
   if (request.method === "HEAD") {
     response.end();
   } else {
-    createReadStream(file).on("error", (error) => response.destroy(error)).pipe(response);
+    createReadStream(file, options).on("error", (error) => response.destroy(error)).pipe(response);
   }
 }
 

@@ -1,4 +1,5 @@
 ---
+import sharp from 'sharp';
 import { images } from '../content/images';
 import type { ImageKey } from '../content/schema';
 
@@ -6,19 +7,42 @@ interface Props {
   image: ImageKey;
   class?: string;
   priority?: 'high' | 'low';
+  choice?: 'first' | 'alternate';
   alt?: string;
+  preview?: boolean;
 }
-const { image, class: className, priority, alt } = Astro.props;
-const { wide, compact, alt: defaultAlt, compactAvif } = images[image];
+const { image, class: className, priority, alt, choice, preview } = Astro.props;
+const { wide, compact, alt: defaultAlt, compactAvif, wideAvif, widePath } = images[image];
+const thumb = '/images/' + image + '-thumb.webp';
+const full = widePath ?? '/images/' + image + '-wide.webp';
+const pending = choice === 'alternate';
+// A crop-matched image behind each example is immediately available even
+// when a hidden radio panel has yet to request its full-size photograph.
+async function small(path: string) {
+  const bytes = await sharp('public' + path).resize(64).blur(.85).webp({ quality:50 }).toBuffer();
+  return 'url(data:image/webp;base64,' + bytes.toString('base64') + ')';
+}
+const backing = preview ? {
+  '--wide': await small(full),
+  '--compact': await small('/images/' + image + '-compact.webp'),
+} : undefined;
 ---
 <picture
   class:list={['photo', className]}
-  data-enter-media={priority === 'high' ? '' : undefined}
+  style={backing}
 >
+  {choice && <source media="(max-width: 54rem)" type="image/webp"
+    srcset={`/images/${image}-224.webp 224w, /images/${image}-288.webp 288w, ${thumb} 366w`}
+    sizes="(max-width: 40rem) 8.5rem, 10rem" />}
   {compactAvif && <source media="(max-width: 767px)" type="image/avif" srcset={`/images/${image}-compact.avif`} width={compact[0]} height={compact[1]} />}
   <source media="(max-width: 767px)" srcset={`/images/${image}-compact.webp`} width={compact[0]} height={compact[1]} />
+  {choice === 'first' && image === 'equipment' &&
+    <source media="(max-aspect-ratio: 19/10)" type="image/avif"
+      srcset="/images/equipment-window.avif" width="1080" height="980" />}
+  {wideAvif && !pending && <source type="image/avif" srcset={`/images/${image}-wide.avif`} width={wide[0]} height={wide[1]} />}
   <img
-    src={`/images/${image}-wide.webp`}
+    src={pending ? thumb : full}
+    data-full={pending ? full : undefined}
     width={wide[0]} height={wide[1]} alt={alt ?? defaultAlt}
     loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ?? 'auto'}
     decoding={priority === 'high' ? 'auto' : 'async'}

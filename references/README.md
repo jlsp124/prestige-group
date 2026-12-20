@@ -1,5 +1,7 @@
 # Reference library
 
+For the active branch use [the December 11 live reference study](../research/infrared-direction.md), [provider verification](../research/infrared-providers.md) and [comparison presets](../cook/SHOTS.md). The entries below describe the earlier project and its evidence, including the daylight iteration.
+
 Keep official URLs and original analytical notes under `research/`. Use the studies to connect observations to Prestige decisions in [design provenance](../research/design-provenance.md).
 
 - [Editorial and brand reference studies](../research/editorial-references.md)

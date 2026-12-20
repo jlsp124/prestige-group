@@ -1,0 +1,109 @@
+---
+import Arrow from '../Arrow.astro';
+import type { DetailPage } from '../../content/schema';
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+const views = [
+  ['cable','A cable route along the back wall'],
+  ['camera','A camera facing the shop entrance'],
+  ['door','Separate access to the shop and stockroom'],
+  ['base','The shop floor and the stockroom'],
+];
+---
+<section class="shop-plan paper" aria-labelledby="plan-title">
+  <div class="wrap shop-plan__layout">
+    <header>
+      <h2 id="plan-title" data-reveal="right">Planning an installation</h2>
+      <p class="lead">Walk through the building with a floor plan in hand. Mark the places you’d like to cover, even if you plan to add equipment later.</p>
+    </header>
+    <figure>
+      <div class="shop-plan__model">
+        {views.map(([key])=>(
+          <img class={'model model--'+key} src={'/plan/'+key+'-750.webp'}
+            srcset={'/plan/'+key+'-750.webp 750w, /plan/'+key+'-1400.webp 1400w'}
+            sizes="(max-width:52rem) 100vw, (min-width:122rem) 60rem, 49vw"
+            loading="lazy" decoding="async" width="1400" height="1176" alt=""/>
+        ))}
+      </div>
+      <figcaption>
+        <span>Example layout</span>
+        {views.map(([key,text])=><span class={'plan-caption model--'+key}>{text}</span>)}
+      </figcaption>
+    </figure>
+    <div class="shop-plan__list">
+      {page.sections.map(({heading,body},i) =>
+        <details data-disclosure name="plan" class={'plan-'+views[i][0]} open={i===0}>
+          <summary>{heading}<span class="fold-sign" aria-hidden="true"></span></summary>
+          <div class="fold-panel"><p>{body}</p></div>
+        </details>
+      )}
+      <a class="text-link" href="/support/#hewberry">Help with an existing system <Arrow size={19} /></a>
+    </div>
+  </div>
+</section>
+<style>
+  .shop-plan { padding-top:var(--section-space); overflow:clip; }
+  .shop-plan__layout {
+    display:grid;
+    grid-template-columns:51% 1fr;
+    grid-template-rows:auto 1fr;
+    align-items:center;
+    gap:clamp(2rem,3.25vw,4rem) 5.2%;
+  }
+  header,.shop-plan__list { grid-column:2; min-width:0; }
+  .shop-plan__list { align-self:start; }
+  h2 { max-width:13ch; text-wrap:balance; }
+  .lead { margin-top:1.38rem; max-width:42ch; }
+  figure { grid-area:1/1/3/2; margin-inline:-7% 0; align-self:start; margin-top:clamp(0rem,20rem - 20vw,10rem); }
+  .shop-plan__model {
+    display:grid;
+    isolation:isolate;
+    mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent),
+      linear-gradient(transparent,black 7%,black 90%,transparent);
+    mask-composite:intersect;
+  }
+  .model {
+    width:100%;
+    height:auto;
+    display:block;
+    grid-area:1/1;
+    opacity:0;
+    transition:opacity 255ms var(--ease);
+  }
+  figcaption { text-align:center; display:grid; padding:.65rem 1.25rem 0; gap:.13rem; }
+  figcaption > :first-child { font-weight:575; color:var(--ink); }
+  .plan-caption { display:none; }
+  .shop-plan__layout:has(.plan-cable[open]) .model--cable,
+  .shop-plan__layout:has(.plan-camera[open]) .model--camera,
+  .shop-plan__layout:has(.plan-door[open]) .model--door,
+  .shop-plan__layout:not(:has(details[open])) .model--base {
+    opacity:1;
+    display:block;
+    transition:opacity var(--change) var(--ease) 130ms;
+  }
+  @supports not selector(section:has(details)) {
+    .model--base { opacity:1; display:block; }
+  }
+  details { border-bottom:1px solid var(--line); }
+  details:first-child { border-top:1px solid var(--line); }
+  summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding-block:1em;
+    font:490 clamp(1.24rem,1.72vw,1.8rem)/1.27 var(--display);
+    letter-spacing:-.018em;
+  }
+  .fold-panel p { color:var(--muted); padding-bottom:1.7rem; max-width:48ch; }
+  .text-link { margin-top:1.48rem; }
+  @media(max-width:52rem) {
+    .shop-plan__layout { grid-template-columns:minmax(0,1fr); gap:1.65rem; }
+    header,.shop-plan__list,figure { grid-area:auto; }
+    h2,.lead { max-width:100%; }
+    figure { min-width:0; width:min(100vw,34rem); max-width:none; justify-self:center; margin:0; }
+    figcaption { padding-top:.22rem; }
+  }
+  @media(forced-colors:active) { .shop-plan__model { mask:none; } }
+</style>

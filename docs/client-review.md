@@ -1,14 +1,16 @@
-# Items for Terry’s review
+# Decisions for Terry
 
-The private local concept shows the service journeys and preserves the source material. The following decisions are needed for a public website.
+The site is ready for private review. These decisions remain with the client before public use.
 
-| Decision | What to confirm |
+| Area | Decision or evidence needed |
 | --- | --- |
-| Group and launch | Confirm the public company list, legal entity and approved language about how the services work together. The review names four companies. The broader acquisition inventory, January 2027 date and commercial scope remain provisional. |
-| Service details | Confirm where installation and monitoring are available, video verification and guarding arrangements, equipment compatibility, response boundaries, and which existing equipment the teams maintain. Supply current issuer evidence for any certification or membership badges. |
-| Locations and customers | Confirm which cities are service markets and which have customer-facing offices. Verify each support contact and the Four Star and Amtrak portal arrangement. Agree on the customer-facing names that should continue appearing after the launch. |
-| Brand and imagery | Supply the current master vector, signage colors and any rules for keeping legacy marks. Clear a small documentary photo set that shows a real installation, camera review, live answering and a worker check-in. Crop each key frame for both desktop and phone. |
-| Quote and privacy | Confirm the receiving team and approved endpoint, form fields, privacy text, consent and data handling. Confirm what an actual successful response should say. The preview form leaves its in-page fields editable and makes no submission. |
-| Domain and legacy routes | Approve the final domain, sitemap and indexing plan. Confirm ownership of old hosts and keep support, portals and mail working during routing changes. The current [migration map](seo-migration.md) can serve as the review inventory. |
+| Original brief | The [23-page inventory](page-coverage.md) was available. The original HTML was absent from this checkout. Restore the [local source](../client-brief/README.md) for a final comparison of contact instructions, wording and omitted claims. |
+| Company names | Confirm the legal entity, final participating companies, customer-facing names, timeline and approved wording for company relationships. The service directory does not assert a completed acquisition. |
+| Calls and login | Confirm who receives each number and which portal applies to each type of account. The Amtrak website points to the Four Star-hosted portal. Standard browser trust checks rejected its certificate here. Have the portal owner restore a trusted chain and verify the signed-in journey with an authorised test account. Until then the page offers provider phone support and the official Amtrak site. |
+| Work and coverage | Confirm which communities have installers or walk-in offices, what existing hardware can be serviced, service hours, video verification or guarding scope, equipment compatibility and the response arrangements that may be described publicly. Request current issuer evidence for any certification wording. Treat the 12 answering entries as service markets. Confirm the scope of any voice warning or two-way camera conversation before adding it. The illustrative Kamloops sequence currently describes a signal, optional visual check and response plan. |
+| Artwork and photography | Compare the [proposed glass shield](../assets/identity/optical/README.md) with the physical sign. Approve or revise the web mark and share images. Check the [rights and illustration register](../assets/production-manifest.md), the generated apartment, example property, staff, equipment and landscape depictions. Authorize the chosen uses or supply cleared photographs. Keep road-data credit with the city art. |
+| Quotes | Approve the receiving team, inbox or endpoint, required fields, privacy language, consent, retention and success/error states. The current preview uses no submission service. Verify a real receipt, recovery and logging controls before any live release. |
+| Domains and migration | Confirm domain ownership, email, legacy hosts and inbound URL inventory. Approve canonical origin, redirects, sitemap, regional indexing and rollback. The [proposal](seo-migration.md) has no live redirect authority. |
+| Acceptance | Test the menu, directory, support and quote routes on a physical iPhone with VoiceOver and an ordinary Android phone. Include someone unfamiliar with the company names. Review deployed field data only after an approved release. |
 
-The highest-impact further creative work would be a coherent, client-cleared photo sequence from one actual job and its monitoring team. It would let the current frame and motion tell a specific Prestige story. The final device review should include iOS Safari with VoiceOver and the actual site after approved hosting.
+[Contact evidence](../research/optical-business.md) · [Review the site](optical/index.html) · [Deployment handoff](deployment.md)

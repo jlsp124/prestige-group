@@ -1,0 +1,29 @@
+---
+interface Props { slug:string }
+const { slug } = Astro.props;
+const base = '/streets/'+slug+'-';
+---
+<div class="city-lens" data-city-lens={slug} aria-hidden="true">
+  <img src={base+'800.webp'} width="1480" height="1184"
+    srcset={base+'480.webp 480w, '+base+'800.webp 800w, '+base+'1480.webp 1480w'}
+    sizes="(max-width: 40rem) 64vw, (max-width: 57rem) 42vw, (min-width: 120rem) 52rem, 45vw"
+    alt="" fetchpriority="high" decoding="async" />
+</div>
+
+<style>
+  .city-lens {
+    width:100%;
+    isolation:isolate;
+    align-self:center;
+    position:relative;
+  }
+  .city-lens img { width:100%; height:auto; }
+  .city-lens::before {
+    content:'';
+    position:absolute;
+    inset:6% -4%;
+    z-index:-1;
+    pointer-events:none;
+    background:radial-gradient(closest-side,#28394c66 45%,transparent);
+  }
+</style>

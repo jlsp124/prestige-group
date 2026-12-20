@@ -11,6 +11,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "audit:routes": "node scripts/check-preview.mjs",
+    "audit:layout": "node scripts/check-layout-matrix.mjs && node scripts/check-zoom.mjs",
+    "audit:access": "node scripts/check-access.mjs && node scripts/check-focus.mjs && node scripts/check-resilience.mjs",
+    "audit:contrast": "node scripts/check-text-contrast.mjs && node scripts/check-text-contrast.mjs --lighting && node scripts/check-surface-contrast.mjs && node scripts/check-control-contrast.mjs && node scripts/check-video-contrast.mjs",
+    "audit:performance": "node scripts/profile-bundles.mjs && node scripts/profile-load.mjs && node scripts/profile-lifecycle.mjs && node scripts/profile-scroll.mjs",
+    "audit:search": "node scripts/check-search.mjs",
     "test": "node --test tests/static.mjs && playwright test --config tests/playwright.config.ts"
   },
   "dependencies": {
@@ -20,6 +26,13 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
-    "typescript": "5.9.3"
+    "sharp": "0.35.5",
+    "typescript": "5.9.3",
+    "web-vitals": "6.2.3"
+  },
+  "overrides": {
+    "svgo@4.1.0": {
+      "css-what": "8.1.0"
+    }
   }
 }

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MarketPage from '../../../components/MarketPage.astro';
+import StreetTransition from '../../../components/StreetTransition.astro';
+import { marketRoot, markets } from '../../../content/site';
+import type { DetailPage } from '../../../content/schema';
+
+export function getStaticPaths() {
+  return markets.map(page => ({
+    params: { market: page.path.slice(marketRoot.length, -1) || undefined },
+    props: { page },
+  }));
+}
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+---
+<BaseLayout title={page.title} description={page.description} className="division-answering">
+  <Fragment slot="head"><StreetTransition /></Fragment>
+  <MarketPage page={page} />
+</BaseLayout>

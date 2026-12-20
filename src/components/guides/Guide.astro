@@ -1,0 +1,81 @@
+---
+import type { DetailPage } from '../../content/schema';
+import { divisions } from '../../content/site';
+import Arrow from '../Arrow.astro';
+import Photo from '../Photo.astro';
+import ServiceIntro from '../ServiceIntro.astro';
+import Conversation from './Conversation.astro';
+import CallOrder from './CallOrder.astro';
+import Water from './Water.astro';
+import Property from './Property.astro';
+import SidePlan from './SidePlan.astro';
+import Passes from './Passes.astro';
+import Entrance from './Entrance.astro';
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+const division = divisions[page.division];
+const art = page.image;
+const isVideo = art==='verification';
+const wiring = art==='wiring';
+const access = art==='access';
+const cameras = art==='equipment';
+const sensors = art==='fire';
+const alarm = art==='station';
+const examples: Partial<Record<DetailPage['image'], typeof Entrance>> = {
+  equipment:Entrance, access:Passes, verification:Property, fire:Water, station:CallOrder,
+  answering:Conversation,
+};
+const Illustration = examples[art];
+---
+<section class:list={['hero','guide',{'guide-wide':wiring, 'guide-camera':cameras, 'guide-reverse':access||alarm, 'guide-film':isVideo, 'guide-water':sensors}]} aria-labelledby="guide-title">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={division.href}><Arrow size={18} direction="left"/>{division.label}</a>
+    </nav>
+    <div class="guide-grid">
+      <h1 id="guide-title">{page.title}</h1>
+      <ServiceIntro page={page} />
+      {Illustration ? <Illustration /> : (
+        <figure class:list={['guide-visual','guide-visual--'+art]}>
+          <Photo image={art} priority="high" />
+        </figure>
+      )}
+    </div>
+  </div>
+</section>
+<section class:list={['guide-steps','paper',{'guide-views':cameras || access, 'guide-entries':access,'guide-spread':wiring,'guide-reading':isVideo, 'guide-sensors':sensors, 'guide-log':alarm}]} aria-label={page.title + ' guide'}>
+  <div class="wrap">
+    {!isVideo && <div class="guide-margin">
+      <nav aria-label="On this page" class="guide-topics">
+        <p>On this page</p>
+        {page.sections.map((part,i) => <><a href={'#topic-'+(i+1)}>{part.heading}</a>{' '}</>)}
+        {!!page.questions?.length && <a href="#questions">{page.questionTitle ?? 'Common questions'}</a>}
+      </nav>
+    </div>}
+    <div class="guide-answers">
+      {alarm && <div class="dispatch-photo" data-reveal="right"><Photo image="station" /></div>}
+      {sensors && <div class="detector" data-reveal="left"><Photo image="fire" /></div>}
+      {page.sections.map((part,i) => (
+        <>
+          {wiring && i===1 && <SidePlan />}
+          {(cameras || access) && i===1 && (
+            <div class="installation-photo" data-reveal={access ? 'right' : 'left'}>
+              <Photo image={access ? 'access' : 'setup'} />
+            </div>
+          )}
+          <section id={'topic-'+(i+1)} data-topic tabindex="-1">
+            <h2 data-reveal={access || isVideo || (alarm && i!==1) || (sensors && i===1) || (wiring && i!==2) ? 'left' : 'right'}>{part.heading}</h2>
+            <p>{part.body}</p>
+            {part.points && <ul>{part.points.map(point => <li>{point}</li>)}</ul>}
+            {part.link && <a class="text-link" href={part.link.href}>{part.link.label} <Arrow /></a>}
+            {isVideo && i===0 && <a class="text-link" href="/monitoring/#response">See an example alarm <Arrow /></a>}
+          </section>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  import '../../scripts/guides';
+</script>

@@ -1,4 +1,11 @@
-<a href="/" class="brand">
-  <img src="/review-mark.svg" width="29" height="33" alt="" />
-  <span class="brand__text"><span>Prestige</span> <span>Group</span></span>
+---
+// Same outline as the small icon. When photography is blocked the cuts
+// are still drawn by the three inline paths.
+import shield from '../../public/shield.svg?raw';
+---
+<a href="/" tabindex="0" class="brand" aria-label="Prestige Group">
+  <span class="brand__shield" aria-hidden="true">
+    <span set:html={shield} />
+  </span>
+  <span class="brand__text">Prestige <span>Group</span></span>
 </a>

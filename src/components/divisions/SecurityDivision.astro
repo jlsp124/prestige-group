@@ -1,0 +1,47 @@
+---
+import Arrow from '../Arrow.astro';
+import Photo from '../Photo.astro';
+import ShopPlan from './ShopPlan.astro';
+import ServiceIntro from '../ServiceIntro.astro';
+import type { DetailPage, ImageKey } from '../../content/schema';
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+const options: { image: ImageKey; href: string; name: string; text: string }[] = [
+  { image: 'wiring', href: '/security/alarm-systems/', name: 'Alarm systems', text: 'New panels, upgrades and prewiring' },
+  { image: 'equipment', href: '/security/video-surveillance/', name: 'Security cameras', text: 'Placement, lighting and recording' },
+  { image: 'access', href: '/security/access-control/', name: 'Door access', text: 'Keys, cards and entry schedules' },
+];
+---
+<section class="hero security-hero" aria-labelledby="security-title" data-choices>
+  <div class="wrap">
+    <div class="security-opening">
+      <div class="security-opening__copy">
+        <h1 id="security-title">Security systems</h1>
+        <ServiceIntro page={page} />
+      </div>
+      <div class="security-view" aria-hidden="true">
+        <div class="security-view__frame" data-picture="access" data-selected>
+          <Photo image="access" priority="high" alt="" />
+        </div>
+        {options.filter(({image}) => image!=='access').map(({image}) =>
+          <div class="security-view__frame" data-picture={image}>
+            <template><Photo image={image} priority="low" alt="" /></template>
+          </div>
+        )}
+      </div>
+    </div>
+    <nav class="installation-types" aria-label="Installation services">
+      {options.map(({image,href,name,text}) => (
+        <><a href={href} data-choice={image}>
+          <span><strong data-label>{name}</strong>{' '}<span>{text}</span></span>
+          <Arrow size={24} />
+        </a>{' '}</>
+      ))}
+    </nav>
+  </div>
+</section>
+<ShopPlan page={page} />
+<script>
+  import '../../scripts/choices';
+</script>

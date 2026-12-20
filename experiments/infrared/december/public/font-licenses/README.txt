@@ -1,0 +1,2 @@
+Prestige Group uses the normal Latin WOFF2 builds of Newsreader (variable weight), Barlow Semi Condensed (500) and Atkinson Hyperlegible Next (variable weight). See newsreader-OFL.txt, barlow-OFL.txt and atkinson-OFL.txt for the SIL Open Font License 1.1 notices. Remaining notices are retained from the typography studies.
+The prestige-letters.woff2 subset of Newsreader contains the letters and space used in the name. It shares the same SIL OFL 1.1 licence and is rebuilt by scripts/build-identity.py.

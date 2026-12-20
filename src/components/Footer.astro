@@ -1,40 +1,66 @@
 ---
+import MotionSwitch from './MotionSwitch.astro';
 import Brand from './Brand.astro';
+import Arrow from './Arrow.astro';
+import { divisions, quoteFor } from '../content/site';
+import { legacyContacts } from './utility/legacyContacts';
 
-const groups = [
-  { title: 'Services', links: [
-    { label: 'Security systems and installation', href: '/security/' },
-    { label: 'Alarm and video monitoring', href: '/monitoring/' },
-    { label: 'Telephone answering', href: '/answering/' },
-    { label: 'Workforce safety', href: '/worker-safety/' },
-  ] },
-  { title: 'Prestige Group', links: [
-    { label: 'Our companies', href: '/our-companies/' },
-    { label: 'Answering locations', href: '/answering/locations/' },
-    { label: 'Contact', href: '/contact/' },
-  ] },
-  { title: 'Customer enquiries', links: [
-    { label: 'Customer support', href: '/support/' },
-    { label: 'Get a quote', href: '/quote/' },
-  ] },
+const path = Astro.url.pathname;
+const worksheet = path === '/quote/';
+const links = [
+  ['Our companies','/our-companies/'],
+  ['Answering locations','/answering/locations/'],
+  ['Contact','/contact/'],
+  ['Customer support','/support/'],
+  ['Client login help','/support/#client-login'],
 ];
 ---
 <footer class="site-footer">
-  <div class="wrap site-footer__grid">
-    <div class="site-footer__brand">
-      <Brand />
-      <p>Security systems, monitoring and live communications.</p>
-    </div>
-    {groups.map((group) =>
-      <nav class="site-footer__nav" aria-label={group.title}>
-        <h2>{group.title}</h2>
-        {group.links.map((link) => <a class="foot-link" href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>)}
+  <div class="wrap">
+    <div class="footer-body">
+      <nav aria-label="Footer services">
+        <p class="footer-title">Services</p>
+        {Object.values(divisions).map(({label,href}) =>
+          <a class="foot-link" href={href} aria-current={path===href?'page':undefined}>{label}</a>
+        )}
+        <a href={worksheet ? '#project-worksheet' : quoteFor(path)} class="foot-quote text-link">{worksheet ? 'Back to worksheet' : 'Get a quote'} <Arrow direction="diagonal" size={18} /></a>
       </nav>
+      <nav aria-label="Footer">
+        <p class="footer-title">Information</p>
+        {links.map(([text,href]) => <a class="foot-link" href={href} aria-current={path===href?'page':undefined}>{text}</a>)}
+      </nav>
+      <nav class="footer-phones" aria-label="Service team phone numbers">
+        <p class="footer-title">Call a team</p>
+        {legacyContacts.map(({ name, phone, telephone }) =>
+          <a class="foot-link" href={'tel:'+telephone}>{name} <span>{phone}</span></a>
+        )}
+      </nav>
+    </div>
+    <div class="signature" id="signature" data-reveal="signature">
+      <Brand />
+      <a class="back-top" tabindex="0" href="#top" aria-label="Back to top" title="Back to top">
+        <svg aria-hidden="true" width="28" height="32" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter">
+          <path d="M5 15.8 12 8.8 19 15.8" />
+          <path d="M5 20.8 12 13.8 19 20.8" />
+        </svg>
+      </a>
+    </div>
+    {path.startsWith('/answering/locations/') && (
+      <p class="street-credit caption">
+        Street illustrations use the <a href="https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f">National Road Network</a>.
+        Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada/">Open Government Licence – Canada</a>.
+      </p>
     )}
-  </div>
-  <div class="site-footer__foot">
-    <div class="wrap">
-      <span>Photography via <a class="foot-link" href="https://www.pexels.com/">Pexels</a> and <a class="foot-link" href="https://unsplash.com/">Unsplash</a></span>
+    <div class="footer-base caption">
+      <span>© {new Date().getFullYear()} Prestige Group</span>
+      <span>Photos and illustrations show examples of the services.</span>
+      <a href="/quote/#privacy">Quote worksheet privacy</a>
+      <MotionSwitch />
     </div>
   </div>
 </footer>
+
+<style>
+  .street-credit { max-width:85ch; color:var(--subtle); padding-block:1rem 1.6rem; }
+  .street-credit a:hover { color:var(--ink); }
+</style>

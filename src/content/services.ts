@@ -3,33 +3,39 @@ import type { DetailPage } from './schema';
 export const servicePages: DetailPage[] = [
   {
     path: '/security/',
+    questionTitle: 'Before installation',
+    nextStep: 'Ask about installation',
     title: 'Security systems and installation',
-    description: 'Plan alarm systems, construction prewiring, camera coverage and controlled entry for a home or business.',
-    lead: 'Plan your alarm, cameras and doors around how people actually use the property. Start with a new build, a new tenant or the equipment already in place.',
+    description: 'Hewberry Alarms in Vernon installs alarms, cameras and door access systems for homes and businesses. Ask about prewiring, repairs or an upgrade.',
+    lead: 'Hewberry Alarms in Vernon installs alarms, cameras and door access systems for homes and businesses.',
     division: 'security',
     image: 'equipment',
     sections: [
       {
-        heading: 'Alarm systems and prewiring',
-        body: 'Plan sensors, cable routes and panel placement while a site is still under construction. For an existing property, first identify the equipment you want to keep and the gaps you need to cover.',
+        heading: 'Before the walls close',
+        body: 'If you’re building or renovating, take your floor plan to the installer before the electrician starts wiring. A cable for a future camera is easier to run while the wall is open.',
       },
       {
-        heading: 'Cameras and visibility',
-        body: 'Start with the areas you need to see. Entrances, loading bays and shared spaces each need enough detail to understand what happened in the conditions you expect.',
+        heading: 'After dark',
+        body: 'A wide view of a loading bay and a clear view of a face at a door call for different camera positions. Walk the property after dark to see where the light falls.',
       },
       {
-        heading: 'Controlled doors',
-        body: 'Decide which entrances need credentials and which people use each door. Schedules and permissions help keep shared buildings, staff-only areas and contractor access manageable.',
+        heading: 'Who needs a key?',
+        body: 'List the entrances staff, contractors and tenants use. A stockroom and a common front door may need different schedules.',
       },
     ],
     questions: [
       {
-        question: 'What should I bring to the first conversation?',
-        answer: 'Share the property type, planned opening or construction date, and any known equipment. A floor plan or short list of doors and problem areas is a useful starting point.',
+        question: 'Where can I arrange installation?',
+        answer: 'Call the Vernon office with the town and type of building. Hewberry can confirm whether an installer can visit your site and discuss the work involved.',
       },
       {
-        question: 'Can I plan installation and monitoring together?',
-        answer: 'Yes. Ask which signals the proposed system can send and how each should be handled. Confirm the monitoring plan and equipment compatibility as part of the scope.',
+        question: 'What should I have ready for an estimate?',
+        answer: 'Start with a floor plan or a list of entrances. Mention the equipment you already have and any dates the installer needs to work around.',
+      },
+      {
+        question: 'Can I arrange monitoring at the same time?',
+        answer: 'Yes. Ask which signals the panel can send to the station and what connection it needs. The monitoring team can help you work out who should get each call.',
       },
     ],
     related: [
@@ -41,34 +47,41 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/security/alarm-systems/',
+    questionTitle: 'New and existing alarms',
+    nextStep: 'Plan an alarm installation',
     title: 'Alarm systems and prewiring',
-    description: 'Scope a new alarm system, construction prewiring or an upgrade to an existing alarm panel.',
-    lead: 'Set up an alarm for the property as it is used today. Plan the wiring early for a new build, or review the panel and sensors before upgrading an existing system.',
+    description: 'Talk to Hewberry Alarms in Vernon about a new alarm, wiring for a construction project or changes to an existing system.',
+    lead: 'A side door added during a renovation can change what your alarm covers. Hewberry Alarms can help with a new installation, a repair or an upgrade.',
     division: 'security',
     image: 'wiring',
     sourceIds: ['prestige-alarm-systems.html'],
     sections: [
       {
-        heading: 'Prewiring for a new build',
-        body: 'Bring the security layout into the construction schedule before walls close. Start with entrances, sensor locations and the route back to the panel. Flag any later additions that might need a cable run.',
+        heading: 'Wiring a new building',
+        body: 'Talk to Hewberry while you’re drawing up the plans, before the electrician runs the wiring. Mark doors, windows and the keypad on your floor plan. Decide where you might want cameras later, while it’s easy to run cable.',
       },
       {
-        heading: 'Existing alarms and renovations',
-        body: 'An older panel, a new entrance or a change in how the space is used can all change the scope. An equipment review helps you decide which wiring and sensors are worth keeping.',
+        heading: 'Keeping parts of an old system',
+        body: 'An existing panel, sensors and wiring may still be useful. Tell the installer what works, what’s changed and which areas you want to add. Have the model handy if you know it.',
       },
       {
-        heading: 'Signals the system should send',
-        body: 'Decide which events should trigger an alert and whether someone should receive those signals off site. This helps scope the panel, communication connection and any separate monitoring service.',
+        heading: 'Connecting to a station',
+        link: { label:'How alarm monitoring works', href:'/monitoring/alarm-monitoring/' },
+        body: 'When you want someone to act on an alarm while you’re away, ask which signals can go to a monitoring station. Confirm how the panel will send them before choosing the equipment.',
       },
     ],
     questions: [
       {
-        question: 'Will everything need replacing if I already have an alarm?',
-        answer: 'That depends on the panel, wiring and sensors. Share the equipment model if you know it so the installer can review compatibility before recommending changes.',
+        question: 'When should I bring in the installer?',
+        answer: 'For new construction, call during the design stage. Give Hewberry your town and building schedule so the team can confirm availability.',
       },
       {
-        question: 'When should I discuss an alarm for a new build?',
-        answer: 'Raise it during design or before the electrical rough-in. That gives the builder and installer time to agree on sensor positions and cable routes.',
+        question: 'How do I get a price for an upgrade?',
+        answer: 'Call with the age and model of the panel if you know them, plus the doors and rooms you’d like to cover. Ask for separate costs for equipment, installation and any ongoing monitoring.',
+      },
+      {
+        question: 'Who can help with a fault?',
+        answer: 'Check the name on your bill. If it’s Hewberry, call the Vernon office about service. For a change to the people called after an alarm, contact your monitoring provider.',
       },
     ],
     related: [
@@ -80,34 +93,41 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/security/video-surveillance/',
+    questionTitle: 'Choosing cameras',
+    nextStep: 'Talk through the camera views',
     title: 'Video surveillance',
-    description: 'Plan camera placement, recording and detection for entrances, loading areas and other points on your property.',
-    lead: 'Put cameras where the footage will answer a question. Start with what you need to see, how far away it is and what the site looks like after dark.',
+    description: 'Plan security cameras for a home or business with Hewberry Alarms. Compare camera views, recording and alarm-triggered video review.',
+    lead: 'Can you see both parcels after dark? Compare the light at this entrance, then think about what a camera needs to show at your door.',
     division: 'security',
     image: 'equipment',
     sourceIds: ['prestige-video-surveillance.html'],
     sections: [
       {
-        heading: 'A clear view of each area',
-        body: 'A wide view of a yard and a close view of someone at an entrance serve different purposes. Walk the site to check angles, obstructions, existing light and changes between day and night.',
+        heading: 'Views by day and night',
+        body: 'In the illustration, the wall light catches the large parcel. The smaller one by the window is easy to miss. Walk each entrance after closing and tell the installer where shadows, glare or parked vehicles block the view.',
       },
       {
-        heading: 'Recording and motion detection',
-        body: 'Agree on where activity should be recorded, how long footage needs to be available and who needs access to it. Review how motion alerts behave around recurring activity such as passing vehicles.',
+        heading: 'Finding a recording',
+        body: 'If a delivery is missed on Friday, will the footage still be there on Monday? Decide how far back you need to look, who can view recordings and whether to record continuously or when something moves.',
       },
       {
-        heading: 'Video review after an alert',
-        body: 'Cameras can record for later review. If you also need a person to check footage when an alarm comes in, ask about video monitoring and whether the planned system can support it.',
+        heading: 'An operator’s view',
+        link: { label:'How video monitoring works', href:'/monitoring/remote-video-monitoring/' },
+        body: 'Hewberry can help you choose the camera and where it goes. For video verification, ask Prestige Monitoring Station whether an operator can see the area that triggered the alarm. The station needs a compatible system.',
       },
     ],
     questions: [
       {
-        question: 'Can I keep my existing cameras?',
-        answer: 'Share the camera and recorder models, where the cameras are aimed and what you need to improve. Compatibility, condition and the quality of each view help determine what can stay.',
+        question: 'Can I use the cameras I already have?',
+        answer: 'Give Hewberry the camera and recorder models if you have them. Explain which views work well and where you lose detail. The installer can check what’s compatible.',
       },
       {
-        question: 'How long do recordings stay available?',
-        answer: 'Retention depends on storage, video quality, the number of cameras and when they record. Set a retention goal before agreeing to a system design.',
+        question: 'What goes into a camera quote?',
+        answer: 'Tell the Vernon office your town, how many areas you need to see, how long you want recordings kept and what wiring is available. Ask about the cost of monitoring separately.',
+      },
+      {
+        question: 'Who can see the footage?',
+        answer: 'Decide who needs access and ask the installer which permissions the recorder supports. Confirm any access the monitoring station would need before you connect it.',
       },
     ],
     related: [
@@ -118,34 +138,40 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/security/access-control/',
+    questionTitle: 'Doors and access cards',
+    nextStep: 'Plan your first door',
     title: 'Access control',
-    description: 'Plan electronic door access, credentials, schedules and permissions for one entrance or a larger property.',
-    lead: 'Give staff, tenants and contractors access to the doors they need at the times they need them. Start with one entrance or plan permissions across a building.',
+    description: 'Plan electronic door access for staff, tenants and contractors with Hewberry Alarms in Vernon. Discuss cards, keypads, schedules and existing locks.',
+    lead: 'A tenant needs the front door every day. A contractor may only need the mechanical room on Tuesdays. Electronic access lets you plan for both.',
     division: 'security',
     image: 'access',
     sourceIds: ['prestige-access-control.html'],
     sections: [
       {
-        heading: 'Doors and credentials',
-        body: 'Map the doors with different access needs. Then decide what people should use at each door, such as a card, a fob or a keypad.',
+        heading: 'One entrance at a time',
+        body: 'Walk through the building and list the doors that need different rules. Hewberry installs access systems that can use cards or keypads. Ask which will work with the hardware you have.',
       },
       {
-        heading: 'Permissions and schedules',
-        body: 'Plan distinct access for roles such as staff, tenants and contractors. Decide who can issue or remove credentials and which access events need to be recorded.',
+        heading: 'Staff and tenant changes',
+        body: 'Decide who can add a new employee or remove a former tenant. For a shared space, agree on who can change the hours and who needs a record of entry.',
       },
       {
-        heading: 'Existing building systems',
-        body: 'Identify the locks, door hardware, alarms and cameras already in place. For any connections between systems, confirm which equipment can share events and how doors should behave during an outage.',
+        heading: 'Locks, alarms and cameras',
+        body: 'Tell the installer about existing locks, alarms and door cameras. Ask how an authorised entry would affect the alarm and how the doors would work during a power outage.',
       },
     ],
     questions: [
       {
-        question: 'Can I start with just one door?',
-        answer: 'Yes. Start with the door that needs different permissions, such as a shared entrance or a stockroom. Note which other entrances may need access control later.',
+        question: 'Can I start with one door?',
+        answer: 'Bring the door type and the number of users to Hewberry. If other entrances may follow, ask which equipment can serve them later.',
       },
       {
-        question: 'What happens when a credential is lost?',
-        answer: 'An administrator can deactivate a lost credential on systems that manage credentials individually. Establish who can make that change and how people should report a loss.',
+        question: 'What happens if someone loses a card?',
+        answer: 'With individually managed cards, an administrator can disable the lost card. Agree on who can do that and how tenants should report a loss.',
+      },
+      {
+        question: 'What does the installer need for a price?',
+        answer: 'Tell the Vernon office where the building is and how many entrances, users and schedules you have. Existing door hardware and wiring can change the work required.',
       },
     ],
     related: [
@@ -156,33 +182,43 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/',
+    questionTitle: 'Coverage and costs',
+    nextStep: 'Talk to the station',
     title: 'Alarm and video monitoring',
-    description: 'Compare alarm monitoring, operator video verification, and fire, water and environmental sensor monitoring.',
-    lead: 'Prestige Monitoring Station in Kamloops handles alarm signals from homes and businesses. Decide what should reach an operator and what should happen when it does.',
+    description: 'Prestige Monitoring Station in Kamloops offers 24-hour alarm monitoring for homes and businesses, with video checks and environmental alerts.',
+    lead: 'Prestige Monitoring Station in Kamloops monitors home and business alarms 24\u00a0hours a day. An operator follows the instructions for your property.',
     division: 'monitoring',
     image: 'night',
     sections: [
       {
-        heading: 'Alarm signals',
-        body: 'Monitored alarms send a signal to the station. The response depends on the type of alert, the property and the instructions on the account.',
+        heading: 'Alarm monitoring',
+        body: 'A door opens while the alarm is set. The panel sends a signal to the station.',
       },
       {
         heading: 'Video verification',
-        body: 'When a compatible setup sends an alarm, an operator can review the camera view to assess what is happening. Choose views and alert rules that give the operator useful context.',
+        body: 'With compatible cameras, an operator can check what’s happening at that door.',
       },
       {
         heading: 'Fire, water and temperature',
-        body: 'Fire detection, water sensors and temperature alerts can report conditions that need attention beyond an intrusion alarm. Specify the sensors and the right contact for each event.',
+        body: 'A detector can report smoke, a water leak or a drop in temperature while you’re away.',
       },
     ],
     questions: [
       {
-        question: 'Can I change providers with equipment I already own?',
-        answer: 'Ask for a compatibility review. The alarm panel, communication connection and account setup will determine which parts can transfer.',
+        question: 'Where does the station provide alarm monitoring?',
+        answer: 'Prestige Monitoring Station serves the B.C. Southern Interior and the Okanagan Valley. Call the Kamloops team to check your address and equipment.',
       },
       {
-        question: 'How are the right people contacted?',
-        answer: 'Agree on a response plan and contact list during setup. Include the order to call people in and instructions for each alert type.',
+        question: 'Can I switch with my existing panel?',
+        answer: 'The station will ask about your panel and can arrange a technician visit. Have the model handy if you know it. Ask what can stay and what needs to change.',
+      },
+      {
+        question: 'How do I compare monitoring costs?',
+        answer: 'Tell the station which signals you need monitored and whether an operator should check video. Ask for connection or equipment charges separately from the recurring fee.',
+      },
+      {
+        question: 'How do I update my call list?',
+        answer: 'Call the monitoring company on your agreement. Ask how to change a keyholder, a phone number or the order of contacts. Keep account information out of the quote worksheet.',
       },
     ],
     related: [
@@ -194,34 +230,40 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/alarm-monitoring/',
+    questionTitle: 'Getting connected',
+    nextStep: 'Check your alarm panel',
     title: 'Alarm monitoring',
-    description: 'Learn how the Kamloops monitoring station receives alarm signals and uses your property’s response instructions.',
-    lead: 'The Kamloops station provides 24-hour alarm monitoring for homes and businesses. Your system sends the signal and an operator uses the agreed response instructions to follow it up.',
+    description: 'See how operators in Kamloops handle home and business alarms. Ask about switching providers, connecting a panel or updating your contacts.',
+    lead: 'Your alarm panel reports an event to Prestige Monitoring Station. In Kamloops, an operator checks the signal and follows the instructions for your property.',
     division: 'monitoring',
-    image: 'operator',
+    image: 'station',
     sourceIds: ['prestige-alarm-monitoring.html'],
     sections: [
       {
-        heading: 'From signal to response',
-        body: 'When an alarm reports to the station, the operator uses the signal type and account instructions to decide the next step. Confirm how each signal should be handled before service begins.',
+        heading: 'The signal from your panel',
+        body: 'A door opening after closing and a low-temperature alarm in a vacant house call for different decisions. Agree on which signals to monitor and what you want the station to do for each one.',
       },
       {
-        heading: 'A current contact list',
-        body: 'Keep the names, numbers and order of contact current. A manager, keyholder or on-call technician may be the best contact for different events at the same property.',
+        heading: 'Your call list',
+        body: 'A keyholder might take the first call about a door. A heating problem might need someone else. Choose who to call first and what should happen if that person can’t be reached.',
       },
       {
-        heading: 'Connecting an existing panel',
-        body: 'Before changing monitoring providers, identify your panel model and how it communicates. That gives the monitoring team a starting point for checking whether the existing system can be connected.',
+        heading: 'Switching an existing alarm',
+        body: 'Call the station with your town and panel model. The team will ask about the equipment and can arrange for a technician to check the system. Confirm the changeover and any work needed before ending an existing service.',
       },
     ],
     questions: [
       {
-        question: 'Who checks a monitored alarm?',
-        answer: 'Prestige Monitoring Station provides live operator monitoring in Kamloops. The operator follows the instructions on the account based on the signal received.',
+        question: 'Do I need a landline?',
+        answer: 'Some panels can send signals over the internet or a cellular connection. The station can check the options for your panel and location.',
       },
       {
-        question: 'What if a keyholder or on-call number changes?',
-        answer: 'Contact customer support to find the right team for your account. Have the property address and the updated contact details available.',
+        question: 'Is my town covered?',
+        answer: 'The station lists the B.C. Southern Interior and Okanagan Valley for alarm monitoring. Ask about your property and any equipment or connection costs before signing up.',
+      },
+      {
+        question: 'What if a keyholder changes?',
+        answer: 'Call the company on your monitoring agreement. Ask how to update the contact list and confirm the order of calls.',
       },
     ],
     related: [
@@ -232,38 +274,40 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/remote-video-monitoring/',
+    questionTitle: 'What the station can see',
+    nextStep: 'Discuss video verification',
     title: 'Remote video monitoring',
-    description: 'Find out how operators review compatible site cameras when an alarm is received, and how to prepare the right camera views.',
-    lead: 'Give operators a view of the property when an alarm comes in. With compatible cameras, they can check the scene and use what they see to guide the response.',
+    description: 'See how Prestige Monitoring Station checks a camera when an alarm comes in. Ask about existing equipment and the view your operator needs.',
+    lead: 'When an alarm comes in, an operator at Prestige Monitoring Station can check a camera to see what’s happening at the property.',
     division: 'monitoring',
     image: 'verification',
     sourceIds: ['prestige-remote-video-monitoring.html'],
     sections: [
       {
-        heading: 'What the operator sees',
-        body: 'An alarm gives the operator a reason to review the relevant camera view. Clear views of access points, gates and loading areas can help an operator understand the event before contacting the people on the account.',
+        heading: 'The view that matters',
+        body: 'If a gate alarm goes off, the operator needs to see the gate. A camera that shows the whole yard may miss detail at the entrance.',
       },
       {
-        heading: 'Where video review helps',
-        body: 'Work sites, commercial properties and outdoor yards can all benefit from a view of the alarm area. Start with the places people enter and the areas where activity matters after the site closes.',
+        heading: 'What the operator does',
+        body: 'With video verification set up, the operator checks the view linked to the alarm. If someone has entered, the operator can keep watching while contacting the people named in the response plan.',
       },
       {
-        heading: 'Preparing cameras for monitoring',
-        body: 'Confirm which cameras and recorders can be connected. Share the hours the site is occupied, how the views look at night and the actions you expect after different kinds of alerts.',
+        heading: 'Before you connect',
+        body: 'Have the camera and recorder models ready. Tell the Kamloops team which entrances matter, when the property is occupied and whether the view changes at night.',
       },
     ],
     questions: [
       {
-        question: 'How is video monitoring different from a recording system?',
-        answer: 'A recording system stores footage for review. Video monitoring gives an operator access to the relevant camera view when an alarm needs checking.',
+        question: 'Is someone watching all the time?',
+        answer: 'This service uses an alarm to prompt a camera check. If you need scheduled viewing or other coverage, discuss the hours and duties with the station before you choose a plan.',
       },
       {
-        question: 'Can you use cameras already on site?',
-        answer: 'Have the camera and recorder models ready, along with a list of the areas they cover. The team can assess whether the equipment can connect and whether each image will be useful during an alert.',
+        question: 'Can the station use my existing recorder?',
+        answer: 'Compatibility depends on the equipment and the connection. Ask which views the station can use at your location and whether any changes would add to the cost.',
       },
       {
-        question: 'Can we discuss scheduled site coverage?',
-        answer: 'Describe which areas and hours are important. Ask whether checking a camera on an alarm or a separately arranged monitoring plan fits your site.',
+        question: 'How does this differ from recording?',
+        answer: 'A recorder keeps footage to look at later. With video verification, an operator can look at a camera when the alarm arrives.',
       },
     ],
     related: [
@@ -274,34 +318,36 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/monitoring/fire-flood/',
+    questionTitle: 'Sensors and contacts',
+    nextStep: 'Discuss a sensor alert',
     title: 'Fire and water detection',
-    description: 'Explore monitoring for fire detectors, water sensors and temperature conditions at homes, businesses and seasonal properties.',
-    lead: 'A fire, leak or drop in temperature can start when a property is empty. Monitored detectors can report an alert and give the operator an agreed contact plan to follow.',
+    description: 'Ask Prestige Monitoring Station about monitoring fire detectors, water sensors and temperature alarms at home, at work or at a seasonal property.',
+    lead: 'A leak near a water heater or a heating failure at a cabin can go unnoticed for days. Monitored sensors can report the change while you’re away.',
     division: 'monitoring',
     image: 'fire',
     sourceIds: ['prestige-fire-flood.html'],
     sections: [
       {
-        heading: 'Fire detector monitoring',
-        body: 'A compatible fire detection system can report a signal to the station. Confirm which system and signals are in scope and who the station should contact for each type of event.',
+        heading: 'Fire detector signals',
+        body: 'A compatible detection system can send a fire signal to Prestige Monitoring Station. Give the team details about the building and any written requirements so they can check the proposed arrangement.',
       },
       {
-        heading: 'Water and leak sensors',
-        body: 'Identify places where an early warning would help, such as a water heater, laundry area or mechanical room. Decide who can attend the property or isolate the water supply when an alert comes in.',
+        heading: 'Water near equipment',
+        body: 'A laundry room, hot water tank or mechanical room may be the first place a leak shows up. Discuss sensor placement and identify the person who can check the property if the station receives an alert.',
       },
       {
-        heading: 'Temperature and seasonal sites',
-        body: 'Low-temperature monitoring can help identify a potential heating failure at an unoccupied site. Agree on the threshold and who can check the property when temperatures drop.',
+        heading: 'A drop in temperature',
+        body: 'In a vacant building, low temperature can be a sign that the heat has failed. Agree on the temperature that should trigger an alert and who can get there to investigate.',
       },
     ],
     questions: [
       {
-        question: 'Can a water sensor report through an existing alarm?',
-        answer: 'That depends on the sensor and panel. Share the model and the area you want to monitor so the team can assess compatibility.',
+        question: 'Can I connect a water sensor to an existing alarm?',
+        answer: 'That depends on the sensor and panel. Share the model and where you’d like to place the sensor. Ask the station what needs to be installed and what monitoring would cost.',
       },
       {
-        question: 'What if an insurer or building owner specifies a requirement?',
-        answer: 'Bring the written requirement when you discuss the system. The provider can then confirm what equipment and monitoring can be included in the proposed scope.',
+        question: 'Can I use different contacts for each signal?',
+        answer: 'Discuss each type of alert with your provider. Confirm the response instructions that apply before service begins and review them when staff or keyholders change.',
       },
     ],
     related: [
@@ -312,33 +358,43 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/worker-safety/',
+    questionTitle: 'Planning check-ins',
+    nextStep: 'Plan for a shift',
     title: 'Workforce and industrial safety',
-    description: 'Plan lone-worker check-ins, remote crew communication and industrial or elevator monitoring.',
-    lead: 'Set a check-in plan for people working alone and a clear response for equipment alerts. Give the operator the information needed to reach the right team.',
+    description: 'Arrange scheduled check-ins for people working alone. Compare phone and device options, missed check-ins, and equipment or elevator monitoring.',
+    lead: 'Agree on when a person working alone will check\u00a0in. If they miss a check-in, an operator follows the steps you’ve set for that shift.',
     division: 'safety',
     image: 'field',
     sections: [
       {
         heading: 'Scheduled worker check-ins',
-        body: 'Set the check-in times around the work. Agree on how a worker reports their status and what the operator should do if a check-in is missed.',
+        body: 'A maintenance worker might be the last person in a building. Agree on how they’ll check in, when to expect them and who is on duty to take a call.',
       },
       {
-        heading: 'Crews beyond cellular coverage',
-        body: 'Four Star Communications and Amtrak Communications list SPOT satellite device monitoring. Confirm the supported equipment, coverage and escalation instructions for the work site or route.',
+        heading: 'Crews away from cell service',
+        body: 'Four Star and Amtrak offer phone and text contact as well as SPOT device monitoring. If the route takes a worker beyond cell service, ask about the device and coverage they’ll need.',
       },
       {
-        heading: 'Equipment and elevator events',
-        body: 'An equipment alert and an elevator call need different instructions. Identify who is on call, where the signal comes from and how each event should be escalated.',
+        heading: 'Equipment and elevator calls',
+        body: 'A person calling from a stalled elevator needs to speak to an operator. A pump fault may need a technician. Amtrak also handles these calls and equipment alarms.',
       },
     ],
     questions: [
       {
-        question: 'Who sets the worker check-in schedule?',
-        answer: 'The employer defines the timing, contacts and escalation procedure for the work. Share those details when arranging monitoring so the operator knows what to do.',
+        question: 'Who sets the check-in schedule?',
+        answer: 'Bring your workplace’s procedure and shift times to the service team. Agree on the method, timing, backup contacts and actions for a missed check-in before the first shift.',
       },
       {
-        question: 'Can office calls and worker check-ins be managed differently?',
-        answer: 'Yes. Describe your answering instructions and check-in plan separately so each reaches the appropriate contact.',
+        question: 'What if our crew works in more than one place?',
+        answer: 'Describe the sites and routes. The provider can discuss phone coverage and device options for each one. Ask what happens if the worker changes location during a shift.',
+      },
+      {
+        question: 'What should I bring to a quote call?',
+        answer: 'Have a typical shift schedule, the number of people working alone and the contact methods they use. Ask about service and device costs separately.',
+      },
+      {
+        question: 'How do I change an on-call contact?',
+        answer: 'Contact the provider on your agreement. Confirm when the new schedule takes effect and how to reach the backup person.',
       },
     ],
     related: [
@@ -349,34 +405,36 @@ export const servicePages: DetailPage[] = [
   },
   {
     path: '/worker-safety/industrial-monitoring/',
+    questionTitle: 'Alerts across sites',
+    nextStep: 'Discuss an equipment alarm',
     title: 'Industrial and elevator monitoring',
-    description: 'Plan the response to elevator calls and equipment alarms, with site details and escalation contacts ready for operators.',
-    lead: 'Give operators a clear way to handle elevator calls and equipment alarms. Start with what sends the alert, where it comes from and who can respond.',
+    description: 'Amtrak Communications handles elevator emergency phones and equipment alarms, including building systems and oil and gas well sites.',
+    lead: 'Amtrak Communications answers elevator emergency phones and monitors equipment alarms. The operator needs to know which building, elevator or piece of equipment needs attention.',
     division: 'safety',
-    image: 'worksite',
+    image: 'intercom',
     sourceIds: ['prestige-industrial-monitoring.html'],
     sections: [
       {
-        heading: 'Elevator calls',
-        body: 'Discuss monitoring for the elevator emergency phone and identify each building and car. Document who should be contacted when an operator receives a call, including building staff or the elevator service company.',
+        heading: 'Elevator emergency phones',
+        body: 'A person in a stopped elevator needs someone to answer. Confirm how the operator can identify the building and car, and who to contact for help at that property.',
       },
       {
-        heading: 'Building and equipment alerts',
-        body: 'List the signals each site needs to report, such as an equipment fault, a temperature condition or an alert from well-site equipment. Confirm what the hardware can send and who needs each alert.',
+        heading: 'Plant and well-site alarms',
+        body: 'An equipment alert can come from a building’s mechanical systems or a well site. List the equipment, the signals it can send and the person qualified to follow up on each one.',
       },
       {
-        heading: 'A response plan for each site',
-        body: 'Provide the site identifier, access instructions, the order of contacts and the circumstances that call for escalation. Review the plan after changes to equipment or on-call staff.',
+        heading: 'Changes between shifts',
+        body: 'A service company might take daytime calls while a duty manager covers nights. Review the contact order whenever responsibilities change and confirm the new instructions with the provider.',
       },
     ],
     questions: [
       {
-        question: 'What should I know about a remote site before asking for monitoring?',
-        answer: 'List the signals and equipment that need attention, the communication connection available and the person who can respond. For remote workers, discuss check-ins and satellite communication as a separate service.',
+        question: 'Can I include more than one site?',
+        answer: 'Bring a list of the buildings, elevator cars and remote sites to the Regina team. Ask which connections they can monitor at each location and how the work would be priced.',
       },
       {
-        question: 'Can I include multiple buildings or elevator cars?',
-        answer: 'Identify each building and car when discussing setup. Clear labels help the operator and your response contact understand where help is needed.',
+        question: 'Does an equipment alarm count as a worker check-in?',
+        answer: 'An equipment signal reports a condition at the site. Arrange separate check-ins for the people who work there alone.',
       },
     ],
     related: [

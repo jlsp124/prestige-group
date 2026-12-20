@@ -1,9 +1,10 @@
 export type Division = 'security' | 'monitoring' | 'answering' | 'safety';
 
 export type ImageKey =
-  | 'day' | 'equipment' | 'night' | 'answering' | 'field'
-  | 'worksite' | 'operator' | 'region' | 'setup' | 'verification'
-  | 'access' | 'wiring' | 'fire';
+  | 'station' | 'equipment' | 'night' | 'answering' | 'field'
+  | 'worksite' | 'setup' | 'verification'
+  | 'access' | 'wiring' | 'fire' | 'intercom'
+  | 'apartment' | 'property' | 'day' | 'operator';
 
 export interface SiteLink {
   label: string;
@@ -17,7 +18,9 @@ export interface DetailPage {
   lead: string;
   division: Division;
   image: ImageKey;
-  sections: { heading: string; body: string; points?: string[] }[];
+  sections: { heading: string; body: string; points?: string[]; link?: SiteLink }[];
+  questionTitle?: string;
+  nextStep?: string;
   questions?: { question: string; answer: string }[];
   related?: SiteLink[];
   sourceIds?: string[];

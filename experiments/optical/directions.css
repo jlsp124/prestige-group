@@ -1,0 +1,101 @@
+* { margin:0; box-sizing:border-box }
+body { --pad:5.2vw; background:#070a10; color:#f7f6f3; height:100svh; font:430 16px/1.4 Trial, sans-serif; padding:0 var(--pad); display:flex; flex-direction:column; isolation:isolate; overflow:hidden }
+header, nav, aside, span, .brand, .cta, footer, i { display:flex; align-items:center }
+header { min-height:100px; justify-content:space-between; gap:60px }
+.brand { gap:9px; font-size:25px; font-weight:570; letter-spacing:-.038em; margin-left:-4px }
+.brand svg { width:39px; height:auto }
+nav, aside { gap:34px }
+span { gap:8px; font-weight:470 }
+.quote { height:48px; border-radius:50px; padding:0 20px 0 23px; border:1px solid #ffffff80; gap:16px }
+.quote svg { width:17px }
+i { display:none }
+figure { position:absolute; inset:0; z-index:-1; overflow:hidden }
+img { width:100%; height:100%; object-fit:cover; position:absolute }
+main { margin-block:auto }
+h1 { font-size:6.26vw; font-weight:435; line-height:1.02; letter-spacing:-.054em; margin-left:-.047em }
+p { max-width:455px; font-size:20px; line-height:1.48; letter-spacing:-.011em; font-weight:390; margin-top:28px; color:#ccd0da }
+.cta { margin-top:38px; height:58px; width:fit-content; padding:0 24px 0 27px; border-radius:40px; background:#f5f4f1; color:#0a0c12; font-size:17px; font-weight:545; gap:29px; letter-spacing:-.01em }
+footer { border-top:1px solid #ffffff42; padding:34px 0 40px; justify-content:space-between }
+footer span { font-size:18px; font-weight:440; gap:22px; letter-spacing:-.01em }
+footer svg { width:19px; color:#adb2bb }
+.a figure { left:30%; mask-image: linear-gradient(90deg,transparent, black 34%) }
+.a img { object-position:0 25%; width:112%; height:auto; top:-6% }
+.a figure:after, .b figure:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#070a10 0%, transparent 23%,transparent 66%,#070a10ed 91%,#070a10) }
+.b img { filter:saturate(.68) }
+.b figure:after { background:linear-gradient(#070a10d9, #080d1b66 43%, #060a17cf 98%), radial-gradient(ellipse at center,#070a1055,transparent 90%) }
+.b main { text-align:center; margin:auto }
+.b p,.b .cta { margin-inline:auto; color:white }
+.b .cta { color:#070a10 }
+.b p { max-width:505px }
+.b h1 { font-size:6.65vw; line-height:.99 }
+.c { background:#0b0d12 }
+.c main { display:flex; gap:35px; justify-content:space-between; align-items:flex-end; margin-block:8svh auto }
+.c h1 { font-size:8.25vw; line-height:.96 }
+.c p { max-width:360px; margin:0 }
+.c .cta { margin-top:24px }
+.c figure { inset:48% 0 0; mask-image:linear-gradient(transparent,#000 19%,#000 61%,transparent 100%) }
+.c img { height:auto; top:0; object-position:center 0 }
+.c footer { visibility:hidden }
+@media(max-width:750px) {
+ body { --pad:22px }
+ header { min-height:76px; gap:8px }
+ .brand { font-size:19px; gap:6px; margin-left:-3px }
+ .brand svg { width:32px }
+ nav, .phone, .quote, footer { display:none }
+ aside { gap:19px; font-size:15px }
+ i { display:flex }
+ h1 { font-size:13.2vw; letter-spacing:-.048em; line-height:1.025 }
+ p { font-size:17px; margin-top:20px; line-height:1.5 }
+ .cta { margin-top:27px; font-size:16px; height:54px; gap:21px; padding-inline:22px }
+ .a main { margin-bottom:8.2svh }
+ .a figure { inset:4.3svh 0 42%; mask-image:none }
+ .a figure:after { background:linear-gradient(180deg,#070a10,transparent 22%, transparent 59%,#070a10 98%) }
+ .a img { width:135%; left:-24%; top:-7%; height:auto }
+ .b h1 { font-size:13.2vw }
+ .b main { margin-top:auto; margin-bottom:12svh }
+ .b img { object-fit:cover }
+ .b figure:after { background:linear-gradient(#070a10db, #070a1030 32%, #060918bb 57%, #070a10 98%) }
+ .c main { display:block; margin-top:4svh }
+ .c h1 { font-size:15.3vw; line-height:1.04 }
+ .c p { margin-top:20px }
+ .c figure { inset:49% 0 0 }
+ .c img { height:100%; object-fit:cover }
+}
+
+:is(.long,.amp,.short) h1 { font-size:5.4vw; letter-spacing:-.049em; line-height:1.043 }
+.amp h1 { font-size:5.73vw }
+.short h1 { font-size:6.45vw }
+:is(.long,.amp,.short) .brand svg { filter:drop-shadow(0 0 .65px #d8defe) }
+:is(.long,.amp,.short) p { text-wrap:pretty; max-width:460px; font-weight:410 }
+:is(.long,.amp,.short) figure { left:33%; mask-image:linear-gradient(90deg,transparent,black 34%) }
+:is(.long,.amp,.short) img { width:108%; top:-.5% }
+:is(.long,.amp,.short) figure:after { background:linear-gradient(180deg,#070a10 0%,transparent 31%,transparent 70%,#070a10f7 92%,#070a10) }
+@media(max-width:750px) {
+ :is(.long,.amp,.short) main { margin-bottom:9svh }
+ :is(.long,.amp,.short) figure { inset:5svh 0 41%; mask-image:none }
+ :is(.long,.amp,.short) img { width:126%; left:-19%; top:-6% }
+ :is(.long,.amp,.short) h1 { font-size:11.2vw }
+ .amp h1 { font-size:11.9vw }
+ .short h1 { font-size:13.4vw }
+}
+
+.proof-g { --pad:clamp(17px,5.45vw,24px) }
+.proof-g header { min-height:clamp(62px,9svh,77px) }
+.proof-g footer { display:grid; grid-template-columns:1fr 1fr; column-gap:5vw; padding:6px 0 18px }
+.proof-g footer span { justify-content:space-between; gap:2px; font-size:clamp(14px,3.98vw,17px); min-height:48px }
+.proof-g footer svg { width:17px; height:17px }
+.proof-g main { margin-top:auto; margin-bottom:clamp(26px,4.2svh,45px) }
+.proof-g figure { top:5svh; height:42svh }
+.proof-g figure img { top:-2%; width:122%; left:-18% }
+.proof-g h1 { font-size:11.55vw }
+.proof-g p { margin-top:17px; font-size:clamp(16px,4.45vw,19px); line-height:1.46 }
+.proof-g .cta { margin-top:22px }
+@media(max-height:710px) {
+ .proof-g figure { top:2.7svh; height:36svh }
+ .proof-g p { margin-top:12px; font-size:16px; line-height:1.4 }
+ .proof-g .cta { margin-top:17px; height:46px }
+ .proof-g footer { padding:2px 0 8px }
+ .proof-g footer span { min-height:44px }
+ .proof-g main { margin-bottom:20px }
+ .proof-g figure img { top:-19% }
+}

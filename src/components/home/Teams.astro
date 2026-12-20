@@ -1,0 +1,28 @@
+---
+import Arrow from '../Arrow.astro';
+import { legacyContacts } from '../utility/legacyContacts';
+---
+<section class="teams paper" aria-labelledby="teams-title">
+  <div class="wrap">
+    <div class="intro-pair">
+      <h2 data-reveal="left" id="teams-title">Who to call</h2>
+      <p class="lead">Mention your town when you call. Prestige Monitoring Station monitors alarms in the B.C. Southern Interior and the Okanagan Valley. For installation, ask Hewberry about a visit to your property.</p>
+    </div>
+    <ul role="list" data-reveal="table">
+      {legacyContacts.map(({name,location,id,phone,telephone,description}) => (
+        <li>
+          <div>
+            <h3><a tabindex="0" href={'/our-companies/#'+id} class="direct"><span data-label>{name}</span> <Arrow size={18} direction="diagonal" /></a></h3>
+            <p>{location}</p>
+          </div>
+          <p>{description}</p>
+          <a tabindex="0" class="team-phone" href={'tel:'+telephone} aria-label={'Call '+name+' at '+phone}>{phone}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="action-row">
+      <a tabindex="0" class="text-link" href="/our-companies/">Our companies <Arrow /></a>
+      <a tabindex="0" class="text-link" href="/answering/locations/">Find answering by city <Arrow /></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 100" fill="none">
+  <title>Prestige Group</title>
+  <defs>
+    <linearGradient id="silver" x1="10" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset=".18" stop-color="#DFE2E5"/>
+      <stop offset=".39" stop-color="#73747B"/>
+      <stop offset=".57" stop-color="#F8F9FA"/>
+      <stop offset=".77" stop-color="#777980"/>
+      <stop offset=".9" stop-color="#C7C9CF"/>
+      <stop offset="1" stop-color="#41444C"/>
+    </linearGradient>
+    <linearGradient id="crystal" x1="16" y1="6" x2="69" y2="83" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3D3E44"/>
+      <stop offset=".23" stop-color="#15161A"/>
+      <stop offset=".53" stop-color="#060608"/>
+      <stop offset=".85" stop-color="#101115"/>
+      <stop offset="1" stop-color="#242529"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="16" y1="20" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9696"/>
+      <stop offset=".39" stop-color="#FF4247"/>
+      <stop offset=".8" stop-color="#FE1828"/>
+      <stop offset="1" stop-color="#CF0D1B"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx=".35" cy=".3" r=".7">
+      <stop stop-color="#FFE3DC"/>
+      <stop offset=".28" stop-color="#FF6359"/>
+      <stop offset=".67" stop-color="#F31B2E"/>
+      <stop offset="1" stop-color="#BD0014"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#FE1023" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#FF0014" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M46 3 85 17v27C85 69 70 88 46 97 22 88 7 69 7 44V17Z" fill="url(#crystal)" stroke="url(#silver)" stroke-width="4.6" stroke-linejoin="round"/>
+  <path d="M46 8 80 20v24c0 23-13 40-34 48C25 84 12 67 12 44V20Z" stroke="#9399A4" stroke-width="1" opacity=".47"/>
+  <path d="M15 42V23L46 12l29 10C56 21 32 29 15 42Z" fill="white" opacity=".07"/>
+  <circle cx="46" cy="62" r="23" fill="url(#aura)" opacity=".75"/>
+  <path d="M24 38.9C36.45 26.65 55.55 26.65 68 38.9M32.7 49.2C40.1 41.9 51.9 41.9 59.3 49.2" stroke="url(#signal)" stroke-width="7.2" stroke-linecap="round"/>
+  <circle cx="46" cy="62.2" r="7" fill="url(#ruby)"/>
+</svg>

@@ -1,0 +1,203 @@
+---
+const cards = [
+  { id:'staff', role:'Staff', door:'Staff entrance', days:'Weekdays' },
+  { id:'tenant', role:'Tenant', door:'Front door', days:'Every day' },
+  { id:'contractor', role:'Contractor', door:'Mechanical room', days:'Tuesdays' },
+];
+// The two outer plates complete the arc when a side card moves to centre.
+const arc = [cards[2], ...cards, cards[0]];
+---
+<fieldset class="passes">
+  <legend>Example door schedules</legend>
+  <div class="pass-display">
+    <div class="pass-choices" data-switch>
+      {cards.map(({id,role},i) => (
+        <label class="option">
+          <input type="radio" class="option-input" name="pass" id={'pass-'+id}
+            value={id} aria-label={role} aria-describedby={'rule-'+id} checked={i===1} />
+          <span aria-hidden="true">{role}</span>
+        </label>
+      ))}
+    </div>
+    <div class="pass-fan" aria-hidden="true">
+      {arc.map(({id,role},i) => (
+        <label class:list={['badge','badge--'+id]} for={'pass-'+id} data-seat={i-2} style={'--order:'+(i-2)}>
+          <span class="face">
+            <img width="520" height="832" alt="" src={'/passes/'+id+'-240.webp'}
+              srcset={'/passes/'+id+'-240.webp 240w, /passes/'+id+'-520.webp 520w'}
+              sizes="(max-width:49rem) 30vw, (min-width:120rem) 15rem, 14vw" />
+            <span class="badge-name">{role}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+    <div class="pass-schedule" aria-live="polite" aria-atomic="true">
+      {cards.map(({id,door,days}) => (
+        <p id={'rule-'+id}>
+          <strong>{door}</strong>{' '}
+          <span>{days}</span>
+        </p>
+      ))}
+    </div>
+  </div>
+</fieldset>
+
+<script>
+  import '../../scripts/switch';
+</script>
+<style>
+  .passes {
+    min-width:0;
+    width:100%;
+    align-self:center;
+    grid-area:1/1/3/2;
+    margin:0;
+    border:0;
+    padding:0;
+    --current:0;
+  }
+  .passes:has(#pass-staff:checked) { --current:-1; }
+  .passes:has(#pass-contractor:checked) { --current:1; }
+  legend {
+    padding:0;
+    font-size:var(--small);
+    color:var(--muted);
+    font-weight:460;
+    text-align:center;
+    margin-inline:auto;
+  }
+  .pass-display {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    container-type:inline-size;
+    text-align:center;
+    gap:.78rem;
+    margin-top:.35rem;
+  }
+  .pass-fan {
+    position:relative;
+    container-type:inline-size;
+    aspect-ratio:1.69;
+    grid-area:1 / 1;
+    isolation:isolate;
+    background:radial-gradient(closest-side,#2a385470,transparent);
+    overflow:clip;
+    mask-image:linear-gradient(90deg,transparent,#000 2% 98%,transparent);
+  }
+  .badge {
+    display:block;
+    width:30.5%;
+    aspect-ratio:5/8;
+    left:34.75%;
+    top:3.4%;
+    position:absolute;
+    transform-origin:50% 260%;
+    rotate:calc((var(--order) - var(--current)) * 15deg);
+    transition:rotate 900ms cubic-bezier(.45,0,.12,1),opacity 550ms var(--ease) 170ms,visibility 0s;
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    color:var(--white);
+    user-select:none;
+  }
+  .passes:has(#pass-tenant:checked) .badge:is([data-seat="-2"],[data-seat="2"]),
+  .passes:has(#pass-staff:checked) .badge:is([data-seat="1"],[data-seat="2"]),
+  .passes:has(#pass-contractor:checked) .badge:is([data-seat="-2"],[data-seat="-1"]) {
+    visibility:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition-delay:0s,0s,550ms;
+  }
+  .badge--tenant { color:var(--night); }
+  .face {
+    display:block;
+    position:absolute;
+    inset:0;
+    filter:brightness(.89);
+    transition:transform 390ms var(--ease),filter 530ms var(--ease);
+    transform:perspective(35rem);
+    pointer-events:none;
+  }
+  .face img {
+    width:100%;
+    height:100%;
+    filter:drop-shadow(-5px 10px 16px #03050a8c);
+  }
+  .badge-name {
+    position:absolute;
+    top:23%;
+    left:0;
+    right:0;
+    font-weight:540;
+    font-size:4cqw;
+    letter-spacing:-.034em;
+    line-height:1.15;
+  }
+  .passes:has(#pass-tenant:checked) .badge--tenant,
+  .passes:has(#pass-contractor:checked) .badge--contractor,
+  .passes:has(#pass-staff:checked) .badge--staff { z-index:1; cursor:default; }
+  .badge:hover .face,
+  .passes:has(#pass-tenant:checked) .badge--tenant .face,
+  .passes:has(#pass-contractor:checked) .badge--contractor .face,
+  .passes:has(#pass-staff:checked) .badge--staff .face { filter:brightness(1); }
+  @media (hover:hover) and (pointer:fine) {
+    :global([data-effects=on]) .badge:hover .face {
+      transform:perspective(35rem) rotateX(-4deg) rotateY(8deg) translateY(-1.6%);
+    }
+  }
+  .pass-choices {
+    padding:.25rem;
+    gap:.25rem;
+    border-radius:3rem;
+    justify-self:center;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .pass-schedule { display:grid; }
+  .badge--tenant .face::before { content:''; position:absolute; inset:15% 4% 4%; background:#adb4c2; }
+  .pass-schedule p {
+    grid-area:1/1;
+    visibility:hidden;
+    color:var(--muted);
+    font-size:var(--control);
+    font-weight:450;
+    line-height:1.45;
+  }
+  .pass-schedule strong { color:var(--ink); font-weight:530; }
+  .pass-schedule span { display:inline-block; }
+  .pass-schedule span::before { content:''; display:inline-block; width:3px; height:3px; margin:0 .55rem .29em .38rem; border-radius:50%; background:currentColor; }
+  .passes:has(#pass-tenant:checked) #rule-tenant,
+  .passes:has(#pass-contractor:checked) #rule-contractor,
+  .passes:has(#pass-staff:checked) #rule-staff {
+    visibility:visible;
+    animation:arrive-rule 390ms var(--ease);
+  }
+  @keyframes arrive-rule {
+    from { clip-path:inset(100% 0 0); translate:0 .23em; }
+    to { clip-path:inset(0); translate:0 0; }
+  }
+  @container (width < 25rem) {
+    .pass-choices .option-input + span { padding-inline:.63rem; }
+    .pass-choices { padding-inline:.125rem; gap:.125rem; }
+  }
+  @container (width < 20rem) {
+    .pass-schedule strong { display:block; }
+    .pass-schedule span::before { display:none; }
+    .pass-choices .option-input + span { padding-inline:.55rem; font-size:.9375rem; }
+  }
+  @media(max-width:49rem) {
+    .passes { padding-block:1.2rem 2rem; }
+    .pass-fan { max-width:31rem; width:100%; justify-self:center; }
+  }
+  @media(max-width:25rem) {
+    .pass-display { gap:.66rem; }
+  }
+  @supports not selector(:has(*)) {
+    .pass-fan,.pass-choices { display:none; }
+    .pass-schedule p { visibility:visible; grid-area:auto; }
+  }
+  @media(forced-colors:active) {
+    .pass-fan { display:none; }
+  }
+</style>

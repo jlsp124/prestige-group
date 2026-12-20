@@ -1,0 +1,161 @@
+---
+import CityLens from './CityLens.astro';
+import Arrow from './Arrow.astro';
+import AnsweringDirectory from './AnsweringDirectory.astro';
+import { marketContacts } from '../content/market-contacts';
+import { quoteFor } from '../content/site';
+import type { DetailPage } from '../content/schema';
+
+interface Props { page: DetailPage }
+
+const { page } = Astro.props;
+const directory = '/answering/locations/';
+const market = marketContacts.find(({ path }) => page.path === path);
+const { phone, supportPath } = market ?? {};
+const [serviceInfo, callPlan] = page.sections;
+const related = page.related?.filter(({ href }) => href !== directory && href !== '/support/') ?? [];
+---
+{market ? (
+  <>
+    <section class="hero market-head" aria-labelledby="market-title">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a tabindex="0" href={directory}><Arrow direction="left" size={18} /> All answering locations</a>
+        </nav>
+        <div class="market-head__copy">
+          <h1 id="market-title">
+            <span class="market-service">Telephone answering in </span>
+            <span>{market.city}</span>
+          </h1>
+          <p class="market-province">{market.province}</p>
+        </div>
+        <CityLens slug={market.slug} />
+      </div>
+    </section>
+
+    <div class="market-coverage paper">
+      <div class="wrap">
+        <section aria-labelledby="market-provider-heading" class="market-provider">
+          <h2 id="market-provider-heading">Existing customers</h2>
+          <p class="provider-name">{market.legacyName}</p>
+          {phone ? (
+            <a tabindex="0" class="action primary-contact" href={phone.href} aria-label={'Call '+phone.label+', '+(market.legacyName ?? market.city)}>
+              Call {phone.label}
+            </a>
+          ) : market.legacyUrl && (
+            <a tabindex="0" class="action primary-contact" href={market.legacyUrl} aria-label={'View contact details for '+market.legacyName}>
+              View contact details <Arrow direction="diagonal" size={18} />
+            </a>
+          )}
+          {serviceInfo && <p class="market-context" id="market-services">{serviceInfo.body}</p>}
+          <div class="action-row">
+            {phone && market.legacyUrl && <a tabindex="0" class="text-link" href={market.legacyUrl}>Provider profile <Arrow size={16} direction="diagonal" /></a>}
+            <a tabindex="0" class="text-link" href={supportPath}>Find customer support <Arrow size={17} /></a>
+          </div>
+        </section>
+
+        <section aria-labelledby="market-plan-heading" class="market-plan">
+          <h2 id="market-plan-heading">New answering service</h2>
+          <p class="lead">{page.lead}</p>
+          <a tabindex="0" class="action action--secondary" href={quoteFor(page.path)}>Get an answering quote <Arrow direction="diagonal" size={17} /></a>
+          <div class="local-questions">
+            {callPlan && (
+              <details data-disclosure>
+                <summary>{callPlan.heading}<span class="fold-sign" aria-hidden="true"></span></summary>
+                <div class="fold-panel"><p>{callPlan.body}</p></div>
+              </details>
+            )}
+            {page.questions?.map(({ question, answer }) =>
+              <details data-disclosure>
+                <summary>{question}<span class="fold-sign" aria-hidden="true"></span></summary>
+                <div class="fold-panel"><p>{answer}</p></div>
+              </details>
+            )}
+          </div>
+        </section>
+      </div>
+      {related.length > 0 && (
+        <nav class="wrap market-next" aria-label="Related services">
+          {related.map(({ href, label }) => (
+            <a tabindex="0" class="text-link" href={href}>{label} <Arrow size={17} /></a>
+          ))}
+        </nav>
+      )}
+    </div>
+  </>
+) : <AnsweringDirectory title="Answering locations" />}
+
+<style>
+  .market-head {
+    position:relative;
+    padding-block:clamp(1rem,2vw,2.5rem) clamp(1.6rem,3.4vw,4.1rem);
+    overflow:clip;
+  }
+  .market-head > .wrap {
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
+    grid-template-rows:auto 1fr;
+    align-items:center;
+    gap:clamp(1.35rem,1.8vw,2.4rem) 2%;
+  }
+  .market-head .breadcrumb { align-self:start; }
+  .market-head__copy { align-self:center; padding-bottom:clamp(1rem,3vw,3rem); }
+  .market-head :global(.city-lens) { grid-area:1/2/3/3; margin:-2.75vw -5% -2.4vw 0; justify-self:end; width:min(105%,68svh); }
+  .breadcrumb a { gap:.65rem; text-decoration:underline 1px transparent; transition:text-decoration-color var(--quick); }
+  .breadcrumb a:hover { text-decoration-color:currentColor; }
+  h1 { font-size:clamp(2.25rem,6.04vw,6.65rem); text-wrap:balance; }
+  .market-service { display:block; font:450 var(--lead)/1.3 var(--body); color:var(--muted); letter-spacing:-.013em; margin-bottom:.88rem; }
+  .market-province { font-size:var(--lead); margin-top:.82rem; color:var(--muted); }
+  @media(max-width:40rem) {
+    .market-head { padding-bottom:1.15rem; }
+    .market-head > .wrap { grid-template-columns:minmax(0,1fr); row-gap:1.3rem; }
+    .market-head__copy { padding:0; }
+    .market-head :global(.city-lens) {
+      grid-area:3/1;
+      margin:-.55rem 0 0;
+      justify-self:end;
+      width:min(70vw,16.2rem);
+    }
+    h1 { font-size:clamp(2.21rem,10.1vw,3.28rem); }
+    .market-province { margin-top:.5rem; }
+    .market-service { margin-bottom:.6rem; }
+  }
+  @media(max-width:40rem) and (max-height:42rem) {
+    .market-head > .wrap { row-gap:.8rem; }
+    .market-head { padding-block:.65rem .9rem; }
+    .market-head :global(.city-lens) { width:min(46vw,10.5rem); margin-block:-.7rem -.45rem; }
+  }
+  @media(min-width:40.01rem) {
+    .market-head > .wrap { min-height:min(34svh,25rem); }
+  }
+  @media(min-width:57rem) and (max-height:50rem) {
+    .market-head :global(.city-lens) { width:min(100%,62svh); margin-inline:0 2%; }
+  }
+  .market-coverage { padding-block:var(--space) clamp(3.8rem,5.7vw,6.5rem); }
+  .market-coverage > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space) 9%; }
+  .market-coverage h2 { font-size:clamp(1.78rem,2.65vw,3rem); letter-spacing:-.035em; line-height:1.15; }
+  .provider-name { font-size:var(--lead); font-weight:460; line-height:1.3; letter-spacing:-.02em; margin-top:1.2rem; }
+  .market-context { color:var(--muted); margin-block:1.55rem .9rem; max-width:45ch; }
+  .market-coverage .action { margin-top:1.35rem; }
+  .market-coverage .action-row { gap:.12rem 1.25rem; }
+  .primary-contact { font-variant-numeric:tabular-nums; }
+  .market-plan .lead { margin-top:1.2rem; max-width:43ch; font-size:clamp(1.12rem,1.37vw,1.45rem); }
+  .local-questions { margin-top:2rem; border-top:1px solid var(--line); }
+  details { border-bottom:1px solid var(--line); }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; line-height:1.35; min-height:48px; padding-block:1.16rem; font-weight:505; }
+  details p { padding-bottom:1.26rem; color:var(--muted); max-width:50ch; }
+  .market-next { display:flex; flex-wrap:wrap; gap:.25rem 2rem; margin-top:var(--space); border-top:1px solid var(--line); padding-top:1.4rem; }
+  @media (max-width: 51rem) {
+    .market-coverage > div { grid-template-columns:1fr; }
+    .market-plan { border-top:1px solid var(--line); padding-top:var(--space); }
+    h1 { max-width:100%; }
+    .market-context,.market-plan .lead { max-width:56ch; }
+    .market-next { margin-top:1.6rem; border:0; padding:0; }
+  }
+  @media(max-width:40rem) and (max-height:38rem) {
+    .market-coverage { padding-top:1.55rem; }
+    .provider-name { margin-top:.75rem; }
+    .market-coverage .action { margin-top:.95rem; }
+    .market-head :global(.city-lens) { width:min(39vw,9.5rem); }
+  }
+</style>

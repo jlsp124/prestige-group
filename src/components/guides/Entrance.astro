@@ -1,0 +1,229 @@
+---
+const widths = [560,1000,1760];
+const sourceSet = (exposure: string) =>
+  widths.map(w=>'/entrance/'+exposure+'-'+w+'.webp '+w+'w').join(', ');
+const sizes = '(max-width:49rem) 100vw, (min-width:120rem) 56rem, 48vw';
+---
+<figure class="entrance" data-exposure>
+  <div class="entrance-view">
+    <img class="after" src="/entrance/night-1000.webp" srcset={sourceSet('night')} sizes={sizes}
+      width="1760" height="1100" fetchpriority="high" alt="At night a wall light catches the large parcel. The small one by the window is in shadow." />
+    <img class="before" src="/entrance/day-1000.webp" srcset={sourceSet('day')} sizes={sizes}
+      width="1760" height="1100" fetchpriority="high" alt="In daylight two parcels are visible on opposite sides of a doorway." />
+    <input hidden type="range" min="0" max="100" step="1" value="50"
+      aria-label="Daylight in the entrance illustration" aria-describedby="light-help" />
+    <div class="divider" aria-hidden="true">
+      <span class="grip">
+        <svg viewBox="0 0 32 18" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M10 3 4 9l6 6m12 0 6-6-6-6" />
+        </svg>
+      </span>
+    </div>
+  </div>
+  <figcaption>
+    <button disabled type="button" value="100" aria-label="Show daylight">
+      <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.3" />
+        <path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3" />
+      </svg>
+      Daylight
+    </button>
+    <span id="light-help">
+      <span class="static-help">Illustration</span>
+      <span class="compare-help">Drag to compare<span class="detail"> the illustrations</span></span>
+    </span>
+    <button disabled type="button" value="0" aria-label="Show after dark">
+      <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
+        <path d="M20.9 14.6A9.1 9.1 0 0 1 9.4 3.1a9.12 9.12 0 1 0 11.5 11.5Z"/>
+      </svg>
+      After dark
+    </button>
+  </figcaption>
+</figure>
+<script>
+  const figure = document.querySelector<HTMLElement>('[data-exposure]');
+  if (figure) {
+    const range = figure.querySelector('input')!;
+    const buttons = figure.querySelectorAll('button');
+    const images = Array.from(figure.querySelectorAll('img'));
+    const paint = () => {
+      const percent = range.valueAsNumber;
+      figure.style.setProperty('--fraction',String(percent / 100));
+      const value = percent===0 ? 'After dark' : percent===100 ? 'Daylight' :
+        percent + '% daylight, ' + (100-percent) + '% after dark';
+      range.setAttribute('aria-valuetext',value);
+      for (const button of buttons)
+        button.setAttribute('aria-pressed',String(button.value===range.value));
+    };
+    for (const button of buttons) button.addEventListener('click', () => {
+      // The selected endpoint returns to the split view on the next press.
+      figure.dataset.snap='';
+      range.value=button.value===range.value ? '50' : button.value;
+      paint();
+    });
+    range.addEventListener('input',()=>{
+      delete figure.dataset.snap;
+      paint();
+    });
+    const check = () => {
+      const ready = images.every(img=>img.complete && img.naturalWidth);
+      const missing = images.find(img=>img.complete && !img.naturalWidth);
+      range.hidden = !ready;
+      figure.toggleAttribute('data-ready',ready);
+      for (const image of images) image.hidden = image.complete && !image.naturalWidth;
+      if (missing) range.value = missing===images[0] ? '100' : '0';
+      for (const button of buttons) {
+        button.disabled=!ready;
+        button.hidden=!!missing && (button.value!==range.value || images.every(img=>img.hidden));
+      }
+      paint();
+    };
+    for (const img of images) {
+      img.addEventListener('load',check);
+      img.addEventListener('error',check);
+    }
+    window.addEventListener('pageshow', check);
+    check();
+  }
+</script>
+<style>
+  .entrance {
+    --fraction:.5;
+    grid-area:1/2/3/3;
+    align-self:center;
+    min-width:0;
+    container-type:inline-size;
+  }
+  .entrance-view {
+    position:relative;
+    background:var(--panel);
+    isolation:isolate;
+    aspect-ratio:8 / 5;
+    overflow:clip;
+  }
+  .entrance img {
+    width:100%;
+    position:absolute;
+    inset:0;
+    height:100%;
+    object-fit:cover;
+  }
+  .before { clip-path:inset(0 calc(100% - var(--fraction) * 100%) 0 0); }
+  .divider {
+    position:absolute;
+    inset-block:0;
+    left:calc(var(--fraction) * 100%);
+    width:2px;
+    translate:-50% 0;
+    background:var(--white);
+    box-shadow:0 0 3px #080c1688;
+    pointer-events:none;
+  }
+  .grip {
+    display:none;
+    width:48px;
+    aspect-ratio:1;
+    background:var(--white);
+    color:var(--night);
+    position:absolute;
+    place-items:center;
+    top:50%;
+    left:50%;
+    translate:calc(-50% + (0.5 - var(--fraction)) * 48px) -50%;
+    border-radius:50%;
+    box-shadow:0 1px 8px #080b1752;
+    transition:scale var(--quick) var(--ease),color var(--quick);
+  }
+  [data-snap] .before { transition:clip-path var(--reveal) var(--ease); }
+  [data-snap] .divider { transition:left var(--reveal) var(--ease); }
+  [data-snap] .grip { transition:translate var(--reveal) var(--ease),scale var(--quick),color var(--quick); }
+  [data-ready] .grip { display:grid; }
+  /* Both captions set the same measure while the two images decode. */
+  #light-help { display:grid; align-items:center; }
+  #light-help > span { grid-area:1 / 1; }
+  [data-ready] .static-help,.compare-help { visibility:hidden; }
+  [data-ready] .compare-help { visibility:visible; }
+  input {
+    position:absolute;
+    inset:0;
+    margin:0;
+    border:0;
+    appearance:none;
+    width:100%;
+    height:100%;
+    background:transparent;
+    padding:0;
+    touch-action:pan-y pinch-zoom;
+    cursor:ew-resize;
+  }
+  input::-webkit-slider-runnable-track { background:transparent; border:0; }
+  input::-webkit-slider-thumb {
+    appearance:none;
+    width:48px;
+    height:48px;
+    border:0;
+    background:transparent;
+  }
+  input::-moz-range-track,
+  input::-moz-range-progress { background:transparent; border:0; }
+  input::-moz-range-thumb { width:48px; height:48px; background:transparent; border:0; }
+  input:focus-visible {
+    outline:3px solid var(--focus);
+    outline-offset:-5px;
+    box-shadow:inset 0 0 0 7px var(--night);
+  }
+  input:is(:hover,:focus-visible) + .divider .grip { scale:1.06; color:#a6222b; }
+  input:active + .divider .grip { scale:.94; }
+  input:focus-visible + .divider .grip { outline:3px solid var(--night); box-shadow:0 0 0 6px var(--focus); }
+  figcaption {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    text-align:center;
+    gap:.8rem;
+    padding-top:1rem;
+    color:var(--muted);
+  }
+  button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:.44rem;
+    font-weight:495;
+    min-height:44px;
+    color:var(--ink);
+    background:transparent;
+    padding:.52rem 1rem;
+    border:1px solid var(--outline);
+    border-radius:3rem;
+    transition:background-color var(--quick) var(--invert),border-color var(--quick),color var(--quick) var(--invert),scale var(--press);
+  }
+  button:disabled { border-color:transparent; cursor:default; }
+  button:enabled:is(:hover,:focus-visible),button[aria-pressed=true] {
+    color:var(--night);
+    background:var(--ink);
+    border-color:var(--ink);
+  }
+  button:enabled:active { color:var(--night); background:#c4cfdf; border-color:transparent; }
+  :global([data-effects=on]) button:enabled:active { scale:.965; }
+  @container (width < 34rem) {
+    .detail { display:none; }
+    button { padding-inline:.7rem; }
+  }
+  @container (width < 26rem) {
+    figcaption { flex-wrap:wrap; gap:.52rem; }
+    #light-help { order:1; width:100%; }
+    .detail { display:inline; }
+    button { flex:1; min-width:min(100%,8rem); padding-inline:.6rem; }
+  }
+  @media(max-width:49rem) {
+    .entrance { margin:.72rem calc(-1 * var(--edge)) 0; width:100vw; }
+    figcaption { padding:1rem var(--edge) 1.3rem; }
+  }
+  @media(forced-colors:active) {
+    .divider,.grip { forced-color-adjust:none; color:CanvasText; background:Canvas; box-shadow:0 0 0 1px CanvasText; }
+    input { opacity:1; forced-color-adjust:none; }
+    button[aria-pressed=true] { outline:2px solid Highlight; }
+  }
+</style>

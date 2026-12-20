@@ -1,31 +1,28 @@
-# Website architecture
+# Working on Prestige Group
 
-The site uses Astro static output and TypeScript. Static output suits a site with repeatable service, market and company information, including direct visits to deep legacy destinations. Astro shares the header, footer and page layouts across those routes. The browser receives ordinary pages. Small scripts handle the mobile disclosure, response scene and local quote preview.
+Astro generates 30 ordinary pages and a custom 404. The build serves local fonts, illustrations, video and shaders. There is no account, analytics tag, live map service, microphone, camera or quote endpoint. Start with [local setup](../README.md) and [verification](../tests/README.md).
 
-```mermaid
-flowchart LR
-    H["Homepage"] --> S["Service index"]
-    S --> D["Four division pages"]
-    D --> T["Service details"]
-    H --> A["Answering locations"]
-    A --> C["12 city pages"]
-    C --> P["Provider contacts"]
-    H --> G["Our companies"]
-    G --> P
-    T --> Q["Editable quote demo"]
-    C --> Q
-    P --> L["Shared legacy client portal"]
-```
+## Editing map
 
-## Content and rendering
+Paths in this table start under `src/` unless specified.
 
-- `src/content/services.ts` holds the service and division records. `src/content/answering.ts` holds the answering pages and published city records. Shared types describe related links, asset keys, and which draft identifier a page covers. The source identifiers are build evidence and stay out of the generated text.
-- `src/content/site.ts` combines that data into the page inventory. The catch-all page emits the typed detail routes through static paths. Contact, quote, support, companies and the recovery page have dedicated templates.
-- The same inventory generates `/sitemap.xml`. Canonical URLs are conditional on a supplied non-local origin. Preview metadata and the robots file discourage indexing until release.
-- The photo component serves distinct wide and phone crops from `public/images/`. The main compact photo has a typed AVIF alternative and a WebP fallback. Image dimensions and factual descriptions live in `src/content/images.ts`.
+| Task | Files and constraints |
+| --- | --- |
+| Layout and identity | `layouts/BaseLayout.astro`, `components/Brand.astro`, `styles/site.css` and `styles/navigation.css`. Reuse the same two shield exposures and underlying vector. Keep real label text. |
+| Header, menu and Call | `components/Header.astro`, `Footer.astro` and `scripts/navigation.ts`. Ordinary links and disclosure controls work first. Call can open a dialog with a Back entry and restore the original scroll position. Keep all four provider routes in step with the contact page. |
+| Motion | `components/MotionSwitch.astro`, `scripts/motion.ts`, `letter-roll.ts`, `chapters.ts`, `choices.ts`, `switch.ts` and `styles/motion.css`. Respect the current preference on every activation. Reset temporary attributes and renderers on interruption. The [interaction guide](motion.md) records timing and fallbacks. |
+| Opening and return | `pages/index.astro`, `components/home/` and `styles/home.css`. `scripts/glass.ts` waits for input before loading `relight.ts`, `pressure.ts` and `specular.glsl`. The fallback uses a registered reflection image. Real links and the opening image exist in HTML. |
+| Services | `content/services.ts` and `content/answering.ts` supply `pages/[service]/index.astro` and `pages/[service]/[guide].astro` through `content/site.ts`. The two routes share `layouts/DetailLayout.astro` for questions and next steps. See `components/DivisionPage.astro`, `components/divisions/` and `components/guides/`. Keep the provider, ongoing support, example and preparation for a call consistent with the source register. |
+| Monitoring | `components/StationStory.astro` contains all chapters, anchors and fallback art. `scripts/station-story.ts` handles visibility, fragments and restoration. `station-render.ts` and the root `scripts/build-station-assets.mjs` use the same projection on screen and in the poster. |
+| Moving objects | `scripts/property.ts` handles play, pause, replay and recovery. `turn.ts` seeks frames for `companies.ts` and `intercom.ts`. `fob.ts` loads the missing-page renderer on demand. Retain a labelled static view if a resource or graphics context fails. |
+| Existing customers | `components/utility/legacyContacts.ts`, `ProviderFinder.astro`, `Lookup.astro` and `scripts/lookup.ts`. Check city, provider, aliases and phone digits. Keep the direct login address out until the owner verifies the portal. |
+| Locations | `pages/answering/locations/[...market].astro` shares the inventory and loads the directory and city styles separately from the guides. See `components/AnsweringDirectory.astro`, `MarketPage.astro`, `CityLens.astro`, `StreetTransition.astro`, `scripts/streets.ts` and `content/market-contacts.ts`. Keep an existing customer's team ahead of new enquiries. Preserve the road licence notice. |
+| Contact | `pages/contact.astro` and `scripts/directory.ts`. Direct phone links remain available when copying is unsupported or fails. Check the number and active photo on hash arrival, focus and pointer input. |
+| Quote | `pages/quote.astro` and `content/site.ts`. The six service keys are `security`, `monitoring`, `answering`, `safety`, `equipment` and `unsure`. A recognised `market` can select the local answering contact. Fields start disabled. Only the service radio has a name. Submission stays in memory, including validation, preview, editing and Clear. Never put personal details in the URL. |
+| Routes and search | `content/site.ts`, `search.ts`, `shares.ts` and `layouts/BaseLayout.astro`. Root `tests/route-inventory.ts` independently checks [page coverage](page-coverage.md). Follow [search testing](search.md) for the isolated proposed-origin build. |
 
-## Inputs and verification
+## Local state and boundaries
 
-Quote validation and its request details live in the open page. The form omits serialized field names, remains inert without JavaScript and has no submission service. Regional contact information and the legacy portal are published links. The [deployment handoff](deployment.md) covers the separate decisions required for public hosting, authorizing a real form, and preparing the redirect rules.
+Two optional session keys are used. `prestige:light` remembers the opening exposure. `prestige:motion` records a per-tab motion override. The Call dialog stores an index, scroll offset and flag in browser history. Quote details stay on the page. Calls and copying are deliberate user actions. No personal data belongs in the review media.
 
-The three static checks cover draft-page identity, output exclusions and hero photo budgets. The browser suite checks actual routes, anchors, image headers, metadata, mobile, keyboard, state changes and no-send behavior. The extended matrix checks every content route at every requested width in both browser engines. See [browser evidence](../tests/evidence.md).
+Keep both the site and the [allowlisted gallery server](../scripts/serve-review.mjs) bound to loopback. The review player has access only to selected files and the named local comparison clips. Keep `docs/` and `references/` out of `public/`. Robots and per-page metadata discourage indexing. See [client decisions](client-review.md), [migration](seo-migration.md) and [asset rights](../assets/production-manifest.md) before any release.

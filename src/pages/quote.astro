@@ -1,95 +1,233 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import { legacyContacts } from '../components/utility/legacyContacts';
+import { marketContacts } from '../content/market-contacts';
+import '../styles/utility.css';
+
+const options = [
+  { service:'security', label:'Security systems and installation', team:'hewberry',
+    advice:'Mention your town, what you want to protect and any equipment you already have. For a new build, have the floor plan and construction schedule handy.' },
+  { service:'monitoring', label:'Alarm and video monitoring', team:'prestige-monitoring',
+    advice:'Have your town, alarm panel model and connection type handy if you know them. Say whether you want an operator to check video when an alarm comes in.' },
+  { service:'answering', label:'Telephone answering', team:'four-star',
+    advice:'Estimate how many calls you get, when you need help and which calls should go straight to someone on duty.' },
+  { service:'safety', label:'Workforce safety', team:'amtrak',
+    advice:'Count the people on each shift. Describe where they work, how often they’ll check in and whether they have cell coverage.' },
+  { service:'equipment', label:'Industrial and elevator monitoring', team:'amtrak',
+    advice:'List the sites and the equipment or elevator phones involved. Explain the alerts you need to receive and who is on duty.' },
+];
+const names:Record<string,string> = {
+  security:'Security systems', monitoring:'Alarm monitoring', answering:'Call answering',
+  safety:'Worker safety', equipment:'Equipment alerts', unsure:'I’m not sure yet',
+};
+const services = [...options,{service:'unsure',label:'I’m not sure yet',team:null}];
+const offices = new Map(legacyContacts.map(contact=>[contact.id,contact]));
+const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
+  slug,city,provider:legacyName,link:phone?.href ?? legacyUrl,number:phone?.label,
+}));
 ---
 
 <BaseLayout
   title="Get a quote"
-  description="Try the Prestige Group quote request for security, monitoring, telephone answering or worker safety."
+  className="utility-page quote-page"
+  description="Choose a service, find the right phone number and see what to have ready for a price. You can also try a private example worksheet."
 >
   <section class="quote-request" aria-labelledby="quote-title">
-    <div class="wrap quote-request__layout">
-      <header class="quote-request__intro">
-        <h1 id="quote-title">Quote preview</h1>
-        <p>This local quote preview shows your request details without sending them.</p>
-        <a class="text-link quote-request__support" href="/support/">Find customer support <Arrow size={16} /></a>
-      </header>
-
-      <form action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode">
-        <p id="quote-mode" class="paper-step">Use example information. Nothing leaves this page or is saved by the site.</p>
-        <noscript><p class="quote-noscript">Enable JavaScript to try the form in this tab, or <a href="/contact/">find another contact route</a>.</p></noscript>
-        <fieldset disabled data-quote-fields>
-          <legend class="visually-hidden">Quote request details</legend>
-          <div class="quote-field">
-            <label for="quote-name">Full name</label>
-            <input id="quote-name" type="text" required maxlength="100" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-name-error" hidden>Enter a full name.</p>
+    <form class="wrap quote-request__layout" id="project-worksheet" tabindex="-1" action="/quote/" method="get" data-quote-demo novalidate autocomplete="off">
+      <div class="quote-request__intro">
+        <h1 id="quote-title" class="utility-title">Get a quote</h1>
+        <p class="utility-intro">Call for a price. Choose a service to see who to contact and what to have ready.</p>
+        <fieldset class="quote-options" id="quote-service" data-quote-field disabled>
+          <legend>Service</legend>
+          <div class="quote-choices">
+            {services.map(({service,label})=>
+              <label class="quote-option">
+                <input type="radio" name="service" value={service} data-name={label} required />
+                <span>{names[service]}</span>
+              </label>
+            )}
           </div>
-          <div class="quote-field">
-            <label for="quote-email">Email address</label>
-            <input id="quote-email" type="email" required maxlength="254" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-email-error" hidden>Enter a valid email address.</p>
-          </div>
-          <div class="quote-field">
-            <label for="quote-service">Service</label>
-            <select id="quote-service" required data-quote-field>
-              <option value="">Choose a service</option>
-              <option value="security">Security systems and installation</option>
-              <option value="monitoring">Alarm and video monitoring</option>
-              <option value="answering">Telephone answering</option>
-              <option value="safety">Workforce safety</option>
-              <option value="unsure">I’m not sure yet</option>
-            </select>
-            <p class="quote-error" id="quote-service-error" hidden>Choose a service or select “I’m not sure yet”.</p>
-          </div>
-          <div class="quote-field">
-            <label for="quote-city">City</label>
-            <input id="quote-city" type="text" required maxlength="100" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-city-error" hidden>Enter your city.</p>
-          </div>
-          <div class="quote-field quote-field--wide">
-            <label for="quote-details">Project details <span>(optional)</span></label>
-            <textarea id="quote-details" rows="4" maxlength="1200" autocomplete="off"></textarea>
-          </div>
-          <div class="quote-submit-row">
-            <button class="action btn" type="submit">Preview quote request <Arrow class="m-arrow" /></button>
-            <p class="form__status" role="status" data-quote-status></p>
-          </div>
-          <section class="quote-preview" aria-labelledby="quote-preview-title" data-quote-preview hidden>
-            <h2 id="quote-preview-title">Request details</h2>
-            <dl>
-              <div><dt>Service</dt><dd data-quote-value="quote-service"></dd></div>
-              <div><dt>City</dt><dd data-quote-value="quote-city"></dd></div>
-              <div><dt>Name</dt><dd data-quote-value="quote-name"></dd></div>
-              <div><dt>Email address</dt><dd data-quote-value="quote-email"></dd></div>
-              <div><dt>Project details</dt><dd data-quote-value="quote-details"></dd></div>
-            </dl>
-            <p>Your fields stay editable above.</p>
-            <button class="text-link" type="button" data-quote-clear>Clear the form</button>
-          </section>
+          <p class="quote-error" id="quote-service-error" hidden>Choose a service or select “I’m not sure yet”.</p>
         </fieldset>
-      </form>
+
+        <!-- The same six positions work as direct contacts before the
+             worksheet starts and when scripts are unavailable. -->
+        <nav class="quote-team-links" aria-labelledby="quote-team-links-heading">
+          <p id="quote-team-links-heading">Service</p>
+          <div class="quote-choices">
+            {services.map(({service,team})=>
+              <a href={team ? '/contact/#'+team : '/contact/'} data-direct={service}>
+                <span>{names[service]}</span>
+              </a>
+            )}
+          </div>
+        </nav>
+
+        <div class="quote-call" data-areas={JSON.stringify(areas)} aria-live="polite" aria-atomic="true">
+          <div data-quote-general>
+            <a tabindex="0" class="action" data-call href="/contact/">Call a service team <Arrow size={18} /></a>
+            <p class="quote-advice">Start with your town and what you’d like help with. The team can confirm availability and discuss costs.</p>
+          </div>
+          {options.map(({service,team,advice}) => {
+            const provider=offices.get(team)!;
+            return (
+              <div class="quote-call__provider" data-quote-provider={service} data-team-id={team} hidden>
+                <p class="quote-provider"><strong>{provider.name}</strong>{' '}<span>{provider.location}</span></p>
+                <a tabindex="0" class="action" href={'tel:'+provider.telephone} aria-label={'Call '+provider.name+' at '+provider.phone}>Call {provider.phone}</a>
+                {service==='answering' && <div class="alternate-contact">
+                  <a tabindex="0" class="text-link" href={'tel:'+offices.get('amtrak')!.telephone}>Amtrak in Regina · {offices.get('amtrak')!.phone}</a>
+                  <a tabindex="0" class="text-link" href="/answering/locations/">Find your city <Arrow size={16}/></a>
+                </div>}
+                {service==='safety' && <div class="alternate-contact">
+                  <a tabindex="0" class="text-link" href={'tel:'+offices.get('four-star')!.telephone}>Four Star in Kamloops · {offices.get('four-star')!.phone}</a>
+                </div>}
+                <p class="quote-advice">{advice}</p>
+              </div>
+            );
+          })}
+        </div>
+        <a tabindex="0" class="text-link quote-request__support" href="/support/">Help with an existing account <Arrow size={16} /></a>
+      </div>
+
+      <div class="quote-example">
+        <div class="quote-paper paper">
+          <div class="quote-form__header">
+            <h2 class="utility-heading-title">Project worksheet</h2>
+            <p id="quote-mode">
+              <span class="quote-instructions">Optional. Use example details only. Your worksheet stays in this tab and sends nothing to the provider.</span>
+              <span class="quote-noscript">The worksheet needs JavaScript. You can still use the questions below when you <a tabindex="0" href="/contact/">call a service team</a>.</span>
+            </p>
+          </div>
+
+          <fieldset disabled data-quote-fields aria-describedby="quote-mode">
+            <legend class="utility-sr">Quote request details</legend>
+            <div class="quote-field">
+              <label for="quote-name">Full name</label>
+              <input class="utility-field" id="quote-name" type="text" required maxlength="100" autocomplete="off" data-quote-field />
+              <p class="quote-error" id="quote-name-error" hidden>Enter a name for this example.</p>
+            </div>
+            <div class="quote-field">
+              <label for="quote-email">Email address</label>
+              <input class="utility-field" id="quote-email" type="email" required maxlength="254" autocomplete="off" data-quote-field />
+              <p class="quote-error" id="quote-email-error" hidden>Enter an email address such as name@example.com.</p>
+            </div>
+            <div class="quote-field quote-field--wide">
+              <label for="quote-city">Town or city</label>
+              <input class="utility-field" id="quote-city" type="text" required maxlength="100" autocomplete="off" data-quote-field />
+              <p class="quote-error" id="quote-city-error" hidden>Enter the town or city for this project.</p>
+            </div>
+            <div class="quote-field quote-field--wide">
+              <label for="quote-details">Project details <span>(optional)</span></label>
+              <textarea class="utility-field" id="quote-details" rows="3" maxlength="1200" autocomplete="off"></textarea>
+            </div>
+            <div class="quote-submit-row">
+              <button class="action btn" type="submit">Preview quote request <Arrow size={17} /></button>
+              <p class="form__status" role="status" data-quote-status></p>
+            </div>
+            <section class="quote-preview" aria-labelledby="quote-preview-title" data-quote-preview hidden>
+              <h2 id="quote-preview-title" tabindex="-1">Request details</h2>
+              <dl>
+                <div><dt>Service</dt><dd data-quote-value="quote-service"></dd></div>
+                <div><dt>City</dt><dd data-quote-value="quote-city"></dd></div>
+                <div><dt>Name</dt><dd data-quote-value="quote-name"></dd></div>
+                <div><dt>Email address</dt><dd data-quote-value="quote-email"></dd></div>
+                <div><dt>Project details</dt><dd data-quote-value="quote-details"></dd></div>
+              </dl>
+              <p>Nothing was sent. To ask for a price, call the service team. You can edit your example above.</p>
+              <div class="utility-links quote-preview__actions">
+                <a tabindex="0" class="text-link" href="/contact/" data-quote-next>Choose a service team</a>
+                <button class="text-link" type="button" data-quote-clear>Clear the form</button>
+              </div>
+            </section>
+          </fieldset>
+        </div>
+      </div>
+    </form>
+  </section>
+  <section class="worksheet-info" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Quote worksheet privacy</h2>
+      <p>The worksheet shows an example in this tab. It doesn’t send a request or save your details to an account. Leave out real contact information, alarm codes and access instructions. For a price, <a tabindex="0" href="/contact/">call the service team</a>.</p>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  type QuoteField = HTMLInputElement | HTMLSelectElement;
+  type QuoteField = HTMLInputElement | HTMLFieldSetElement;
   const form = document.querySelector<HTMLFormElement>('[data-quote-demo]');
 
   if (form) {
     const fieldset = form.querySelector<HTMLFieldSetElement>('[data-quote-fields]');
     const status = form.querySelector<HTMLElement>('[data-quote-status]');
     const fields = Array.from(form.querySelectorAll<QuoteField>('[data-quote-field]'));
-    const service = form.querySelector<HTMLSelectElement>('#quote-service');
+    const service = form.querySelector<HTMLFieldSetElement>('#quote-service');
     const preview = form.querySelector<HTMLElement>('[data-quote-preview]');
+    const details = form.querySelector<HTMLElement>('#quote-preview-title');
     const clear = form.querySelector<HTMLButtonElement>('[data-quote-clear]');
 
-    if (fieldset && status && service && preview && clear) {
+    if (fieldset && status && service && preview && details && clear) {
       const outputs = Array.from(preview.querySelectorAll<HTMLElement>('[data-quote-value]'));
-      const requested = new URLSearchParams(location.search).get('service');
-      const startService = Array.from(service.options).find((option) => option.value === requested)?.value ?? '';
-      service.value = startService;
+      const providers = Array.from(form.querySelectorAll<HTMLElement>('[data-quote-provider]'));
+      const general = form.querySelector<HTMLElement>('[data-quote-general]')!;
+      const nextCall = preview.querySelector<HTMLAnchorElement>('[data-quote-next]')!;
+      const params = new URLSearchParams(location.search);
+      const choices = Array.from(service.querySelectorAll<HTMLInputElement>('input'));
+      const selected = () => choices.find(radio => radio.checked);
+      const initial = choices.find(radio => radio.value === params.get('service'));
+      const startService = initial?.value;
+      type Area = {slug:string;city:string;provider:string;link:string;number?:string};
+      const areas: Area[] = JSON.parse(form.querySelector<HTMLElement>('[data-areas]')?.dataset.areas ?? '[]');
+      // Resolve only an inventory slug. Never use a query string as text,
+      // a telephone number, a URL or a value in the local worksheet.
+      const area = startService === 'answering' && areas.find(item => item.slug === params.get('market'));
+      const callList=document.querySelector<HTMLElement>('[data-call-sheet] .call-list');
+      const entries=Array.from(callList?.querySelectorAll<HTMLElement>('[data-team]') ?? []);
+      let region: HTMLLIElement | undefined;
+      if (area) {
+        const target = providers.find(el => el.dataset.quoteProvider==='answering')!;
+        target.querySelector('strong')!.textContent=area.provider;
+        target.querySelector('.quote-provider span')!.textContent=area.city;
+        const link=target.querySelector<HTMLAnchorElement>('a.action')!;
+        link.href=area.link;
+        link.textContent=area.number ? 'Call '+area.number : 'View contact details';
+        link.setAttribute('aria-label',area.number ? 'Call '+area.provider+' at '+area.number : 'Contact details for '+area.provider);
+        target.querySelector('.alternate-contact a')?.remove();
+        if (callList) {
+          region=document.createElement('li');
+          const call=document.createElement('a');
+          call.href=area.link;
+          const title=document.createElement('span');
+          title.textContent=area.provider;
+          const number=document.createElement('strong');
+          number.textContent=area.number ?? 'Contact details';
+          call.append(title,number);
+          region.append(call);
+        }
+      }
+      if (initial) initial.defaultChecked = true;
+      let attempted = false;
+
+      const showProvider = () => {
+        const choice = selected()?.value;
+        const active = providers.find(el=>el.dataset.quoteProvider===choice);
+        for (const el of providers) el.hidden=el!==active;
+        general.hidden=!!active;
+        const priceLink=active?.querySelector<HTMLAnchorElement>('a.action');
+        const regional=!!region && choice==='answering';
+        if (callList) {
+          region?.remove();
+          for (const entry of entries) {
+            entry.hidden=regional && entry.querySelector('a')?.href===priceLink?.href;
+            callList.append(entry);
+          }
+          const preferred=regional ? region : entries.find(entry=>entry.dataset.team===active?.dataset.teamId);
+          if (preferred) callList.prepend(preferred);
+        }
+        nextCall.href=priceLink?.href ?? '/contact/';
+        nextCall.textContent=priceLink?.textContent ?? 'Choose a service team';
+        nextCall.setAttribute('aria-label',priceLink?.getAttribute('aria-label') ?? 'Choose a service team');
+      };
 
       const clearPreview = () => {
         preview.hidden = true;
@@ -97,216 +235,358 @@ import Arrow from '../components/Arrow.astro';
         status.textContent = '';
       };
 
-      // The controls omit names so a native fallback cannot serialize preview entries.
-      form.addEventListener('submit', (event) => {
+      const showInvalid = (field: QuoteField, invalid: boolean) => {
+        const error = document.getElementById(`${field.id}-error`);
+        if (error) error.hidden = !invalid;
+        if (invalid) {
+          field.setAttribute('aria-invalid', 'true');
+          if (error) field.setAttribute('aria-describedby', error.id);
+        } else {
+          field.removeAttribute('aria-invalid');
+          field.removeAttribute('aria-describedby');
+        }
+      };
+
+      const invalidField = (field: QuoteField) => field instanceof HTMLFieldSetElement
+        ? !selected() : !field.value.trim() || !field.validity.valid;
+
+      // All free-text fields omit names. Remove the grouping name used for
+      // arrow-key travel as well, even if FormData is constructed manually.
+      form.addEventListener('formdata', event => event.formData.delete('service'));
+      form.addEventListener('submit', event => {
         event.preventDefault();
-        const failed = fields.filter((field) => {
-          const invalid = !field.value.trim() || !field.validity.valid;
-          const error = document.getElementById(`${field.id}-error`);
-
-          if (error) error.hidden = !invalid;
-          if (invalid) {
-            field.setAttribute('aria-invalid', 'true');
-            if (error) field.setAttribute('aria-describedby', error.id);
-          } else {
-            field.removeAttribute('aria-invalid');
-            field.removeAttribute('aria-describedby');
-          }
-
+        attempted = true;
+        const failed = fields.filter(field => {
+          const invalid = invalidField(field);
+          showInvalid(field, invalid);
           return invalid;
         });
 
         if (failed.length) {
           clearPreview();
           status.textContent = failed.length === 1 ? 'Check the highlighted field.' : 'Check the highlighted fields.';
-          failed[0].focus();
+          if (failed[0]===service) choices[0].focus();
+          else failed[0].focus();
           return;
         }
 
         for (const output of outputs) {
           const field = document.getElementById(output.dataset.quoteValue ?? '');
-          const value = field instanceof HTMLSelectElement
-            ? field.selectedOptions[0]?.text ?? ''
+          const value = field instanceof HTMLFieldSetElement
+            ? selected()?.dataset.name ?? ''
             : field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value.trim() : '';
           output.textContent = value;
           if (output.parentElement) output.parentElement.hidden = !value;
         }
         preview.hidden = false;
         status.textContent = 'Quote preview complete. No request was sent.';
+        details.focus({preventScroll:true});
+        // A long project note may extend beyond the screen. Start with
+        // the summary and keep the local-only status in view.
+        const end = preview.getBoundingClientRect().bottom + 36;
+        const offset = parseFloat(getComputedStyle(status).scrollMarginTop);
+        const room = status.getBoundingClientRect().top - offset;
+        if (end > innerHeight) {
+          window.scrollBy({top:Math.min(room, end - innerHeight + 28),behavior:'instant'});
+        }
       });
 
-      form.addEventListener('input', () => {
+      form.addEventListener('input', event => {
         if (!preview.hidden) clearPreview();
+        const field = event.target instanceof Node && service.contains(event.target) ? service : event.target as QuoteField;
+        if (field===service) showProvider();
+        if (attempted && fields.includes(field)) {
+          if (field.getAttribute('aria-invalid') === 'true') showInvalid(field, invalidField(field));
+          if (!fields.some(input => input.getAttribute('aria-invalid') === 'true')) status.textContent = '';
+        }
       });
 
       clear.addEventListener('click', () => {
         form.reset();
-        service.value = startService;
+        attempted = false;
+        for (const field of fields) showInvalid(field, false);
+        showProvider();
         clearPreview();
-        fields[0]?.focus();
+        form.querySelector<HTMLInputElement>('#quote-name')?.focus();
       });
 
+      window.addEventListener('pageshow', showProvider);
+      showProvider();
+      // Preserve keyboard position if the enhancement arrived during a visit.
+      const direct = form.querySelector<HTMLElement>('[data-direct]:focus')?.dataset.direct;
       fieldset.disabled = false;
+      service.disabled = false;
+      if (direct) choices.find(el=>el.value===direct)?.focus({preventScroll:true});
     }
   }
 </script>
 
 <style>
   .quote-request {
-    padding-block: clamp(3.5rem, 9.5vw, 8rem);
+    isolation:isolate;
+    overflow:clip;
+    padding-block:clamp(2.75rem,4.9vw,5.25rem) var(--space);
+    background:var(--night);
   }
 
   .quote-request__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: start;
-    gap: clamp(2.5rem, 7.8vw, 9rem);
+    display:grid;
+    grid-template-columns:minmax(0,.93fr) minmax(0,1.17fr);
+    align-items:start;
+    gap:3.4rem 7%;
+  }
+  /* Attach the glass to the top of the paper so validation and long
+     entries never slide bright reflections under the service choices. */
+  .quote-example { position:relative; min-width:0; }
+  .quote-example::before {
+    content:"";
+    position:absolute;
+    top:calc(-1 * clamp(2.75rem,4.9vw,5.25rem));
+    right:calc(-1 * var(--gutter));
+    width:min(80rem, 70vw);
+    height:min(62rem,100% + 9rem);
+    z-index:-1;
+    pointer-events:none;
+    background:url('/glass/worksheet-1520.webp') center top/cover no-repeat;
+    mask-image:linear-gradient(to right,transparent 0,#0002 28%,#000 46%),
+      linear-gradient(transparent 0,#000 15%,#000 78%,transparent);
+    mask-composite:intersect;
+  }
+  .quote-paper {
+    container-type:inline-size;
+    padding:clamp(1.8rem,3.18vw,4.55rem);
+    border-radius:1.15rem;
+    box-shadow:0 1.8rem 4rem #01040a66;
   }
 
-  h1, p { margin: 0; }
+  .worksheet-info { padding-block:var(--space); }
+  .worksheet-info .wrap { display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); gap:1.05rem var(--utility-gap); align-items:baseline; }
+  .worksheet-info h2 { font-size:clamp(1.35rem,1.84vw,2rem); letter-spacing:-.022em; }
+  .worksheet-info p { max-width:60ch; color:var(--muted); }
+  .quote-request__intro .utility-intro { margin-block:1.1rem 1.55rem; }
+  .quote-request__intro { container:choices / inline-size; max-width:33rem; padding-block:1.6rem; }
+  .quote-request__support { margin-top:.35rem; }
+  .quote-call { margin-top:1.9rem; }
 
-  h1 {
-    font-size: clamp(3.8rem, 8.2vw, 8.7rem);
-    line-height: 0.94;
-    letter-spacing: -0.058em;
-    text-wrap: balance;
+  .quote-provider { margin-bottom:.75rem; line-height:1.45; }
+  .quote-provider span { color:var(--muted); display:block; font-size:var(--small); }
+  .quote-advice { margin-block:1.45rem .8rem; color:var(--muted); line-height:1.52; font-size:clamp(1rem,1.2vw,1.2rem); }
+  .alternate-contact { display:flex; flex-direction:column; align-items:start; margin-top:.68rem; }
+  .alternate-contact a { font-size:var(--control); }
+  .quote-team-links { display:flow-root; margin-top:1rem; }
+  .quote-options:enabled + .quote-team-links { display:none; }
+  .quote-team-links a { text-decoration:none; border-radius:6rem; box-shadow:inset 0 0 0 1px var(--outline); }
+  .quote-team-links a:is(:hover,:focus-visible) { background:var(--line); box-shadow:inset 0 0 0 1px var(--ink); }
+  .quote-team-links a:active { background:#3a4354; }
+  .quote-team-links a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+
+  .quote-form__header { padding-block-end: .86rem; }
+
+  .quote-form__header h2 {
+    font-size: clamp(1.92rem, 2.78vw, 3.4rem);
+    text-wrap: initial;
   }
 
-  .quote-request__intro p {
-    margin-block-start: 1.7rem;
-    color: var(--muted);
-    font-size: clamp(1.1rem, 2vw, 1.62rem);
-    line-height: 1.4;
-    max-inline-size: 27ch;
-  }
-
-  .quote-request__support { margin-block-start: 1rem; }
-
-  form {
-    border-block-start: 1px solid var(--ink);
-    padding-block-start: 1rem;
-  }
-
-  form > p {
-    color: var(--muted);
-    font-size: 0.94rem;
-    max-inline-size: 55ch;
-  }
-  #quote-mode { padding: .75rem 1rem 1.15rem; }
-
-  .quote-noscript { margin-block-start: 0.7rem; }
+  form { min-inline-size: 0; }
+  form #quote-mode { color: var(--muted); margin-block-start: .75rem; font-size: var(--control); max-inline-size: 47ch; }
+  form:has(fieldset:disabled) .quote-instructions, form:has(fieldset:enabled) .quote-noscript { display:none; }
 
   fieldset {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1rem;
+    gap: 1.22rem 1.3rem;
     min-inline-size: 0;
-    margin: 1.45rem 0 0;
+    margin: 1rem 0 0;
     padding: 0;
     border: 0;
   }
 
-  fieldset:disabled { opacity: 0.65; }
+  fieldset:disabled { opacity: .65; }
+  .quote-field { display: grid; align-content: start; gap: .48rem; min-inline-size: 0; }
+  :is(.quote-field--wide, .quote-submit-row, .quote-preview) { grid-column: 1 / -1; }
 
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    white-space: nowrap;
-    clip-path: inset(50%);
+  label { color: var(--ink); font-weight: 535; font-size: var(--control); }
+  label span { color: var(--muted); font-weight: 400; }
+  .quote-options { display:block; }
+  .quote-options:disabled { display:none; }
+  .quote-options legend, #quote-team-links-heading { padding:0; font-weight:535; font-size:var(--control); }
+  .quote-choices {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:.65rem .55rem;
+    margin-block:.75rem;
   }
-
-  .quote-field {
-    display: flex;
-    min-inline-size: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.45rem;
+  .quote-option, .quote-team-links a { position:relative; display:grid; cursor:pointer; max-width:100%; }
+  .quote-option input {
+    position:absolute;
+    margin:0;
+    inset:0;
+    appearance:none;
+    width:100%;
+    height:100%;
+    cursor:pointer;
+    border-radius:6rem;
+    border:1px solid var(--outline);
+    background:transparent;
+    transition:border-color var(--feedback), background-color var(--quick) var(--invert);
   }
-
-  .quote-field--wide,
-  .quote-submit-row { grid-column: 1 / -1; }
-
-  label {
-    font-size: 0.875rem;
-    font-weight: 650;
+  .quote-option span, .quote-team-links span {
+    display:flex;
+    position:relative;
+    min-height:46px;
+    align-items:center;
+    justify-content:center;
+    padding:.73em .44em;
+    color:var(--ink);
+    font-size:clamp(.97rem,3.27cqw,1.08rem);
+    line-height:1.26;
+    font-weight:465;
+    text-align:center;
+    pointer-events:none;
+    transition:color var(--quick) var(--invert);
   }
-
-  label span {
-    color: var(--muted);
-    font-weight: 400;
+  .quote-option input:is(:hover,:focus-visible) { border-color:var(--ink); background:var(--line); }
+  .quote-option input:checked { border-color:var(--ink); background:var(--ink); }
+  .quote-option input:checked + span { color:var(--night); }
+  .quote-option input:active { background:#3a4354; }
+  .quote-option input:checked:active { background:#c4cfdf; }
+  .quote-option input:focus { outline:3px solid var(--focus); outline-offset:3px; }
+  .quote-options[aria-invalid] input { border-color:var(--accent); }
+  [data-quote-fields] .utility-field {
+    background:var(--surface);
+    transition:border-color var(--quick),background-color 50ms,box-shadow var(--quick) var(--ease);
   }
-
-  input,
-  select,
-  textarea {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    min-height: 48px;
-    border: 1px solid #777d7a;
-    border-radius: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: inherit;
-    font-size: 1rem;
-    padding: 0.55rem 0.75rem;
+  [data-quote-fields] .utility-field:hover { border-color:var(--ink); }
+  [data-quote-fields] .utility-field:focus {
+    background:white;
+    border-color:var(--focus);
+    box-shadow:0 0 0 5px #254b9b25;
+    outline:2px solid var(--focus);
+    outline-offset:-1px;
   }
-
-  textarea { resize: vertical; }
-  input[aria-invalid='true'], select[aria-invalid='true'] { border-color: var(--accent); }
-
-  .quote-error {
-    color: var(--accent);
-    font-size: 0.875rem;
-    line-height: 1.4;
+  [data-quote-fields] .utility-field[aria-invalid="true"] {
+    border-color:var(--accent);
+    outline-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent);
   }
+  [data-quote-fields] .utility-field[aria-invalid="true"]:focus { outline-offset:3px; }
+  [data-quote-fields] .quote-field:focus-within label { color:var(--ink); }
+  .quote-field label { color:var(--muted); transition:color var(--quick); }
+  @container choices (max-width:30.1rem) {
+    .quote-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .quote-option span, .quote-team-links span { font-size:1rem; padding:.66em .4em; min-height:48px; }
+  }
+  @container choices (max-width:18.85rem) {
+    .quote-choices { grid-template-columns:1fr; }
+    .quote-option span, .quote-team-links span { padding:.72em; }
+  }
+  @media (forced-colors:active) {
+    .quote-team-links a { outline:1px solid LinkText; }
+    .quote-team-links a:focus { outline:3px solid Highlight; }
+    .quote-option input { border-color:ButtonText; }
+    .quote-option input:checked { border:3px solid Highlight; }
+    .quote-option input:checked + span { text-decoration:underline; }
+    .quote-option input:focus { outline-color:Highlight; }
+  }
+  textarea.utility-field { resize: vertical; }
+  .quote-error { color: var(--accent); font-size: .95rem; font-weight:480; line-height: 1.42; }
 
   .quote-submit-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.3rem;
+    gap: .6rem 1rem;
+    padding-block-start: .32rem;
   }
 
-  .form__status {
-    color: var(--ink);
-    font-size: 0.9rem;
-    max-inline-size: 36ch;
-  }
+  .form__status { scroll-margin-block-start:calc(var(--scroll-offset) + 1rem); max-inline-size: 32ch; color: var(--ink); font-size: .955rem; }
+
   .form__status:not(:empty) {
-    padding: .55rem .7rem;
+    padding: .23rem .65rem;
     border-inline-start: 2px solid var(--accent);
-    background: var(--panel);
   }
+
   .quote-preview {
-    grid-column: 1 / -1;
-    border-top: 1px solid var(--line);
-    padding: 1rem 0 0;
+    border-block-start: 1px solid var(--utility-edge-light);
+    margin-block-start: .1rem;
+    padding-block-start: 1rem;
   }
-  .quote-preview h2 { font-size: clamp(1.4rem, 2.7vw, 2.5rem); }
-  .quote-preview p { margin-top: .42rem; color: var(--muted); overflow-wrap: anywhere; }
-  .quote-preview dl { margin: .85rem 0 1rem; }
+
+  .quote-preview h2 {
+    font-size: clamp(1.65rem, 2.15vw, 2.44rem);
+    text-wrap: initial;
+  }
+
+  .quote-preview dl { margin-block: .76rem 1rem; }
+
   .quote-preview dl div:not([hidden]) {
     display: grid;
-    grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-    gap: .3rem .75rem;
-    padding-block: .36rem;
-    border-top: 1px solid var(--line);
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+    gap: .3rem 1rem;
+    padding-block: .42rem;
+    position:relative;
   }
-  .quote-preview dt { color: var(--muted); overflow-wrap: anywhere; }
-  .quote-preview dd { margin: 0; color: var(--ink); font-weight: 620; overflow-wrap: anywhere; white-space: pre-wrap; }
-  .quote-preview button { border: 0; padding: 0; background: transparent; text-decoration: underline; }
-
-  @media (max-width: 820px) {
-    .quote-request__layout { grid-template-columns: minmax(0, 1fr); }
-    h1 { font-size: clamp(3.2rem, 11vw, 5.5rem); }
+  .quote-preview dl div::before {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    background:var(--utility-rule);
+    height:1px;
+    transform-origin:left;
+    animation:print-rule var(--text) var(--ease) both;
+  }
+  .quote-preview dl div:nth-child(2)::before { animation-delay:var(--stagger); }
+  .quote-preview dl div:nth-child(3)::before { animation-delay:calc(2 * var(--stagger)); }
+  .quote-preview dl div:nth-child(4)::before { animation-delay:calc(3 * var(--stagger)); }
+  .quote-preview dl div:nth-child(5)::before { animation-delay:calc(4 * var(--stagger)); }
+  @keyframes print-rule {
+    from { transform:scaleX(0); }
+    to { transform:scaleX(1); }
   }
 
-  @media (max-width: 540px) {
-    fieldset { grid-template-columns: minmax(0, 1fr); }
+  .quote-preview p, .quote-preview dt { color: var(--muted); }
+  .quote-preview dd { margin: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .quote-preview__actions { margin-block-start: .48rem; }
+  .quote-preview__actions :global(.utility-phone) { font-size: 1.22rem; }
+
+  .quote-preview button {
+    min-block-size: 44px;
+    border: 0;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+
+  @media (max-width:62rem) {
+    .quote-request__layout { grid-template-columns:minmax(0,1fr) minmax(0,1.17fr); column-gap:5%; }
+  }
+  @media (max-width:52rem) {
+    .quote-request__intro { max-width:40rem; padding:0; }
+    .quote-request__layout, .worksheet-info .wrap { grid-template-columns:minmax(0,1fr); }
+    .quote-request__intro h1 { max-inline-size:none; }
+    .quote-paper { padding:clamp(min(1.2rem,6.5vw),5.8vw,3.15rem); }
+    .quote-example::before {
+      width:100vw;
+      top:-3.38rem;
+      max-height:50rem;
+      right:calc(-1 * var(--edge));
+      background-image:url('/glass/worksheet-740.webp');
+      mask-image:linear-gradient(transparent,#000 7rem,#000 80%,transparent);
+    }
+  }
+  @container (max-width:24.75rem) {
+    [data-quote-fields], .quote-preview dl div:not([hidden]) { grid-template-columns:minmax(0,1fr); }
+    .quote-form__header h2 { font-size:clamp(1.5rem,9.65cqw,2.2rem); }
+    .quote-paper .quote-submit-row button { padding:.94em 1.2em; gap:.91em; }
+  }
+  @container (max-width:8.25rem) {
+    .quote-form__header h2, .quote-preview h2 { font-size:1.34rem; }
+    .quote-paper .quote-submit-row button { padding:.9em .62em; gap:.42em; }
+    .quote-paper .quote-submit-row button :global(svg) { display:none; }
+  }
+  @media (forced-colors:active) {
+    [data-quote-fields] .utility-field:focus { outline:3px solid Highlight; outline-offset:3px; }
   }
 </style>

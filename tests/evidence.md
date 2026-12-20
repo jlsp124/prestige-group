@@ -1,73 +1,54 @@
-# Browser verification
+# Private build verification
 
-## November 27, 2026
+December 20, 2026, Pacific time · [Reproduce the checks](README.md) · [Recorded results](results.json) · [Prior site](evidence-2026-12-11.md)
 
-The build from 22:31 Pacific passed 3 static checks and all 17 tests in Chrome 158 on Windows. The suite walked all 30 content routes, checked internal path and fragment targets and requested every local responsive image variant in the rendered markup. It verified the 12 regional links, desktop navigation, all nine requested homepage widths, and the service, answering-directory, support and quote layouts at 320px.
+## What was tested
 
-Keyboard and touch checks covered the mobile drawer, including leaving its final link with Tab and closing it on an outside pointer press. Before the fix, Tab focused the first homepage action under the open drawer and hit testing found a menu link instead. The regression now requires the action to be focused and uncovered. The homepage routes work with scripting disabled. The service photo test verified the reduced-motion change and retained the previous decoded image when the new request failed.
+The final website source is `e2b4b870ebe7498b1c7e1605dc913d34bfe86e85` on `codex/optical-redesign`. The gallery stills are from `24fdd04`. The complete pre-adjustment run below used `e643ebff79e64c662cbd894b3b98c7f3abf0f564`. The last pass changed compact sizes, header colour and the controls that use rolling text. It also expanded the test for ordinary links. All URLs under test were on loopback. Browser contexts used test data and never placed a call. The copy-success case substitutes a local clipboard writer.
 
-The quote workflow selected a known service from the URL, focused the first invalid field, and showed the no-send result after example input. The result left the URL unchanged and created no request, browser storage, databases or cookies. The form fields were disabled with scripting off. The support test checked the documented sign-in destination using its link target and followed the local answering directory. The portal was not opened or authenticated.
+**After the final change.** The current build passed Astro checks with no findings, the static tests, all 89 Chrome scenarios, six affected scenarios each in WebKit and Firefox, the full route check and both search configurations. A separate three-browser [window review](../docs/optical/review.md#final-owner-pass--less-motion-on-everyday-links) covered 42 home layouts. I recaptured all 31 destinations at two sizes and reran the [direct-arrival measurements](../docs/performance.md). The full three-engine suite, clean installation, large accessibility sweeps and 279 timed visits refer to the preceding build.
 
-The six automated axe states were the desktop homepage, mobile homepage with its menu open, mobile support, mobile quote before and after validation, and the Kamloops market page at 768px. Chrome and Windows WebKit reported zero axe violations on the 22:31 build. The first Windows WebKit pass reported intermittent contrast on the 768px market heading during the kit entrance. An independent probe measured the title's starting opacity at zero and its settled opacity near one. The revised site keeps text and actions opaque and passed the new 14-frame early-paint check on the home and Kamloops pages in both engines.
+### Full run before the tablet and motion pass
 
-Windows WebKit 27.2 passed all 16 selected tests on the 22:31 build. Chrome covered the dedicated Tab sequence from the skip link through the mobile menu and into the first action. The installed Windows WebKit build's default keyboard preferences skip some links, so that sequence was excluded there. Apple-device Safari and a screen reader were outside this test environment.
+The build runs on Windows with Node 24.22.1 and npm 11.19.1.
 
-## Actual Astro preview checks
+A clean Git archive installed 275 packages from the local npm cache with `npm ci --offline`. No customer originals, ignored research material, generated proof folders or Blender installation are required. The ordinary working copy and archive each passed the Astro checks with zero errors, warnings or hints. Both produced the same 270 exported files, byte for byte. The offline install also passed three static tests and all 89 Chromium scenarios. A release still needs a fresh review of exactly what is being published.
 
-The direct Astro preview returned HTTP 404 with HTML, its “Page not found” heading, and a valid link to the service index for an unknown route. The header wordmark and review-mark image point back home. The logo request returned HTTP 200 and `image/svg+xml`. The approved study, public and built SVG files had matching SHA-256 `323c790c731e6afb18c6f1a9aae1e23581dd4949190b9b039d4f10a3d0eda3f8`.
+The [static tests](static.mjs) match each of the 23 source paths to the independent [route inventory](../docs/page-coverage.md), check the seven additional destinations and 404, and look for restricted material and oversize assets. A separate scan found a reference to every shipped picture, font, video and data file in the site. No gallery, research-capture path or local filesystem address was present in the visitor export.
 
-## Local timing sample
+## Journeys and indexing
 
-Three cold browser contexts per scenario on the 22:21 build, measured with Chrome 158 against the local Astro preview through 850ms after load and font readiness. The phone scenario emulated a 390 × 844 handset at 2× device scale, with 4× CPU slowdown, 150ms latency and 200,000 B/s download throughput.
+| Check | Coverage | Outcome |
+| --- | --- | --- |
+| [Navigation and interaction](site.spec.ts) | Installed Chrome 159, Playwright WebKit 27.2 and Firefox 159. Run one engine at a time. | 89 passed in each, 267 total |
+| [HTTP responses](../scripts/check-preview.mjs) | Compare the static HTML with the Astro preview at 4321. Include missing pages, slashless addresses and query strings. | 66 responses matched |
+| [Search and retrieval](../scripts/check-search.mjs) | Check the private export, browser text with scripts and styles blocked and a separate build with a reserved test origin. | Both sets passed for 30 pages, 12 service records, 21 trails, seven share cards and the 404. |
+| [Access and reflow](../docs/accessibility.md) | 1,209 viewport cases, 124 browser zoom cases, 558 text changes, 54 mobile menu taps, 12,080 focus stops and 29 resilience checks. | No recorded failures in these runs. The audit covers targets needing manual review and the limits of emulation. |
+| [Rendered contrast](../scripts/check-text-contrast.mjs) | 28,784 text regions across 403 pages and sizes, 4,362 regions in six lighting states, 40 surface checks, ten control transitions and 416 caption readings. | Lowest text 5.65 to 1, lighting 8.09, surfaces 5.89, controls 6.65 and film 7.25. |
+| [Automated accessibility](../scripts/check-access.mjs) | 71 axe scans, including nine open states. | No violations reported. Colour and multiple-label results needed additional inspection. |
 
-| Scenario | Median LCP | Observed LCP range | Largest sampled CLS | Bytes transferred |
-| --- | ---: | ---: | ---: | ---: |
-| 1440px desktop home | 176ms | 164–708ms | 0.00534 | 400,400 |
-| Simulated mobile home | 1,032ms | 996–1,104ms | 0 | 250,722 |
-| Simulated mobile quote | 744ms | 700–764ms | 0 | 86,954 |
+The suite opens, interrupts and reverses menus, radios, examples and chapter changes. It tests the camera comparison by drag, keys and taps. It follows a prior billing name to the provider, a city to its answering contact and each division to the correct worksheet. A rejected image, missing font, lost rendering context, reduced motion or absent JavaScript must leave a route to help. Quote checks use a fictional address, test invalid fields, edit and clear the review, and observe requests and local state.
 
-Transfer counts cover the document and resources the browser loaded during the observation window. These lab measurements are specific to the tested machine, build and viewport simulation. The deployed origin and field metrics remain unmeasured. [Core Web Vitals methodology](https://web.dev/articles/vitals) · [CLS session window](https://web.dev/articles/cls)
+The [timing, resource and frame measurements](../docs/performance.md) use 279 timed visits. In the separate [matched menu test](../docs/optical/review.md#measuring-the-opening), each of the eight visits per build had a new browser process. The mask shapes and contents of the entire header matched at 25 paused checkpoints per engine. The [script-delay test](../docs/optical/review.md#ninth-inspection--moving-numbers-on-a-slow-connection) left phone and city links in place while search became available. The [quote test](../docs/optical/review.md#seventh-inspection--a-slow-start-on-the-quote-page) followed a focused service choice into the worksheet.
 
-## Award-reference recut
+The [first tap on Call](../docs/optical/review.md#paired-mobile-launches) had a median of 144 ms in eight fresh launches on the revised build. The slowest tap was 216 ms. I repeated the geometry check on 36 pairs of open panels and sampled 1,953 visible text rectangles across 135 panel states.
 
-The recut at 23:07 Pacific passed all 18 Chromium scenarios and three static checks, including the native homepage city finder, reduced-motion response chapters, a blocked transition photo and a quote opened with a selected division.
+## Build dependency
 
-The first full matrix found the long answering heading running about one pixel past the right edge at 320px in both engines. The next build revised the mobile heading measure. It passed all 540 route-and-width combinations, 270 each in Chromium 158 and Windows WebKit 27.2. The matrix checks HTTP status, exactly one heading, its bounds, horizontal overflow, eager hero images and the home action's availability within the viewport. These are automated measurements of the supported layout, separate from interaction and screen-reader tests.
+The first dependency audit reported four moderate entries through Astro, SVGO, css-select and css-what. The underlying advisories concern [selector output](https://github.com/advisories/GHSA-4x64-245j-54h4), [parsing](https://github.com/advisories/GHSA-2xp8-p559-r942) and [serialisation](https://github.com/advisories/GHSA-9j36-46c5-8qff). All list 8.1.0 as patched. The [package override](../package.json) targets only the SVGO 4.1.0 tree and changed one installed package. The subsequent `npm audit` found zero vulnerabilities.
 
-The recut timing sample used three cold contexts per case, against native Astro preview. The phone profile simulates 4× CPU slowdown, 150ms latency and 200 kB/s down. Event Timing measured the chosen preview control's actual labelled interaction and a quote validation action. Field INP remains unmeasured.
+**Compatibility to recheck.** SVGO 4.1.0 and css-select 6.0.0 both declare ^7.0.0 for this parser. Version 8 [uses ES modules](https://github.com/fb55/css-what/releases/tag/v8.0.0). I tested both the CommonJS and ES module entry points of SVGO on the shield, the engraved pattern and a small vector test with stylesheet rules in an isolated install. Both trees produced identical output for each case. The entire pre-split site also matched byte for byte across all 267 files in that comparison. These tests cover the build used here. Recheck other Node versions, revisit the override when upstream dependencies move and run a fresh audit before publication.
 
-| Scenario | Median LCP | Maximum observed CLS | Median bytes transferred | Local interaction duration |
-| --- | ---: | ---: | ---: | ---: |
-| Desktop homepage | 192ms | 0.000234 | 341,402 | 24–32ms |
-| Simulated 390px homepage | 1,124ms | 0 | 217,694 | 32ms |
-| Simulated 390px quote | 784ms | 0 | 78,288 | 32–40ms |
+## Review gallery
 
-Chrome selected the 162,374-byte wide camera photograph on desktop and the 61,784-byte compact photograph on phone. The frame audit measured the automatic crop entering from 11.08% side inset to 4.61% and then 0 with its overall width held. A reduced-motion phone rendered the whole photograph at every sampled position. The triggered photo and seam use separate animations, which settle with a single photo and leave focus on the chosen control.
+The two [walkthroughs](http://127.0.0.1:4322/) and [interaction studies](http://127.0.0.1:4322/docs/optical/motion.html) live outside the site export. The [gallery suite](../scripts/check-review.mjs) passed 21 checks. I checked matching chapter times and names in the text alternative, switching films, full-size captures, filtering, returning focus, keyboard comparisons, menu variants, links to real preview anchors, 13 screen sizes and playback of all 48 comparisons. Five separate axe scans reported no violations. They still requested manual review of colour, accessible names and video transcripts. The films are silent. Their written alternatives are under **Read the walkthrough**. The two sides of each shorter study have their own action and timing notes.
 
-## Final interactions and checks
+From the local gallery commit `7b58ec7` I exported the tracked review files to a separate folder. I used another loopback port and checked the gallery without any reference recordings. All 21 checks passed again, including all 48 standalone Prestige clips. A request for the missing menu research film returned 404 as expected. In the original workspace, all 48 studies passed with both recordings present. The final still update reuses that player and changes the screen captures and sheets. The recordings retain the previous header tone and link animation.
 
-The final asset trial added the 43,216-byte mobile AVIF. Chrome 158 decoded that source in the true-site build. Windows WebKit 27.2 selected the 61,784-byte WebP alternative when offered both with the correct media types. The 162,374-byte wide WebP is retained for desktop. The controlled 100 kB/s laboratory subset measured a 2,124ms median LCP with AVIF and 2,880ms with WebP. [Format trial](../research/asset-options.md)
+The [full playback check](../scripts/check-playback.mjs) advanced through all 33 chapters on each screen in order. No blank samples. The run recorded three waiting events in the first second of playback across both files. The [recording notes](../docs/optical/review.md#playback-check) give the observed frame losses, timing checks and limits of the automated playback. Film playback in the review tool is separate from loading the public-facing pages.
 
-A clean tracked-file archive installed the locked packages, type-checked 27 files, built all 31 generated HTML files and passed the three static tests without the private client bundle. A separate SEO check found all 21 distinct local path candidates in 34 migration rows. Those paths remain planning records.
+## Design review and remaining checks
 
-The 280ms chapter reveal was observed at normal speed, on touch, in reverse, and in reduced motion. An emulated cold phone request took about 1,070ms from input to decoding the new photo. The outgoing photo stayed present. The subsequent swap settled in about 293ms. The browser reported 20 sampled frame callbacks and its longest interval was 40ms under the profile. A portrait-to-landscape probe left a single complete photo in the new aperture with no horizontal spill. The effect is not a server or network delay.
+**GATE: OPEN 65 (rounds used up)**. The [design review](../docs/optical/taste.md) records each open item, 18 warnings and the four waived flags for confirmed Canadian phone numbers. These include crops, timing and optical adjustments that were deliberately retained. The separate Impeccable detector raised two warnings. These are distinct from browser journey failures and accessibility measurements.
 
-A Chrome accessibility-tree probe exposed the menu's expanded state and returned its focus on Escape. It exposed the default Respond pressed state, focus held on Verify after a keyboard choice, and Saskatchewan expanded with the named Regina provider link. An invalid quote described its focused field and the validated case exposed the no-send result. Keyboard activation of the home, market and support jump links started the next Tab inside the destination content. These are browser semantics and focus checks. Apple-device Safari, a hardware assistive-technology session and live field metrics remain unmeasured.
-
-## Delivery verification
-
-The final build type-checked 27 Astro files and generated 31 HTML files. The three static tests passed, as did 20 Chrome scenarios and 19 selected Windows WebKit scenarios. The dedicated mobile skip-link and full Tab-order test ran in Chrome. The final build passed the 540-case route and viewport matrix in both engines. Another 120 cases checked all 30 routes in both engines at 320 and 390px with the root text size set to 200%. An initial WebKit probe sampled too soon and saw the original font size. The repeated run waited for the computed 32px font and confirmed the viewport and heading bounds. The new homepage company notice reached the internal Four Star and Amtrak client-login section. The live third-party portal stayed unopened during this check.
-
-At 390 × 844, an earlier full-page screenshot skipped three unloaded pictures below the fold. A fresh Chromium context with 4× CPU slowdown and simulated 100,000 B/s download scrolled down in 175 CSS-pixel increments. The operator, keypad and worker photos were all decoded before their first sampled intersection. The worker photo, the last ready, was decoded at about 2.09 seconds and first observed in view at about 3.44 seconds. The delivery stills scroll to and decode all four homepage photos before capturing. [Desktop full-page](../cook/stills/delivery/desktop.png) · [Phone full-page](../cook/stills/delivery/mobile.png)
-
-The synchronized chapter check watches the actual browser clip at the first caption change. A separate phone check found a stable next-section position across loaded, pending and settled photo states. It also asserted that the past chapter's link is absent from the accessible role query. The quote result shows service, city, name, email and optional details as text, keeps inputs editable, and clears the form and result when requested. The automated check verified no submission or browser storage and the disabled no-script fallback. A clean archive of `accbc42` independently installed, type-checked, built and passed the static and Chrome suites.
-
-### Delivery lab sample
-
-Chrome 158 ran three clean loads per case against the Astro preview. The simulated phone used 4× CPU slowdown, 150ms latency and 200 kB/s download. The case timings describe this machine and the sampled interactions. Field metrics are still unknown.
-
-| Scenario | Median LCP | LCP range | Maximum recorded CLS | Median transferred bytes | Sampled interaction duration |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Desktop homepage | 204ms | 204–616ms | 0.000331 | 324,359 | 24ms |
-| Simulated phone homepage | 1,204ms | 1,192–1,208ms | 0 | 170,943 | 32ms |
-| Simulated phone quote | 780ms | 780–820ms | 0 | 79,033 | 32–48ms |
+The [accessibility report](../docs/accessibility.md) lists physical phone, screen-reader, switch and magnification checks that remain. The original client HTML was unavailable for a fresh source comparison. Use [the route inventory](../docs/page-coverage.md) and [the provider evidence](../research/optical-business.md) alongside the client’s original when available. The [open decisions](../docs/client-review.md) and [release boundary](../docs/deployment.md) still apply. No production origin was contacted during these local tests.
