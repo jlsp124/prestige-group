@@ -22,6 +22,9 @@ function textBoxes() {
     const el = node.parentElement;
     // The decorative glass "404" has image fill. The adjacent H1 names the error.
     if (el.matches('.missing-page__code[aria-hidden="true"]')) continue;
+    // This link uses a picture clipped to type, so the CSS colour alone
+    // cannot measure it. check-surface-contrast samples the rendered ink.
+    if (el.closest('.signature .brand__text')) continue;
     if (!node.textContent.trim() || el.closest('script,style,svg,template,.skip,.sr-only,.utility-sr,[hidden],details:not([open]) > :not(summary)')) continue;
     if (!el.getClientRects().length) continue;
     const css = getComputedStyle(el);
