@@ -54,7 +54,9 @@ The [search intent and crawl audit](docs/search.md) maps service, location and e
 
 ## Performance measurements, accessibility and visual review
 
-Baseline build restored after repairing missing optional nested WASI records under npm 11.19.1. Interim Chrome tests passed all 30 routes, status and fragment checks, navigation to a missing route, disabled scripting, support, city search and the private worksheet. Measure the final build on loopback, distinguish lab data from field experience and retain desktop and phone evidence at every review.
+Baseline build restored after repairing missing optional nested WASI records under npm 11.19.1. [Accessibility and responsive audit](docs/accessibility.md) covers 31 destinations across 13 viewports and three engines, 558 text changes, 124 zoom checks, individual keyboard stops and mobile journeys. Fixed reverse focus under the sticky header, menu reflow, short landscape openings, high contrast choices, call sheet insets and caption legibility. Keep physical devices and assistive technology on the acceptance list.
+
+[Performance measurements](docs/performance.md) cover 72 Chrome lab loads at desktop and throttled phone settings, frame timing, background and offscreen activity, memory after repeated navigation and asset sizes. Cold phone LCP at the 75th percentile across the 24 tests was 1,488 ms. The corresponding INP was 120 ms. No measured layout shift. These results do not predict field percentiles. [Repeat the checks](tests/README.md) after the final revisions.
 
 ## Remaining defects
 
@@ -72,5 +74,5 @@ A source-by-source comparison against the original ignored HTML requires the ori
 - [x] 6. Implement the full private site and preserve functionality
 - [x] 7. Refine motion and interaction, including interruption
 - [x] 8. Verify intent, metadata, text extraction and indexing boundaries
-- [ ] 9. Test responsive, accessible and performant use
+- [x] 9. Test responsive, accessible and performant use
 - [ ] 10. Independent review, three revisions, final comparisons, recordings and build

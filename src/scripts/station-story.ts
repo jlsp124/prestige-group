@@ -21,7 +21,13 @@ function installStationStory(root: HTMLElement) {
   const photos = Array.from(stage.querySelectorAll<HTMLElement>("[data-station-photo]"));
   const loaded = new Set<string>(["alert"]);
   const fixed = !pointer.matches;
-  const pen = canvas.getContext("2d",fixed ? {willReadFrequently:true} : {});
+  const device = navigator as Navigator & {
+    connection?: { effectiveType?: string; saveData?: boolean };
+    deviceMemory?: number;
+  };
+  const constrained = device.connection?.saveData || /2g|3g/.test(device.connection?.effectiveType ?? "")
+    || (device.deviceMemory ?? Infinity) <= 2 || device.hardwareConcurrency <= 2;
+  let pen: CanvasRenderingContext2D | null = null;
   let plate: HTMLImageElement | undefined;
   let lens: HTMLImageElement | undefined;
 
@@ -77,13 +83,15 @@ function installStationStory(root: HTMLElement) {
   updateStill();
 
   function queue() {
-    if (frame || !entered) return;
+    if (frame || !entered || document.hidden) return;
     frame = requestAnimationFrame(update);
   }
 
   function loadGlobe() {
-    if (requested || motion.matches || !pen) return;
+    if (!canvas || requested || motion.matches || constrained || document.hidden) return;
     requested = true;
+    pen = canvas.getContext("2d",fixed ? {willReadFrequently:true} : {});
+    if (!pen) return;
     const opticalGlass = new Image();
     opticalGlass.decoding = "async";
     opticalGlass.src = "/images/glass-800.webp";
@@ -125,11 +133,12 @@ function installStationStory(root: HTMLElement) {
     const height = display.offsetHeight;
     screen = window.innerHeight;
     const header = document.querySelector(".masthead")?.clientHeight ?? 0;
-    const pinned = !motion.matches && screen > 510 && height + header < screen * (narrow.matches ? .68 : .94);
+    const pinned = !constrained && !motion.matches && screen > 510 && height + header < screen * (narrow.matches ? .68 : .94);
     root.toggleAttribute("data-station-pin", pinned);
     if (narrow.matches && pinned) root.style.setProperty("--station-step-offset", (height + 9) + "px");
     else root.style.removeProperty("--station-step-offset");
 
+    if (!pen || motion.matches) return queue();
     const ratio = Math.min(fixed ? 1.75 : 2, window.devicePixelRatio || 1);
     frameScale = Math.min(width * ratio, 1440) / stationPlot.width;
     const pixelWidth = Math.max(1, Math.round(stationPlot.width * frameScale));
@@ -144,7 +153,7 @@ function installStationStory(root: HTMLElement) {
 
   function update() {
     frame = 0;
-    if (!entered || !stage || !map || !display || !canvas) return;
+    if (!entered || document.hidden || !stage || !map || !display || !canvas) return;
 
     const mobileStage = narrow.matches && root.hasAttribute("data-station-pin");
     const compactFlow = narrow.matches || screen <= 510;
@@ -196,7 +205,7 @@ function installStationStory(root: HTMLElement) {
   }
 
   stage.addEventListener("pointermove", (event) => {
-    if (fixed || !pointer.matches || motion.matches || event.pointerType === "touch" || stage.dataset.stationScene !== "alert") return;
+    if (!pen || fixed || !pointer.matches || motion.matches || event.pointerType === "touch" || stage.dataset.stationScene !== "alert") return;
     const bounds = stage.getBoundingClientRect();
     targetYaw = (clamp((event.clientX - bounds.left) / bounds.width) - .5) * 13;
     targetPitch = (clamp((event.clientY - bounds.top) / bounds.height) - .5) * 9;
@@ -279,7 +288,13 @@ function installStationStory(root: HTMLElement) {
     });
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) queue();
+    if (document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    } else if (entered) {
+      loadGlobe();
+      resize();
+    }
   });
 
   const stepOnArrival = menu.findIndex((link) => link.hash === location.hash);

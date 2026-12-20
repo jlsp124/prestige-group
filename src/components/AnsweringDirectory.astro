@@ -229,6 +229,7 @@ function providerAliases(url?: string) {
   li a:is(:hover,:focus-visible) :global(svg) { color:var(--accent); }
   .directory-empty p { margin-block:1rem .75rem; }
   .directory-empty button { padding-inline:0; }
+  .directory-search:has(input:disabled) { display:none; }
   @media(scripting:none) { .directory-search { display:none; } }
   @media(max-height:38rem) { .directory-tools { position:static; } }
   @media(max-width:58rem) {

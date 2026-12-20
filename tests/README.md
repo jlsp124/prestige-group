@@ -1,44 +1,39 @@
-# Verification
+# Verifying the private build
 
-Use Node.js 24, npm and a local checkout. On Windows the default tests use installed Chrome. Set `PRESTIGE_TEST_BROWSER` to a Chromium executable if desired. On Linux install the Playwright browser for the project, including required OS packages. The second engine requires Playwright WebKit.
+Use Node.js 24 and npm. Run in the root with the default preview configuration. Leave both `PRESTIGE_INDEXING` and `PRESTIGE_SITE_URL` unset. Commands below use PowerShell. Keep browser downloads, screenshots of tests and raw reports inside the ignored local workspace.
 
 ```powershell
+$lab = New-Item -ItemType Directory -Force -Path cook/checkpoints/local
+$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $lab.FullName 'browsers'
+$env:ASTRO_TELEMETRY_DISABLED = '1'
 npm ci
-npx playwright install webkit
+npx playwright install chromium webkit firefox
 npm run check
 npm run build
 npm test
 $env:PRESTIGE_TEST_ENGINE = 'webkit'
 npm test
+$env:PRESTIGE_TEST_ENGINE = 'firefox'
+npm test
 Remove-Item Env:PRESTIGE_TEST_ENGINE
 ```
 
-The normal suite serves its own copy of dist on loopback port 4395. It blocks external navigation. The quote checks use dummy entries and inspect requests, URL, cookies and storage in an isolated context. The support check verifies the two phone fallbacks and the Amtrak public site without visiting the sign-in endpoint.
+The first pass uses the installed Chrome channel on Windows outside CI. Set `PRESTIGE_TEST_BROWSER` to the full path of a Chromium executable to override that. Other systems need the Playwright browsers and OS dependencies. The scenarios use one isolated server on 127.0.0.1 port 4395 and must run sequentially. The static tests check the 23 source routes, seven extra routes, 404, export boundaries and representative asset sizes. The browser checks use synthetic data, block external requests, inspect history and verify the absence of quote requests and saved contact details.
 
-## Extended checks
+## Inspect the built pages
 
-Keep the Astro preview from [the README](../README.md) running on 4321. In another PowerShell session, run the following at the project root. Type stripping in Node 24 allows the accessibility sweep to use the TypeScript inventory directly.
+Keep `npm run preview -- --host 127.0.0.1 --port 4321` running in a second terminal. Use the first terminal for the checks. Rebuild after source edits. Do not rebuild while a scan is running.
 
 ```powershell
-$url = 'http://127.0.0.1:4321/'
-node scripts/check-layout-matrix.mjs $url cook/audits/local/matrix.json
-node scripts/check-access.mjs $url cook/audits/local/access.json
-node scripts/check-lens.mjs $url cook/audits/local/lens.json
-node scripts/check-lens.mjs $url cook/audits/local/visible.json --after-paint
-node scripts/profile-entrance.mjs $url cook/audits/local
-node scripts/check-text-contrast.mjs $url
-node scripts/profile-scroll.mjs $url cook/audits/local/scroll
-node scripts/measure-preview.mjs $url cook/audits/local/performance.json
-node scripts/capture-site.mjs $url cook/stills/local
-node scripts/record-opening.mjs $url cook/recordings/opening
-node scripts/record-surfaces.mjs $url cook/recordings/local
-node scripts/capture-motion.mjs $url cook/stills/response
+npm run audit:search
+npm run audit:layout
+npm run audit:access
+npm run audit:contrast
+npm run audit:performance
 ```
 
-These scripts use local, isolated browser contexts. Run timing without parallel builds or extra browser sessions. The accessibility sweep checks 31 routes, doubled text and every mobile-menu link in both motion preferences. The lens test holds the image requests, checks the position of Skip intro and exercises the menu. It also checks the diagram labels at normal and doubled text size. Run the default as an early input stress case and --after-paint for a tap after Chrome reports first contentful paint. Entries below the browser threshold can be absent.
+- [Search](../docs/search.md) reads the HTML and browser text with styling, scripts and media blocked. A separate build uses a reserved invalid domain in the ignored test folder to exercise the production switch. No submissions.
+- [Layout and accessibility](../docs/accessibility.md) cover three engines, phone and wide layouts, text changes, real browser zoom, keyboard traversals, menu taps, axe, contrast and device or network fallbacks. The zoom probe creates a temporary Chromium profile with a local extension for tab zoom. It does not install an extension in a personal browser. On both sweeps `AUDIT_BROWSERS` accepts a comma-separated subset of `chromium,webkit,firefox` for debugging the matrix or reflow. Zoom, axe, contrast, focus and resilience use Chromium.
+- [Performance](../docs/performance.md) uses separate static bundle, load, background activity and scroll probes. Run this alone. The lifecycle probe starts an isolated local testing browser so it can observe real hidden-tab behaviour. Browser downloads and raw outputs remain in `cook/checkpoints/local/` with the setup above.
 
-The contrast test samples selected text over its actual background. The two scroll probes measure animation frame gaps during the opening and the station story. The cold-load test reports transferred bytes, the selected image, LCP, CLS, time to the end of the name reveal and Event Timing samples. These are lab diagnostics. Test real phones, keyboard-only users and assistive technology with the target audience as well.
-
-The short opening uses a warmed graphics stack and a fresh browser context. The two walkthroughs record a bandwidth-limited first load, then ordinary navigation. Use the timeline beside the WebM files to check each stop. The review MP4s were encoded at native size with H.264 and the initial blank or partially sized browser frames removed. The capture-motion script also emits stills and a JSON file with actual observation times. Its nominal frame labels may differ from the elapsed time on a slow host.
-
-Raw output stays under ignored folders. Curated Prestige-only visuals and a concise results file are included in the review. Keep reference captures, recordings of other sites, personal data, browser profiles and client material out of the build. The GitHub workflow is manual and has no deployment step. [Measured results](evidence.md)
+Read the cases and the manual-review items. Automated results alone never approve a launch. Use physical phones, screen readers and representative customers before release. Keep genuine customer data, any client originals, reference site material and browser profiles out of commits. There is no deployment step.

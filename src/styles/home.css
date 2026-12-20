@@ -26,6 +26,8 @@
 .glass-piece { position: absolute; width: 108%; top: -.5%; left: 0; aspect-ratio: 1; }
 .glass-piece img { width: 100%; height: auto; }
 .glass-piece picture { position:relative; }
+.glass-fallback { position:absolute; inset:0; background-size:cover; filter:blur(3px); opacity:.83; }
+.opening[data-entrance] .glass-fallback { visibility:hidden; }
 @media (prefers-reduced-motion:no-preference) {
   .glass-piece { transform-origin:63% 38%; }
   .glass-piece picture {
@@ -145,7 +147,7 @@
   .opening__copy p { margin-top: 1.35rem; }
   .opening__copy .action { margin-top: 1.75rem; }
 }
-@media (max-width: 52rem) and (orientation: portrait), (max-width: 41rem) {
+@media (max-width: 52rem) and (orientation: portrait), (max-width: 41rem) and (height > 31rem), (width < 32rem) {
   .opening {
     --opening-height: min(100svh, 75rem);
     --art-width: 100%;
@@ -185,7 +187,7 @@
   .service-index a { gap: .15rem; min-height: 48px; font-size: clamp(.875rem,3.98vw,1.12rem); }
   .service-index .arrow { width: 1.06rem; }
 }
-@media (max-width: 52rem) and (orientation: portrait) and (max-height: 755px), (max-width: 41rem) and (max-height: 710px) {
+@media (max-width: 52rem) and (orientation: portrait) and (max-height: 755px), (max-width: 41rem) and (31rem < height <= 710px), (width < 32rem) and (max-height: 710px) {
   .opening__art { flex-basis: 6.5rem; margin-bottom: .72rem; }
   .opening__copy { margin-bottom: 1.25rem; }
   .opening__copy p { margin-top: .75rem; font-size: 1rem; line-height: 1.4; }
@@ -193,13 +195,32 @@
   .service-index { padding-block: .125rem max(.5rem,env(safe-area-inset-bottom)); }
   .service-index a { min-height: 44px; }
 }
-@media (orientation: landscape) and (max-height: 31rem) and (min-width: 41.01rem) {
+@media (orientation: landscape) and (max-height: 31rem) and (min-width: 32rem) {
   .opening__art { mask-image:linear-gradient(90deg,transparent 13%,#0001 25%,black 55%); }
   .opening__copy { padding-block: .6rem 1rem; }
-  .opening__copy h1 { font-size: min(5.5vw, 2.375rem); }
+  .opening__copy h1 { font-size: clamp(1.85rem,5.5vw,2.375rem); }
   .opening__copy p { max-width: 50vw; margin-top: .75rem; font-size: 1rem; line-height: 1.36; }
   .opening__copy .action { margin-top: 1rem; min-height: 44px; padding-block: .65em; }
   .opening { --rail-height: 3.5rem; }
+}
+@media (max-height: 31rem) and (32rem <= width <= 41rem) {
+  .opening__copy p { max-width: 54vw; }
+  .opening__art { mask-image:linear-gradient(90deg, transparent 23%, black 60%); }
+}
+@media (max-height:31rem) and (32rem <= width < 35rem) {
+  .service-index { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:0 1.2rem; background:var(--night); }
+}
+@media (max-height:31rem) and (35rem <= width <= 41rem) {
+  .opening__art::after { background:linear-gradient(var(--night),transparent 26%,transparent 60%,#070a10fa 87%); }
+  .service-index { gap:.6rem; min-height:3.15rem; }
+  .service-index a { font-size:.875rem; gap:.34rem; }
+}
+@media (max-height:21rem) and (35rem <= width <= 41rem) {
+  :root {--nav-height:3.5rem; }
+  .masthead__inner {padding-block:.375rem; }
+  .opening__copy {padding-block:.22rem .6rem;}
+  .opening__copy p {margin-top:.56rem; }
+  .opening__copy .action {margin-top:.7rem; }
 }
 
 /* The spread has a single image on wide screens and an image for each link on touch layouts. */
@@ -270,7 +291,7 @@
   text-align: right;
   padding: 3rem var(--gutter) 1.5rem 0;
   color: #d2d6de;
-  background: linear-gradient(transparent, #070a10da);
+  background: linear-gradient(transparent, #070a10cd 2rem, #070a10e6);
 }
 .after-steps ol { padding: 0; margin: 0; list-style: none; }
 .after-steps li { display: flex; align-items: baseline; gap: 1rem; }
@@ -356,7 +377,7 @@
 }
 .teams li p { color:var(--muted); line-height:1.5; }
 .teams li h3 { font-size:clamp(1.3rem,1.8vw,2rem); letter-spacing:-.024em; }
-.teams .direct { text-decoration:none; display: inline-flex; align-items: baseline; gap:.48em; }
+.teams .direct { text-decoration:none; display:inline-flex; align-items:baseline; min-height:26px; gap:.48em; }
 .teams .direct .arrow { width:.74em; height:.74em; color:var(--subtle); }
 .teams .direct:is(:hover,:focus-visible) { text-decoration:underline 1px; }
 .teams .direct:is(:hover,:focus-visible) .arrow { color:var(--accent); }

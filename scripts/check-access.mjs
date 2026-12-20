@@ -1,70 +1,103 @@
-// Broader checks for built pages. No personal data or external requests.
-import { chromium, webkit } from '@playwright/test';
+// Supplement with manual review of the reported cases, names and interactions.
 import AxeBuilder from '@axe-core/playwright';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname,resolve } from 'node:path';
-import { expectedRoutes } from '../tests/route-inventory.ts';
+import {context, engines, lab, launch, local, routes, save, visit} from './preview-audit.mjs';
 
-const [address='http://127.0.0.1:4321/',filename='cook/audits/access.json'] = process.argv.slice(2);
-const base = new URL(address);
-if(!['127.0.0.1','localhost','[::1]'].includes(base.hostname)) throw Error('Loopback only');
-const routes = [...expectedRoutes,'/invalid-location/'];
-const report = {url:base.href,engines:[],errors:[],checks:[],axe:[],touch:[]};
-const out=resolve(filename);
-await mkdir(dirname(out),{recursive:true});
-const save=()=>writeFile(out,JSON.stringify(report,null,2)+'\n');
-for(const engine of [chromium,webkit]) {
-  const name=engine.name();
-  const browser=await engine.launch({
-    channel:name==='chromium'&&process.platform==='win32'&&!process.env.PRESTIGE_TEST_BROWSER?'chrome':undefined,
-    executablePath:name==='chromium'?process.env.PRESTIGE_TEST_BROWSER:process.env.PRESTIGE_TEST_WEBKIT,
-  });
+const [address, output = lab + '/access.json'] = process.argv.slice(2);
+const base = local(address);
+const report = {url:base,engines:[],errors:[],checks:[],axe:[],touch:[]};
+const variants = {
+  resize:'html { font-size:200% !important; }',
+  spacing:'* { line-height:1.5 !important; letter-spacing:.12em !important; word-spacing:.16em !important; } p { margin-bottom:2em !important; }',
+};
+const axeTags = ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'];
+function inspect() {
+  const problems = [];
+  // Include text ink boxes, even if an ancestor masks an overlong line.
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const el = node.parentElement;
+    if (!node.textContent.trim() || el.closest('script,style,svg,template,.skip,.sr-only,.utility-sr,[hidden],details:not([open]) > :not(summary)')) continue;
+    if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
+    range.selectNodeContents(node);
+    for (const rect of range.getClientRects()) {
+      if (rect.left < -1 || rect.right > innerWidth+1) {
+        problems.push([node.textContent.trim().slice(0,34),Math.round(rect.left),Math.round(rect.right)]);
+        break;
+      }
+    }
+  }
+  const clipped = [...document.querySelectorAll('h1,h2,h3,p,summary,a,button,select,textarea,label')].filter(e =>
+    e.clientWidth > 2 && e.scrollWidth > e.clientWidth+3 && !e.closest('.skip,details:not([open]) > :not(summary)') &&
+    !e.matches('textarea,select')).map(e => [e.tagName,e.textContent.trim().slice(0,32),e.scrollWidth-e.clientWidth]);
+  return {spill:document.documentElement.scrollWidth-innerWidth,problems,clipped};
+}
+async function axe(page,path,width,state='rest') {
+  const {violations,incomplete} = await new AxeBuilder({page}).withTags(axeTags).analyze();
+  report.axe.push({path,width,state,
+    violations:violations.map(v => [v.id,v.nodes.map(n=>[n.target,n.failureSummary])]),
+    manual:incomplete.map(i => [i.id,i.nodes.length])});
+}
+for (const name of engines) {
+  const browser = await launch(name);
   report.engines.push({name,version:browser.version()});
   try {
-    const context=await browser.newContext({baseURL:base.origin,serviceWorkers:'block',reducedMotion:'reduce'});
-    await context.route('**/*',r=>new URL(r.request().url()).origin===base.origin?r.continue():r.abort());
-    const page=await context.newPage();
-    page.on('pageerror',err=>report.errors.push({name,url:page.url(),error:err.message}));
-    for(const width of [390,320]) {
-      await page.setViewportSize({width,height:844});
-      for(const path of routes) {
-        await page.goto(path,{waitUntil:'load'});
-        await page.evaluate(()=>document.fonts.ready);
-        if(name==='chromium' && width===390){
-          const {violations,incomplete}=await new AxeBuilder({page})
-            .withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
-          report.axe.push({path,violations:violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.failureSummary])]),manual:incomplete.map(i=>i.id)});
+    const ctx = await context(browser,base);
+    const p = await ctx.newPage();
+    p.on('pageerror',err => report.errors.push({name,url:p.url(),error:err.message}));
+    for (const width of [320,390,1440]) {
+      await p.setViewportSize({width,height:width===320?568:width===390?844:900});
+      for (const path of routes) {
+        await visit(p,path);
+        if (name === 'chromium' && width!==320) await axe(p,path,width);
+        for (const [mode,content] of Object.entries(variants)) {
+          const sheet = await p.addStyleTag({content});
+          await p.evaluate(async () => {
+            document.querySelectorAll('main details').forEach(d => d.open=true);
+            await document.fonts.ready;
+          });
+          const result = await p.evaluate(inspect);
+          report.checks.push({name,width,path,mode,...result});
+          await sheet.evaluate(s => s.remove());
         }
-        await page.addStyleTag({content:'html{font-size:200% !important}'});
-        await page.evaluate(()=>document.fonts.ready);
-        const result=await page.evaluate(()=>({
-          spill:document.documentElement.scrollWidth-innerWidth,
-          clipped:Array.from(document.querySelectorAll('h1,h2,h3,p,summary,a,button')).filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+3 && !e.matches('.skip') && !(e.matches('.utility-sr') && e.clientWidth<=1 && getComputedStyle(e).clipPath==='inset(50%)') && !e.closest('details:not([open])>nav')).map(e=>[e.tagName,e.textContent.trim().slice(0,32),e.scrollWidth-e.clientWidth])
-        }));
-        report.checks.push({name,width,path,...result});
       }
-      await save();
+      if (name === 'chromium') {
+        for (const selector of ['[data-menu] summary:visible','header [data-call]','main details summary']) {
+          const state = await ctx.newPage();
+          await state.setViewportSize(p.viewportSize());
+          await visit(state,'/');
+          await state.locator(selector).first().click();
+          await axe(state,'/',width,selector);
+          await state.close();
+        }
+      }
+      await save(output,report);
       console.log(name,width,'done');
     }
-    await context.close();
-    for(const reducedMotion of ['reduce','no-preference']){
-      const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,baseURL:base.origin,reducedMotion});
-      const p=await mobile.newPage();
-      await p.goto('/');
-      const menu=p.locator('details.mobile-menu');
-      const paths=await menu.locator('.menu-list a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+    await ctx.close();
+    for (const reducedMotion of ['reduce','no-preference']) {
+      const mobile = await context(browser,base,{viewport:{width:390,height:844},isMobile:name!=='firefox',hasTouch:true,reducedMotion});
+      const phone = await mobile.newPage();
+      await visit(phone,'/');
+      const menu = phone.locator('details.mobile-menu');
+      const paths = await menu.locator('.menu-list a').evaluateAll(links => links.map(a => a.getAttribute('href')));
+      if (paths.length !== 9) throw Error('Expected nine mobile destinations');
       for (const path of paths) {
-        await p.goto('/');
+        await visit(phone,'/');
         await menu.locator('summary').tap();
         await menu.locator('a[href="'+path+'"]').tap({timeout:4000});
-        const ok=await p.waitForURL(new URL(path,base).href,{timeout:2500}).then(()=>true,()=>false);
+        const ok = await phone.waitForURL(new URL(path,base).href,{timeout:3500}).then(()=>true,()=>false);
         report.touch.push({name,reducedMotion,path,ok});
       }
       await mobile.close();
-      await save();
+      await save(output,report);
     }
   } finally { await browser.close(); }
 }
-const failures=[...report.errors,...report.checks.filter(x=>x.spill>1||x.clipped.length),...report.axe.filter(x=>x.violations.length),...report.touch.filter(x=>!x.ok)];
-console.log('Failures requiring inspection',failures.length);
-if(failures.length)process.exitCode=1;
+const issues = [
+  ...report.errors,...report.checks.filter(x=>x.spill>1||x.problems.length||x.clipped.length),
+  ...report.axe.filter(x=>x.violations.length),...report.touch.filter(x=>!x.ok),
+];
+console.log('Cases for inspection',issues.length);
+if (issues.length) process.exitCode=1;

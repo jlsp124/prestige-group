@@ -10,7 +10,7 @@ const { page } = Astro.props;
 const links = page.related?.filter(({ href }) => href.startsWith(page.path)) ?? [];
 ---
 <section class="hero monitoring-hero" aria-labelledby="monitoring-title">
-  <Photo class="monitoring-hero__photo" image="night" priority="high" alt="Exterior lights on a commercial building at night" />
+  <Photo class="monitoring-hero__photo" image="night" priority="high" alt="" />
   <div class="wrap">
     <div class="monitoring-hero__content">
       <h1 id="monitoring-title">Alarm and video <br />monitoring</h1>

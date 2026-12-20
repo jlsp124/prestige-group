@@ -3,8 +3,10 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const baseURL = "http://127.0.0.1:4395";
-const executablePath = process.env.PRESTIGE_TEST_BROWSER;
-const browserName = process.env.PRESTIGE_TEST_ENGINE === "webkit" ? "webkit" : "chromium";
+const engine = process.env.PRESTIGE_TEST_ENGINE;
+const browserName = engine === "webkit" || engine === "firefox" ? engine : "chromium";
+const executablePath = browserName === "chromium" ? process.env.PRESTIGE_TEST_BROWSER :
+  browserName === "webkit" ? process.env.PRESTIGE_TEST_WEBKIT : undefined;
 const channel = browserName === "chromium" && process.platform === "win32" && !executablePath && !process.env.CI
   ? "chrome"
   : undefined;

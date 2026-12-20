@@ -2,13 +2,17 @@
 import { opening } from '../../content/home';
 import DivisionIndex from '../DivisionIndex.astro';
 import Arrow from '../Arrow.astro';
+import sharp from 'sharp';
+// Embedded only on this page. Even a broken image request leaves the composition intact.
+const preview = await sharp('public/glass/arches-640.webp').resize(144).webp({quality:54}).toBuffer();
 const [line1, line2] = opening.title.split(' & ');
 const srcset = (format: string) => [640,960,1440,1920,2400].map(w => '/glass/arches-'+ w + '.' + format + ' ' + w + 'w').join(', ');
-const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (max-width: 41rem) 122vw, (min-width: 135rem) 98rem, 73vw';
+const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32rem) 122vw, (max-width: 41rem) and (height > 31rem) 122vw, (min-width: 135rem) 98rem, 73vw';
 ---
 <section class="hero opening" aria-labelledby="opening-title">
   <div class="opening__art" aria-hidden="true" data-glass>
     <div class="glass-piece">
+      <span class="glass-fallback" style={'background-image:url(data:image/webp;base64,' + preview.toString('base64') + ')'}></span>
       <picture>
         <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
         <img src="/glass/arches-1440.webp" srcset={srcset('webp')} sizes={sizes} width="1440" height="1440" fetchpriority="high" alt="" />
@@ -20,6 +24,9 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (max-width:
       (() => {
         const art = document.currentScript.parentElement;
         const image = art.querySelector('img');
+        const discardPreview = () => art.querySelector('.glass-fallback')?.remove();
+        if (image.complete && image.naturalWidth) discardPreview();
+        else image.addEventListener('load', discardPreview, { once: true });
         const connection = navigator.connection;
         if (connection?.saveData || /2g|3g/.test(connection?.effectiveType)
           || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2) return;

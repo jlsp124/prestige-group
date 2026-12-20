@@ -38,7 +38,7 @@ const marketAliases: Record<string, string> = {
       />
       <button type="reset" class="provider-search__clear" data-provider-clear disabled>Clear</button>
     </div>
-    <p class="utility-note" role="status" data-provider-status></p>
+    <p class="utility-note" role="status" data-provider-status>Service teams are listed below.</p>
   </form>
 
   <div id="provider-results" class="provider-results">
@@ -185,6 +185,7 @@ const marketAliases: Record<string, string> = {
     gap:1.5rem var(--utility-gap);
   }
   .provider-search { grid-column:1; }
+  .provider-search:has(input:disabled) { display:none; }
   .provider-results { grid-area:1/2/3/3; }
   .provider-directory-link { grid-column:1; width:fit-content; align-self:start; }
   @media(scripting:none) { .provider-search { display:none; } }

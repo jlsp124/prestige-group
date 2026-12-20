@@ -31,7 +31,8 @@
   --gutter: max(var(--edge), (100vw - var(--max-wrap)) / 2);
   --nav-height: clamp(5rem, 7vw, 7rem);
   --safe-top: env(safe-area-inset-top, 0px);
-  --scroll-offset: calc(var(--nav-height) + var(--safe-top));
+  --header-box: calc(var(--nav-height) + var(--safe-top));
+  --scroll-offset: var(--header-box);
   --section-space: clamp(4.25rem, 8.6vw, 9.25rem);
   --space: clamp(2.25rem, 4.2vw, 4.5rem);
   --gap: clamp(1.25rem, 2.4vw, 3rem);
@@ -114,6 +115,9 @@ img, picture { display: block; max-width: 100%; }
 picture img { width: 100%; height: auto; }
 .photo { overflow: clip; }
 .photo img { object-fit: cover; }
+/* A broken decorative image can otherwise draw a browser icon over the title.
+   Pseudo-elements don't render when the replaced image loads normally. */
+.photo img[alt=""]::before { content:""; display:block; width:100%; height:100%; background:var(--surface); }
 [hidden] { display: none !important; }
 button,input,select,textarea { font: inherit; color: inherit; }
 button,summary { cursor: pointer; }
@@ -130,6 +134,8 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
 .kicker { font-size: var(--control); font-weight: 520; letter-spacing: -.006em; color: var(--muted); line-height: 1.4; }
 .skip { position: fixed; inset: calc(8px + var(--safe-top)) auto auto 8px; z-index: 30; padding: .75rem 1.25rem; background: var(--ink); color: var(--surface); border-radius: 2em; }
 .skip:not(:focus),.sr-only { position:absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; }
+/* Keep the browser's focus, accessibility and touch rectangle as large as the label. */
+.option-input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
 
 .action, .text-link, .nav-link, .foot-link {
   display: inline-flex;

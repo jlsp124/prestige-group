@@ -11,7 +11,7 @@ import { settings } from '../../content/home';
         <legend class="sr-only">Choose a situation</legend>
         {settings.map(({label}, i) => (
           <><label>
-            <input class="sr-only" type="radio" name="setting" id={'setting-'+i} aria-controls={'example-'+i} checked={i === 0} />
+            <input class="option-input" type="radio" name="setting" id={'setting-'+i} aria-controls={'example-'+i} checked={i === 0} />
             <span>{label}</span>
           </label>{' '}</>
         ))}

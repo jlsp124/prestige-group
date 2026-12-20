@@ -14,7 +14,7 @@ import { divisions } from '../../content/site';
       {serviceIndex.map(({division,image,summary}, i) => (
         <><a class="service-choice" href={divisions[division].href} data-choice={image}>
           <span class="choice-photo" aria-hidden="true" data-picture={image} data-selected={i===0 || undefined}>
-            <Photo image={image} alt="" />
+            <Photo image={image} alt="" choice={i===0 ? 'first' : 'alternate'} />
           </span>
           <span class="choice-text">
             <strong>{divisions[division].label}</strong>{' '}

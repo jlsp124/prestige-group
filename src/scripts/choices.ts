@@ -15,6 +15,10 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
     if (!image) return;
     frame.dataset.state = 'loading';
     image.loading = 'eager';
+    if (image.dataset.full) {
+      image.src = image.dataset.full;
+      delete image.dataset.full;
+    }
     try {
       await image.decode();
       frame.dataset.state = 'ready';
@@ -27,6 +31,7 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
       frame.setAttribute('data-selected','');
     } catch {
       frame.dataset.state = 'failed';
+      if (id === last) lastLink = undefined;
     }
   }
   let lastLink: HTMLAnchorElement | undefined;
@@ -35,9 +40,18 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
     lastLink = link;
     void choose(link);
   };
+  // WebKit can emit a stationary pointermove after decoding a picture.
+  // A repaint must not undo a newer keyboard selection.
+  let pointerX: number | undefined;
+  let pointerY: number | undefined;
+  root.addEventListener('pointerleave', () => { pointerX = pointerY = undefined; });
   for (const link of links) {
     const point = (event: PointerEvent) => {
-      if (event.pointerType !== 'touch') select(link);
+      if (event.pointerType === 'touch' ||
+          (event.clientX === pointerX && event.clientY === pointerY)) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      select(link);
     };
     link.addEventListener('pointerenter', point);
     link.addEventListener('pointermove', point, {passive:true});

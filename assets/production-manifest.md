@@ -4,14 +4,14 @@ Checked 20 December 2026. These are **review assets**. Confirm identity, release
 
 ## Identity and typography
 
-- [Signage shield](../public/shield.svg) is the existing [client review vector](../experiments/infrared/retired/review-mark.svg). The same navy path, two arcs and circular emitter are preserved. A subtle CSS edge helps the mark survive on black. Local use only. Confirm the original approved vector and the new live name setting separately. Earlier digital variations are recorded in the [previous manifest](infrared-manifest.md).
+- [Signage shield](../public/shield.svg) is the existing [client review vector](../experiments/infrared/retired/review-mark.svg). The same navy path, two arcs and circular emitter are preserved. The header and footer include the same SVG at build time, so blocked image requests cannot break the identity. A subtle CSS edge helps the mark survive on black. Local use only. Confirm the original approved vector and the new live name setting separately. Earlier digital variations are recorded in the [previous manifest](infrared-manifest.md).
 - [Onest](../public/fonts/onest.woff2) by the Onest Project Authors. [Fontsource Variable 5.3.2](https://www.npmjs.com/package/@fontsource-variable/onest/v/5.3.2), normal Latin weight axis 100–900, 33,760 bytes, no local changes. SHA-256 `052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828`. Distribute the [SIL OFL 1.1 and attribution](../public/font-licenses/onest-OFL.txt) alongside the font. The [other type proofs](../DESIGN.md) are screenshots. Trial package versions and handling are listed in [the studio README](../experiments/optical/README.md).
 
 ## Original work and generated material
 
 | File or family | Origin and appropriate use |
 | --- | --- |
-| `public/glass/arches-*`, `infrared.webp`, `glint.webp` and the return view | Project-specific, computer-generated optical sculpture and studio illumination in [Blender Python](../experiments/optical/studio.py). No external model, HDRI, texture or reference image. Decorative on the group site. Never describe the sculpture as a product. [Process and tool review](../research/optical-production.md). |
+| `public/glass/arches-*`, `infrared.webp`, `glint.webp` and the return view | Project-specific, computer-generated optical sculpture and studio illumination in [Blender Python](../experiments/optical/studio.py). No external model, HDRI, texture or reference image. The homepage also embeds a soft 144 px, 2,724 byte WebP copy of the same render for image failure. Decorative on the group site. Never describe the sculpture as a product. [Process and tool review](../research/optical-production.md). |
 | `public/images/apartment-{wide,compact}.{avif,webp}` | Original AI-generated scene. [Prompt, source hash and applicable OpenAI terms](illustration.md). Label it as an illustration of an invented after-hours call beside the example. The 1536 × 1024 AVIF and WebP weigh 130,052 and 247,950 bytes, the 852 × 568 pair 44,108 and 84,378 bytes. |
 | `public/station/*`, `images/glass-800.webp` | [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [project builder](../scripts/build-station-assets.mjs) samples the polygons. Approximate point, diagrammatic path and a fictional property. This demonstrates an example signal to Kamloops. It cannot establish territorial coverage. Original reflected-glass study. |
 | Call traces, arrows and interface symbols | Drawn in the project. [Sample call paths](../src/components/divisions/CallWave.astro) illustrate routing choices and contain no voice data. |
@@ -21,7 +21,7 @@ Checked 20 December 2026. These are **review assets**. Confirm identity, release
 
 A silent, 4.33-second local H.264 view of a home and the [poster](../public/optics/property.webp) come from Alef Morais, [Luxurious modern home exterior at sunset](https://www.pexels.com/video/luxurious-modern-home-exterior-at-sunset-40807486/), via the earlier local library. The 800 × 450 compact still uses the same source. See [the archived register](infrared-manifest.md) for the earlier door crop.
 
-All entries below are **illustrative stock**. The older selected crops are reused byte-for-byte. Files use `public/images/{key}-{wide,compact}.webp`, with an additional compact AVIF for equipment. Setup, verification and fire are standard [Unsplash](https://unsplash.com/license) images. Others use the [Pexels licence](https://www.pexels.com/license/). Both permit commercial illustration and modification without mandatory photographer credit. [Pexels explains commercial use](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project). Other rights in depicted people, marks and property require separate consideration. No licence to imply endorsement.
+All entries below are **illustrative stock**. The retained WebP originals use `public/images/{key}-{wide,compact}.webp`. The equipment photo had a compact AVIF as well. Additional review derivatives are listed below. Setup, verification and fire are standard [Unsplash](https://unsplash.com/license) images. Others use the [Pexels licence](https://www.pexels.com/license/). Both permit commercial illustration and modification without mandatory photographer credit. [Pexels explains commercial use](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project). Other rights in depicted people, marks and property require separate consideration. No licence to imply endorsement.
 
 | Image key | Wide / compact size | Wide / compact weight | Crop and subject | Photographer and original |
 | --- | --- | --- | --- | --- |
@@ -40,9 +40,23 @@ All entries below are **illustrative stock**. The older selected crops are reuse
 | `fire` | 1440 × 980 / 720 × 780 | 30 / 19 KiB | A red manual fire alarm on grey concrete. The image shows the fire side of the page's combined detection scope. | Jakub Żerdzicki. [Fire alarm system, ready to be triggered](https://unsplash.com/photos/fire-alarm-system-ready-to-be-triggered-v2WdGv6n_mc) |
 
 
+### Responsive copies
+
+[Build the service sizes](../experiments/optical/service-sizes.mjs) from the licensed crops above. Same framing and credit. The first four are 366 px WebP copies for small illustrations. A wide service image only replaces the thumbnail when requested. Both equipment and the warehouse retain their WebP fallbacks.
+
+| Derivative in public/images | Dimensions | Bytes |
+| --- | --- | ---: |
+| equipment-thumb.webp | 366 × 396 | 5,254 |
+| station-thumb.webp | 366 × 366 | 11,450 |
+| operator-thumb.webp | 366 × 417 | 12,982 |
+| worksite-thumb.webp | 366 × 407 | 15,372 |
+| equipment-wide.avif | 1440 × 980 | 111,182 |
+| night-wide.avif | 1440 × 840 | 87,237 |
+| night-compact.avif | 720 × 750 | 40,641 |
+
 ## Dependencies
 
-Astro and its checker use MIT. TypeScript, Playwright and sharp use Apache-2.0. The Playwright axe integration uses MPL-2.0. Pinned sources are listed in the [lockfile](../package-lock.json). See [the technique review](../research/optical-production.md) for Blender, FFmpeg, the browser platform and considered alternatives. No runtime calls to a hosted font service, stock library, rendering service or model API. The project does not distribute the research libraries or binary production tools.
+Astro and its checker use MIT. TypeScript, Playwright, sharp and the [web-vitals test library](https://github.com/GoogleChrome/web-vitals) use Apache-2.0. Version 6.2.3 of that library has no runtime dependencies. It is injected by the local test alone. Browser checks use installed Chrome or isolated Playwright browsers, including [Chromium](https://chromium.googlesource.com/chromium/src/+/main/LICENSE). The Playwright axe integration uses MPL-2.0. Pinned sources are listed in the [lockfile](../package-lock.json). See [the technique review](../research/optical-production.md) for Blender, FFmpeg, the browser platform and considered alternatives. No runtime calls to a hosted font service, stock library, rendering service or model API. The project does not distribute the research libraries or binary production tools.
 
 ## Social cards
 

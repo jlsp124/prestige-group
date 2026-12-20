@@ -1,4 +1,8 @@
+---
+// Use the same local artwork as the favicon, including when images are blocked.
+import shield from '../../public/shield.svg?raw';
+---
 <a href="/" tabindex="0" class="brand" aria-label="Prestige Group">
-  <img class="brand__shield" src="/shield.svg" width="42" height="46" alt="" />
+  <span class="brand__shield" set:html={shield} />
   <span class="brand__text">Prestige Group</span>
 </a>

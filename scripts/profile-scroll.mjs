@@ -2,7 +2,7 @@ import {chromium} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-const [address='http://127.0.0.1:4321/',folder='cook/audits/scroll'] = process.argv.slice(2);
+const [address='http://127.0.0.1:4321/',folder='cook/checkpoints/local/scroll'] = process.argv.slice(2);
 const base=new URL(address);
 if (!['127.0.0.1','localhost','[::1]'].includes(base.hostname)) throw Error('Loopback only');
 const browser=await chromium.launch({channel:process.platform==='win32'&&!process.env.PRESTIGE_TEST_BROWSER?'chrome':undefined,executablePath:process.env.PRESTIGE_TEST_BROWSER});

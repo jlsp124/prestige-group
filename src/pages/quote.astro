@@ -40,8 +40,10 @@ const quoteProviders = [
       <form id="project-worksheet" tabindex="-1" action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode" autocomplete="off">
         <div class="quote-form__header">
           <h2 class="utility-heading-title">Project worksheet</h2>
-          <p id="quote-mode">Use example details only. This worksheet stays in your browser. Nothing you enter is sent to a provider.</p>
-          <noscript><p class="quote-noscript">The worksheet needs JavaScript. You can still <a href="/contact/">call a service team</a>.</p></noscript>
+          <p id="quote-mode">
+            <span class="quote-instructions">Use example details only. This worksheet stays in your browser. Nothing you enter is sent to a provider.</span>
+            <span class="quote-noscript">The worksheet needs JavaScript. You can still use the questions below when you <a href="/contact/">call a service team</a>.</span>
+          </p>
         </div>
 
         <fieldset disabled data-quote-fields>
@@ -261,7 +263,8 @@ const quoteProviders = [
   }
 
   form { min-inline-size: 0; }
-  form :is(#quote-mode, .quote-noscript) { color: var(--muted); margin-block-start: .36rem; max-inline-size: 47ch; }
+  form #quote-mode { color: var(--muted); margin-block-start: .36rem; max-inline-size: 47ch; }
+  form:has(fieldset:disabled) .quote-instructions, form:has(fieldset:enabled) .quote-noscript { display:none; }
 
   fieldset {
     display: grid;

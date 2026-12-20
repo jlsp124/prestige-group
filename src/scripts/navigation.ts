@@ -29,9 +29,31 @@ window.addEventListener('popstate', dismissAll);
 matchMedia('(min-width: 64rem)').addEventListener('change', dismissAll);
 
 const header = document.querySelector<HTMLElement>('.masthead')!;
+// Labels can wrap onto a second row at large text sizes. Use the real banner
+// height for in-page links, focus targets and the scrollable mobile menu.
+if ('ResizeObserver' in window) {
+  new ResizeObserver(([entry]) => {
+    const height = entry.borderBoxSize[0]?.blockSize || header.offsetHeight;
+    document.documentElement.style.setProperty('--header-box', height + 'px');
+    menus.forEach(menu => {
+      if (menu.open && !menu.getClientRects().length) dismiss(menu);
+    });
+  }).observe(header,{box:'border-box'});
+}
 function markHeader() { header.toggleAttribute('data-scrolled', window.scrollY > 8); }
 markHeader();
 window.addEventListener('scroll', markHeader, {passive: true});
+
+// Reverse Tab can land on a field the browser considers on-screen, but
+// underneath the sticky banner. Leave ordinary pointer and anchor behaviour alone.
+document.addEventListener('focusin', event => {
+  const el = event.target;
+  if (!(el instanceof HTMLElement) || el.tabIndex < 0 || !el.matches(':focus-visible') ||
+      !el.closest('main,footer') || getComputedStyle(header).position !== 'sticky') return;
+  const top = el.getBoundingClientRect().top;
+  const edge = header.getBoundingClientRect().bottom;
+  if (top >= 0 && top < edge+6) window.scrollBy({top:top-edge-12, behavior:'instant'});
+});
 
 const sheet = document.querySelector<HTMLDialogElement>('[data-call-sheet]');
 if (sheet && typeof sheet.showModal === 'function') {

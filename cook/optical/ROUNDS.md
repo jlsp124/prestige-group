@@ -51,3 +51,11 @@ The first phone capture of the menu overlaid nearly transparent copy on other wo
 Read the 30 main text extracts and the error page in sequence with CSS, scripts and media blocked. Read the answers a second time with the native disclosures opened. Separated run-together service words, city names and phones. Preserved full labels in the document with responsive prefixes on the four first links. Rechecked the phone and desktop crops. Compared seven original share images in a contact sheet and removed the bottom line that resembled an unattached carousel control.
 
 Both local search passes and seven follow-up browser checks passed. The second build stayed in the ignored fixture directory. Query choices on the worksheet carry no personal fields. Campaign or service parameters never enter the sitemap. Keep the publication domain, training policy, provider roster, commercial terms and any full business addresses for approval.
+
+## Text, touch and loading
+
+At 568 × 320 the fourth service link originally dropped below the fold. Reduced the header and opening height on the shortest screens and let the links wrap in pairs. On a tall phone at 200% text the large menu could lose its last link. Use the available width for the navigation threshold. At 400% real tab zoom Chrome measured 315 CSS px and still brought the end link into view. Watch for reverse focus underneath the bar. Tabbed both ways in the open answers at 12 destinations. All 3,582 measured stops showed a visible indicator.
+
+The resource trace showed Chrome requesting large pictures from invisible choices. Limited the initial set with small thumbnails and two additional AVIF encodes. Initial phone traffic through the first interaction fell by about 124 KB on home. Keep the GPU process and heap observations in [the performance report](../../docs/performance.md). The device here prefers reduced motion by default. Preserve it. Exercise motion in isolated contexts for review.
+
+Caught a WebKit event after changing keyboard focus. The same unmoved pointer could restore an old photograph. Ignore an identical coordinate pair. Repeated the transition ten times and verified the scripted path with keyboard then mouse in all three engines. The [accessibility report](../../docs/accessibility.md) separates checks completed here from the remaining human testing.

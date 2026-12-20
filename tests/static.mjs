@@ -72,6 +72,13 @@ test("the artwork, station, type, property film and installation photos stay wit
     ["images/equipment-wide.webp", 180],
     ["images/equipment-compact.webp", 100],
     ["images/equipment-compact.avif", 100],
+    ["images/equipment-wide.avif", 115],
+    ["images/night-compact.avif", 43],
+    ["images/night-wide.avif", 90],
+    ["images/equipment-thumb.webp", 7],
+    ["images/operator-thumb.webp", 15],
+    ["images/station-thumb.webp", 14],
+    ["images/worksite-thumb.webp", 17],
   ];
 
   for (const [path, budgetKiB] of photographs) {

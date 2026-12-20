@@ -151,7 +151,7 @@ test("the entrance keeps core headings and actions available during early paint"
     await page.goto(path, { waitUntil: "domcontentloaded" });
     const samples = await page.evaluate(async () => {
       const heading = document.querySelector("h1");
-      const primary = document.querySelector('main .hero a.action, main .hero [data-service]') ?? document.querySelector('header [data-call]');
+      const primary = document.querySelector('main .opening a.action, main .market-coverage a.primary-contact') ?? document.querySelector('header [data-call]');
       const observed = [];
       for (let frame = 0; frame < 14; frame++) {
         await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
@@ -231,7 +231,7 @@ test("the mobile menu opens by touch and closes on an outside press", async ({ b
     baseURL,
     viewport: { width: 390, height: 844 },
     hasTouch: true,
-    isMobile: true,
+    isMobile: browser.browserType().name() !== "firefox",
   });
   try {
     await blockOffSite(context, baseURL);
@@ -262,7 +262,7 @@ test("desktop menu and shared brand preserve service and quote navigation", asyn
   await expect(page).toHaveURL(/\/quote\/$/);
   const brand=head.getByRole('link',{name:"Prestige Group",exact:true});
   await expect(brand).toHaveAttribute('href','/');
-  await expect(brand.locator('img[src="/shield.svg"]')).toHaveAttribute('alt','');
+  await expect(brand.locator('.brand__shield svg')).toHaveAttribute('aria-hidden','true');
   await brand.click();
   await expect(page).toHaveURL(/\/$/);
 });
@@ -294,8 +294,8 @@ test("call dialog has four named numbers, closes on Escape and restores history"
 test("the badge and name remain stationary on a fresh reduced-motion visit",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  const badge=page.locator('header .brand img');
-  await expect(badge).toHaveAttribute('src','/shield.svg');
+  const badge=page.locator('header .brand__shield svg');
+  await expect(badge).toHaveAttribute('viewBox','0 0 42 46');
   await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','/shield.svg');
   await expect(page.locator('h1')).toHaveCSS('opacity','1');
   await expect(page.locator('[data-entrance]')).toHaveCount(0);
@@ -392,7 +392,9 @@ test("a stale preview cannot replace the most recent service choice",async({page
   const gate=new Promise<void>(go=>{release=go;});
   const requested = page.waitForRequest('**/images/wiring-wide.webp');
   await page.route("**/images/wiring-wide.webp",async r=>{await gate;await r.continue().catch(()=>{})});
-  await page.goto('/security/');
+  // Firefox may speculatively fetch template images before window.load.
+  // The controls are ready when the module executes.
+  await page.goto('/security/', { waitUntil:'domcontentloaded' });
   const selected=page.locator('[data-picture][data-selected]');
   try {
     await page.locator('[data-choice=wiring]').focus();
@@ -417,7 +419,7 @@ test("the latest input wins when a keyboard user switches back to the mouse", as
 });
 
 test("ordinary links and examples work with touch and no scripting", async ({browser,baseURL})=>{
- const c=await browser.newContext({baseURL,viewport:{width:390,height:844},isMobile:true,hasTouch:true,javaScriptEnabled:false});
+ const c=await browser.newContext({baseURL,viewport:{width:390,height:844},isMobile: browser.browserType().name() !== "firefox",hasTouch:true,javaScriptEnabled:false});
  try{
   await blockOffSite(c,baseURL);
   const page=await c.newPage();
@@ -425,7 +427,7 @@ test("ordinary links and examples work with touch and no scripting", async ({bro
   await page.locator('header [data-call]').tap();
   await expect(page).toHaveURL(/\/contact\/$/);
   await page.goto('/answering/');
-  await page.getByText('Urgent call',{exact:true}).first().tap();
+  await page.getByRole('radio',{name:'Urgent call',exact:true}).tap();
   await expect(page.locator('.call-example__story--urgent')).toBeVisible();
   await page.locator('#locations').tap();
   await expect(page).toHaveURL(/\/answering\/locations\/$/);
@@ -635,7 +637,7 @@ test("a loading or blocked image never gates support, skip or service links",asy
 });
 
 test("navigation stays open when the image finishes loading after a tap", async ({browser,baseURL})=>{
-  const context=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  const context=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,isMobile: browser.browserType().name() !== "firefox"});
   let release!:()=>void;
   const delayed=new Promise<void>(go=>{release=go});
   try {
@@ -752,4 +754,64 @@ test("an interrupted entrance and repeated disclosure changes leave their final 
   await page.keyboard.press('Tab');
   await expect(link).toBeFocused();
   await expect(link).toBeInViewport();
+});
+
+test("the menu adapts when labels double in size and keeps the final link reachable", async ({page})=>{
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await page.goto('/');
+  await page.addStyleTag({content:'html{font-size:200% !important}'});
+  for (const [width,height] of [[1440,900],[768,1024],[320,568]]) {
+    await page.setViewportSize({width,height});
+    const menu=page.locator('[data-menu]:visible');
+    const toggle=menu.locator('summary');
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(menu.locator('.menu-list')).toBeVisible();
+    const last=menu.locator('a:visible').last();
+    await last.focus();
+    await expect(last).toBeInViewport({ratio:.98});
+    expect((await measureLayout(page)).documentWidth).toBeLessThanOrEqual(width+1);
+    await page.keyboard.press('Escape');
+    await expect(toggle).toBeFocused();
+  }
+});
+
+test("reverse keyboard focus clears the full height of the sticky banner", async ({page})=>{
+  await page.goto('/quote/');
+  await page.evaluate(()=>document.fonts.ready);
+  const details=page.locator('#quote-details');
+  await page.locator('.quote-submit-row button').focus();
+  await details.evaluate(el=>scrollBy(0,Math.floor(el.getBoundingClientRect().top)));
+  await page.keyboard.press('Shift+Tab');
+  await expect(details).toBeFocused();
+  await expect.poll(()=>details.evaluate(el => el.getBoundingClientRect().top -
+    document.querySelector('.masthead')!.getBoundingClientRect().bottom)).toBeGreaterThan(0);
+});
+
+test("only the chosen desktop service fetches its large alternate photo", async ({page})=>{
+  const requests:string[]=[];
+  page.on('request',request=>{
+    if (/\/(operator|station|worksite)-wide\./.test(request.url())) requests.push(request.url());
+  });
+  await page.goto('/#services');
+  await expect(page.locator('[data-picture=equipment] img')).toBeVisible();
+  expect(requests).toHaveLength(0);
+  const target=page.locator('[data-choice=operator]');
+  await target.focus();
+  await expect(page.locator('[data-picture=operator]')).toHaveAttribute('data-selected','');
+  await expect.poll(()=>target.locator('img').evaluate(el=>el.currentSrc)).toContain('operator-wide');
+  expect(requests).toHaveLength(1);
+});
+
+test("the data-saving station keeps the poster and the links without drawing a map", async ({page})=>{
+  await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
+  const requests:string[]=[];
+  page.on('request',r=>{if (/land-points|glass-800|sphere-800/.test(r.url())) requests.push(r.url())});
+  await page.goto('/monitoring/#response');
+  await expect(page.locator('[data-station-ready]')).toHaveCount(1);
+  await expect(page.locator('[data-station-map] img')).toBeVisible();
+  await page.locator('a[href="#alarm-review"]').click();
+  await expect(page.locator('#alarm-review')).toBeInViewport();
+  await expect(page.locator('[data-station-live]')).toHaveCount(0);
+  expect(requests).toHaveLength(0);
 });

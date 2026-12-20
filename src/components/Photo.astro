@@ -6,20 +6,26 @@ interface Props {
   image: ImageKey;
   class?: string;
   priority?: 'high' | 'low';
+  choice?: 'first' | 'alternate';
   alt?: string;
 }
-const { image, class: className, priority, alt } = Astro.props;
+const { image, class: className, priority, alt, choice } = Astro.props;
 const { wide, compact, alt: defaultAlt, compactAvif, wideAvif, widePath } = images[image];
+const thumb = '/images/' + image + '-thumb.webp';
+const full = widePath ?? '/images/' + image + '-wide.webp';
+const pending = choice === 'alternate';
 ---
 <picture
   class:list={['photo', className]}
   data-enter-media={priority === 'high' ? '' : undefined}
 >
+  {choice && <source media="(max-width: 54rem)" srcset={thumb} type="image/webp" />}
   {compactAvif && <source media="(max-width: 767px)" type="image/avif" srcset={`/images/${image}-compact.avif`} width={compact[0]} height={compact[1]} />}
   <source media="(max-width: 767px)" srcset={`/images/${image}-compact.webp`} width={compact[0]} height={compact[1]} />
-  {wideAvif && <source type="image/avif" srcset={`/images/${image}-wide.avif`} width={wide[0]} height={wide[1]} />}
+  {wideAvif && !pending && <source type="image/avif" srcset={`/images/${image}-wide.avif`} width={wide[0]} height={wide[1]} />}
   <img
-    src={widePath ?? `/images/${image}-wide.webp`}
+    src={pending ? thumb : full}
+    data-full={pending ? full : undefined}
     width={wide[0]} height={wide[1]} alt={alt ?? defaultAlt}
     loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ?? 'auto'}
     decoding={priority === 'high' ? 'auto' : 'async'}
