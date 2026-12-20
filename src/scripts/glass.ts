@@ -1,8 +1,11 @@
 import { motionEnabled } from './motion';
-// Light follows a pointer while the studio is in view. There is no idle render loop.
+
 const art = document.querySelector<HTMLElement>('[data-glass][data-responsive]');
 const piece = art?.querySelector<HTMLElement>('.glass-piece');
 const fine = matchMedia('(any-hover:hover) and (any-pointer:fine)');
+
+type Stroke = [number, number, boolean];
+type Light = (...point: Stroke) => void;
 
 if (art && piece && 'IntersectionObserver' in window) {
   const opening = art.parentElement!;
@@ -17,40 +20,81 @@ if (art && piece && 'IntersectionObserver' in window) {
     session = new AbortController();
     const { signal } = session;
     const passive = { passive:true, signal };
-    let x = 0;
-    let y = 0;
     let frame = 0;
     let height = opening.offsetHeight;
-    let width = innerWidth;
+    let stroke: Stroke | undefined;
+    let cast: Light | undefined;
+    let preparing = false;
+    let scrollChanged = true;
+    let pointer: [number, number, boolean] | undefined;
+
+    // A registered reflection plate still works in a browser without WebGL.
+    const sweep = () => {
+      if (piece.hasAttribute('data-sweep')) return;
+      piece.setAttribute('data-sweep', '');
+    };
+    piece.addEventListener('animationend', e => {
+      if (e.animationName==='sweep-light') piece.removeAttribute('data-sweep');
+    }, {signal});
+
+    const light: Light = (...point) => {
+      if (cast) return cast(...point);
+      stroke = point;
+      if (preparing) return;
+      preparing = true;
+      import('./relight').then(m => m.prepareLight(piece,signal)).catch(()=>undefined).then(render => {
+        if (signal.aborted) return;
+        cast = render ?? sweep;
+        if (stroke) cast(...stroke);
+      });
+    };
+
     const paint = () => {
       frame = 0;
+      if (pointer) {
+        const [x,y,press] = pointer;
+        pointer = undefined;
+        const rect = piece.getBoundingClientRect();
+        const u = (x-rect.left)/rect.width;
+        const v = (y-rect.top)/rect.height;
+        if (u>.19 && u<1 && v>.08 && v<.91) light(u,v,press);
+      }
+      if (!scrollChanged) return;
       const progress = Math.min(1, Math.max(0, scrollY / height));
-      // Separate individual transforms keep the dolly, scroll and pointer independent.
       piece.style.translate = '0 ' + (progress * Math.min(68, height * .075)).toFixed(2) + 'px';
       piece.style.opacity = (1 - progress * .52).toFixed(3);
-      piece.style.setProperty('--look-x', (x * -7).toFixed(2) + 'px');
-      piece.style.setProperty('--look-y', (y * -4).toFixed(2) + 'px');
-      piece.style.setProperty('--shine', (.36 * Math.hypot(x, y)).toFixed(2));
+      scrollChanged = false;
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
-    const reset = () => { x = y = 0; schedule(); };
-    signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once:true });
-    window.addEventListener('scroll', schedule, passive);
+    const reflect = (e:PointerEvent) => {
+      if (e.type==='pointermove' && e.pointerType==='touch') return;
+      if (e.target instanceof Element && e.target.closest('a,button')) return;
+      pointer = [e.clientX, e.clientY, e.type==='pointerdown'];
+      schedule();
+    };
+    signal.addEventListener('abort', () => {
+      cancelAnimationFrame(frame);
+      piece.removeAttribute('data-sweep');
+    }, { once:true });
+    window.addEventListener('scroll', () => { scrollChanged = true; schedule(); }, passive);
     window.addEventListener('resize', () => {
       height = opening.offsetHeight;
-      width = innerWidth;
-      reset();
+      scrollChanged = true;
+      schedule();
     }, passive);
-    if (fine.matches) {
-      opening.addEventListener('pointermove', event => {
-        if (event.pointerType === 'touch') return;
-        x = 2 * (event.clientX / width - .5);
-        y = 2 * ((event.clientY + scrollY) / height - .5);
-        schedule();
-      }, passive);
-      opening.addEventListener('pointerleave', reset, passive);
-      opening.addEventListener('pointercancel', reset, passive);
-    }
+    if (fine.matches) opening.addEventListener('pointermove', reflect, passive);
+    opening.addEventListener('pointerdown', reflect, passive);
+    // Four windows in the sculpture. Each link catches a different edge.
+    const facets = [[.31,.58],[.48,.41],[.59,.32],[.78,.46]];
+    opening.querySelectorAll<HTMLElement>('.service-index a').forEach((link,i) => {
+      const catchLight = () => {
+        pointer = undefined;
+        const point = facets[i];
+        if (point) light(point[0],point[1],true);
+      };
+      if (fine.matches) link.addEventListener('pointerenter', catchLight, passive);
+      link.addEventListener('focus', () => { if (link.matches(':focus-visible')) catchLight(); }, passive);
+    });
     paint();
   };
 
@@ -69,4 +113,3 @@ if (art && piece && 'IntersectionObserver' in window) {
   });
   addEventListener('pageshow', event => { if (event.persisted) observer.observe(art); });
 }
-export {};

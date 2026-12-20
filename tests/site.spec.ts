@@ -660,7 +660,7 @@ test("navigation stays open when the image finishes loading after a tap", async 
 test("reduced motion skips studio lighting resources and reveals all words",async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const requests:string[]=[];
-  page.on('request',r=>{if(/\/glass\/(glint|infrared)/.test(r.url()))requests.push(r.url())});
+  page.on('request',r=>{if(/\/glass\/(glint|infrared|arches-reflect|turn-reflect)/.test(r.url()))requests.push(r.url())});
   await page.goto('/');
   await expect(page.locator('[data-glass] canvas')).toBeHidden();
   await expect(page.locator('header .brand__text')).toHaveCSS('opacity','1');
@@ -734,7 +734,7 @@ test("the studio skips extra lighting on a constrained device", async ({page})=>
   await page.addInitScript(()=>{Object.defineProperty(navigator,'hardwareConcurrency',{value:2})});
   await page.goto('/');
   await expect(page.locator('[data-responsive]')).toHaveCount(0);
-  expect(await page.evaluate(()=>performance.getEntriesByType('resource').some(x=>/glass\/(infrared|glint)/.test(x.name)))).toBe(false);
+  expect(await page.evaluate(()=>performance.getEntriesByType('resource').some(x=>/glass\/(infrared|glint|arches-reflect|turn-reflect)/.test(x.name)))).toBe(false);
   await expect(page.locator('.glass-piece img')).toHaveCSS('opacity','1');
 });
 
@@ -1122,4 +1122,39 @@ test("rolling letters keep a single accessible name and a fixed hit target", asy
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('.nav-link.support-link').hover();
   await expect(page.locator('[data-rolling]')).toHaveCount(0);
+});
+
+test("reflection data waits for interaction and the studio stops when it leaves the screen",async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const requests:string[]=[];
+  page.on('request', r=>{ if (r.url().includes('arches-reflect.')) requests.push(r.url()); });
+  await page.goto('/');
+  const piece=page.locator('.glass-piece');
+  await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
+  await expect(piece).toHaveAttribute("style",/opacity/);
+  expect(requests).toHaveLength(0);
+  await page.keyboard.press('Tab');
+  await page.locator('.service-index a').nth(1).focus();
+  await expect.poll(()=>requests.length).toBe(1);
+  await expect(page.locator('.glass-piece:is([data-lit],[data-sweep])')).toHaveCount(1);
+  await expect(page.locator('.glass-piece:is([data-lit],[data-sweep])')).toHaveCount(0);
+  await page.locator('footer').evaluate(el=>el.scrollIntoView());
+  await expect(piece.locator('canvas')).toHaveCount(0);
+  await expect(piece).not.toHaveAttribute("style",/opacity/);
+});
+
+test("no WebGL still gives the reflection on demand, and reduced motion cancels it",async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.addInitScript(()=>{
+    Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:()=>null});
+  });
+  await page.goto('/');
+  const piece=page.locator('.glass-piece');
+  await expect(piece).toHaveAttribute('style',/opacity/);
+  await page.mouse.click(1040,343);
+  await expect(piece).toHaveAttribute('data-sweep','');
+  await expect(piece.locator('canvas')).toHaveCount(0);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(piece).not.toHaveAttribute('data-sweep','');
+  await expect(piece.locator('img')).toBeVisible();
 });

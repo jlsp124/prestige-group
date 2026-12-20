@@ -38,10 +38,7 @@
 .opening[data-entrance] .glass-fallback { visibility:hidden; }
 @media screen {
   .glass-piece { transform-origin:63% 38%; }
-  .glass-piece picture {
-    translate:var(--look-x, 0px) var(--look-y, 0px);
-    transition:translate var(--text) var(--ease);
-  }
+  .glass-piece .reflected-light { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
   .opening[data-entrance] .glass-piece::after,
   .opening[data-entrance] .glass-piece picture::after {
     content:"";
@@ -72,19 +69,25 @@
   @keyframes develop-glass { from { transform:scale(1.071) rotate(-2deg); } to { transform:none; } }
   @keyframes key-light { from { opacity:.11; } to { opacity:1; } }
   @keyframes filament { from { opacity:.88; } 65%,to { opacity:0; } }
-  @keyframes studio-return { from { opacity:0; } 46% { opacity:.62; } to { opacity:var(--shine,0); } }
+  @keyframes studio-return { from { opacity:0; } 46% { opacity:.62; } to { opacity:0; } }
   @keyframes set-heading { from { transform:translateX(.34rem); } to { transform:none; } }
   @keyframes set-brand { from { transform:scale(.93); } to { transform:none; } }
 }
-@media (any-hover:hover) and (any-pointer:fine) {
-  [data-effects=on] [data-glass][data-responsive] .glass-piece picture::after {
+@media screen {
+  [data-effects=on] .glass-piece[data-sweep] picture::after {
     content:"";
     position:absolute;
     inset:0;
     background:url(/glass/glint.webp) center/contain;
-    opacity:var(--shine,0);
     mix-blend-mode:screen;
-    transition:opacity var(--change) var(--ease);
+    mask-image:linear-gradient(112deg,transparent 31%,black 45%,#0004 50%,black 54%,transparent 64%);
+    mask-size:350% 100%;
+    animation:sweep-light 980ms var(--settle) both;
+  }
+  @keyframes sweep-light {
+    from { mask-position:100% 0; opacity:0; }
+    28%,56% { opacity:1; }
+    to { mask-position:0 0; opacity:0; }
   }
 }
 .opening__art::after {

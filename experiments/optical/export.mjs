@@ -53,6 +53,17 @@ if (use('intercom')) {
     await encode(source,resolve(images,'intercom-'+label),width,64,true);
   }
 }
+if (use('reflection')) {
+  await mkdir(glass,{recursive:true});
+  for (const id of ['arches','turn']) {
+    const source = resolve('cook/checkpoints/local/bake',id+'-reflect.png');
+    // Store directions in the first two channels. Chroma subsampling would
+    // bleed values between opposing faces along the roll of the bevel.
+    const info=await sharp(source).resize(1080).avif({quality:80,chromaSubsampling:'4:4:4',effort:5})
+      .toFile(resolve(glass,id+'-reflect.avif'));
+    console.log(id,info.size);
+  }
+}
 if (use('lights')) {
   await mkdir(glass,{recursive:true});
   for(const id of ['infrared','glint']) {
