@@ -59,22 +59,26 @@ function material(gl:WebGL2RenderingContext, image:HTMLImageElement, map:HTMLIma
 
 // Keep the developed, sharp still underneath the material for every frame.
 // Only the changed light is composited during the short life of a stroke.
-export async function prepareLight(piece: HTMLElement, signal: AbortSignal) {
-  const img=piece.querySelector('img')!;
-  const map=new Image();
-  map.fetchPriority='low';
-  map.src='/glass/arches-reflect.avif';
-  await Promise.all([map.decode(),img.decode()]);
+export async function prepareLight(piece: HTMLElement, signal: AbortSignal, fallback: () => void) {
   if (signal.aborted) return;
   const canvas=document.createElement('canvas');
   canvas.className='reflected-light';
-  const size=Math.max(480,Math.min(1280,Math.round(piece.offsetWidth*Math.min(1.25,devicePixelRatio))));
-  canvas.width=canvas.height=size;
+  // Check the renderer before paying for the reflection map or a large surface.
+  canvas.width=canvas.height=1;
   const gl=canvas.getContext('webgl2',{
     alpha:true, antialias:false, depth:false, stencil:false,
     premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power',
   });
   if (!gl) return;
+  const img=piece.querySelector('img')!;
+  const map=new Image();
+  map.fetchPriority='low';
+  map.src='/glass/arches-reflect.avif';
+  await Promise.all([map.decode(),img.decode()]);
+  if (signal.aborted || gl.isContextLost()) return;
+  const size=Math.max(480,Math.min(1280,Math.round(piece.offsetWidth*Math.min(1.25,devicePixelRatio))));
+  canvas.width=canvas.height=size;
+  gl.viewport(0,0,size,size);
   const surface=material(gl,img,map);
   if (!surface) return;
   const waves=new Pressure();
@@ -83,15 +87,20 @@ export async function prepareLight(piece: HTMLElement, signal: AbortSignal) {
   let energy=0, speed=0, delta=0, pending=false, alive=true;
   let samples=0, slow=0;
   const stop=()=>{
+    if (!alive) return;
     if (frame) cancelAnimationFrame(frame);
     frame=0;
     alive=false;
+    signal.removeEventListener('abort',stop);
     piece.removeAttribute('data-lit');
     canvas.remove();
     surface.destroy();
   };
   signal.addEventListener('abort',stop,{once:true});
-  canvas.addEventListener('webglcontextlost',stop,{once:true,signal});
+  canvas.addEventListener('webglcontextlost',()=>{
+    stop();
+    fallback();
+  },{once:true,signal});
   piece.append(canvas);
   const draw=(now:number)=>{
     const dt=Math.min(50,Math.max(1,now-time));

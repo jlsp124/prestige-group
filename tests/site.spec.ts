@@ -1167,9 +1167,18 @@ test("reflection data waits for interaction and the studio stops when it leaves 
   expect(requests).toHaveLength(0);
   await page.keyboard.press('Tab');
   await page.locator('.service-index a').nth(1).focus();
-  await expect.poll(()=>requests.length).toBe(1);
   await expect(page.locator('.glass-piece:is([data-lit],[data-sweep])')).toHaveCount(1);
+  const canvas=piece.locator('.reflected-light');
+  if (await canvas.count()) expect(requests).toHaveLength(1);
   await expect(page.locator('.glass-piece:is([data-lit],[data-sweep])')).toHaveCount(0);
+  if (await canvas.count()) {
+    await canvas.dispatchEvent('webglcontextlost');
+    await expect(canvas).toHaveCount(0);
+    await page.locator('.service-index a').nth(2).focus();
+    await expect(piece).toHaveAttribute('data-sweep','');
+    await expect(piece.locator('img')).toBeVisible();
+    expect(requests).toHaveLength(1);
+  }
   await page.locator('footer').evaluate(el=>el.scrollIntoView());
   await expect(piece.locator('canvas')).toHaveCount(0);
   await expect(piece).not.toHaveAttribute("style",/opacity/);
@@ -1177,6 +1186,8 @@ test("reflection data waits for interaction and the studio stops when it leaves 
 
 test("no WebGL still gives the reflection on demand, and reduced motion cancels it",async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
+  const maps:string[]=[];
+  page.on('request', r=>{ if (r.url().includes('arches-reflect.')) maps.push(r.url()); });
   await page.addInitScript(()=>{
     Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:()=>null});
   });
@@ -1186,6 +1197,7 @@ test("no WebGL still gives the reflection on demand, and reduced motion cancels 
   await page.mouse.click(1040,343);
   await expect(piece).toHaveAttribute('data-sweep','');
   await expect(piece.locator('canvas')).toHaveCount(0);
+  expect(maps).toHaveLength(0);
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(piece).not.toHaveAttribute('data-sweep','');
   await expect(piece.locator('img')).toBeVisible();

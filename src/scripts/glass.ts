@@ -42,7 +42,8 @@ if (art && piece && 'IntersectionObserver' in window) {
       stroke = point;
       if (preparing) return;
       preparing = true;
-      import('./relight').then(m => m.prepareLight(piece,signal)).catch(()=>undefined).then(render => {
+      const usePlate = () => { cast = sweep; };
+      import('./relight').then(m => m.prepareLight(piece,signal,usePlate)).catch(()=>undefined).then(render => {
         if (signal.aborted) return;
         cast = render ?? sweep;
         if (stroke) cast(...stroke);
