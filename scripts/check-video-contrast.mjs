@@ -13,6 +13,11 @@ try {
   for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900]]) {
     await p.setViewportSize({width,height});
     await visit(p,'/monitoring/remote-video-monitoring/');
+    const inks=await p.locator('.guide-film :is(.interior-lead,.division-phone__provider)').evaluateAll(
+      list=>list.map(el=>getComputedStyle(el).color));
+    if (inks.length!==2 || inks.some(colour=>colour!=='rgb(238, 239, 242)')) {
+      throw Error('Check the lead and provider colour over the video at '+width);
+    }
     const button=p.locator('[data-video-control]');
     const label=p.locator('[data-film-caption]');
     const film=p.locator('[data-property-motion]');

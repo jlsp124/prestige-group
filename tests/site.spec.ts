@@ -1427,6 +1427,18 @@ test("entrance comparison supports dragging, keys and two non-drag alternatives"
   await expect(full).toHaveAttribute('aria-pressed','true');
   await full.click();
   await expect(slider).toHaveValue("50");
+  // At tablet width there is room for the general 41ch measure to replace
+  // the intended camera introduction if stylesheet order changes.
+  await page.setViewportSize({width:768,height:1024});
+  expect(await page.locator('.guide-camera .interior-lead').evaluate(async el=>{
+    await document.fonts.ready;
+    const ruler=document.createElement('span');
+    ruler.style.cssText='position:absolute;visibility:hidden;width:36ch';
+    el.append(ruler);
+    const error=Math.abs(parseFloat(getComputedStyle(el).maxWidth)-ruler.getBoundingClientRect().width);
+    ruler.remove();
+    return error;
+  })).toBeLessThan(1);
   const touch=await browser.newContext({baseURL,hasTouch:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
   try {
     await blockOffSite(touch,baseURL);

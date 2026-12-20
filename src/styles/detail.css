@@ -31,7 +31,7 @@
 .guide-topics { align-self:start; position:sticky; top: calc(var(--scroll-offset) + 1.4rem); padding-right:12%; }
 .guide-camera .guide-grid { grid-template-columns:minmax(0, .83fr) minmax(0,1.17fr); }
 .guide-camera h1 { font-size:clamp(2.55rem,5.2vw,5.9rem); }
-.guide-camera .interior-lead { max-width:36ch; }
+.guide-camera .service-intro { --intro-measure:36ch; }
 .guide-views .wrap { row-gap:var(--space); }
 .guide-views :is(.guide-answers,.guide-margin) { display:contents; }
 .guide-views .guide-topics { position:static; grid-area:1/1; }
@@ -163,7 +163,9 @@
 
 .guide-film { position:relative; isolation:isolate; }
 .guide-film :is(.breadcrumb,h1,.service-intro) { position:relative; z-index:1; }
-.guide-film .interior-lead,.guide-film .division-phone__provider { color:#eeeff2; }
+/* Both the lead and the provider use the lighter ink above the film,
+   independent of the order in which component CSS reaches the page. */
+.guide-film .service-intro { --muted:#eeeff2; }
 .guide-film .guide-visual { background:var(--night); }
 .guide-film .guide-visual::after {
   content:'';
