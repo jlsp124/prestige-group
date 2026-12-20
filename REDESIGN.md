@@ -28,6 +28,8 @@ The [editorial guide](docs/editorial.md) sets the voice and control language. [H
 
 ## Creative direction and typography decisions
 
+[Live reference study](research/optical-interactions.md) covers thirty destinations, direct control timings, four consecutive-frame comparisons, developer footage and motion technique notes. The motion should carry information between states without holding a visitor in the introduction.
+
 Compare glass, environment and type as separate openings. Preserve the existing shield. Test real Canadian service language, provider names, numbers and controls in five or more type families before selecting a system.
 
 ## Motion specifications and component inventory
@@ -54,7 +56,7 @@ A source-by-source comparison against the original ignored HTML requires the ori
 
 - [x] 1. Recheck business evidence, map every route and visitor journey
 - [x] 2. Write and edit the entire site and its task states
-- [ ] 3. Study live references, timings, licences and interaction patterns
+- [x] 3. Study live references, timings, licences and interaction patterns
 - [ ] 4. Compare rendered openings and type and choose a system
 - [ ] 5. Produce and verify original assets and fallbacks
 - [ ] 6. Implement the full private site and preserve functionality
