@@ -464,7 +464,7 @@ test("quote demonstration validates fields and makes no request or persistence",
   const submit = form.getByRole("button", { name: /preview quote request/i });
   const name = form.getByLabel("Full name");
   await expect(submit).toBeEnabled();
-  await expect(form.getByLabel("Service", { exact: true })).toHaveValue("safety");
+  await expect(form.getByRole("radio", { name: "Worker safety",exact:true })).toBeChecked();
   await submit.click();
   await expect(name).toBeFocused();
   await expect(name).toHaveAttribute("aria-invalid", "true");
@@ -474,7 +474,7 @@ test("quote demonstration validates fields and makes no request or persistence",
   const urlBefore = page.url();
   await name.fill("QA Visitor");
   await form.getByLabel("Email address").fill("visitor@example.test");
-  await form.getByLabel("Service", { exact: true }).selectOption({ index: 1 });
+  await form.getByRole("radio",{ name:"Security systems",exact:true }).check();
   await form.getByLabel("Town or city", { exact: true }).fill("Kamloops");
   await form.getByLabel(/project details/i).fill("Local evaluation only.");
   await submit.click();
@@ -494,6 +494,7 @@ test("quote demonstration validates fields and makes no request or persistence",
   expect(state).toEqual({ localStorage: 0, sessionStorage: 0, databases: 0 });
   expect(await page.context().cookies()).toEqual([]);
   expect(requests).toEqual([]);
+  expect(await form.evaluate((el:HTMLFormElement)=>[...new FormData(el).keys()])).toEqual([]);
   await form.getByLabel("Town or city", { exact: true }).fill("Vernon");
   await expect(form.getByRole("region", { name: "Request details" })).toBeHidden();
   await submit.click();
@@ -502,7 +503,7 @@ test("quote demonstration validates fields and makes no request or persistence",
   await form.getByRole("button", { name: "Clear the form" }).click();
   await expect(name).toBeFocused();
   await expect(name).toHaveValue("");
-  await expect(form.getByLabel("Service", { exact: true })).toHaveValue("safety");
+  await expect(form.getByRole("radio", { name: "Worker safety",exact:true })).toBeChecked();
   await expect(form.getByRole("region", { name: "Request details" })).toBeHidden();
 });
 
@@ -840,7 +841,7 @@ test("all regional quote and phone paths retain the named market contact",async 
     await page.keyboard.press("Escape");
     await expect.poll(()=>page.evaluate(()=>!!history.state?.prestigeCall)).toBe(false);
     await page.locator(".market-plan > a").click();
-    await expect(page.locator("#quote-service")).toHaveValue("answering");
+    await expect(page.getByRole("radio",{name:"Call answering"})).toBeChecked();
     await expect(page.locator(".quote-call a.action:visible")).toHaveAttribute("href",contact!);
     await expect(page.locator(".quote-provider:visible")).toContainText(name);
     await page.locator("header [data-call]").click();
@@ -849,7 +850,7 @@ test("all regional quote and phone paths retain the named market contact",async 
     expect(new Set(targets).size).toBe(targets.length);
     await page.keyboard.press("Escape");
     await expect.poll(()=>page.evaluate(()=>!!history.state?.prestigeCall)).toBe(false);
-    await page.locator("#quote-service").selectOption("security");
+    await page.getByRole("radio",{name:"Security systems"}).check();
     await expect(page.locator(".quote-call a.action:visible")).toHaveAttribute("href","tel:+17784754320");
   }
 });
@@ -857,7 +858,7 @@ test("all regional quote and phone paths retain the named market contact",async 
 test("equipment enquiries, unknown markets and regional worksheet previews keep the correct action",async ({page})=>{
   await page.goto("/worker-safety/industrial-monitoring/");
   await page.locator(".service-intro a[href^='/quote/']").click();
-  await expect(page.locator("#quote-service")).toHaveValue("equipment");
+  await expect(page.getByRole("radio",{name:"Equipment alerts"})).toBeChecked();
   await expect(page.locator(".quote-call a.action:visible")).toHaveAttribute("href","tel:+13067817111");
   await page.goto("/quote/?service=answering&market=unknown-town");
   await expect(page.locator(".quote-call a:visible")).toHaveCount(3);

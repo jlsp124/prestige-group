@@ -33,7 +33,7 @@ try {
     await p.goto(path+query);
     await p.waitForSelector('#quote-service:enabled');
     assert.equal(new URL(p.url()).search,query);
-    assert.equal(await p.locator('#quote-service').inputValue(),'answering');
+    assert.equal(await p.locator('#quote-service :checked').inputValue(),'answering');
     assert.equal(await p.locator('.quote-call a.action:visible').getAttribute('href'),'tel:+13067817111');
     results.push({path:path+query,status:200});
   }

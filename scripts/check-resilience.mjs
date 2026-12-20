@@ -60,7 +60,7 @@ try {
   p.on('request',()=>requests++);
   await p.locator('#quote-name').fill('A'.repeat(100));
   await p.locator('#quote-email').fill('t'.repeat(62)+'@example.test');
-  await p.locator('#quote-service').selectOption('security');
+  await p.locator('#quote-service [value=security]').check();
   await p.locator('#quote-city').fill('B'.repeat(100));
   await p.locator('#quote-details').fill('x'.repeat(1200));
   await p.locator('.quote-submit-row button').tap();
