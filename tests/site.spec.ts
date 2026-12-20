@@ -2023,6 +2023,14 @@ test("reopening a menu during its exit and tabbing after Escape skip hidden link
     await page.keyboard.press('Tab');
     await expect(disclosure.locator('a').first()).toBeFocused();
     await expect(disclosure.locator('.menu-list')).toHaveCSS('clip-path','none');
+    if (width===1440) {
+      // Focus releases every picture, including the last delayed one.
+      const revealed=await disclosure.locator('.menu-photo').evaluateAll(photos=>photos.map(photo=>{
+        const style=getComputedStyle(photo);
+        return style.visibility==='visible' && style.clipPath==='none';
+      }));
+      expect(revealed).toEqual([true,true,true,true]);
+    }
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();
     await expect(disclosure.locator('.menu-panel')).toHaveJSProperty('inert',true);

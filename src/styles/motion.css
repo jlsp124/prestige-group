@@ -105,9 +105,12 @@ button[type="reset"]:disabled { opacity:.56; }
     clip-path:ellipse(102% 0% at 50% 0);
     transition:clip-path 223ms cubic-bezier(.66,0,.32,1) calc(17ms * (3 - var(--index)));
   }
+  /* Paint each image when its mask starts moving. A zero-height mask
+     alone still made the browser draw four filtered plates on the click. */
   [data-menu][open] .menu-photo {
+    --photo-start:calc(92ms + var(--index) * 60ms);
     clip-path:ellipse(102% 117% at 50% 0);
-    transition:clip-path 550ms var(--ease) calc(92ms + var(--index) * 60ms);
+    transition:clip-path 550ms var(--ease) var(--photo-start),visibility 0s linear var(--photo-start);
   }
   /* A key can go straight to the final destination in the first frame.
      Expose targets and their outlines even during a fast traversal. */
@@ -142,7 +145,7 @@ button[type="reset"]:disabled { opacity:.56; }
       clip-path:inset(0 0 100%);
       translate:0 .52em;
     }
-    [data-menu][open] .menu-photo { clip-path:ellipse(102% 0% at 50% 0); }
+    [data-menu][open] .menu-photo { clip-path:ellipse(102% 0% at 50% 0); visibility:hidden; }
     [data-menu][open] .menu-shade { opacity:0; }
     [data-menu][open] .menu-list { clip-path:ellipse(125% 0% at 50% 0%); }
   }
