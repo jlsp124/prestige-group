@@ -68,6 +68,10 @@ The second pass refined optical alignment, type measure, contact targets and pho
 
 The third pass covered the [phone example](docs/optical/revisions/03-example.webp), [navigation frames](docs/optical/revisions/03-route.webp) and [alarm sequence](docs/optical/revisions/03-monitoring.webp). Checked all 62 pairs again. Fixed a stale fragment on Call dismissal, missed keyboard links, image readiness on a cold browser, mixed scenes and the desktop reading layout with motion disabled. Added regression tests for these cases.
 
+## Review at interaction scale
+
+The [local motion player](docs/optical/motion.html) pairs Prestige recordings with production gestures in the original workspace. Links, observed timings, adaptations and award records are in the [gesture inventory](research/optical-gestures.md). The [second design review](cook/optical/ROUNDS.md) records work on spacing, glass, controls, the menu and the service illustrations. Reference films stay out of the repository. The private comparison is distinct from the visitor-facing site.
+
 ## Remaining defects
 
 The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored four visible shortcuts. In the build the artwork uses the height left by the title, action and direct links. A second inspection at 320 × 568 and 768 × 844 confirmed the picture no longer intersects the words. The interruption tests caught translucent menu copy, a delayed focusable state and displaced scroll positions. The [updated controls](src/styles/motion.css) and scroll targets now preserve legibility and keyboard operation.

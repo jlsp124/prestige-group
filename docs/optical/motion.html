@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Interaction studies · Prestige Group</title>
+  <link rel="icon" href="../../public/shield.svg">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="studies.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+<body>
+  <header>
+    <a href="http://127.0.0.1:4321/" class="wordmark"><img src="../../public/glass/shield.webp" width="38" height="42" alt=""><span><b>Prestige</b> Group</span></a>
+    <div><span>Private design review</span><a href="http://127.0.0.1:4321/" target="_blank" rel="noreferrer">Open preview ↗</a></div>
+  </header>
+  <main>
+    <aside>
+      <h1>Motion studies</h1>
+      <p id="count"></p>
+      <nav aria-label="Interactions" id="index"></nav>
+    </aside>
+    <section aria-labelledby="title">
+      <div class="step">
+        <span id="where"></span>
+        <div>
+          <button id="back" title="Previous study" aria-label="Previous study">←</button>
+          <button id="next" title="Next study" aria-label="Next study">→</button>
+        </div>
+      </div>
+      <h2 id="title" aria-live="polite"></h2>
+      <div class="compare">
+        <figure>
+          <figcaption><span>Reference</span><a target="_blank" rel="noreferrer" id="source"></a></figcaption>
+          <div class="screen">
+            <video playsinline muted preload="auto" id="reference" aria-label="Reference recording, silent"></video>
+            <p hidden id="lost">The reference film stays in the original private workspace. Use the live link above to try this gesture.</p>
+          </div>
+        </figure>
+        <figure>
+          <figcaption><span>Prestige</span><a target="_blank" rel="noreferrer" id="local"></a></figcaption>
+          <div class="screen"><video playsinline muted preload="auto" id="study" aria-label="Prestige recording, silent"></video></div>
+        </figure>
+      </div>
+      <div class="transport" role="group" aria-label="Compare recordings">
+        <button id="play">Play together</button>
+        <input type="range" min="0" step="0.005" value="0" max="1" id="scrub" aria-label="Playback in seconds">
+        <output for="scrub" id="time"></output>
+        <button aria-label="Play at half speed" aria-pressed="false" id="rate">½ speed</button>
+      </div>
+      <div class="notes">
+        <div><h3>Try it on the live site</h3><p id="gesture"></p></div>
+        <div><h3>What happens on Prestige</h3><p id="treatment"></p></div>
+      </div>
+      <div class="source"><a id="award" target="_blank" rel="noreferrer"></a><a id="maker" target="_blank" rel="noreferrer" hidden>Studio credit ↗</a><span id="tag"></span></div>
+      <details><summary>About these comparisons</summary>
+        <p>Recorded on 20 December 2026 in Chrome. The clips pair the same kind of gesture or interaction. They retain the timing of each page. Some examples are cropped to the relevant control. The reference may change after capture. The award link identifies the winning work, and the studio credit connects the live example to its maker where needed.</p>
+        <p>Prestige uses original code and artwork. The reference sites’ short research clips are private, stay outside version control and never enter the website build. Please keep this review local.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

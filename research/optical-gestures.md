@@ -12,6 +12,8 @@ Refresh these references with a desktop pointer and motion enabled. Sites change
 
 - **GSAP.** [Two 2024 Webby wins](https://winners.webbyawards.com/2024/websites-and-mobile-sites/features-design/best-use-of-animation-or-motion-graphics/280302/gsap) including Best Use of Animation or Motion Graphics. The live references below are the product website. Prestige uses its own CSS, web animations, TypeScript and GLSL.
 
+- **Stripe.** [CSS Awards recorded stripe.com as Website of the Day in December 2020](https://www.cssawards.org/sites/stripe). This comparison is with the current global page by the company.
+
 ## Microinteractions you can reproduce
 
 | Open the reference | Exact action and observed result | Try it here |
@@ -44,5 +46,13 @@ Refresh these references with a desktop pointer and motion enabled. Sites change
 | [Apple · Buy iPhone](https://www.apple.com/ca/shop/buy-iphone/iphone-17) | In **Frequently Asked Questions** open and close **What is eSIM?**. The chevron turns and the space changes under a stationary question. | Under **Common questions** and on the service and city pages, the answer opens over 320 ms and closes over 185 ms. A red line marks open answers. Jumping directly to the answer with a keyboard finishes the reveal at once. |
 | [Apple iPhone](https://www.apple.com/ca/iphone/) | Open **iPhone and AirPods** in the group with **iPhone and Mac**. The previous answer folds. A different product comes into focus in the same picture space. | [Planning an installation](http://127.0.0.1:4321/security/#plan-title). Each question changes the light in a single model shop. The cable, the field of view or the two doors take turns in red as the answer opens. Closing all three restores the empty example. |
 | [OFF+BRAND contact](https://www.itsoffbrand.com/contact) | In the group asking which services are needed, choose **Design**. The light, outlined capsule becomes a dark one with contrasting text. Do not send the form. | [Get a quote](http://127.0.0.1:4321/quote/). Select the service. Prestige uses the inverse, dark to ivory in 185 ms. Our native single-choice group updates the correct phone and preparation list in place. The worksheet belongs only to the example and cannot send a quote request. |
+
+## Illustrating a service
+
+| Production gesture | Visible result | Prestige adaptation |
+| --- | --- | --- |
+| [GSAP SVG](https://gsap.com/svg/). Reload and stay above the fold. | A stroke draws its descending loops left to right. The playhead then sweeps along the curve. | [Telephone answering](http://127.0.0.1:4321/answering/). Each choice draws its own 21-curve wave in 920 ms. A bead crosses the central line over 1180 ms. Operator and destination marks echo the passage in order. |
+| [GSAP SVG](https://gsap.com/svg/). Watch the second pass. | The flower rotates, following the stroke as it disappears. | [Shift example](http://127.0.0.1:4321/worker-safety/#check-ins). A point travels the selected branch in 730 ms, extending the stroke. The clock hand turns as the route changes. Both outcomes remain visible. The question uses the same folding behaviour as other disclosures. |
+| [Stripe Global](https://stripe.com/en-ca/global). Watch the top without scrolling. | Thin lines with light heads move across a turning, dotted globe and brighten at a destination. | [Monitoring](http://127.0.0.1:4321/monitoring/). A single illustrative route begins when the visitor reaches the lens. One destination at Kamloops on a locally drawn Earth. The scroll controls the arc. Moving the pointer changes the projection of the land, label and endpoint together. The smaller view keeps the sphere still. |
 
 These are measurements of movement in the browser. A sampling interval of about 16.7 ms, capture cost and application scheduling limit precision. They do not establish a third-party easing function. Direct element positions and full image captures were checked independently. The raw observations stay inside the ignored local `references/captures/encore/` directory.
