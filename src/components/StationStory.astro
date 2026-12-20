@@ -34,7 +34,7 @@ const steps = [
   <div class="wrap">
     <div class="station-story__sequence">
       <div class="station-story__intro">
-        <h2 id="response-heading">What happens<br />to an alarm?</h2>
+        <h2 id="response-heading">What happens after an alarm?</h2>
         <p>An example from a shop after closing.</p>
       </div>
 
@@ -101,16 +101,16 @@ const steps = [
 
 <style>
   .station-story {
-    --station-white: #f2f0eb;
-    --station-muted: #a9a9aa;
-    --station-panel: #0b0b0d;
-    --station-grid: #333338;
-    --station-red: #ff555d;
-    --station-step-offset: 43vh;
+    --station-white: var(--ink);
+    --station-muted: var(--muted);
+    --station-panel: var(--navy);
+    --station-grid: var(--line);
+    --station-red: var(--signal);
+    --station-step-offset: max(1rem, 43vh - var(--scroll-offset));
     isolation: isolate;
     position: relative;
     padding-block: clamp(3.6rem, 8.3vw, 8rem) clamp(3.2rem, 6vw, 6.5rem);
-    background: #070708;
+    background: var(--night);
     color: var(--station-white);
   }
 
@@ -123,9 +123,7 @@ const steps = [
 
   .station-story__intro h2 {
     max-inline-size: 15ch;
-    font: 440 clamp(2.75rem, 5.55vw, 7.25rem) / .94 var(--display);
-    letter-spacing: -.065em;
-    text-wrap: initial;
+    text-wrap:balance;
   }
 
   .station-story__intro p {
@@ -151,7 +149,7 @@ const steps = [
     align-self: start;
     justify-self: end;
   }
-  .station-story[data-station-pin] .station-story__display { position: sticky; inset-block-start: clamp(.65rem, 6vh, 4rem); }
+  .station-story[data-station-pin] .station-story__display { position: sticky; inset-block-start: calc(var(--scroll-offset) + 1rem); }
 
   .station-story__nav {
     display: flex;
@@ -165,7 +163,7 @@ const steps = [
     display: grid;
     align-content: center;
     min-block-size: 54px;
-    color: #c4c4c5;
+    color: var(--muted);
     font: 510 clamp(.875rem, 1.25vw, 1.125rem) / 1.2 var(--body);
     text-decoration: none;
   }
@@ -201,14 +199,14 @@ const steps = [
     margin: 0;
     max-inline-size: 17ch;
     color: var(--station-white);
-    font: 460 clamp(1.52rem, 3vw, 3rem) / 1.02 var(--display);
-    letter-spacing: -.045em;
+    font: 490 clamp(1.52rem, 2.7vw, 2.85rem) / 1.12 var(--display);
+    letter-spacing: -.032em;
     text-wrap: balance;
   }
 
   .station-story__step p {
     margin-block: .86rem .78rem;
-    color: #bdbdbf;
+    color: var(--muted);
     font-size: clamp(.98rem, 1.32vw, 1.16rem);
     line-height: 1.52;
     max-inline-size: 38ch;
@@ -320,7 +318,7 @@ const steps = [
   .station-scene__photograph :global(img) {
     object-fit: cover;
     object-position: 51% 49%;
-    filter: saturate(.12) contrast(1.12) brightness(.79);
+    filter: saturate(.72) brightness(.85);
   }
 
   .station-scene__photograph::after {
@@ -347,7 +345,7 @@ const steps = [
 
   @media (max-width: 760px) {
     .station-story {
-      --station-step-offset: 14vh;
+      --station-step-offset: max(.5rem, 14vh - var(--scroll-offset));
     }
 
     .station-story__intro {
@@ -355,7 +353,7 @@ const steps = [
       padding-block-end: 1.3rem;
     }
 
-    .station-story__intro h2 { font-size: clamp(2.74rem, 10.7vw, 4.5rem); }
+    .station-story__intro h2 { max-width:18ch; }
 
     .station-story__sequence { display: block; }
     .station-story__display {
@@ -363,9 +361,9 @@ const steps = [
       padding-block-end: .72rem;
       max-inline-size: none;
       border-top: 1px solid var(--station-grid);
-      background: #070708;
+      background: var(--night);
     }
-    .station-story[data-station-pin] .station-story__display { inset-block-start: 0; }
+    .station-story[data-station-pin] .station-story__display { inset-block-start: var(--scroll-offset); }
 
     .station-story__nav {
       gap: 0;

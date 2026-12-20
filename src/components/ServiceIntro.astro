@@ -1,0 +1,24 @@
+---
+import Arrow from './Arrow.astro';
+import ProviderLine from './divisions/ProviderLine.astro';
+import { legacyContacts } from './utility/legacyContacts';
+import { divisions } from '../content/site';
+import type { DetailPage } from '../content/schema';
+
+interface Props { page: DetailPage; }
+const { page } = Astro.props;
+const service = divisions[page.division];
+const provider = legacyContacts.find(({servicePath}) => servicePath === service.href)!;
+const overview = page.path === service.href;
+---
+<div class="service-intro">
+  <p class="interior-lead">{page.lead}</p>
+  <ProviderLine provider={provider} label={'Call ' + provider.name}>
+    <slot>
+      <a class="text-link" href={'/quote/?service='+page.division}>{overview ? 'Get a quote' : 'Ask about pricing'} <Arrow size={18} direction="diagonal" /></a>
+    </slot>
+  </ProviderLine>
+</div>
+<style>
+  .interior-lead { max-width: 41ch; }
+</style>

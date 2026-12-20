@@ -124,7 +124,8 @@ function installStationStory(root: HTMLElement) {
     const width = map.clientWidth;
     const height = display.offsetHeight;
     screen = window.innerHeight;
-    const pinned = !motion.matches && screen > 510 && height < screen * (narrow.matches ? .64 : .82);
+    const header = document.querySelector(".masthead")?.clientHeight ?? 0;
+    const pinned = !motion.matches && screen > 510 && height + header < screen * (narrow.matches ? .68 : .94);
     root.toggleAttribute("data-station-pin", pinned);
     if (narrow.matches && pinned) root.style.setProperty("--station-step-offset", (height + 9) + "px");
     else root.style.removeProperty("--station-step-offset");

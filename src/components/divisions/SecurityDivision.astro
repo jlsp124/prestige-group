@@ -1,89 +1,62 @@
 ---
 import Arrow from '../Arrow.astro';
 import Photo from '../Photo.astro';
-import ProviderLine from './ProviderLine.astro';
-import { legacyContacts } from '../utility/legacyContacts';
+import ServiceIntro from '../ServiceIntro.astro';
 import type { DetailPage, ImageKey } from '../../content/schema';
 
 interface Props { page: DetailPage }
 const { page } = Astro.props;
-const provider = legacyContacts.find(({ id }) => id === 'hewberry')!;
 const options: { image: ImageKey; href: string; name: string; text: string }[] = [
-  { image: 'wiring', href: '/security/alarm-systems/', name: 'Alarm systems', text: 'New systems, upgrades and prewiring' },
-  { image: 'equipment', href: '/security/video-surveillance/', name: 'Security cameras', text: 'Camera placement and recording' },
-  { image: 'access', href: '/security/access-control/', name: 'Door access', text: 'Manage who can use each entrance' },
+  { image: 'wiring', href: '/security/alarm-systems/', name: 'Alarm systems', text: 'New panels, upgrades and prewiring' },
+  { image: 'equipment', href: '/security/video-surveillance/', name: 'Security cameras', text: 'Placement, lighting and recording' },
+  { image: 'access', href: '/security/access-control/', name: 'Door access', text: 'Keys, cards and entry schedules' },
 ];
 ---
-<section class="hero security-hero" aria-labelledby="security-title">
-  <div class="wrap security-hero__grid">
-    <div class="security-hero__copy">
-      <h1 id="security-title">Security <br />systems</h1>
-      <p class="division-lead">{page.lead}</p>
-      <ProviderLine provider={provider} label="Call Hewberry Alarms" />
+<section class="hero security-hero" aria-labelledby="security-title" data-choices>
+  <div class="wrap">
+    <div class="security-opening">
+      <div class="security-opening__copy">
+        <h1 id="security-title">Security systems</h1>
+        <ServiceIntro page={page} />
+      </div>
+      <div class="security-view" aria-hidden="true">
+        <div class="security-view__frame" data-picture="access" data-selected>
+          <Photo image="access" priority="high" alt="" />
+        </div>
+        {options.filter(({image}) => image!=='access').map(({image}) =>
+          <div class="security-view__frame" data-picture={image}>
+            <template><Photo image={image} priority="low" alt="" /></template>
+          </div>
+        )}
+      </div>
     </div>
-    <nav class="security-choices" aria-label="Installation services">
-      {options.map((option) => (
-        <a href={option.href} data-security-choice={option.image}>
-          <span><strong>{option.name}</strong><small>{option.text}</small></span>
-          <Arrow class="division-arrow" size={20} />
+    <nav class="installation-types" aria-label="Installation services">
+      {options.map(({image,href,name,text}) => (
+        <a href={href} data-choice={image}>
+          <span><strong>{name}</strong><span>{text}</span></span>
+          <Arrow size={24} />
         </a>
       ))}
     </nav>
-    <div class="security-aperture" aria-hidden="true">
-      <div class="security-aperture__view view-access">
-        <Photo image="access" priority="high" alt="" />
+  </div>
+</section>
+<section class="planning paper">
+  <div class="wrap">
+    <div class="planning-header">
+      <h2>Planning an installation</h2>
+      <p class="lead">Walk through the building with a floor plan in hand. Mark the places you’d like to cover, even if you plan to add equipment later.</p>
+    </div>
+    <div class="planning-body">
+      <Photo image="setup" />
+      <div class="planning-text">
+        {page.sections.map(({heading,body}) =>
+          <div><h3>{heading}</h3><p>{body}</p></div>
+        )}
+        <a class="text-link" href="/support/#hewberry">Help with an existing system <Arrow size={19} /></a>
       </div>
-      {options.filter(({ image }) => image !== 'access').map((option) => (
-        <div class={'security-aperture__view view-' + option.image} data-security-view={option.image}>
-          <template><Photo image={option.image} priority="low" alt="" /></template>
-        </div>
-      ))}
-      <div class="security-aperture__light"></div>
-      <span class="security-aperture__pin"></span>
     </div>
   </div>
 </section>
-
-<section class="installation-story" aria-labelledby="installation-title">
-  <div class="wrap installation-story__grid">
-    <Photo class="installation-story__photo" image="setup" />
-    <div class="installation-story__copy">
-      <h2 id="installation-title">Plan around the property</h2>
-      <p>{page.sections[0].body}</p>
-      <p>{page.sections[1].body}</p>
-      <a class="text-link" href={'/support/#' + provider.id}>Help with a system you already have <Arrow size={19} /></a>
-    </div>
-  </div>
-</section>
-
 <script>
-  const section = document.querySelector('.security-hero__grid');
-
-  for (const choice of section?.querySelectorAll<HTMLAnchorElement>('[data-security-choice]') ?? []) {
-    const preview = section?.querySelector<HTMLElement>('[data-security-view="' + choice.dataset.securityChoice + '"]');
-    const template = preview?.querySelector('template');
-
-    if (!preview || !template) continue;
-
-    async function loadPreview() {
-      if (!preview || !template || preview.dataset.state) return;
-      preview.dataset.state = 'loading';
-      preview.append(template.content.cloneNode(true));
-
-      try {
-        const image = preview.querySelector('img');
-        if (image) {
-          await image.decode();
-          preview.dataset.state = 'ready';
-        }
-      } catch {
-        preview.dataset.state = 'failed';
-      }
-    }
-
-    choice.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') void loadPreview();
-    });
-    choice.addEventListener('focus', () => void loadPreview());
-  }
+  import '../../scripts/choices';
 </script>

@@ -27,3 +27,9 @@ Compared a 530 × 900 pixel crop of the full 2,400 px master against AVIF and We
 Inspected the actual page at twelve opening sizes including 844 × 390. The earlier visual proof put the picture behind the title at 320 and 768, so give it the spare space in a flexible column. The wide image also has a stronger falloff to keep the edge clear of the letter g. Checked the longer page at 320, 390, 768 and 1440. Replaced a second water leak with a temperature alarm. Shortened the radio labels so all three fit a row at 320.
 
 Chrome smoke test at 320, 390, 768, 1024 and 1440. Verified direct links in view, Explore, focus and pointer changes, three native radio positions, question expansion, Call, Back, Forward, Escape, top link, menu, job-specific phone order and service prefill on wider screens. Moving the pointer away and back distinguished a real pointer entry from an element already underneath it after a change by keyboard. Check both input orders during the motion review.
+
+## Service implementation
+
+The four first screens take different forms. The security page uses three full links with an optional photo switch. Monitoring uses a night exterior and the existing station illustration with its static path. On the answering page the choice of a routine or urgent call changes the example and the drawing together. Safety pairs the shift description with a wide worksite and an explicit missed check-in path.
+
+The first full-width review showed an installation photograph cropped through its subject and extra space before questions. Widened the photo and redistributed the three planning topics. The guide group at the left of an equipment photograph sat low on the page, so its two grid tracks now share the available free space. Compared the follow-up at desktop width for security, access control and live dispatch. All four existing focused tests of the station sequence, URL history, failed media and no-script phone workflows passed.

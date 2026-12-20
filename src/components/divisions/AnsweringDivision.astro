@@ -1,63 +1,65 @@
 ---
 import Arrow from '../Arrow.astro';
 import CallWave from './CallWave.astro';
-import ProviderLine from './ProviderLine.astro';
-import { legacyContacts } from '../utility/legacyContacts';
+import Photo from '../Photo.astro';
+import ServiceIntro from '../ServiceIntro.astro';
 import type { DetailPage } from '../../content/schema';
 
 interface Props { page: DetailPage }
 const { page } = Astro.props;
-const provider = legacyContacts.find(({ id }) => id === 'four-star')!;
 ---
 <section class="hero answering-hero" aria-labelledby="answering-title">
-  <div class="wrap answering-hero__head">
-    <h1 id="answering-title">Telephone <br />answering</h1>
-    <div class="answering-hero__detail">
-      <p class="division-lead">{page.lead}</p>
-      <ProviderLine provider={provider} label="Call Four Star Communications" />
-      <a class="text-link" id="locations" href="/answering/locations/">Find your city <Arrow size={18} /></a>
+  <div class="wrap answering-hero__grid">
+    <div>
+      <h1 id="answering-title">Telephone answering</h1>
+      <ServiceIntro page={page}>
+        <a class="text-link" id="locations" href="/answering/locations/">Find your city <Arrow size={18} /></a>
+      </ServiceIntro>
     </div>
-  </div>
-  <div class="wrap call-example">
-    <CallWave />
-    <fieldset class="call-example__choices">
-      <legend>Example call</legend>
-      <div class="call-example__options">
-        <label class="call-option">
-          <input type="radio" name="call-example" value="routine" checked />
-          <span>Routine call</span>
-        </label>
-        <label class="call-option">
-          <input type="radio" name="call-example" value="urgent" />
-          <span>Urgent call</span>
-        </label>
-      </div>
-      <div class="call-example__story call-example__story--routine">
-        <p class="call-example__voice">“Can I move my appointment?”</p>
-        <p>The operator takes a callback number and emails the office so someone can arrange a new time.</p>
-      </div>
-      <div class="call-example__story call-example__story--urgent">
-        <p class="call-example__voice">“Our loading door won’t close.”</p>
-        <p>Under this plan, the operator asks for the site address and puts the caller through to the technician on duty.</p>
-      </div>
-    </fieldset>
+    <div class="call-example">
+      <CallWave />
+      <fieldset class="call-example__choices">
+        <legend>Example call</legend>
+        <div class="call-example__options">
+          {['Routine','Urgent'].map((label,i) =>
+            <label class="call-option">
+              <input class="sr-only" type="radio" name="call-example" value={label.toLowerCase()} checked={i===0} />
+              <span>{label} call</span>
+            </label>
+          )}
+        </div>
+        <div class="call-example__stories">
+          <div class="call-example__story call-example__story--routine">
+            <p class="call-example__voice">“Can I move my appointment?”</p>
+            <p>The operator takes a callback number and emails the office so someone can arrange a new time.</p>
+          </div>
+          <div class="call-example__story call-example__story--urgent">
+            <p class="call-example__voice">“Our loading door won’t close.”</p>
+            <p>Under this plan, the operator asks for the site address and puts the caller through to the technician on duty.</p>
+          </div>
+        </div>
+      </fieldset>
+    </div>
   </div>
 </section>
-
-<section class="answering-plans" aria-labelledby="answering-plans-title">
-  <div class="wrap answering-plans__grid">
-    <div>
-      <h2 id="answering-plans-title">After hours or all day</h2>
-      <p>{page.sections[0].body}</p>
+<section class="planning paper">
+  <div class="wrap">
+    <div class="planning-header">
+      <h2>After hours or all day</h2>
+      <p class="lead">{page.sections[0].body}</p>
     </div>
-    <div class="answering-plans__detail">
-      {page.sections.slice(1).map((detail) => (
+    <div class="planning-body">
+      <Photo image="operator" />
+      <div class="planning-text">
+        {page.sections.slice(1).map(({heading,body}) =>
+          <div><h3>{heading}</h3><p>{body}</p></div>
+        )}
         <div>
-          <h3>{detail.heading}</h3>
-          <p>{detail.body}</p>
+          <h3>Before the first shift</h3>
+          <p>Agree on the greeting and when to forward your line. Try a routine message and a transfer to make sure both reach the right person.</p>
         </div>
-      ))}
-      <a class="text-link" href="/answering/live-answering/">Live answering and dispatch <Arrow size={18} /></a>
+        <a class="text-link" href="/answering/live-answering/">Live answering and dispatch <Arrow size={18} /></a>
+      </div>
     </div>
   </div>
 </section>

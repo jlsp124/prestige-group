@@ -1,42 +1,39 @@
 ---
 import Arrow from '../Arrow.astro';
 import Photo from '../Photo.astro';
-import ProviderLine from './ProviderLine.astro';
+import ServiceIntro from '../ServiceIntro.astro';
 import StationStory from '../StationStory.astro';
-import { legacyContacts } from '../utility/legacyContacts';
 import type { DetailPage } from '../../content/schema';
 
 interface Props { page: DetailPage }
 const { page } = Astro.props;
-const provider = legacyContacts.find(({ id }) => id === 'prestige-monitoring')!;
 const links = page.related?.filter(({ href }) => href.startsWith(page.path)) ?? [];
 ---
 <section class="hero monitoring-hero" aria-labelledby="monitoring-title">
-  <Photo class="monitoring-hero__photo" image="night" priority="high" alt="" />
-  <div class="wrap monitoring-hero__grid">
-    <h1 id="monitoring-title">Alarm and video <br />monitoring</h1>
-    <div class="monitoring-hero__detail">
-      <p class="division-lead">{page.lead}</p>
-      <ProviderLine provider={provider} label="Call the Kamloops station" />
-      <a class="text-link monitoring-hero__explore" href="#response">See what happens after an alarm <Arrow size={18} /></a>
+  <Photo class="monitoring-hero__photo" image="night" priority="high" alt="Exterior lights on a commercial building at night" />
+  <div class="wrap">
+    <div class="monitoring-hero__content">
+      <h1 id="monitoring-title">Alarm and video <br />monitoring</h1>
+      <ServiceIntro page={page}>
+        <a class="text-link" href="#response">See an alarm response <Arrow direction="down" size={18} /></a>
+      </ServiceIntro>
     </div>
   </div>
 </section>
 
 <StationStory />
 
-<section class="monitoring-choices" aria-labelledby="monitoring-choices-title">
-  <div class="wrap monitoring-choices__grid">
-    <h2 id="monitoring-choices-title">Choose what to monitor</h2>
-    <ul class="division-links" role="list">
-      {links.map(({ label, href }, index) => (
-        <li>
-          <a href={href}>
-            <span><strong>{label}</strong><span>{page.sections[index]?.body}</span></span>
-            <Arrow class="division-arrow" size={23} />
-          </a>
-        </li>
+<section class="monitoring-options paper" aria-labelledby="monitoring-options-title">
+  <div class="wrap">
+    <h2 id="monitoring-options-title">What to monitor</h2>
+    <nav class="monitoring-options__links" aria-label="Monitoring services">
+      {links.map(({ label, href },i) => (
+        <a href={href}>
+          <strong>{label}</strong>
+          <span>{page.sections[i].body}</span>
+          <Arrow size={26} />
+        </a>
       ))}
-    </ul>
+    </nav>
   </div>
 </section>

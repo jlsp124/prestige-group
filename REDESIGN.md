@@ -42,7 +42,7 @@ The [opening](src/components/home/Opening.astro) is complete static HTML. A nati
 
 ## Interaction inventory
 
-Review pointer, keyboard, touch, reduced motion, interruption, history, bad input, empty results, script failure and slow media. Include telephone and portal help, service-specific quotes and recovery from a missing link.
+[Four service openings](src/components/divisions) and [eight guides](src/layouts/DetailLayout.astro) use direct contacts, examples and native disclosures. Installation includes all three planning entries. The monitoring sequence retains its individual step URLs and static image. Answering has a choice of call type. The safety example can switch between a completed and missed check-in. Guide chapter links follow the reading position. Check pointer, keyboard, touch, reduced motion, interruption, history, bad input, empty results, script failure and slow media.
 
 ## Search strategy
 
