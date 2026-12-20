@@ -1,0 +1,65 @@
+---
+// Small drawings of the type of equipment involved. No provider trademarks.
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<svg class="equipment" viewBox="0 0 116 110" fill="none" stroke="currentColor"
+  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true">
+  {id === 'hewberry' && (
+    <g>
+      <path d="M20 60v27c0 5 6 8 13 11l7-4v-7m0-10v-4M20 89l13 6v3"/>
+      <path d="M29 62v19l30 13c6 3 11 1 11-6V59L57 64M39 76l22 11V65"/>
+      <g transform="rotate(-14 58 48)">
+        <path d="M30 24h54c12 0 17 12 17 23s-5 23-17 23H30C9 70 9 24 30 24Z" fill="var(--paper)"/>
+        <path d="M80 24c-21 0-21 46 0 46M19 31h48M15 49H9V34c0-9 7-15 14-15h66c7 0 13 8 14 15l-4 1"/>
+        <ellipse cx="85" cy="47" rx="13" ry="20"/>
+        <ellipse cx="83" cy="47" rx="9" ry="15"/>
+        <path d="M83 39c8 0 8 16 0 16s-8-16 0-16" class="signal" pathLength="1"/>
+        <path d="m29 56 3 4m3-4 3 4m3-4 3 4"/>
+      </g>
+    </g>
+  )}
+  {id === 'prestige-monitoring' && (
+    <g>
+      <path d="m48 75.8-2 9.2-13 5v3l29 7 19-8v-3l-11-2-2-7.25M33 90l29 7 19-8M62 100v-3"/>
+      <path d="M10 22q0-4 4-4l82-7q5 0 9 5v64l-5 4L14 70q-4-.6-4-5Z"/>
+      <path d="m10 23 90-7v68M15 28l79-5v48l-79-9Zm0 37 79 10M51 86l2-9.2M99 16l4-2"/>
+      <path d="m24 45 11 .5 5-7 7 18 8-25 7 21 5-9 4 3 15 .6" class="signal" pathLength="1"/>
+    </g>
+  )}
+  {id === 'four-star' && (
+    <g>
+      <path d="M20 56V49c0-25 14-38 34-38s38 15 38 41v3M25 54V45c0-18 11-29 29-29s33 15 33 35v1"/>
+      <path d="M30 48c3-19 11-28 25-28s27 10 29 28"/>
+      <path d="M17 61q2-7 11-8c4 0 6 7 6 16s-2 16-6 16c-10-1-13-5-13-15Z"/>
+      <ellipse cx="31" cy="69" rx="8" ry="17"/>
+      <ellipse cx="32" cy="69" rx="4" ry="11"/>
+      <path d="M99 63q-3-11-17-11c-13 0-13 36 0 36q16 2 18-11Z"/>
+      <path d="M87 53c-13 0-13 35 0 35M82 60q-4 9 0 18"/>
+      <ellipse cx="95" cy="71" rx="7" ry="12"/>
+      <ellipse cx="95" cy="71" rx="4" ry="7"/>
+      <path d="M94 78Q92 97 59 96" class="signal" pathLength="1"/>
+      <rect x="45" y="93" width="14" height="6" rx="3"/>
+    </g>
+  )}
+  {id === 'amtrak' && (
+    <g>
+      <path d="M18 77v9c0 16 80 16 80 0v-9c0-16-80-16-80 0Z"/>
+      <path d="M18 77c0 16 80 16 80 0M19 81c0 16 78 16 78 0"/>
+      <path d="M25 76c0 12 66 12 66 0l-4-28c-2-14-12-23-29-23s-27 9-29 23Z" fill="var(--paper)"/>
+      <path d="M32 70l3-21q1-10 11-14M78 41q3 5 4 19M39 73c0 7 38 7 38 0s-38-7-38 0"/>
+      <path d="M46 72V52a12 12 0 0 1 24 0v20M49 53h18"/>
+      <path d="m12 36 8 5m7-25 6 8M58 7v10m31-1-6 8m21 12-8 5" class="signal" pathLength="1"/>
+    </g>
+  )}
+</svg>
+
+<style>
+  .equipment { width:100%; display:block; color:var(--ink); }
+  .signal { stroke:var(--signal); stroke-width:2.6; }
+  :global([data-effects=on] .company-list li:is(:hover,:focus-within)) .signal {
+    stroke-dasharray:1;
+    animation:pulse-line var(--reveal) var(--ease);
+  }
+  @keyframes pulse-line { from {stroke-dashoffset:1;} to {stroke-dashoffset:0;} }
+</style>

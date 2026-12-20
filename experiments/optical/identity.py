@@ -18,6 +18,14 @@ parser.add_argument('--standard', action='store_true')
 parser.add_argument('--size', type=int, default=315)
 parser.add_argument('--samples', type=int, default=15)
 parser.add_argument('--label')
+parser.add_argument('--tilt', type=float, default=0)
+parser.add_argument('--turn', type=float, default=0)
+parser.add_argument('--roll', type=float, default=0)
+parser.add_argument('--spread', type=float, default=0)
+parser.add_argument('--depth', type=float, default=1)
+parser.add_argument('--trim', type=float, default=1)
+parser.add_argument('--large',action='store_true')
+parser.add_argument('--frames',type=int,default=0)
 parser.add_argument('--save', action='store_true')
 args = parser.parse_args(sys.argv[sys.argv.index('--')+1:])
 
@@ -64,7 +72,7 @@ def add(label,data):
 camera = scene.camera = add('Front', bpy.data.cameras.new('Orthographic'))
 camera.location = (0,0,130)
 camera.data.type = 'ORTHO'
-camera.data.ortho_scale = 46
+camera.data.ortho_scale = 46 * args.trim
 
 # Coordinates use the same grid as the fallback vector.
 curves = {
@@ -100,7 +108,7 @@ def read(path):
             a,b,c=points[-1],xy(),xy()
             d=xy() if cmd=='C' else None
             end = d if d is not None else c
-            count = max(3, round((end-a).length/2.7))
+            count = max(3, round((end-a).length/(.4 if args.large else 2.7)))
             if args.version == 'dot' and (end-a).length < 5:
                 count = 16
             for i in range(1,count+1):
@@ -132,7 +140,28 @@ def mesh(name,verts,faces,mat):
 def inset_vectors(points):
     edges=[(points[(i+1)%len(points)]-p).normalized() for i,p in enumerate(points)]
     normals=[Vector((-d.y,d.x)) for d in edges]
-    return [(normals[i-1]+n)/max(.12,1+n.dot(normals[i-1])) for i,n in enumerate(normals)]
+    offsets=[(normals[i-1]+n)/max(.12,1+n.dot(normals[i-1])) for i,n in enumerate(normals)]
+    # With the finer curve samples in a hero view, a pointed end can pass
+    # its neighbours when insetting. Carry its tangential component into
+    # the curve and taper it away before the midpoint of each side.
+    if args.large:
+        corners = [i for i,edge in enumerate(edges) if edge.dot(edges[i-1]) < .92]
+        for start,stop in zip(corners,corners[1:]+corners[:1]):
+            arc=[start]
+            while arc[-1] != stop:
+                arc.append((arc[-1]+1)%len(edges))
+            if len(arc)<=2:
+                continue
+            span=[0]
+            for a,b in zip(arc,arc[1:]):
+                span.append(span[-1]+(points[a]-points[b]).length)
+            reach=min(7,span[-1]*.5)
+            outbound=offsets[start].dot(edges[start])
+            inbound=offsets[stop].dot(edges[stop-1])
+            for i,d in list(zip(arc,span))[1:-1]:
+                along=outbound*max(0,1-d/reach) + inbound*max(0,1-(span[-1]-d)/reach)
+                offsets[i]+=(edges[i-1]+edges[i]).normalized()*along
+    return offsets
 
 
 def bevel(name,path,depth,radius,mat,z=0):
@@ -188,10 +217,19 @@ glass=surface('Silvered glass',(.77,.86,1),0,1-args.matte,.047)
 steel=surface('Palladium',(.72,.81,.96),.96,0,.115)
 pearl=surface('Milk glass',(.61,.72,.95),.49,.15,.118)
 lens=surface('Signal',(.94,.001,.003),.22,.46,.109,.58)
+if args.large and args.studio>10:
+    glass=surface('Optical',(.74,.856,1),.014,1,.024)
+    lens=surface('Ruby',(.84,.002,.006),.034,.89,.052,.16)
+    if args.studio>=19:
+        lens=surface('Inner lens',(.93,.002,.006),.034,.87,.041,.32)
+    scene.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.004,.008,.016,1)
 shapes=curves[args.version]
 for i,label in enumerate(['Rim','Letter','Lens']):
     mat=lens if i==2 else dict(glass=glass,metal=steel,porcelain=pearl)[args.style]
-    bevel(label,shapes[i],3.4 if i==0 else 3,.54 if i==2 else args.radius,mat,0 if i==0 else -.24)
+    piece=bevel(label,shapes[i],args.depth*(3.4 if i==0 else 3),.54 if i==2 else args.radius,mat,0 if i==0 else -.24)
+    if args.large:
+        piece.rotation_euler=(radians(args.tilt),radians(args.turn),radians(args.roll))
+        piece.location=piece.rotation_euler.to_matrix() @ Vector((0,0,args.spread*(i-1)))
 
 
 def card(label,x,y,z,width,height,angle,colour,power,soft=0):
@@ -311,10 +349,71 @@ elif args.studio==9:
     card('Side B',-36,0,18,120,52,-59,paper,8.5,1)
     card('Fill',0,-9,24,105,18,37,cool,8.8,1)
     card('Rim',0,3,24,97,3,37,paper,15,.78)
+elif args.studio in (11,12,13,14):
+    d=1 if args.studio in (11,13) else -1
+    k=1 if args.studio in (11,12) else .61
+    card('Far reflection',7,-4,-39,130,55,29*d,blue,.42*k,1)
+    card('Frost',-2,18,-35,140,21,32*d,cool,1.73*k,1)
+    card('White beam',-4,10,-37,124,5,32*d,paper,7.3*k,.64)
+    card('Thread',0,-5,-26,136,.88,32*d,ruby,4.2,.53)
+    card('Lower beam',-1,-21,-24,135,10,32*d,blue,3.3*k,1)
+    card('North',16,17,25,98,10,-35*d,cool,12,1)
+    card('East',27,-5,24,19,133,-24*d,paper,15,.91)
+    card('Glint',-9,-23,43,130,5,33*d,paper,13,.15)
+    card('Red rim',8,43,8,152,2,3,ruby,17)
+    card('Floor',6,-42,10,170,12,-16,cool,10,1)
+    card('Lateral',-46,7,-15,96,3,108,paper,27)
+    card('Slit',-42,7,-17,106,1,108,ruby,14)
+    card('Lateral 2',43,-2,-8,89,7,78,cool,29,1)
+    if args.studio in (13,14):
+        card('Soft edge',-13,-15,-30,18,135,-34*d,blue,1.3,1)
+        card('Core',7,1,-19,130,5,-25*d,paper,3.9,.56)
+        card('Base light',12,3,27,88,.91,-25*d,ruby,7)
+elif args.studio in (15,16,17,18,19,20):
+    d=-1 if args.studio in (15,17,19) else 1
+    k=1 if args.studio in (15,16) else .35
+    if args.studio>=19:
+        k=.63
+        card('Vein',-8,-8,-24,121,1.18,31*d,ruby,3,1)
+        card('Core',3,2,-23,128,5.75,31*d,cool,2.08,.94)
+        card('Lens light',3,1,28,124,2,27*d,paper,7,.83)
+    # Dark cut glass. Set the light level at the clear faces independently
+    # from the little soft boxes caught in the round-over.
+    card('Deep field',0,0,-59,174,140,-27*d,(.4,.58,.86),.123*k,1)
+    card('Tall window',-4,18,-40,143,30,-37*d,cool,.82*k,1)
+    card('Ribbon',0,14,-36,139,4,-37*d,paper,6,.63)
+    card('Footer',-1,-12,-23,132,16,-37*d,blue,.68*k,1)
+    card('Filament',-9,-11,-33,153,1.2,-37*d,ruby,3,.9)
+    card('Halo',3,-26,-26,132,15,-37*d,cool,.86*k,.94)
+    card('Arm',19,18,42,147,6,24*d,cool,10,1)
+    card('Low',-1,-16,24,115,21,-21*d,cool,3.86,1)
+    card('Sliver',-7,-18,28,142,3,-21*d,paper,21,.7)
+    card('Lateral',-42,-4,4,124,12,76,paper,8,1)
+    card('Lateral edge',37,8,-11,101,8,74,cool,17,.91)
+    card('Crown',-1,41,-8,127,5,1,paper,35)
+    card('Crown wire',1,51,-15,135,1.5,-8,ruby,15)
+    card('Ground',0,-56,-6,134,6,4,paper,14)
+    card('Margin',31,8,-16,117,.81,74,ruby,9)
 card('Long reflection',39,0,-55,5,108,-28,blue,15)
 card('Line',-31,8,77,3,130,-35,paper,32)
 card('Return',-42,10,-52,4,116,45,paper,28)
 card('Tint',45,8,72,2,112,37,ruby,13)
 if args.save:
     bpy.ops.wm.save_as_mainfile(filepath=str(root/(name+'.blend')))
-bpy.ops.render.render(write_still=True)
+if args.frames:
+    # Camera at the front. The three optical parts turn as one so their
+    # reflections and the red light in the silver rim change together.
+    for frame in range(args.frames):
+        path = root / f'{name}-{frame:03}.png'
+        if path.exists():
+            with path.open('rb') as check:
+                check.seek(-8,2)
+                if check.read(4) == b'IEND':
+                    continue
+        u = frame / max(1,args.frames-1)
+        for obj in (scene.objects[k] for k in ['Rim','Letter','Lens']):
+            obj.rotation_euler = (radians(-14+32*u), radians(36-65*u), radians(-11+16*u))
+        scene.render.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
+else:
+    bpy.ops.render.render(write_still=True)

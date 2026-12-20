@@ -146,5 +146,11 @@ const studies = [
     'Move over a service or tab to the number. The rule runs under the active row. The landscape opposite changes with a short settling zoom. On a phone, each row has its own small photo.'],
   ['copy','A completed copy','Transfer an icon into a checkmark','gsdocs','Contact','/contact/',
     'Use the copy button at the top right of the first code example. The two sheets shrink. A check grows in their place and then retreats.',
-    'Press Copy beside a number. The check stays centred and the label also changes. Both recordings simulated clipboard success to leave the clipboard alone. The real button waits for the browser to confirm.']
+    'Press Copy beside a number. The check stays centred and the label also changes. Both recordings simulated clipboard success to leave the clipboard alone. The real button waits for the browser to confirm.'],
+  ['emblem','Company shield','A close-up turns into a complete object','track','Our companies','/our-companies/',
+    'At the top of On Track, scroll down from the title. The cropped helmet on the left turns and moves towards the centre, revealing the whole silhouette.',
+    'Scroll past Our companies. On the right a close-up of the shield turns and pulls back as the contact list comes into view. Scroll up to rewind it. The 41 views show a 65 degree turn.'],
+  ['dates','Company dates','Resolve a two-digit count in place','track','Local names','/our-companies/',
+    'Just below the oversized podium count, watch the two-digit tallies under F1 career. A solid block opens the text while the numbers count up in roughly 850 ms.',
+    'Scroll past the company list. The last two digits count up in 820 ms before the full year appears. The date in each story stays still, including with motion off.']
 ];

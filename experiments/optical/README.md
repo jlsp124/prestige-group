@@ -59,13 +59,16 @@ The intermediate scene and PNG remain in the ignored `cook/checkpoints/local/int
 The first studies use the [flat client review symbol](../infrared/retired/review-mark.svg). Recreate the two lighting states of the subsequent [web proposal](../../assets/identity/optical/README.md) in the same Blender environment, then export both and the sharing images.
 
 ```powershell
-& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/identity.py -- round --standard --exposure -.7 --studio 10 --matte .02 --radius .84 --label shield --samples 96 --size 1260 --save
-& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/identity.py -- round --standard --exposure -.58 --studio 7 --matte .02 --radius .84 --label bright --samples 80 --size 504
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/identity.py -- round --large --standard --matte .02 --radius 1.54 --depth 1.39 --exposure -.5 --studio 19 --trim 1.12 --tilt -14 --turn 36 --roll -11 --label face --samples 44 --size 1260 --save
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/identity.py -- round --large --standard --matte .02 --radius 1.54 --depth 1.39 --exposure -.5 --studio 20 --label second --samples 55 --size 630
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/identity.py -- round --large --standard --matte .02 --radius 1.54 --depth 1.39 --exposure -.5 --studio 19 --label master --samples 72 --size 1260 --save
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/identity.py -- round --large --standard --matte .02 --radius 1.54 --depth 1.39 --exposure -.5 --studio 19 --trim 1.12 --label turn --samples 15 --size 672 --frames 41
 node experiments/optical/export.mjs identity
-node experiments/optical/share.mjs
+node --experimental-strip-types experiments/optical/share.mjs
+node experiments/optical/encode-shield.mjs stills turn
 ```
 
-The script builds geometry from the same three contours as the fallback. Variants point and dot, studios 1 through 10, and glass, porcelain and metal materials compare construction and reflection. No imported model or texture.
+The script builds geometry from the same three contours as the fallback. Variants point and dot, studios 1 through 20, and glass, porcelain and metal materials compare construction and reflection. The current digital mark uses the last pair. Set `$env:FFMPEG` to the local encoder for the moving view, which uses 41 frames with matched contours and lighting. Remove or archive earlier local turn frames if changing its geometry before a rerender. No imported model or texture.
 
 ## Shop cutaway
 

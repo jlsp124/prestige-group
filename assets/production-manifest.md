@@ -118,3 +118,7 @@ Four stock landscape and street views under the [Unsplash License](https://unspl
 | `regina` | [Tandem X Visuals](https://unsplash.com/photos/sun-sets-behind-a-dome-shaped-building-XHriw9Q1Z90) | Regina, Sask. | [2 June 2025](https://images.unsplash.com/photo-1748837479528-1b85bc22fd47?auto=format&fit=max&w=1200&q=90) |
 
 [Local export script and SHA-256 checks](../experiments/optical/places.mjs). Each scene uses a 912 × 575 AVIF on larger screens and a 208 × 131 WebP on small ones. The four phone crops total 20,886 bytes. Only those crops and the four wide views are in the site. No remote downloads at runtime.
+
+## Our companies
+
+The large shield uses the same original vector paths, larger rounded rim, clear optical material and lens as the current header and social previews. [Material studies](identity/optical/material.webp) and [Blender plus export commands](../experiments/optical/README.md#digital-identity). `public/optics/shield-{588,840,1260}.webp` and `shield.mp4` show a turn through 41 angles, encoded from original rendered frames at 672 × 736. The turn has no audio. No use of provider logos or footage. The [four equipment illustrations](../src/components/utility/ProviderDrawing.astro) are original hand-authored inline paths. They illustrate types of work, without describing a specific model offered for sale.

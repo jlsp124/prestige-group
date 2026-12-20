@@ -1681,3 +1681,45 @@ test("contact numbers remain usable without clipboard support", async({page})=>{
   await expect(page.locator("button[data-copy]:visible")).toHaveCount(0);
   await expect(page.locator("main a[href^='tel:']:visible")).toHaveCount(4);
 });
+
+test("company glass follows native scroll without running a player",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/our-companies/');
+  const art=page.locator('[data-shield] video');
+  await expect(art).not.toHaveAttribute('src',/.+/);
+  const view=()=>art.evaluate((v:HTMLVideoElement)=>v.seeking || v.readyState<2 ? NaN : v.currentTime/v.duration);
+  await page.evaluate(()=>window.scrollTo(0,231));
+  await expect(art).toBeVisible({timeout:9000});
+  await expect.poll(view).toBeGreaterThan(.78);
+  expect(await art.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
+  await page.evaluate(()=>window.scrollTo(0,79));
+  await expect.poll(view).toBeLessThan(.38);
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await expect(art).toBeHidden();
+  await expect(page.locator('[data-shield] img')).toBeVisible();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.reload();
+  await page.evaluate(()=>window.scrollTo(0,189));
+  await expect(art).not.toHaveAttribute('src',/.+/);
+  await page.locator('[data-year]').last().scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-year][data-count]')).toHaveCount(0);
+  await expect(page.locator('[data-year]')).toHaveText(['1981','2012']);
+});
+
+test("company line drawings and dates keep their words through the short reveals",async({page})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/our-companies/#prestige-monitoring');
+  await expect(page.locator('main [data-reveal=team] .equipment')).toHaveCount(4);
+  const date=page.locator('[data-year]').first();
+  await date.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top - innerHeight*.72));
+  await expect(date).toHaveAttribute('data-count',/^[0-9]{2}$/);
+  await expect(date).toHaveText('1981');
+  await expect(page.locator('.company-history p').first()).toContainText('1981');
+  await expect(date).not.toHaveAttribute('data-count',/.+/);
+  await page.setViewportSize({width:320,height:740});
+  await page.addStyleTag({content:'html{font-size:200% !important}'});
+  await expect(page.locator('#four-star .utility-phone')).toBeVisible();
+  expect(await page.locator('#four-star .utility-phone').evaluate(el=>el.clientHeight)).toBeLessThan(60);
+});

@@ -39,11 +39,11 @@ if (use('identity')) {
   await mkdir(glass,{recursive:true});
   await mkdir('public/share',{recursive:true});
   await mkdir('assets/identity/optical',{recursive:true});
-  const master = resolve(masters,'shield.png');
+  const master = resolve(masters,'master.png');
   await sharp(master).resize(420).png().toFile('public/share/shield.png');
   await sharp(master).png().toFile('assets/identity/optical/Prestige-glass.png');
-  for (const [id,name] of [['shield','shield'],['bright','shield-lit']]) {
-    const {size} = await sharp(resolve(masters,id+'.png')).resize(126).webp({quality:92,alphaQuality:100,effort:6}).toFile(resolve(glass,name+'.webp'));
+  for (const [id,name] of [['master','shield'],['second','shield-lit']]) {
+    const {size} = await sharp(resolve(masters,id+'.png')).resize(126).webp({quality:93,alphaQuality:100,effort:6}).toFile(resolve(glass,name+'.webp'));
     console.log(name,size);
   }
 }
