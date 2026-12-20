@@ -36,6 +36,7 @@
   --section-space: clamp(4.25rem, 8.6vw, 9.25rem);
   --space: clamp(2.25rem, 4.2vw, 4.5rem);
   --gap: clamp(1.25rem, 2.4vw, 3rem);
+  --five-columns: calc((100% - var(--gap)) * 5 / 12);
   --lead: clamp(1.125rem, 1rem + .49vw, 1.625rem);
   --small: clamp(.875rem, .8rem + .17vw, 1rem);
   --control: clamp(1rem, .92rem + .15vw, 1.125rem);
@@ -134,8 +135,40 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
 .kicker { font-size: var(--control); font-weight: 520; letter-spacing: -.006em; color: var(--muted); line-height: 1.4; }
 .skip { position: fixed; inset: calc(8px + var(--safe-top)) auto auto 8px; z-index: 30; padding: .75rem 1.25rem; background: var(--ink); color: var(--surface); border-radius: 2em; }
 .skip:not(:focus),.sr-only { position:absolute; clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; }
-/* Keep the browser's focus, accessibility and touch rectangle as large as the label. */
-.option-input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+/* The radio itself is the visible pill and owns the focus ring. Its caption
+   sets the intrinsic size and keeps a constant weight when selection changes. */
+.option { position:relative; cursor:pointer; transition:transform var(--press); }
+.option-input {
+  appearance:none;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:0;
+  margin:0;
+  background:transparent;
+  border:1px solid var(--outline);
+  border-radius:99em;
+  cursor:pointer;
+  transition:border-color var(--quick);
+}
+.option-input:hover { border-color:var(--ink); }
+.option-input:checked { background:var(--ink); border-color:transparent; }
+/* Arrow keys move native radio focus in WebKit without :focus-visible. */
+.option-input:focus { outline:3px solid var(--focus); outline-offset:3px; }
+.option-input + span {
+  position:relative;
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+  min-height:46px;
+  padding:.66em 1.23em;
+  font-size:var(--control);
+  line-height:1.28;
+  font-weight:495;
+  color:var(--ink);
+}
+.option-input:checked + span { color:var(--night); }
 
 .action, .text-link, .nav-link, .foot-link {
   display: inline-flex;
@@ -192,6 +225,8 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
   *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
 @media (forced-colors:active) {
-  :focus-visible { outline-color: Highlight; }
-  .action { border-color: ButtonText; }
+  :focus-visible,.option-input:focus { outline-color: Highlight; }
+  .action,.option-input { border-color: ButtonText; }
+  .option-input:checked { border:2px solid Highlight; }
+  .option-input:checked + span { text-decoration:underline; }
 }

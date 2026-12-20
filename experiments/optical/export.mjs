@@ -33,6 +33,13 @@ if (use('scenes')) {
   await encode(after,resolve(images,'apartment-compact'),852,62,true);
   await encode(resolve('public/optics/property.webp'),resolve(images,'property-compact'),800,86);
 }
+if (use('intercom')) {
+  const source = resolve('cook/checkpoints/local/intercom/intercom.png');
+  for(const [label,width] of [['wide',1680],['compact',840]]) {
+    await encode(source,resolve(images,'intercom-'+label),width,88);
+    await encode(source,resolve(images,'intercom-'+label),width,64,true);
+  }
+}
 if (use('lights')) {
   await mkdir(glass,{recursive:true});
   for(const id of ['infrared','glint']) {
@@ -42,9 +49,10 @@ if (use('lights')) {
 }
 if (use('return')) {
   await mkdir(glass,{recursive:true});
-  const source=resolve(finalDir,'return.png');
-  for(const width of [720,1440]) {
-    await encode(source,resolve(glass,'return-'+width),width,88);
+  const source=resolve(finalDir,'turn.png');
+  for(const width of [720,1080,1440,1920,2400]) {
+    await encode(source,resolve(glass,'return-'+width),width,width<1080?82:80);
+    await encode(source,resolve(glass,'return-'+width),width,67,true);
   }
 }
 if (use('arches')) {

@@ -1,0 +1,32 @@
+---
+import sharp from 'sharp';
+
+interface Props {
+  placement: 'city' | 'closing';
+}
+const { placement } = Astro.props;
+const closing = placement === 'closing';
+// A direct jump past the browser's lazy-load threshold still gets the composition.
+const placeholder = closing
+  ? await sharp('public/glass/return-720.webp').resize(112).webp({quality:48}).toBuffer()
+  : null;
+// Budget for the width of the complete frame, including the cropped sides.
+// The height of the contact block sets the scale on small landscape screens.
+const sizes = closing
+  ? '(max-width: 40rem) 100vw, (max-width: 52rem) 52rem, (max-width: 65rem) 58rem, (max-width: 90rem) 65rem, (min-width: 164rem) 105rem, 70vw'
+  : '(max-width: 51rem) 30rem, (max-width: 62rem) 36rem, 58vw';
+const srcset = (format: string) => [720,1080,1440,1920,2400]
+  .map(width => '/glass/return-' + width + '.' + format + ' ' + width + 'w').join(', ');
+---
+<picture class="return-glass" aria-hidden="true"
+  style={placeholder ? 'background:url(data:image/webp;base64,' + placeholder.toString('base64') + ') center/cover' : undefined}>
+  <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+  <img src="/glass/return-720.webp" srcset={srcset('webp')} sizes={sizes} width="2400" height="1538"
+    loading={closing ? 'lazy' : 'eager'} decoding="async" alt="" />
+</picture>
+<style>
+  .return-glass img { object-fit:cover; height:100%; }
+  @media (width <= 40rem) {
+    :global(.closing) .return-glass img { height:auto; }
+  }
+</style>

@@ -66,7 +66,7 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32
   <div class="wrap opening__content">
     <div class="opening__copy">
       <h1 id="opening-title">{line1} <br/>&amp; {line2}</h1>
-      <p>{opening.description}</p>
+      <p>{opening.description.split(/(\w+-\w+)/).map(part => part.includes('-') ? <span>{part}</span> : part)}</p>
       <a tabindex="0" href="#services" class="action">Explore services <Arrow direction="down" size={22} /></a>
     </div>
     <DivisionIndex />

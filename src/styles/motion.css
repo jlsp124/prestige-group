@@ -25,7 +25,7 @@ button[type="reset"]:disabled { opacity:.56; }
   }
   html[data-explore] { scroll-behavior:smooth; }
   :where(.mobile-menu summary,.call-close,button[type="reset"]):active:not(:disabled),
-  :is(.call-option,.applications label):active span { transform:scale(.965); }
+  .option:active { transform:scale(.965); }
   :is(.menu-services,.installation-types,.monitoring-options__links,.next-step) a:is(:hover,:focus-visible) .arrow--right,
   .service-choice:is(:hover,:focus-visible) .arrow { transform:translateX(3px); }
   [data-menu] .menu-panel {
@@ -107,7 +107,7 @@ button[type="reset"]:disabled { opacity:.56; }
       animation-timeline:view();
       animation-range:entry 0% entry 96%;
     }
-    .closing img, .footer-head .brand__shield {
+    .closing .return-glass, .footer-head .brand__shield {
       animation:return-light var(--section) linear both;
       animation-timeline:view();
       animation-range:entry 0% entry 100%;

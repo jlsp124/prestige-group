@@ -16,8 +16,12 @@
 .guide-visual :is(video,img,picture) { width:100%; height:100%; object-fit:cover; }
 .guide-visual :is(video,img) { filter:saturate(.72); }
 .guide-visual--answering img { object-position:68% 40%; }
-.guide-visual--fire img { object-position:50% 72%; }
-.guide-visual--wiring img,.guide-visual--worksite img { object-position:50% 33%; }
+.guide-visual--fire img { object-position:41% center; }
+.guide-visual--intercom { display:grid; grid-template-rows:1fr auto; background:transparent; }
+.guide-visual--intercom picture { position:relative; min-height:0; }
+.guide-visual--intercom img { position:absolute; object-position:40% 55%; filter:none; }
+.guide-visual--intercom figcaption { padding-block-start:.7rem; }
+.guide-visual--wiring img { object-position:50% top; }
 .guide-visual--station img { object-position:50% 59%; }
 .guide-wide .guide-grid { grid-template-rows:auto auto; row-gap:var(--space); }
 .guide-wide h1 { align-self:start; }
@@ -99,6 +103,11 @@
   .guide .service-intro { padding-top:0; }
   .guide h1 { align-self:auto; font-size:clamp(2.22rem,10vw,4rem); }
   .guide-visual,.guide-wide .guide-visual { margin-top:.7rem; margin-left:calc(-1 * var(--edge)); width:100vw; min-height:0; aspect-ratio:1.56; }
+  .guide-visual--equipment, .guide-visual--fire { aspect-ratio:1.12; }
+  .guide-visual--intercom { display:block; aspect-ratio:auto; }
+  .guide-visual--intercom picture { aspect-ratio:1.2; height:auto; }
+  .guide-visual--intercom figcaption { padding:.8rem var(--edge) 1rem; }
+  .guide-visual--wiring img { object-position:50% 10%; }
   .guide-visual--answering img { object-position:center 30%; }
   .guide-steps .wrap { display:block; max-width:39rem; }
   .guide-topics { display:none; }

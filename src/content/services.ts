@@ -176,7 +176,7 @@ export const servicePages: DetailPage[] = [
     path: '/monitoring/',
     title: 'Alarm and video monitoring',
     description: 'Prestige Monitoring Station in Kamloops offers 24-hour alarm monitoring for homes and businesses, with video checks and environmental alerts.',
-    lead: 'Prestige Monitoring Station in Kamloops monitors home and business alarms 24 hours a day. An operator follows the instructions for your property.',
+    lead: 'Prestige Monitoring Station in Kamloops monitors home and business alarms 24\u00a0hours a day. An operator follows the instructions for your property.',
     division: 'monitoring',
     image: 'night',
     sections: [
@@ -344,7 +344,7 @@ export const servicePages: DetailPage[] = [
     path: '/worker-safety/',
     title: 'Workforce and industrial safety',
     description: 'Arrange scheduled check-ins for people working alone. Compare phone and device options, missed check-ins, and equipment or elevator monitoring.',
-    lead: 'Agree on when a person working alone will check in. If they miss a check-in, an operator follows the steps you’ve set for that shift.',
+    lead: 'Agree on when a person working alone will check\u00a0in. If they miss a check-in, an operator follows the steps you’ve set for that shift.',
     division: 'safety',
     image: 'field',
     sections: [
@@ -391,7 +391,7 @@ export const servicePages: DetailPage[] = [
     description: 'Amtrak Communications handles elevator emergency phones and equipment alarms, including building systems and oil and gas well sites.',
     lead: 'Amtrak Communications answers elevator emergency phones and monitors equipment alarms. The operator needs to know which building, elevator or piece of equipment needs attention.',
     division: 'safety',
-    image: 'worksite',
+    image: 'intercom',
     sourceIds: ['prestige-industrial-monitoring.html'],
     sections: [
       {

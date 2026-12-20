@@ -60,6 +60,8 @@ Baseline build restored after repairing missing optional nested WASI records und
 
 [Independent critique and revisions](docs/optical/review.md) includes three separate reviewers covering twelve perspectives. The first comparison retained the new phone-first pricing path, service-specific preparation, matching provider in the menu and worksheet, scoped guidance and fallback navigation. 62 desktop and phone pairs reviewed. The actual preview accepts canonical and slashless inputs.
 
+The second pass refined optical alignment, type measure, contact targets and photo framing. It introduced [another angle of the glass](docs/optical/revisions/02-glass.webp) and an [original elevator intercom](docs/optical/revisions/02-industrial.webp). Compared all 62 views again and checked the new radio focus and hit areas on three engines.
+
 ## Remaining defects
 
 The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored four visible shortcuts. In the build the artwork uses the height left by the title, action and direct links. A second inspection at 320 × 568 and 768 × 844 confirmed the picture no longer intersects the words. The interruption tests caught translucent menu copy, a delayed focusable state and displaced scroll positions. The [updated controls](src/styles/motion.css) and scroll targets now preserve legibility and keyboard operation.

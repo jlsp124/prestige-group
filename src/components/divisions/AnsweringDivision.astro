@@ -22,7 +22,7 @@ const { page } = Astro.props;
         <legend>Example call</legend>
         <div class="call-example__options">
           {['Routine','Urgent'].map((label,i) =>
-            <><label class="call-option">
+            <><label class="call-option option">
               <input class="option-input" type="radio" name="call-example" value={label.toLowerCase()} checked={i===0} />
               <span>{label} call</span>
             </label>{' '}</>

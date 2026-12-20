@@ -19,7 +19,7 @@ const isMarket = page.path.startsWith('/answering/locations/');
 const isVideo = page.path === '/monitoring/remote-video-monitoring/';
 const provider = legacyContacts.find(({servicePath}) => servicePath === division.href)!;
 const art = isVideo ? 'property' : page.image;
-const wide = ['fire','wiring','station','worksite'].includes(art);
+const wide = ['wiring','station'].includes(art);
 const related = page.related?.filter(({href}) => {
   if (['/support/','/quote/',division.href].includes(href)) return false;
   return !overview || !href.startsWith(division.href);
@@ -44,10 +44,11 @@ const next = {
               <div class="guide-grid">
                 <h1 id="guide-title">{page.title}</h1>
                 <ServiceIntro page={page} />
-                <div class:list={['guide-visual','guide-visual--'+art]}>
+                <figure class:list={['guide-visual','guide-visual--'+art]}>
                   <Photo image={art} priority="high" />
                   {isVideo && <video data-property-motion muted playsinline preload="none" aria-hidden="true" hidden></video>}
-                </div>
+                  {art === 'intercom' && <figcaption>Illustration of an elevator call button</figcaption>}
+                </figure>
               </div>
             </div>
           </section>

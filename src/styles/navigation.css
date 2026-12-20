@@ -15,7 +15,7 @@
   gap: .35em;
   font: 570 clamp(1.32rem,1.75vw,1.75rem)/1.12 var(--body);
   letter-spacing: -.038em;
-  margin-left: -.15em;
+  margin-left: -.1em; /* Transparent left edge of the shield. */
   min-height: 44px;
   text-decoration: none;
 }

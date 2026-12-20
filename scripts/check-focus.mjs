@@ -1,5 +1,5 @@
-// Drive real Tab and Shift+Tab. Hidden radio inputs delegate their ring to the
-// visible label. Report controls entirely obscured, missing rings or loops.
+// Drive real Tab and Shift+Tab. Measure the styled native radio directly.
+// Report controls entirely obscured, missing rings or loops.
 import {context,lab,launch,local,save,visit} from './preview-audit.mjs';
 const base = local(process.argv[2]);
 const browser = await launch();
@@ -14,8 +14,7 @@ function focusInfo(index) {
   // focus to the browser. Count just one traversal in each direction.
   if (!index) window.firstTarget = el;
   else if (window.firstTarget === el) return;
-  const target = el.matches('input[type="radio"]') ? el.nextElementSibling :
-    el.matches('#answering-city-search') ? el.closest('.directory-field') : el;
+  const target = el.matches('#answering-city-search') ? el.closest('.directory-field') : el;
   const rect = target.getBoundingClientRect();
   const css = getComputedStyle(target);
   const header = document.querySelector('.masthead');

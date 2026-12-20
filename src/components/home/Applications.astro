@@ -10,7 +10,7 @@ import { settings } from '../../content/home';
       <fieldset>
         <legend class="sr-only">Choose a situation</legend>
         {settings.map(({label}, i) => (
-          <><label>
+          <><label class="option">
             <input class="option-input" type="radio" name="setting" id={'setting-'+i} aria-controls={'example-'+i} checked={i === 0} />
             <span>{label}</span>
           </label>{' '}</>

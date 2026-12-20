@@ -926,3 +926,29 @@ test("without scripts an open menu cannot cover the next focus target or login f
     expect(await topmost("#portal-title")).toBe(true);
   } finally {await ctx.close();}
 });
+
+test("the visible radio keeps its focus ring and size when the arrow keys change examples", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const [path,group] of [['/', '.applications'], ['/answering/', '.call-example__options']]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const options = page.locator(group).getByRole('radio');
+    const controls = async () => options.evaluateAll(items => items.map(item => {
+      const {x, width, height} = item.getBoundingClientRect();
+      return [x,width,height].map(Math.round);
+    }));
+    const first = await controls();
+    expect(first.length).toBeGreaterThan(1);
+    await options.first().focus();
+    for (const [index,key] of [[1,'ArrowRight'],[0,'ArrowLeft']] as const) {
+      await page.keyboard.press(key);
+      const current = options.nth(index);
+      await expect(current).toBeFocused();
+      await expect(current).toBeChecked();
+      await expect(current).toHaveCSS('outline-style','solid');
+      await expect(current).toHaveCSS('opacity','1');
+      expect(await controls()).toEqual(first);
+    }
+  }
+});

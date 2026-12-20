@@ -47,7 +47,7 @@ try {
   await p.locator('.quote-direct').tap();
   await p.waitForURL('**/quote/');
   await rotate(portrait);
-  await p.locator('[data-call]').tap();
+  await p.locator('header [data-call]').tap();
   await rotate(landscape);
   await shot(p,'landscape-call');
   const dialog = await p.locator('dialog').boundingBox();

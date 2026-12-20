@@ -24,7 +24,7 @@ const { questions, light = false } = Astro.props;
 </section>
 <style>
   .questions { padding-block: var(--section-space); }
-  .question-layout { display:grid; grid-template-columns: 5fr 7fr; gap: var(--gap); }
+  .question-layout { display:grid; grid-template-columns: var(--five-columns) 1fr; gap: var(--gap); }
   h2 { max-width: 11ch; }
   .question-list { border-top:1px solid var(--line); }
   details { border-bottom: 1px solid var(--line); }

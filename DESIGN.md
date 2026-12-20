@@ -71,3 +71,9 @@ Use 12 tracks with 5.2% outer margins on the wide canvas and a capped reading wi
 - A fine line joins service choices. Use type and real space before adding any enclosure. Pictures can be edge to edge. Clear square cuts in photographs contrast with the generous round actions. Keep glass in the artwork.
 - In the shared header, offer a direct support route, named services, companies, contact, phone choices and the local quote. The footer serves as a compact directory. Keep the task pages calm, with a labelled input and one obvious next action.
 - Motion connects a changed state to its trigger. Keep a working static page, focus visibility, native wheel and keyboard travel and descriptive links. A choice that reacts on hover must also respond to focus and touch.
+
+## Production details
+
+The [second review](docs/optical/review.md) sets a 19.5 em desktop opening paragraph, first-line alignment for the larger heading and smaller lead, a five-column measure before team descriptions and the same start for FAQ text. Use a 44 px minimum for individual company links and a 46 px minimum for example switches. The switches use Onest 495 in both states to hold the word shapes steady. Keyboard focus is 3 px on the control itself, in light blue #9BCCFF on ink and #254B9B on paper. The injected header offsets track real text growth.
+
+The opening has a single subject. The [closing view](docs/optical/studies/return.webp) of the same object turns the light back toward the caller. The [intercom model](docs/optical/studies/intercom.webp) carries that light into a concrete service example. Preserve its caption with the image. Static files from both scenes are packaged in [the asset register](assets/production-manifest.md).
