@@ -24,6 +24,8 @@ See [client decisions](docs/client-review.md). Hold legal group membership, scop
 
 Retain all 23 source destinations, seven additional routes and an actual HTTP 404. Map the four choices to installation, monitoring, answering and worker check-ins. Existing customers need a separate fast path to a verified phone number or provider listing.
 
+The [editorial guide](docs/editorial.md) sets the voice and control language. [Home copy](src/content/home.ts) uses an after-hours maintenance call as an example. [Service guides](src/content/services.ts) and [answering entries](src/content/answering.ts) distinguish planning, available options, account support and price enquiries. Utility pages state the contact or local-only outcome before the form. Recheck all rendered strings after integration.
+
 ## Creative direction and typography decisions
 
 Compare glass, environment and type as separate openings. Preserve the existing shield. Test real Canadian service language, provider names, numbers and controls in five or more type families before selecting a system.
@@ -51,7 +53,7 @@ A source-by-source comparison against the original ignored HTML requires the ori
 ## Completion checklist
 
 - [x] 1. Recheck business evidence, map every route and visitor journey
-- [ ] 2. Write and edit the entire site and its task states
+- [x] 2. Write and edit the entire site and its task states
 - [ ] 3. Study live references, timings, licences and interaction patterns
 - [ ] 4. Compare rendered openings and type and choose a system
 - [ ] 5. Produce and verify original assets and fallbacks

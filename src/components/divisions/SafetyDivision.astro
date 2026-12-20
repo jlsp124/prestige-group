@@ -13,16 +13,16 @@ const provider = legacyContacts.find(({ id }) => id === 'amtrak')!;
   <Photo class="safety-hero__photo" image="worksite" priority="high" />
   <div class="wrap safety-hero__body">
     <h1 id="safety-title">Workforce safety</h1>
-    <p class="division-lead">Arrange regular check-ins for people working alone. If someone misses one, an operator follows the response plan you agree on.</p>
+    <p class="division-lead">{page.lead}</p>
     <ProviderLine provider={provider} label="Call Amtrak about workforce safety" />
-    <a class="text-link" href="#check-ins">Explore worker check-ins <Arrow size={18} /></a>
+    <a class="text-link" href="#check-ins">See a worker check-in <Arrow size={18} /></a>
   </div>
 </section>
 
 <section class="safety-checks" id="check-ins" aria-labelledby="safety-checks-title">
   <div class="wrap safety-checks__grid">
     <div class="safety-checks__copy">
-      <h2 id="safety-checks-title">Check-ins that fit the shift</h2>
+      <h2 id="safety-checks-title">Check-ins during a shift</h2>
       <p>{page.sections[0].body}</p>
       <p>{page.sections[1].body}</p>
     </div>

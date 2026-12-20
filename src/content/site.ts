@@ -4,7 +4,7 @@ import type { Division, SiteLink } from './schema';
 
 export const divisions: Record<Division, SiteLink> = {
   security: { label: 'Security systems', href: '/security/' },
-  monitoring: { label: 'Monitoring', href: '/monitoring/' },
+  monitoring: { label: 'Alarm and video monitoring', href: '/monitoring/' },
   answering: { label: 'Telephone answering', href: '/answering/' },
   safety: { label: 'Workforce safety', href: '/worker-safety/' },
 };

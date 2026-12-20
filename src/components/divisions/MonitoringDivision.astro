@@ -16,7 +16,7 @@ const links = page.related?.filter(({ href }) => href.startsWith(page.path)) ?? 
   <div class="wrap monitoring-hero__grid">
     <h1 id="monitoring-title">Alarm and video <br />monitoring</h1>
     <div class="monitoring-hero__detail">
-      <p class="division-lead">The Kamloops station monitors home and business alarms 24 hours a day. An operator follows the response plan for your property.</p>
+      <p class="division-lead">{page.lead}</p>
       <ProviderLine provider={provider} label="Call the Kamloops station" />
       <a class="text-link monitoring-hero__explore" href="#response">See what happens after an alarm <Arrow size={18} /></a>
     </div>

@@ -21,7 +21,7 @@ const marketAliases: Record<string, string> = {
 
 <div class="provider-finder" id="provider-contacts" data-provider-finder>
   <form role="search" aria-label="Provider lookup" class="provider-search" data-provider-search hidden>
-    <label for="provider-search">Company name or city</label>
+    <label for="provider-search">Company name, city or phone number</label>
     <div class="provider-search__field">
       <input
         class="utility-field"
@@ -59,7 +59,7 @@ const marketAliases: Record<string, string> = {
               <ProviderPhone provider={provider} />
               <div class="utility-links provider-row__links">
                 <a class="text-link" href={provider.providerUrl}>{provider.providerLabel} <span aria-hidden="true">↗</span></a>
-                {(provider.id === 'four-star' || provider.id === 'amtrak') && <a class="text-link" href="#client-login">Shared client login <Arrow size={15} /></a>}
+                {(provider.id === 'four-star' || provider.id === 'amtrak') && <a class="text-link" href="#client-login">Client login help <Arrow size={15} /></a>}
               </div>
             </div>
           </li>

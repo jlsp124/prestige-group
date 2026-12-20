@@ -6,26 +6,26 @@ const steps = [
   {
     key: 'alert',
     label: 'Alarm',
-    title: 'An alert comes in',
-    description: 'When a monitored alarm triggers, it sends a signal to the Prestige Monitoring Station in Kamloops, B.C.',
+    title: 'A door opens',
+    description: 'The shop is closed and the alarm is set. When the back door opens, the panel sends a signal to Prestige Monitoring Station in Kamloops.',
     href: '/monitoring/alarm-monitoring/',
-    link: 'Explore alarm monitoring',
+    link: 'How alarm monitoring works',
   },
   {
     key: 'review',
     label: 'Video check',
-    title: 'An operator checks',
-    description: 'With video verification set up, an operator can check the relevant camera view to understand what’s happening.',
+    title: 'An operator checks the door',
+    description: 'The shop has video verification. The operator looks at the camera over the back door to see what set off the alarm.',
     href: '/monitoring/remote-video-monitoring/',
-    link: 'Explore video monitoring',
+    link: 'Video verification',
   },
   {
     key: 'plan',
     label: 'Response plan',
-    title: 'Your plan guides the response',
-    description: 'The operator follows the instructions agreed for the property. That may include calling the manager or keyholder you’ve named.',
-    href: '/support/',
-    link: 'Update your contacts',
+    title: 'The keyholder gets a call',
+    description: 'In this example, the owner has asked the operator to call the keyholder. The next step depends on the instructions for that property.',
+    href: '/support/#prestige-monitoring',
+    link: 'Help changing contacts',
   },
 ] as const;
 ---
@@ -35,7 +35,7 @@ const steps = [
     <div class="station-story__sequence">
       <div class="station-story__intro">
         <h2 id="response-heading">What happens<br />to an alarm?</h2>
-        <p>From the property to the person on your call list.</p>
+        <p>An example from a shop after closing.</p>
       </div>
 
       <div class="station-story__display">

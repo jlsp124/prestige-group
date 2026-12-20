@@ -30,7 +30,7 @@ const related = page.related?.filter(({ href }) => href !== directory && href !=
             <Arrow size={17} /> All answering locations
           </a>
           <h1 id="market-title">
-            <span class="market-heading__service">Telephone answering in</span>
+            <span class="market-heading__service">Telephone answering in </span>
             <span class="market-heading__city">
               {market.slug === 'cobourg' ? <>Cobourg <span class="market-heading__paired">and Port Hope</span></> : market.city}
             </span>
@@ -47,8 +47,8 @@ const related = page.related?.filter(({ href }) => href !== directory && href !=
                 <span>Call {phone.label}</span>
               </a>
             ) : market.legacyUrl && (
-              <a class="market-provider__primary" href={market.legacyUrl}>
-                <span>View provider contact</span>
+              <a class="market-provider__primary" href={market.legacyUrl} aria-label={`View contact details for ${market.legacyName}`}>
+                <span>View contact details</span>
                 <span class="market-phone-icon" aria-hidden="true">↗</span>
               </a>
             )}

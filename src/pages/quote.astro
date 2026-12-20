@@ -16,13 +16,13 @@ const quoteProviders = [
 <BaseLayout
   title="Get a quote"
   className="utility-page quote-page"
-  description="Find the team for a quote and prepare your project details in a local worksheet."
+  description="Find the number to call for an estimate. Try a private quote worksheet for security, monitoring, telephone answering or worker check-ins."
 >
   <section class="quote-request" aria-labelledby="quote-title">
     <div class="wrap quote-request__layout">
       <header class="quote-request__intro">
         <h1 id="quote-title" class="utility-title">Get a quote</h1>
-        <p class="utility-intro">Talk to a service team about your property or business. Use the worksheet to prepare for the call.</p>
+        <p class="utility-intro">Call the team that handles your service for a price. You can try the worksheet first to see which details to have ready.</p>
 
         <div class="quote-call">
           {quoteProviders.map(({ service, provider }) => provider && (
@@ -40,7 +40,7 @@ const quoteProviders = [
       <form id="project-worksheet" tabindex="-1" action="/quote/" method="get" data-quote-demo novalidate aria-describedby="quote-mode" autocomplete="off">
         <div class="quote-form__header">
           <h2 class="utility-heading-title">Project worksheet</h2>
-          <p id="quote-mode">Use example details for this preview. Entries stay on this page.</p>
+          <p id="quote-mode">Use example details only. Nothing you enter here is sent to a provider.</p>
           <noscript><p class="quote-noscript">The worksheet needs JavaScript. You can still <a href="/contact/">call a service team</a>.</p></noscript>
         </div>
 
@@ -49,12 +49,12 @@ const quoteProviders = [
           <div class="quote-field">
             <label for="quote-name">Full name</label>
             <input class="utility-field" id="quote-name" type="text" required maxlength="100" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-name-error" hidden>Enter a full name.</p>
+            <p class="quote-error" id="quote-name-error" hidden>Enter a name for this example.</p>
           </div>
           <div class="quote-field">
             <label for="quote-email">Email address</label>
             <input class="utility-field" id="quote-email" type="email" required maxlength="254" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-email-error" hidden>Enter a valid email address.</p>
+            <p class="quote-error" id="quote-email-error" hidden>Enter an email address such as name@example.com.</p>
           </div>
           <div class="quote-field">
             <label for="quote-service">Service</label>
@@ -69,9 +69,9 @@ const quoteProviders = [
             <p class="quote-error" id="quote-service-error" hidden>Choose a service or select “I’m not sure yet”.</p>
           </div>
           <div class="quote-field">
-            <label for="quote-city">City</label>
+            <label for="quote-city">Town or city</label>
             <input class="utility-field" id="quote-city" type="text" required maxlength="100" autocomplete="off" data-quote-field />
-            <p class="quote-error" id="quote-city-error" hidden>Enter your city.</p>
+            <p class="quote-error" id="quote-city-error" hidden>Enter the town or city for this project.</p>
           </div>
           <div class="quote-field quote-field--wide">
             <label for="quote-details">Project details <span>(optional)</span></label>
@@ -90,7 +90,7 @@ const quoteProviders = [
               <div><dt>Email address</dt><dd data-quote-value="quote-email"></dd></div>
               <div><dt>Project details</dt><dd data-quote-value="quote-details"></dd></div>
             </dl>
-            <p>Use these details when you call. You can still edit them above.</p>
+            <p>Nothing was sent. To ask for a price, call the service team. You can edit your example above.</p>
             <div class="utility-links quote-preview__actions">
               {quoteProviders.map(({ service, provider }) => provider && (
                 <span data-quote-provider={service} hidden><ProviderPhone provider={provider} /></span>
