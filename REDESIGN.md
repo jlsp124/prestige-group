@@ -30,7 +30,7 @@ The [editorial guide](docs/editorial.md) sets the voice and control language. [H
 
 [Live reference study](research/optical-interactions.md) covers thirty destinations, direct control timings, four consecutive-frame comparisons, developer footage and motion technique notes. The motion should carry information between states without holding a visitor in the introduction.
 
-Compare glass, environment and type as separate openings. Preserve the existing shield. Test real Canadian service language, provider names, numbers and controls in five or more type families before selecting a system.
+Selected [the optical opening and Onest](DESIGN.md) after three concepts, three refinements and eleven type proofs at two sizes. The original navy shield remains. [Wide](docs/optical/studies/direction-e-1440.webp) and [narrow](docs/optical/studies/direction-e-390.webp) studies set the direction for production. Keep the curved glass, headline in two lines where space allows, service shortcuts and immediate support. See [product context](PRODUCT.md).
 
 ## Motion specifications and component inventory
 
@@ -57,7 +57,7 @@ A source-by-source comparison against the original ignored HTML requires the ori
 - [x] 1. Recheck business evidence, map every route and visitor journey
 - [x] 2. Write and edit the entire site and its task states
 - [x] 3. Study live references, timings, licences and interaction patterns
-- [ ] 4. Compare rendered openings and type and choose a system
+- [x] 4. Compare rendered openings and type and choose a system
 - [ ] 5. Produce and verify original assets and fallbacks
 - [ ] 6. Implement the full private site and preserve functionality
 - [ ] 7. Refine motion and interaction, including interruption
