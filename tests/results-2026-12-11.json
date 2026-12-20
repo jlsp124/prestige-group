@@ -1,0 +1,412 @@
+{
+  "source": "11f3ad94081c95731f66d099ed181bc87b6c65b2",
+  "measured": "2026-12-11 Pacific",
+  "scope": "Local loopback, Windows. Static Git export rebuilt from source. All phone and tablet cases use browser emulation. Event Timing samples do not measure field INP.",
+  "cleanExport": [
+    "Export of 11f3ad9",
+    "ci exit 0",
+    "run check exit 0",
+    "run build exit 0",
+    "test exit 0",
+    "webkit exit 0"
+  ],
+  "pages": {
+    "source": 23,
+    "ordinary": 30,
+    "custom404": 1
+  },
+  "astroCheck": {
+    "files": 41,
+    "errors": 0,
+    "warnings": 0,
+    "hints": 0
+  },
+  "tests": {
+    "static": 3,
+    "chromium": 30,
+    "webkit": 30,
+    "skipped": 0
+  },
+  "notes": [
+    "The viewport matrix and isolated accessibility sweep preceded a loader and menu race fix. The final clean-export suite includes an explicit late-image navigation test.",
+    "Blocked-media and scroll probes were recorded before the last phone backdrop-only change. The cold-load and interaction table uses the final backdrop.",
+    "A separate early-input stress check sometimes queued a synthetic click before the first painted browser frame. One early blocked-image run measured 2176ms. Compare the independent after-paint samples."
+  ],
+  "layout": {
+    "sizes": [
+      [
+        320,
+        730
+      ],
+      [
+        375,
+        812
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        402,
+        874
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "results": [
+      {
+        "engine": "Chromium",
+        "browser": "158.0.8127.109",
+        "checked": 270
+      },
+      {
+        "engine": "WebKit",
+        "browser": "27.2",
+        "checked": 270
+      }
+    ],
+    "failures": []
+  },
+  "access": {
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "158.0.8127.109"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "errors": [],
+    "axeRoutes": 31,
+    "violations": [],
+    "doubledText": 124,
+    "clippedOrSpill": [],
+    "menuTaps": 36,
+    "missedOnConcurrentRun": [
+      {
+        "name": "webkit",
+        "reducedMotion": "reduce",
+        "path": "/security/",
+        "ok": false
+      }
+    ],
+    "webkitStress": {
+      "count": 32,
+      "missed": 0
+    },
+    "isolatedMisses": [],
+    "sampledContrastCases": 36,
+    "sampledContrastFailures": [],
+    "afterPaint": {
+      "failures": [],
+      "bySize": [
+        {
+          "width": 320,
+          "height": 568,
+          "fcpMs": 1536,
+          "peakEventMs": 72
+        },
+        {
+          "width": 375,
+          "height": 667,
+          "fcpMs": 120,
+          "peakEventMs": 48
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "fcpMs": 136,
+          "peakEventMs": 48
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "fcpMs": 112,
+          "peakEventMs": 48
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "fcpMs": 124,
+          "peakEventMs": 208
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "fcpMs": 120,
+          "peakEventMs": 32
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "fcpMs": 124,
+          "peakEventMs": 32
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "fcpMs": 120,
+          "peakEventMs": 48
+        }
+      ]
+    },
+    "stalledLensAndLabels": {
+      "cases": 8,
+      "failures": [],
+      "highestSampleMs": 176
+    }
+  },
+  "performance": {
+    "method": "Cold loopback loads. Mobile uses 4× CPU, 150ms latency and 200,000 bytes/s down. Event Timing entries are local samples at or above 16ms, not field INP.",
+    "browser": "158.0.8127.109",
+    "loads": [
+      {
+        "name": "home-desktop",
+        "sample": 1,
+        "lcpMs": 1876,
+        "cls": 0,
+        "transferBytes": 172137,
+        "peakSampledEventMs": 248,
+        "reflectionMs": 2527,
+        "titleFinishedMs": 3354,
+        "webGL": true
+      },
+      {
+        "name": "home-desktop",
+        "sample": 2,
+        "lcpMs": 232,
+        "cls": 0.0013,
+        "transferBytes": 172137,
+        "peakSampledEventMs": 48,
+        "reflectionMs": 804,
+        "titleFinishedMs": 1631,
+        "webGL": true
+      },
+      {
+        "name": "home-desktop",
+        "sample": 3,
+        "lcpMs": 168,
+        "cls": 0.0013,
+        "transferBytes": 172137,
+        "peakSampledEventMs": 48,
+        "reflectionMs": 821,
+        "titleFinishedMs": 1648,
+        "webGL": true
+      },
+      {
+        "name": "home-phone",
+        "sample": 1,
+        "lcpMs": 1288,
+        "cls": 0,
+        "transferBytes": 151043,
+        "peakSampledEventMs": 248,
+        "reflectionMs": 1742,
+        "titleFinishedMs": 2569,
+        "webGL": false
+      },
+      {
+        "name": "home-phone",
+        "sample": 2,
+        "lcpMs": 1128,
+        "cls": 0,
+        "transferBytes": 151043,
+        "peakSampledEventMs": 112,
+        "reflectionMs": 1662,
+        "titleFinishedMs": 2488,
+        "webGL": false
+      },
+      {
+        "name": "home-phone",
+        "sample": 3,
+        "lcpMs": 1100,
+        "cls": 0,
+        "transferBytes": 151043,
+        "peakSampledEventMs": 112,
+        "reflectionMs": 1488,
+        "titleFinishedMs": 2313,
+        "webGL": false
+      },
+      {
+        "name": "monitoring-phone",
+        "sample": 1,
+        "lcpMs": 1432,
+        "cls": 0,
+        "transferBytes": 451804,
+        "peakSampledEventMs": 64
+      },
+      {
+        "name": "monitoring-phone",
+        "sample": 2,
+        "lcpMs": 1428,
+        "cls": 0,
+        "transferBytes": 451804,
+        "peakSampledEventMs": 56
+      },
+      {
+        "name": "monitoring-phone",
+        "sample": 3,
+        "lcpMs": 1420,
+        "cls": 0,
+        "transferBytes": 451804,
+        "peakSampledEventMs": 56
+      },
+      {
+        "name": "quote-phone",
+        "sample": 1,
+        "lcpMs": 776,
+        "cls": 0,
+        "transferBytes": 82367,
+        "peakSampledEventMs": 72
+      },
+      {
+        "name": "quote-phone",
+        "sample": 2,
+        "lcpMs": 912,
+        "cls": 0,
+        "transferBytes": 82367,
+        "peakSampledEventMs": 56
+      },
+      {
+        "name": "quote-phone",
+        "sample": 3,
+        "lcpMs": 820,
+        "cls": 0,
+        "transferBytes": 82367,
+        "peakSampledEventMs": 56
+      }
+    ],
+    "firstSwipe": [
+      {
+        "phase": "loading",
+        "actual": "true",
+        "assetReady": false,
+        "scrolled": 260,
+        "final": "settled",
+        "count": 69,
+        "p95Ms": 26.7,
+        "peakMs": 666.9
+      },
+      {
+        "phase": "illuminate",
+        "actual": "illuminate",
+        "assetReady": true,
+        "scrolled": 260,
+        "final": "settled",
+        "count": 68,
+        "p95Ms": 13.4,
+        "peakMs": 13.4
+      },
+      {
+        "phase": "reduced",
+        "actual": "settled",
+        "assetReady": false,
+        "scrolled": 256,
+        "final": "settled",
+        "count": 65,
+        "p95Ms": 13.5,
+        "peakMs": 80.1
+      }
+    ],
+    "stationScroll": [
+      {
+        "rate": 1,
+        "run": 0,
+        "scene": "plan",
+        "live": true,
+        "count": 331,
+        "medianMs": 13.3,
+        "p95Ms": 26.7,
+        "peakMs": 373.5,
+        "longFrames": 7
+      },
+      {
+        "rate": 1,
+        "run": 1,
+        "scene": "plan",
+        "live": true,
+        "count": 328,
+        "medianMs": 13.3,
+        "p95Ms": 26.7,
+        "peakMs": 40,
+        "longFrames": 0
+      },
+      {
+        "rate": 1,
+        "run": 2,
+        "scene": "plan",
+        "live": true,
+        "count": 307,
+        "medianMs": 13.3,
+        "p95Ms": 26.7,
+        "peakMs": 55.3,
+        "longFrames": 0
+      },
+      {
+        "rate": 4,
+        "run": 0,
+        "scene": "plan",
+        "live": true,
+        "count": 289,
+        "medianMs": 13.4,
+        "p95Ms": 40,
+        "peakMs": 279.9,
+        "longFrames": 3
+      },
+      {
+        "rate": 4,
+        "run": 1,
+        "scene": "plan",
+        "live": true,
+        "count": 306,
+        "medianMs": 13.4,
+        "p95Ms": 40,
+        "peakMs": 200.1,
+        "longFrames": 1
+      },
+      {
+        "rate": 4,
+        "run": 2,
+        "scene": "plan",
+        "live": true,
+        "count": 291,
+        "medianMs": 13.4,
+        "p95Ms": 40,
+        "peakMs": 120.1,
+        "longFrames": 2
+      }
+    ]
+  },
+  "designCheck": {
+    "open": 29,
+    "waived": 0,
+    "copyScanRoutes": 31
+  },
+  "packageAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 4,
+    "high": 0,
+    "critical": 0,
+    "total": 4
+  }
+}
