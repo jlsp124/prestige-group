@@ -19,7 +19,7 @@ const providerAliases: Record<string, string> = {
     <label for="provider-search">Company name, city or phone number</label>
     <Lookup id="provider-search" placeholder="Try Replay or Vernon" results="provider-results" provider
       label="Search by service" choices={['Alarm installation','Monitoring','Answering','Worker safety']} />
-    <p class="utility-note" role="status" data-provider-status>Service teams are listed below.</p>
+    <p class="utility-note" role="status" data-provider-status>Search to include regional answering services.</p>
   </form>
 
   <div id="provider-results" class="provider-results">
@@ -96,6 +96,7 @@ const providerAliases: Record<string, string> = {
       }),
     }));
 
+    const searchHint = status.textContent;
     const filterProviders = () => {
       const query = queryFor(input.value);
       let total = 0;
@@ -112,7 +113,7 @@ const providerAliases: Record<string, string> = {
 
       clear.disabled = !input.value;
       empty.hidden = total > 0;
-      const message = query.active && total ? `${total} ${total === 1 ? 'match' : 'matches'}.` : query.active ? 'No matches.' : 'Search to include regional answering services.';
+      const message = query.active && total ? `${total} ${total === 1 ? 'match' : 'matches'}.` : query.active ? 'No matches.' : searchHint;
       if (status.textContent !== message) status.textContent = message;
     };
 
@@ -160,7 +161,7 @@ const providerAliases: Record<string, string> = {
     gap:1.5rem var(--utility-gap);
   }
   .provider-search { grid-column:1; }
-  .provider-search:has(input:disabled) { display:none; }
+  .provider-search:has(input:disabled) [data-provider-status] { visibility:hidden; }
   .provider-results { grid-area:1/2/3/3; }
   .provider-directory-link { grid-column:1; width:fit-content; align-self:start; }
   @media(scripting:none) { .provider-search { display:none; } }

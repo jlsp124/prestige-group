@@ -952,6 +952,40 @@ test("equipment enquiries, unknown markets and regional worksheet previews keep 
   expect(data).toEqual([]);
 });
 
+test("people can focus a phone number or city before search loads without losing their place", async ({page})=>{
+  for (const [path,selector,minimum] of [
+    ['/support/','.provider-row a[href^="tel:"], .provider-directory-link',5],
+    [directory,'#answering-city-results a',12],
+  ] as const) {
+    for (const width of [320,390,1440]) {
+      await page.setViewportSize({width,height:844});
+      let resume!:()=>void;
+      const waiting=new Promise<void>(resolve=>{resume=resolve});
+      await page.route("**/_astro/*.js",async route=>{await waiting;await route.continue()},{times:1});
+      const field=page.locator('main input[type=search]');
+      const links=page.locator(selector);
+      const positions=()=>links.evaluateAll(items=>items.map(item=>{
+        const r=item.getBoundingClientRect();
+        return [r.left,r.top+scrollY,r.width,r.height].map(Math.round);
+      }));
+      try {
+        await page.goto(path,{waitUntil:'commit'});
+        await expect(links).toHaveCount(minimum);
+        await expect(field).toBeDisabled();
+        await expect(field).toBeHidden();
+        await page.evaluate(async()=>{await document.fonts.load('500 16px Onest')});
+        await links.first().focus();
+        const before=await positions();
+        resume();
+        await expect(field).toBeEnabled();
+        await expect(field).toBeVisible();
+        await expect(links.first()).toBeFocused();
+        expect(await positions()).toEqual(before);
+      } finally { resume() }
+    }
+  }
+});
+
 test("support recognises full billing names and both search tools match public regional aliases",async ({page})=>{
   await page.setViewportSize({ width:320,height:568 });
   await page.goto("/support/");

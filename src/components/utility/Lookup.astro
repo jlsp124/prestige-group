@@ -23,6 +23,7 @@ const { id, placeholder, results, label, choices, provider=false } = Astro.props
       data-provider-input={provider || undefined}
     />
     <button type="reset" aria-label="Clear search" disabled data-provider-clear={provider || undefined}>Clear</button>
+    <span class="lookup-hint">Use your browser’s Find command.</span>
   </div>
   <div class="picks" hidden role="group" aria-labelledby={id+'-label'}>
     <span id={id+'-label'}>{label}</span>
@@ -119,11 +120,23 @@ const { id, placeholder, results, label, choices, provider=false } = Astro.props
   .lookup-field:has(:focus-visible) { outline-color:var(--focus); }
   .loupe { flex:none; color:var(--muted); transition:color var(--quick); }
   .lookup-field:focus-within .loupe { color:var(--accent); }
+  /* Keep the first phone number or city in place while the module loads.
+     The list is already usable. Only display a field once it can filter. */
+  .lookup-field:has(input:disabled) { background:transparent; border-color:transparent; }
+  input:disabled, .lookup-hint { display:none; }
+  input:disabled ~ .lookup-hint {
+    display:flex;
+    align-items:center;
+    color:var(--muted);
+    text-wrap:balance;
+  }
+  input, .lookup-hint {
+    font:430 max(1rem,16px)/1.36 var(--body);
+    min-height:3.58rem;
+  }
   input {
     min-width:0;
     width:100%;
-    font:430 max(1rem,16px)/1.36 var(--body);
-    min-height:3.58rem;
     padding:.8rem 0;
     color:var(--ink);
     caret-color:var(--accent);
