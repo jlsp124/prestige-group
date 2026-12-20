@@ -1,39 +1,39 @@
-# Black glass
+# Light on glass
 
-![Prestige Group shield and wordmark](../assets/identity/Preview.png)
+![The group opening at desktop width](../docs/optical/openings/desktop/home.webp)
 
-## The first screen
+[Type scale and visual studies](../DESIGN.md) · [Identity files](../assets/identity/optical/README.md) · [Interaction specifications](../docs/motion.md) · [48 paired demonstrations](../docs/optical/motion.html) · [Review gallery](../docs/optical/index.html)
 
-A visitor can read all four jobs while the camera develops. Put each service name and its short explanation in a single link. Keep Support, Call and Menu in ordinary text. Wide desktop screens also have a direct quote link. Small screens keep it first among the secondary links inside Menu. The polished serif name sits on the lower arc of an original camera lens. Avoid another paragraph, strapline, sales pitch or status indicator competing with it.
+## Where to look
 
-On widescreens the services form a single baseline. From 671 to 1050 CSS pixels use two columns. At 670 and below stack four full-width links. Short landscape screens get a shallow horizontal version. At large text sizes let the header, labels and directory wrap and scroll. Keep all links available before motion starts. The compact footer holds contact, company, locations, login help and quote.
+One photograph, object or diagram takes the lead at a time. On the first screen the text holds the left side and light picks out the curves on the right. Four service links share a baseline. Move the eye back across the page with a camera on the left and choices on the right. The next example moves from a tenant’s words to the lit apartment. The following selection changes one illustration and one explanation together. Keep the controls on the same baseline through each change.
 
-## Identity
+On a phone, preserve reading order and put the working control close to its result. The four links can form two rows. Give the opening image whatever space is available between the introduction and the links. Short landscape screens get a separate arrangement. At larger type sizes the header can wrap and the menu has its own scroll area.
 
-The outline and arcs preserve the supplied shield. A fine silver highlight follows the upper left and lower right bevel. Inside, two red arcs and a single light take the colour of the lens. The [icon](../public/prestige.svg) stands alone on the opening. The desktop interior header adds the name in live type. Use the [outlined lockup](../assets/identity/Prestige-Group.svg) on dark artwork when the site fonts are unavailable. Keep its proportions and at least half a shield of clear space in standalone applications. Use the [simplified version](../public/mark-small.svg) at tab size. Client approval is still needed for any signage or public identity change.
+## The shared parts
 
-## Type and light
-
-| Element | Treatment |
+| Part | Construction and behaviour |
 | --- | --- |
-| Company name | Newsreader 375 on the opening with optical spacing and a silver sweep. Newsreader 465 alongside the mark. The occasional quoted caller shares this voice. |
-| Page and service names | Barlow Semi Condensed Medium. Keep the heading close to its service explanation. Avoid abbreviating the name to fit. |
-| Phone numbers, body and controls | Atkinson Hyperlegible Next. Body defaults to 17px at a 16px root and 1.55 line height. Use native links with visible numbers. |
-| Backgrounds | Black on home, #050506 for interiors, #101012 on raised surfaces. Divider #2D2D30. |
-| Words and highlights | #F6F6F4 text and #BDBDC2 secondary text. The deeper #F92330 marks light or motion. Use the lighter #FF767C for small accent text. Keep action states visible without colour. |
+| Signature | Set Prestige in Onest 605 and Group in 405. In the header, leave 0.4 em between a 1.6 em shield and the two words. Layer the two glass exposures over the [small vector](../public/shield.svg). The footer uses a 1.23 em mark and projects five cuts of the glass through a stationary name. Keep the [original sign](../experiments/infrared/retired/review-mark.svg) for client comparison. |
+| Space | The 12-column layout grows to 104 rem. Set the typical outer edge to 6.5vw, an internal gap of 1.5–3.5 rem and major intervals of 5–11.5 rem. A phone has 6.05vw edges with an 18 px minimum. Respect safe areas. Keep descriptions shorter than the adjacent list of decisions. |
+| Type | Use a single self-hosted variable Onest file, followed by Arial and the platform sans. The [type table](../DESIGN.md#type-and-spacing-rules) gives leading, tracking and weights. The opening title has its own measure. Live text stays in the document throughout motion. |
+| Surfaces | Use #070A10 for the opening, #101621 on the phone sheet and #F0F0EC under long explanations. Use #F7F6F3 on dark, #0C121E on paper. Secondary text uses #C3C8D2 or #3E4858. A line or the edge of a picture is usually enough to separate two ideas. |
+| Light and state | #E9424B is a signal in the dark. #AE222C serves the same purpose on paper. Text accents are #FF858B and #9E212A respectively. Preserve a word, icon or position change alongside colour. Focus uses a 3 px outline in #9BCCFF or #254B9B. |
+| Menu | Retain the masthead and shield when opening. Invert the Menu or Services button, join its bars into an X and uncover the pictures, names and edge of the glass. Associate each picture with exactly one name. On mobile the two pieces become one tappable row. On dismissal take links out of focus order immediately, withdraw the rows and return the button to its outline. |
+| Actions | A filled pill leads to the next task. Outline pills select or reveal options. Use plain descriptive links for travel within a section. On activation keep the control footprint fixed. Match the colour and fill reversal and use the arrow to identify the direction. The short ripple is for a single-line label with room to roll. |
+| Questions and short lists | Use a heading, rule and full-row disclosure. Keep answers in HTML. A chevron turns with the answer. Long directories keep useful search, clear and no-result states plus a complete fallback list. |
+| Calls and forms | Show provider and place beside the number. Call opens four choices. A copy control only shows success after the device accepts the request. The quote page puts the dial route and the local worksheet together. Show errors next to their fields and preserve values during correction. |
 
-The shared layout has a fluid 5vw gutter, bounded between 20 and 100 pixels, and a maximum content width of 1680 pixels. Real controls use an explicit focus outline. Rounding belongs on touch controls and the phone sheet. Most editorial content is set directly on the page.
+## A different action for each subject
 
-## Interior pages
-
-| Task | Visual subject and first useful action |
+| Place | Reason for its treatment |
 | --- | --- |
-| Security | A hand at a keypad. Three service names change the view. The Vernon installation number precedes them. |
-| Monitoring | A building after dark. Follow the example through an alarm, camera review and agreed response. The station is shown at city scale. |
-| Answering | Two call traces and a short exchange. Try an urgent call or choose a city. |
-| Workforce safety | A worker in an industrial setting, then a shift with a missed check-in. |
-| Service articles | Lead with a specific problem, contact and a relevant image or short clip. Plain section links, questions and related jobs help readers move on. |
-| Existing customers | Search by provider, billing name, phone or city. A city page separates existing support from new service. Keep contact details ahead of history. |
-| Quote | Keep a real team number and a clearly local worksheet in the same view. Retain user input when returning to the fields. |
+| Security | Pick a part of the shop and see which equipment matters there. Move between camera exposures, switch a pass holder or swing open a door in the guides. |
+| Monitoring | Trace a signal to Kamloops, see what an operator can check and read the agreed response. Move a contact to the front, play a camera example or disturb the water in the guides. |
+| Telephone answering | Compare a routine call and a repair. Read a conversation in order. The city list changes the street detail inside the lens and carries it to the selected city. |
+| Workforce safety | Branch the check-in example at the time a reply is due. Turn the intercom to see the controls for a person in a building. |
+| Customer support and contact | Start with a name from a bill. A directory row and its place photograph react to the same focus. Keep the number usable without script. |
+| Our companies | Show how the new mark is cut, then use small line drawings to differentiate four providers. Keep the full date inside each history entry. |
+| A missing address | A key fob turns in the centre of 404. Preserve the status code, plain explanation, return link and support route. |
 
-See [motion](../docs/motion.md), [source files and rights](../assets/production-manifest.md), [service research](../cook/research/service-first/evidence.md) and [screenshots](../docs/preview/README.md).
+For repeatable measurements, use [site.css](../src/styles/site.css), [navigation.css](../src/styles/navigation.css), [motion.css](../src/styles/motion.css) and the [live interaction register](../research/optical-gestures.md). The [art register](../assets/production-manifest.md) records rights and treatment. Any change to the public identity still needs approval.

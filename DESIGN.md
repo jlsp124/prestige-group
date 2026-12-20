@@ -53,21 +53,21 @@ Start from a 16 px browser default, allow it to grow and use rem boundaries. Use
 
 | Use | Range in px at the default size | Weight | Leading / tracking in em |
 | --- | --- | --- | --- |
-| Opening display | 36–120 | 430–450 | 1.04 / −.049 |
-| H1 | 36–100 | 445 | 1.055 / −.046 |
-| H2 | 31–76 | 460 | 1.09 / −.042 |
+| Opening display | 38–107 wide, 32–72 portrait, 30–38 short landscape | 435 | 1.085 / −.045 |
+| H1 | 36–100 | 445 | 1.08 / −.043 |
+| H2 | 31–76 | 460 | 1.12 / −.039 |
 | H3 | 24–44 | 490 | 1.15 / −.032 |
 | H4 | 21–30 | 520 | 1.21 / −.024 |
 | H5 | 18–23 | 560 | 1.3 / −.016 |
 | H6 | 16–20 | 590 | 1.38 / −.008 |
-| Lead | 18–26 | 410 | 1.45 / −.016 |
-| Paragraph | 16–19 | 405 | 1.56 / −.006 |
+| Lead | 18–26 | 410 | 1.52 / −.016 |
+| Paragraph | 16–19 | 405 | 1.62 / −.006 |
 | Supporting / caption | 14–16 | 435 | 1.46 / 0 |
 | Navigation / footer | 15–17 | 460–510 | 1.4 / −.008 |
 | Button | 16–18 | 540 | 1.28 / −.01 |
 | Label / error | 15–17 | 535 / 480 | 1.45 / 0 |
 
-Use 12 tracks with 6.5% outer margins on the wide canvas and a capped reading width on very large screens. Collapse the header before labels collide. Tablet can keep two editorial columns when they still fit. Use 18–28 px phone gutters, no fixed minimum device width and a full-width picture where additional margins cost important information. Horizontal rails set the baseline for the next section. Keep prose near 50–64 characters and avoid making intro copy fill every column. Use a 4 px spacing unit, 8–16 for related controls, 20–32 for related text, 41–86 between groups and 74–184 between full sections.
+Use 12 tracks with 6.5% outer margins on the wide canvas and a capped reading width on very large screens. Collapse the header before labels collide. Tablet can keep two editorial columns when they still fit. Use 6.05% gutters on phones with an 18 px floor and safe-area allowance, no fixed minimum device width and a full-width picture where additional margins cost important information. Horizontal rails set the baseline for the next section. Keep prose near 50–64 characters and avoid making intro copy fill every column. Use a 4 px spacing unit, 8–16 for related controls, 20–32 for related text, 41–86 between groups and 74–184 between full sections.
 
 ## Materials and components
 

@@ -1,5 +1,5 @@
 # Prestige Group
 
-[Black glass](production.md) is the current design. The owner asked for a black lens barely visible in the dark, red emitters assembling, then a travelling white light on the name. The logo was redrawn to belong in that same light. The service-first plan survives in the four immediate links, three header actions, clear phone choices and short journeys.
+[Light on glass](../DESIGN.md) sets the direction for this private build. The same shield, material, voice and controls carry across four quite different jobs. [Page compositions and components](production.md) show what changes from page to page.
 
-The daylight studies, earlier full camera and proposed portrait are historical. See the [comparisons](../research/black-glass.md), [current site captures](../docs/preview/README.md) and [client decisions](../docs/client-review.md).
+Compare [the earlier camera](../docs/preview/README.md) with the [current opening](../docs/optical/openings/desktop/home.webp). The physical sign remains unchanged. See the [approval list](../docs/client-review.md) before any release.
