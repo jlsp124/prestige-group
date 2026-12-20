@@ -19,6 +19,21 @@ async function encode(source, dest, width, quality, avif = false) {
   const {width:w, height:h, size} = await options.toFile(path);
   console.log(relative('.',path), w, h, size);
 }
+if (use('plan')) {
+  const folder=resolve('public/plan');
+  await mkdir(folder,{recursive:true});
+  for (const id of ['cable','camera','door','base']) {
+    const source=resolve('cook/checkpoints/local/plan',id+'-final.png');
+    // Composite the Cycles shadow catcher against the site's paper colour.
+    // The uncompressed RGBA plates stay in the private render directory.
+    for(const w of [750,1400]) {
+      const info=await sharp(source).flatten({background:'#f0f0ec'})
+        .resize(w,Math.round(w*.84)).webp({quality:82,effort:5,smartSubsample:true})
+        .toFile(resolve(folder,id+'-'+w+'.webp'));
+      console.log(id,w,info.size);
+    }
+  }
+}
 if (use('identity')) {
   const masters = resolve('cook/checkpoints/local/identity');
   await mkdir(glass,{recursive:true});

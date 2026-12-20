@@ -64,3 +64,7 @@ Astro and its checker use MIT. TypeScript, Playwright, sharp and the [web-vitals
 ## Social cards
 
 The seven JPEGs in `public/share/` use only the original studio views, Onest and the new glass P. Each is 1200 × 630 px. The transparent 420 × 460 PNG is a raster copy of the proposed glass P for organization metadata. [Render script](../experiments/optical/share.mjs) and [title lines](../src/content/shares.ts). No network calls or stock imagery. The proposed mark and operating name still need release approval.
+
+## Security installation example
+
+`public/plan/{cable,camera,door,base}-{750,1400}.webp`. Original computer-generated studio illustration, 20 December 2026. The [model](../experiments/optical/plan.py), materials and lighting are procedural Blender work created for this project. No stock, vendor product or third-party texture. [Reproduction](../experiments/optical/README.md#shop-cutaway). The example shop is fictional. It illustrates points to discuss with the installer and makes no representation about camera coverage, cable specifications or an actual installation.

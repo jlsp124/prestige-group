@@ -55,14 +55,6 @@
 .installation-types a:is(:hover,:focus-visible) svg,
 .monitoring-options__links a:is(:hover,:focus-visible) svg { color:var(--accent); }
 :is(.installation-types,.monitoring-options__links) a:is(:hover,:focus-visible) strong { text-decoration:underline 1px; text-underline-offset:.18em; }
-@media(min-width:49.01rem) {
-  .division-security .planning-body { display:block; }
-  .division-security .planning .photo { aspect-ratio:2.9; min-height:0; margin-bottom:var(--space); }
-  .division-security .planning img { object-position:50% 37%; }
-  .division-security .planning-text { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.45rem 5%; }
-  .division-security .planning-text div + div { margin-top:0; }
-  .division-security .planning-text .text-link { width:fit-content; margin-top:0; grid-column:1/-1; }
-}
 
 /* Alarm and video */
 .monitoring-hero { position:relative; isolation:isolate; overflow:clip; }

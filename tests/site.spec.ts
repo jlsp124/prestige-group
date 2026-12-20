@@ -1184,3 +1184,33 @@ test('one service link covers both the photograph and its unbroken menu title',a
     } else await page.keyboard.press('Escape');
   }
 });
+
+test("installation questions keep the shop and its caption in sync", async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({width, height: 844});
+    await page.emulateMedia({reducedMotion: width === 390 ? 'reduce' : 'no-preference'});
+    await page.goto('/security/');
+    const plan = page.locator('.shop-plan');
+    const camera = plan.locator('.plan-camera summary');
+    const door = plan.locator('.plan-door summary');
+    await camera.scrollIntoViewIfNeeded();
+    const check = async (key: string) => {
+      await expect(plan.locator('details[open]')).toHaveCount(key === 'base' ? 0 : 1);
+      await expect(plan.locator('figcaption .plan-caption:visible')).toHaveCount(1);
+      await expect(plan.locator('figcaption .model--'+key)).toBeVisible();
+      const model = plan.locator('img.model--'+key);
+      await expect(model).toHaveCSS('opacity','1');
+      await expect.poll(()=>model.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    };
+    await check('cable');
+    await camera.focus();
+    await page.keyboard.press('Enter');
+    await check('camera');
+    await door.click();
+    await check('door');
+    await door.focus();
+    await page.keyboard.press('Space');
+    await check('base');
+    await expect(door).toBeFocused();
+  }
+});

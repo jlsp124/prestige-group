@@ -64,3 +64,16 @@ node experiments/optical/share.mjs
 ```
 
 The script builds geometry from the same three contours as the fallback. Variants point and dot, studios 1 through 10, and glass, porcelain and metal materials compare construction and reflection. No imported model or texture.
+
+## Shop cutaway
+
+The questions in the security division each bring one element into focus. All four lighting states use the same camera, stockroom and front door. Rebuild in Blender from the repository root.
+
+```powershell
+foreach ($item in @('cable','camera','door','base')) {
+  & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/plan.py -- $item --label "$item-final" --size 1600 --samples 64 --save
+}
+node experiments/optical/export.mjs plan
+```
+
+The files in `public/plan/` are opaque 750 × 630 and 1400 × 1176 WebP. The shadow fades onto the same warm paper as the text. The neutral fourth view handles a collapsed question set and older selector engines.
