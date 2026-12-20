@@ -30,7 +30,11 @@ The [editorial guide](docs/editorial.md) sets the voice and control language. [H
 
 [Live reference study](research/optical-interactions.md) covers thirty destinations, direct control timings, four consecutive-frame comparisons, developer footage and motion technique notes. The motion should carry information between states without holding a visitor in the introduction.
 
-Selected [the optical opening and Onest](DESIGN.md) after three concepts, three refinements and eleven type proofs at two sizes. The original navy shield remains. [Wide](docs/optical/studies/direction-e-1440.webp) and [narrow](docs/optical/studies/direction-e-390.webp) studies set the direction for production. Keep the curved glass, headline in two lines where space allows, service shortcuts and immediate support. See [product context](PRODUCT.md).
+Selected [the optical opening and Onest](DESIGN.md) after three concepts, three refinements and eleven type proofs at two sizes. The original navy shield is preserved in the direction studies. [Wide](docs/optical/studies/direction-e-1440.webp) and [narrow](docs/optical/studies/direction-e-390.webp) studies set the direction for production. Keep the curved glass, headline in two lines where space allows, service shortcuts and immediate support. See [product context](PRODUCT.md).
+
+### Live design review · 08:24 UTC
+
+The project owner approved the overall direction and length for continued local work. Reopen motion, spacing, identity and components. Give the site more breathing room, draw a web mark to suit the glass, improve dropdowns, stage different moments on the service pages and guide the eye across the page as the visitor reads. Show precisely which live interactions informed the revision and verify their studios' awards. Preserve the signage study, the private boundaries, the no-spend limit and the same deadline. A public identity change still needs separate client approval.
 
 ## Visual assets
 
