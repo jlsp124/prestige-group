@@ -138,8 +138,11 @@ const sizes = '(max-width:49rem) 100vw, (min-width:120rem) 56rem, 48vw';
   [data-snap] .divider { transition:left var(--reveal) var(--ease); }
   [data-snap] .grip { transition:translate var(--reveal) var(--ease),scale var(--quick),color var(--quick); }
   [data-ready] .grip { display:grid; }
-  [data-ready] .static-help,.compare-help { display:none; }
-  [data-ready] .compare-help { display:inline; }
+  /* Both captions set the same measure while the two images decode. */
+  #light-help { display:grid; align-items:center; }
+  #light-help > span { grid-area:1 / 1; }
+  [data-ready] .static-help,.compare-help { visibility:hidden; }
+  [data-ready] .compare-help { visibility:visible; }
   input {
     position:absolute;
     inset:0;

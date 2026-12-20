@@ -30,14 +30,19 @@ import Photo from '../Photo.astro';
     bottom:calc(var(--film-space) + .25rem);
     max-width:39%;
     text-align:right;
-    display:flex;
+    /* Leave room for Play before the video capability check finishes. */
+    display:grid;
+    grid-template-columns:auto 48px;
+    min-height:48px;
     align-items:center;
     gap:1rem;
     color:var(--white);
     z-index:1;
   }
+  @media (scripting:none) {
+    figcaption { display:block; min-height:0; }
+  }
   button {
-    flex:none;
     width:48px;
     height:48px;
     display:grid;
