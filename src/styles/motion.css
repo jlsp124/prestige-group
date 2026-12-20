@@ -142,7 +142,7 @@ button[type="reset"]:disabled { opacity:.56; }
       animation-timeline:view();
       animation-range:entry 0% entry 96%;
     }
-    .closing .return-glass, .footer-head .brand__shield {
+    .closing .return-glass, .signature .brand__shield {
       animation:return-light var(--section) linear both;
       animation-timeline:view();
       animation-range:entry 0% entry 100%;
@@ -254,7 +254,7 @@ button[type="reset"]:disabled { opacity:.56; }
   position:relative;
   isolation:isolate;
 }
-[data-effects=on] .brand:is(:hover,:focus-visible)::after {
+[data-effects=on] .masthead .brand:is(:hover,:focus-visible)::after {
   content:"";
   pointer-events:none;
   position:absolute;
@@ -273,6 +273,45 @@ button[type="reset"]:disabled { opacity:.56; }
 }
 @media (forced-colors:active) {
   [data-effects=on] .brand::after { display:none; }
+}
+
+/* Hold the letterforms still. The five panels are separate exposures,
+   with a constant light layer between the darks and the paper letters. */
+@property --signature-light {
+  syntax:"<color>";
+  inherits:false;
+  initial-value:#c4cfdf;
+}
+@supports (background-clip:text) {
+  @media screen and (forced-colors:none) {
+    .signature .brand__text {
+      color:transparent;
+      background:linear-gradient(119deg,#f6f6f3 0%,#c4cfdf 66%,#eef0f2);
+      background-clip:text;
+    }
+    [data-effects=on] .signature .brand__text {
+      background-image:linear-gradient(118deg,#fff9,transparent 66%,#fff4),linear-gradient(var(--signature-light,#c4cfdf),var(--signature-light,#c4cfdf));
+    }
+    [data-effects=on] :is(.signature[data-exposed] .brand,.signature .brand:is(:hover,:focus-visible)) .brand__text {
+      background-image:linear-gradient(118deg,#fff9,transparent 66%,#fff4),
+        linear-gradient(var(--signature-light,#dce8fb99),var(--signature-light,#dce8fb99)),
+        url('/glass/signature.avif');
+      background-size:100% 100%,100% 100%,100% 500%;
+      background-color:var(--ink);
+      animation:project-frames 1190ms step-end both, project-light 1250ms var(--ease) both;
+    }
+  }
+}
+@keyframes project-frames {
+  0% { background-position:0 0,0 0,0 0; }
+  28% { background-position:0 0,0 0,0 25%; }
+  44% { background-position:0 0,0 0,0 50%; }
+  60% { background-position:0 0,0 0,0 75%; }
+  76%,100% { background-position:0 0,0 0,0 100%; }
+}
+@keyframes project-light {
+  0%,100% { --signature-light:#c4cfdf; }
+  21%,76% { --signature-light:#dce8fb99; }
 }
 
 /* Headings reveal from the side where the preceding composition ends.

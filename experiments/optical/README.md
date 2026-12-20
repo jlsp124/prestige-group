@@ -163,3 +163,7 @@ Run from the project root with Blender on PATH and the ignored output directory 
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/studio.py -- vault --light atelier --roll -31 --tilt 36 --turn 2 --lens 56 --scale 5.45 --dx -0.18 --dz 0 --dof .65 --focus -.68 --rough .018 --fog .067 --signal 1.19 --bloom .12 --coat --aspect 1.15 --out cook/checkpoints/local/print --label formfinal --size 1520 --samples 38 --save
 node -e "const sharp=require('sharp'); for(const n of [740,1520]) sharp('cook/checkpoints/local/print/formfinal.png').resize(n).webp({quality:80, effort:6}).toFile('public/glass/worksheet-'+n+'.webp')"
 ```
+
+### Footer
+
+After the identity, water and worksheet exports, run `node experiments/optical/signature.mjs`. [Five slices and two shield sizes](signature.mjs) use the original light studies and the 19 and 20 master exposures. Letterforms are live site type. The motion layer paints only while the signature is exposed or in focus, with a soft light backing between the image and the type.

@@ -1777,3 +1777,52 @@ test("failed token art leaves the full error code and both routes",async({page})
   await expect(page.locator('[data-fob] .digit-zero')).toBeVisible();
   await expect(page.locator('.missing-page__copy nav a:visible')).toHaveCount(2);
 });
+
+test("footer keeps each number paired with its team and has a finite keyboard return",async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/quote/');
+  await page.evaluate(()=>document.fonts.ready);
+  const footer=page.getByRole('contentinfo');
+  const signature=footer.getByRole('link',{name:'Prestige Group',exact:true});
+  const plate=signature.locator('.brand__text');
+  const top=footer.getByRole('link',{name:'Back to top'});
+  const numbers=footer.locator('.footer-phones a[href^="tel:"]');
+  await expect(numbers).toHaveCount(4);
+  const start=await plate.evaluate(el=>el.getBoundingClientRect().width);
+  await signature.focus();
+  await expect(signature).toBeFocused();
+  await expect.poll(()=>plate.evaluate(el=>el.getAnimations()
+    .filter(a=>a instanceof CSSAnimation && a.animationName==='project-frames').length)).toBe(1);
+  expect(await plate.evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(start,1);
+  await page.keyboard.press('Tab');
+  await expect(top).toBeFocused();
+  const distances=await top.evaluate(el=>[...el.querySelectorAll('path')].map(path=>{
+    const anim=path.getAnimations().find(a=>a instanceof CSSAnimation && a.animationName==='lift-mark');
+    return anim?.effect?.getComputedTiming().endTime;
+  }));
+  expect(distances).toEqual([1600,1600]);
+  await page.keyboard.press('Enter');
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
+  await expect(page).toHaveURL(/#top$/);
+  await page.setViewportSize({width:1024,height:768});
+  const heights=await numbers.evaluateAll(links=>links.map(link=>link.clientHeight));
+  expect(Math.max(...heights)-Math.min(...heights)).toBeLessThan(3);
+});
+
+test("reduced motion leaves a readable footer with no sequence request",async({page})=>{
+  const frames:string[]=[];
+  page.on('request',r=>{if(r.url().includes('signature.avif'))frames.push(r.url());});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:390,height:844});
+  await page.route('**/glass/shield*.webp',route=>route.abort());
+  await page.goto('/contact/');
+  const name=page.locator('.signature .brand');
+  await name.focus();
+  await expect(name).toHaveAccessibleName("Prestige Group");
+  await expect(name.locator('svg')).toBeVisible();
+  await page.locator('.back-top').focus();
+  expect(await page.locator('.signature').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);
+  await page.keyboard.press('Enter');
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
+  expect(frames).toEqual([]);
+});

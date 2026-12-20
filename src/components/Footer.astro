@@ -17,10 +17,6 @@ const links = [
 ---
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-head">
-      <Brand />
-      <a class="text-link" href="#top">Back to top <Arrow direction="up" size={18} /></a>
-    </div>
     <div class="footer-body">
       <nav aria-label="Footer services">
         <p class="footer-title">Services</p>
@@ -39,6 +35,15 @@ const links = [
           <a class="foot-link" href={'tel:'+telephone}>{name} <span>{phone}</span></a>
         )}
       </nav>
+    </div>
+    <div class="signature" data-reveal="signature">
+      <Brand />
+      <a class="back-top" tabindex="0" href="#top" aria-label="Back to top" title="Back to top">
+        <svg aria-hidden="true" width="28" height="32" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter">
+          <path d="M5 15.8 12 8.8 19 15.8" />
+          <path d="M5 20.8 12 13.8 19 20.8" />
+        </svg>
+      </a>
     </div>
     {path.startsWith('/answering/locations/') && (
       <p class="street-credit caption">

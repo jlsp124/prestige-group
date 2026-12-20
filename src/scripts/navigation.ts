@@ -125,12 +125,14 @@ if (sheet && typeof sheet.showModal === 'function') {
   addEventListener('pageshow',restore);
 }
 
-// Preserve normal anchor focus and history. Only the short, intentional move from
-// the opening into the comparison benefits from smooth scrolling.
-document.querySelector('.opening__copy a[href="#services"]')?.addEventListener('click', () => {
-  const root = document.documentElement;
-  root.dataset.explore = '';
-  requestAnimationFrame(() => { delete root.dataset.explore; });
-});
+// Keep history, focus and interruption native. Only these two explicit
+// direction controls get a smooth jump, and only with motion enabled.
+for (const link of document.querySelectorAll('.opening__copy a[href="#services"], .back-top')) {
+  link.addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.explore = '';
+    requestAnimationFrame(() => { delete root.dataset.explore; });
+  });
+}
 
 export {};

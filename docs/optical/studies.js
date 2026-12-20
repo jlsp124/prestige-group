@@ -1,6 +1,7 @@
 // Each recording is identified by a stable shared filename on both sides.
 // Award credits distinguish a particular website from work by the same studio.
 const credits = {
+  mb: ['Red Dot · Mercedes-Benz.com, 2012', 'https://www.red-dot.org/project/mercedes-benzcom-19063'],
   koto: ['D&AD · Koto studio awards','https://www.dandad.org/creative-community/companies/koto'],
   giverny: ['Awwwards · Monet 100','https://www.awwwards.com/sites/monet-100'],
   webflow: ['CSSDA · Niika with Webflow','https://www.cssdesignawards.com/sites/webflow-web-design-art-history/34866/'],
@@ -15,6 +16,7 @@ const credits = {
 };
 
 const sources = {
+  mb: ['Mercedes-Benz', 'https://www.mercedes-benz.com/en/', 'mb'],
   sales: ['Stripe Canada', 'https://stripe.com/en-ca/contact/sales', 'stripe'],
   hotel: ['Koto 404', 'https://koto.com/404', 'koto'],
   koto: ['Koto', 'https://koto.com/contact', 'koto'],
@@ -163,5 +165,14 @@ const studies = [
     'Use the same gesture on Email address. Watch the outer blue ring change over 185 ms. We keep a darker focus line for contrast on the light worksheet.', 'detail'],
   ['typing','Moving focus','Carry the light surface between fields','obform','Project worksheet','/quote/',
     'Click the empty name field, then email. Only the active field turns pale. Its label and border stay put. The form remains empty throughout.',
-    'Click Full name and then Email address, or press Tab. The ivory field turns white within 50 ms and its label darkens. The active border also works in high contrast mode.', 'wide']
+    'Click Full name and then Email address, or press Tab. The ivory field turns white within 50 ms and its label darkens. The active border also works in high contrast mode.', 'wide'],
+  ['signature','Footer','Cut from image to image inside a fixed mark','webflow','Footer signature','/',
+    'At the end of the pricing page, hold the pointer still over the large W. Successive web projects appear inside its outline. Watch a new picture arrive roughly every 180–200 ms.',
+    'Scroll to the end, then hover over the name or focus its link. Five glass details change inside the lettering, at 190 ms intervals after the first image. The sequence ends after one pass. Webflow collaborated on the winning Niika project.'],
+  ['backtop','Return control','Two chevrons lift, then settle together','mb','Back to top','/',
+    'At the lower right of the Mercedes-Benz footer, hover over the small pair of chevrons. The upper one fades as it rises twice as far as the lower one. Each outward stroke takes about 800 ms.',
+    'Hover over the circle or focus it. Same 2-to-1 movement and timing. The ivory circle makes the target clear. After one cycle, both lines stay still. Red Dot recognised an earlier edition of the Mercedes-Benz site.','detail'],
+  ['ascent','Back to top','Return to the opening in one movement','mb','Back to top','/',
+    'Click the two chevrons at the end of the international site. The page accelerates away from the footer, easing to rest at the opening. The Red Dot credit is for the 2012 site.',
+    'Use Back to top next to the name. Here the browser controls the motion, roughly a second in this capture. A native fragment link lets you interrupt the scroll and use Back. With motion off it jumps immediately.']
 ];

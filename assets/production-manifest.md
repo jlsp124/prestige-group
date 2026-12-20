@@ -130,3 +130,7 @@ Original decorative access fob modelled in [parametric geometry](../src/scripts/
 ## Worksheet glass
 
 The bevel behind the worksheet is an original Blender render from 20 December 2026. Eight framings of three solids were tested. The chosen clear vault has one red thread and a soft blue reflection. See the [render settings](../experiments/optical/README.md#worksheet). Decorative background at 740 × 644 (36 KiB) and 1520 × 1322 (87 KiB) in `public/glass/worksheet-*.webp`. No borrowed scene, lighting map, product or third-party assets.
+
+## Footer
+
+[Signature exporter](../experiments/optical/signature.mjs), 20 December 2026. `public/glass/signature.avif` stores five 1176 × 216 detail crops in a vertical strip. In order they are the arch, its reverse, the water plate, worksheet glass and the shield. Each is original to this redesign. Only the sequence with motion enabled requests this file. Larger versions of both shield exposures at 336 × 368 are `shield-large.webp` and `shield-lit-large.webp` in the same folder. The fallback remains the three-path inline mark. The two chevrons are new stroke geometry.
