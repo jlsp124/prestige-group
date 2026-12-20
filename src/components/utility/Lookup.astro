@@ -1,0 +1,196 @@
+---
+import Arrow from '../Arrow.astro';
+interface Props {
+  id: string;
+  placeholder: string;
+  results: string;
+  label: string;
+  choices: string[];
+  provider?: boolean;
+}
+const { id, placeholder, results, label, choices, provider=false } = Astro.props;
+---
+<div class="lookup" data-lookup>
+  <div class="lookup-field">
+    <svg class="loupe" aria-hidden="true" viewBox="0 0 22 22" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="9.2" cy="9.2" r="7.05"/>
+      <path d="m14.4 14.4 5.5 5.5" stroke-linecap="round"/>
+    </svg>
+    <input
+      {id} type="search" {placeholder} disabled maxlength="100"
+      autocomplete="off" autocapitalize="none" spellcheck="false"
+      aria-controls={results}
+      data-provider-input={provider || undefined}
+    />
+    <button type="reset" aria-label="Clear search" disabled data-provider-clear={provider || undefined}>Clear</button>
+  </div>
+  <div class="picks" hidden role="group" aria-labelledby={id+'-label'}>
+    <span id={id+'-label'}>{label}</span>
+    {choices.map((choice,i) => (
+      <button type="button" data-use={choice} style={'--order:'+i}>
+        <span data-label>{choice}</span>
+        <Arrow size={18} />
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  for (const lookup of document.querySelectorAll<HTMLElement>('[data-lookup]')) {
+    const input = lookup.querySelector('input')!;
+    const options = lookup.querySelector<HTMLElement>('.picks')!;
+    const choices = Array.from(options.querySelectorAll('button'));
+    const reset = lookup.querySelector<HTMLButtonElement>('button[type=reset]')!;
+    const close = () => {
+      options.hidden = true;
+      lookup.removeAttribute('data-expanded');
+    };
+    let clearing = false;
+    const suggest = () => {
+      if (clearing || input.value || input.disabled) return close();
+      lookup.setAttribute('data-expanded','');
+      options.hidden = false;
+    };
+    input.addEventListener('focus',suggest);
+    input.addEventListener('click',suggest);
+    input.addEventListener('input',close);
+    lookup.addEventListener('focusout', event => {
+      if (!lookup.contains(event.relatedTarget as Node)) close();
+    });
+    document.addEventListener('pointerdown',event => {
+      if (!lookup.contains(event.target as Node)) close();
+    }, {passive:true});
+    // Keep focus on the field until pointer activation. Safari can otherwise
+    // blur it before firing the button's click.
+    for (const button of choices) {
+      button.addEventListener('mousedown',event => event.preventDefault());
+      button.addEventListener('click',()=>{
+        input.value = button.dataset.use || '';
+        close();
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        input.focus({preventScroll:true});
+        input.select();
+      });
+    }
+    lookup.addEventListener('keydown',event=>{
+      if (event.key==='Escape' && !options.hidden) {
+        event.preventDefault();
+        input.focus({preventScroll:true});
+        close();
+      } else if (!input.value && ['ArrowDown','ArrowUp'].includes(event.key)) {
+        event.preventDefault();
+        suggest();
+        const pos=choices.indexOf(event.target as HTMLButtonElement);
+        const next=event.key==='ArrowDown'?pos+1:pos<0?choices.length-1:pos-1;
+        (choices[next] || input).focus();
+      }
+    });
+    // Clearing a query should expose all results, not cover them with choices.
+    input.form?.addEventListener('reset',()=>{
+      clearing = true;
+      close();
+      setTimeout(()=>{ clearing = false; },0);
+    }, {capture:true});
+    reset.addEventListener('focus',close);
+    window.addEventListener('pagehide',close);
+  }
+</script>
+<style>
+  .lookup {
+    position:relative;
+    margin-top:.95rem;
+    --field:#fafaf7;
+    --radius:1.52rem;
+  }
+  .lookup-field {
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:.74rem;
+    color:var(--ink);
+    background:var(--field);
+    border:1px solid var(--outline);
+    border-radius:2.7rem;
+    padding-inline:1.13rem .48rem;
+    transition:background-color var(--quick),border-color var(--quick),border-radius var(--navigation) var(--ease);
+  }
+  .lookup-field:hover { border-color:var(--ink); background:#fff; }
+  .lookup-field:focus-within { outline:2px solid var(--ink); outline-offset:2px; }
+  .lookup-field:has(:focus-visible) { outline-color:var(--focus); }
+  .loupe { flex:none; color:var(--muted); transition:color var(--quick); }
+  .lookup-field:focus-within .loupe { color:var(--accent); }
+  input {
+    min-width:0;
+    width:100%;
+    font:430 max(1rem,16px)/1.36 var(--body);
+    min-height:3.58rem;
+    padding:.8rem 0;
+    color:var(--ink);
+    caret-color:var(--accent);
+    background:transparent;
+    border:0;
+    outline:0;
+    appearance:none;
+  }
+  input::placeholder { opacity:1; color:var(--subtle); }
+  input::-webkit-search-cancel-button { appearance:none; }
+  button { border:0; background:transparent; text-align:left; color:var(--ink); min-height:44px; }
+  button[type=reset] {
+    flex:none;
+    border-radius:4rem;
+    font-size:1rem;
+    text-decoration:underline;
+    text-underline-offset:.2em;
+    padding-inline:.78rem;
+  }
+  button[type=reset]:hover { color:var(--accent); }
+  button[type=reset]:focus-visible { outline-offset:-3px; }
+  button:disabled, input:placeholder-shown + button { display:none; }
+  .lookup[data-expanded] { z-index:3; }
+  .lookup[data-expanded] .lookup-field {
+    border-radius:var(--radius) var(--radius) 0 0;
+    background:var(--field);
+    border-color:var(--outline);
+    outline-offset:-2px;
+    outline-width:2px;
+  }
+  .picks {
+    position:absolute;
+    inset:100% 0 auto;
+    background:var(--field);
+    color:var(--ink);
+    border:1px solid var(--outline);
+    border-top:0;
+    border-radius:0 0 var(--radius) var(--radius);
+    padding:1.05rem 1.16rem .8rem;
+    box-shadow:0 1.65rem 2.4rem -1rem #0c121e2c;
+    animation:open-options var(--change) var(--ease);
+  }
+  .picks > span { display:block; font-size:var(--small); color:var(--muted); padding-bottom:.5rem; }
+  .picks button {
+    display:flex; width:100%; justify-content:space-between; align-items:center;
+    gap:1rem; padding:.78rem 0;
+    font:485 1rem/1.28 var(--body);
+    border-top:1px solid var(--line);
+    animation:enter-choice var(--navigation) var(--ease) calc(var(--order)*34ms) backwards;
+  }
+  .picks :global(.arrow) { flex:none; color:var(--subtle); }
+  .picks button:is(:hover,:focus-visible,:active),
+  .picks button:is(:hover,:focus-visible,:active) :global(.arrow) { color:var(--accent); }
+  .picks:focus-within,.picks:focus-within button { animation:none; }
+  @keyframes open-options {
+    from { clip-path:inset(0 0 100% 0); }
+    to { clip-path:inset(0 -5% -25% -5%); }
+  }
+  @keyframes enter-choice {
+    from { transform:translateY(-.37rem); opacity:.62; }
+    to { transform:translateY(0); opacity:1; }
+  }
+  @media(max-width:34rem) {
+    .lookup-field { padding-left:.94rem; gap:.64rem; }
+    .picks { padding:.8rem 1rem .65rem; }
+  }
+  @media(max-height:38rem), (max-width:48rem) {
+    .picks { position:relative; inset:auto; box-shadow:none; }
+  }
+</style>

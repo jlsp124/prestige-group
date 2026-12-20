@@ -1245,3 +1245,93 @@ test("example calls and shift changes keep their destinations through interrupti
   await page.keyboard.press('Enter');
   await expect(summary).toHaveAccessibleName('See a missed check-in');
 });
+
+test("quick searches accept keyboard and touch choices and clear without reopening", async ({page,browser,baseURL})=>{
+  const touch=await browser.newContext({baseURL,hasTouch:true,viewport:{width:390,height:844}});
+  try {
+    await blockOffSite(touch,baseURL);
+    const phone=await touch.newPage();
+    for(const p of [page,phone]) {
+      for (const [url,option,expected] of [
+        [directory,'Ontario','1 location'],
+        ['/support/','Worker safety','2 matches.']
+      ]) {
+        await p.goto(url);
+        const lookup=p.locator('[data-lookup]');
+        const input=lookup.locator('input');
+        const choices=lookup.getByRole('group');
+        const clear=lookup.getByRole('button',{name:'Clear search'});
+        if(p===phone) await input.tap();
+        else await input.focus();
+        await expect(choices).toBeVisible();
+        if(p===phone) await choices.getByText(option).tap();
+        else {
+          await p.keyboard.press('ArrowUp');
+          await expect(choices.getByRole('button',{name:option})).toBeFocused();
+          await p.keyboard.press('Escape');
+          await expect(input).toBeFocused();
+          await expect(choices).toHaveCount(0);
+          await p.keyboard.press('ArrowDown');
+          await expect(choices.locator('button').first()).toBeFocused();
+          for(let i=0;i<3;i++) await p.keyboard.press('ArrowDown');
+          await p.keyboard.press('Enter');
+        }
+        await expect(input).toHaveValue(option);
+        await expect(choices).toHaveCount(0);
+        await expect(p.getByRole('search').getByRole('status')).toHaveText(expected);
+        if(p===phone) await clear.tap();
+        else await clear.click();
+        await expect(input).toHaveValue('');
+        await expect(choices).toHaveCount(0);
+        await expect(input).toBeFocused();
+        await input.fill('Vernon');
+        await expect(choices).toHaveCount(0);
+        await input.press('Escape');
+        await expect(input).toHaveValue('');
+      }
+    }
+  }finally {await touch.close();}
+});
+
+test("a late engraving cannot replace the selected city or appear over an empty list", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  let unblock!: () => void;
+  const blocked = new Promise<void>(resolve=>{unblock=resolve;});
+  await page.route("**/vernon-480.webp",async route => {await blocked; await route.continue();});
+  await page.goto(directory);
+  const art = page.locator('[data-city-frame] img');
+  const label = page.locator('[data-city-preview] figcaption');
+  await expect(label).toHaveText("Kamloops");
+  const pending=page.waitForRequest("**/vernon-480.webp");
+  await page.locator("a[data-street=vernon]").hover();
+  await pending;
+  const filter = page.locator("#answering-city-search");
+  await filter.fill("Alberta");
+  await expect(label).toHaveText("Edmonton");
+  const complete=page.waitForResponse("**/vernon-480.webp");
+  unblock();
+  await complete;
+  await expect(art).toHaveCount(1);
+  await expect(art).toHaveAttribute("data-engraving","edmonton");
+  await page.locator("a[data-street=lloydminster]").focus();
+  await expect(label).toHaveText("Lloydminster");
+  await filter.fill("No matching location");
+  await expect(art).toHaveCount(0);
+  await expect(label).toBeHidden();
+  await filter.fill("CPH");
+  await expect(label).toHaveText("Cobourg and Port Hope");
+  await page.locator("a[data-street=cobourg]").click();
+  await expect(page.locator('[data-city-lens=cobourg] img')).toBeVisible();
+  await expect(page.locator('footer')).toContainText('Open Government Licence');
+  await expect(page.locator('a.primary-contact')).toHaveAttribute('href',/^tel:/);
+});
+
+test("the street link works when its illustration fails", async ({page})=>{
+  await page.route("**/streets/*.webp",route=>route.abort());
+  await page.goto(directory);
+  await page.locator('a[data-street="vernon"]').click();
+  await expect(page).toHaveURL(new RegExp(directory+"vernon/$"));
+  await expect(page.locator("h1")).toContainText("Vernon");
+  await expect(page.locator('a.primary-contact')).toHaveAttribute('href',/^tel:/);
+});

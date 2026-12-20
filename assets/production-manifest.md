@@ -68,3 +68,14 @@ The seven JPEGs in `public/share/` use only the original studio views, Onest and
 ## Security installation example
 
 `public/plan/{cable,camera,door,base}-{750,1400}.webp`. Original computer-generated studio illustration, 20 December 2026. The [model](../experiments/optical/plan.py), materials and lighting are procedural Blender work created for this project. No stock, vendor product or third-party texture. [Reproduction](../experiments/optical/README.md#shop-cutaway). The example shop is fictional. It illustrates points to discuss with the installer and makes no representation about camera coverage, cable specifications or an actual installation.
+
+## Street engravings
+
+`public/streets/*.webp`. Twelve original Blender studies rendered in four sizes on 20 December 2026. Street linework derived from the Government of Canada [National Road Network](https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada/). Source credit appears on the directory and each local page. [Procedure and modifications](../experiments/optical/README.md#engraved-streets). The designs are decorative. The red roads carry no claims about service areas, branch addresses or customers. There are no pins, third-party tiles or logos.
+
+| Statistics Canada GeoPackage ZIP | Edition | SHA-256 of source archive |
+| --- | --- | --- |
+| [BC](https://geo.statcan.gc.ca/nrn_rrn/bc/nrn_rrn_bc_GPKG.zip) | NRN_BC_14_0 | `9AE6FB8069A46C4A745571871BF068BDD9D978DA745001FD0F8462BFB3B82842` |
+| [SK](https://geo.statcan.gc.ca/nrn_rrn/sk/nrn_rrn_sk_GPKG.zip) | NRN_SK_15_0 | `F0A2BC98341DB02ED55AF6A79B4A437BC68C6243A7963824FDCCD1C66857018A` |
+| [AB](https://geo.statcan.gc.ca/nrn_rrn/ab/nrn_rrn_ab_GPKG.zip) | NRN_AB_17_0 | `0DFD3AFC922F12B870A231BDDD359D3430A5B66E04E283131C614F0B38AACF9A` |
+| [ON](https://geo.statcan.gc.ca/nrn_rrn/on/nrn_rrn_on_GPKG.zip) | NRN_ON_18_0 | `A9F4E1F418D31C3A682D5D9224C8994CEFD4C33E9C7B5E453AF9D86BB77760D7` |

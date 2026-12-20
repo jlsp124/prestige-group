@@ -1,0 +1,64 @@
+<script is:inline>
+  // A city image may bridge two ordinary HTML documents. The instant
+  // fallback also covers reloads, deep links and browser history.
+  if (location.pathname.startsWith('/answering/locations/') && 'onpagereveal' in window) {
+    const sheet = document.createElement('style');
+    sheet.textContent = '@view-transition { navigation:auto; }';
+    const enable = () => {
+      if (document.documentElement.dataset.effects === 'on') document.head.append(sheet);
+      else sheet.remove();
+    };
+    addEventListener('prestige:motion',enable);
+    enable();
+
+    const carry = (event,activation,departing) => {
+      const transition = event.viewTransition;
+      if (!transition) return;
+      if (document.documentElement.dataset.effects !== 'on' || activation?.navigationType !== 'push' ||
+          !activation.from?.url || !activation.entry?.url) return transition.skipTransition();
+      const start = new URL(activation.from.url);
+      const end = new URL(activation.entry.url);
+      const directory = '/answering/locations/';
+      const key = end.pathname.slice(directory.length).replace(/\/$/,'');
+      if (start.pathname !== directory || !end.pathname.startsWith(directory) ||
+          !/^[a-z-]+$/.test(key) || end.hash) return transition.skipTransition();
+
+      const images = departing ? document.querySelectorAll('img[data-engraving="'+key+'"]') :
+        document.querySelectorAll('[data-city-lens="'+key+'"] img');
+      const plate = Array.from(images).find(img => {
+        const box = img.getBoundingClientRect();
+        return box.width > 16 && box.bottom>0 && box.top<innerHeight && img.complete && img.naturalWidth>1;
+      });
+      // On entry the high-resolution plate can still be decoding. The
+      // snapshot from the directory covers it during the transition.
+      const image = plate || (!departing && images[0]);
+      if (!image) return transition.skipTransition();
+      image.style.viewTransitionName = 'city-glass';
+      const clear = () => image.style.removeProperty('view-transition-name');
+      transition.finished.then(clear,clear);
+    };
+    addEventListener('pageswap',event => carry(event,event.activation,true));
+    addEventListener('pagereveal',event => carry(event,window['navigation']?.activation,false));
+  }
+</script>
+<style is:global>
+/* On a directory-to-location visit, a decoded street illustration can
+   change scale and position between ordinary, fully navigable documents. */
+:root::view-transition-group(city-glass) {
+  animation-duration:610ms;
+  animation-timing-function:cubic-bezier(.48,.02,.23,1);
+  z-index:1;
+}
+:root::view-transition-image-pair(city-glass) { isolation:isolate; }
+:root::view-transition-old(city-glass) { animation:trade-out 520ms var(--ease) forwards; mix-blend-mode:normal; }
+:root::view-transition-new(city-glass) { animation:trade-in 520ms var(--ease) both; mix-blend-mode:normal; }
+:root::view-transition-group(root) { animation-duration:365ms; }
+:root::view-transition-new(root) { animation:arrive-city 415ms cubic-bezier(.4,0,.12,1) both; mix-blend-mode:normal; }
+:root::view-transition-old(root) { animation:none; mix-blend-mode:normal; }
+@keyframes arrive-city {
+  from { clip-path:inset(0 0 100% round 0 0 44% 44% / 0 0 12% 12%); }
+  to { clip-path:inset(0 0 0 round 0 0 0 0 / 0 0 0 0); }
+}
+@keyframes trade-in { 0%,36% { opacity:0; } 88%,100% { opacity:1; } }
+@keyframes trade-out { 0%,81% { opacity:1; } 100% { opacity:0; } }
+</style>

@@ -78,6 +78,10 @@ The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored fo
 
 A source-by-source comparison against the original ignored HTML requires the original file. Keep a record of any additional unverified work here.
 
+### Follow-up on the location pages
+
+The directory and account finder now share an accessible list of suggested filters. Each location uses a different [street engraving](assets/production-manifest.md#street-engravings), with licence credit visible in the footer. Street data determines the decorative linework alone. Verified numbers still come from the contact register. Tested old responses, missing images, zero results and touch interaction. The [comparison player](docs/optical/motion.html#cities) shows the linked selection and travel into the local page.
+
 ## Completion checklist
 
 - [x] 1. Recheck business evidence, map every route and visitor journey

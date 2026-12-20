@@ -11,6 +11,8 @@ const credits = {
 };
 
 const sources = {
+  appleSupport: ['Apple Support','https://support.apple.com/en-ca','apple'],
+  luwork: ['Lusion Projects','https://lusion.co/projects/','lu'],
   globe: ['Stripe Global', 'https://stripe.com/en-ca/global', 'stripe'],
   signal: ['GSAP SVG', 'https://gsap.com/svg/', 'gsap'],
   ln: ['Lando Norris', 'https://landonorris.com/', 'off'],
@@ -91,5 +93,14 @@ const studies = [
     'Choose See a missed check-in. Here the point adds to the stroke, tracing the branch towards the phone. The hand turns and the on-duty contact appears. Press again to return to the completed check-in.'],
   ['earth','Alarm globe','One signal across a turning globe','globe','Alarm response','/monitoring/',
     'At the top of Stripe Global, let the globe turn. Follow a small point as it moves around the arc to a spot on the dotted Earth.',
-    'Scroll from the night photograph to the example alarm. A lens clears to reveal the sphere. One red path runs from the fictional shop to Kamloops. It follows your reading position. A static arc remains when motion is off.','square']
+    'Scroll from the night photograph to the example alarm. A lens clears to reveal the sphere. One red path runs from the fictional shop to Kamloops. It follows your reading position. A static arc remains when motion is off.','square'],
+  ['support','Quick filters','Search by service or province','appleSupport','Support','/support/',
+    'Click the search field below the product list to reveal Quick Links. Press Escape to dismiss them.',
+    'Click the service field to reveal the most useful filters in the same place. Use the arrow keys or tap a service. In the directory the field offers provinces instead. Escape closes either list.'],
+  ['cities','Choosing a city','Match the picture to the row','ln','Directory','/answering/locations/',
+    'Open the menu and move down the names. Each link cues the matching picture in the other column.',
+    'Each city has its own glass street engraving. Point at a name or use Tab. A new engraving rises in the opposite column. On a phone the engraving sits in the link itself.'],
+  ['city','Opening a city','Follow the engraving to Vernon','luwork','Vernon','/answering/locations/',
+    'Choose a project in the work list. Watch the selected picture travel from the list into the project.',
+    'Choose Vernon. The selected glass moves to the opposite side and grows into the heading illustration on supporting browsers. A normal link works immediately, including with motion off.']
 ];

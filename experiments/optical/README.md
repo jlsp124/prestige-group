@@ -77,3 +77,26 @@ node experiments/optical/export.mjs plan
 ```
 
 The files in `public/plan/` are opaque 750 × 630 and 1400 × 1176 WebP. The shadow fades onto the same warm paper as the text. The neutral fourth view handles a collapsed question set and older selector engines.
+
+## Engraved streets
+
+The [National Road Network](https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f) supplies public road geometry. Download the four English GeoPackage archives to the ignored `references/captures/encore/streets/` directory, named `bc.zip`, `sk.zip`, `ab.zip` and `on.zip`. Check these versions against the [asset register](../../assets/production-manifest.md#street-engravings). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada/).
+
+`routing.py` reads the English road segment table using SQLite in read-only mode. It selects matching left and right place names, projects the coordinates to a local plane, crops the paths and sorts them by road class. The Lloydminster illustration includes parts of Alberta and Saskatchewan. The Ontario one includes both Cobourg and Port Hope. The dark support under each lens carries the projected image. Its red lines follow arterial roads, freeways and highways. Neither the orientation nor the extent is suitable for navigation.
+
+Each row of [streets.json](streets.json) gives the studio setup, camera elevation, roll, engraving rotation and material gain. The camera and light angles vary to preserve different street patterns. English inputs, renders, Blender masters and source textures stay outside the build and version control.
+
+```powershell
+python experiments/optical/routing.py
+node experiments/optical/roadplate.mjs
+$editions = Get-Content -Raw experiments/optical/streets.json | ConvertFrom-Json
+foreach ($entry in $editions.PSObject.Properties) {
+  $city = $entry.Name
+  $studio, $angle, $roll, $engraving, $gain = $entry.Value
+  & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 5 --python experiments/optical/street.py -- $city --studio $studio --angle $angle --roll $roll --map-angle $engraving --gain $gain --size 1580 --samples 32 --label "$city-final" --save
+  if ($LASTEXITCODE) { throw "Render failed for $city" }
+}
+node experiments/optical/engrave.mjs
+```
+
+The 180 px image sits inside a phone link. The 480 px image is decoded on demand for the desktop directory. Each city heading chooses a 480, 800 or 1480 px plate for its own width. Search and links work without the image.

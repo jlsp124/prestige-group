@@ -15,7 +15,7 @@ function focusInfo(index) {
   // focus to the browser. Count just one traversal in each direction.
   if (!index) window.firstTarget = el;
   else if (window.firstTarget === el) return;
-  const target = el.matches('#answering-city-search') ? el.closest('.directory-field') : el;
+  const target = el.matches('input[type=search]') ? el.closest('.lookup-field') || el : el;
   const rect = target.getBoundingClientRect();
   const css = getComputedStyle(target);
   const header = document.querySelector('.masthead');

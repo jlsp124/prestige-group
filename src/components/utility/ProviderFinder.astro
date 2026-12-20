@@ -1,4 +1,5 @@
 ---
+import Lookup from './Lookup.astro';
 import Arrow from '../Arrow.astro';
 import { marketContacts } from '../../content/market-contacts';
 import ProviderPhone from './ProviderPhone.astro';
@@ -16,22 +17,8 @@ const providerAliases: Record<string, string> = {
 <div class="provider-finder" id="provider-contacts" data-provider-finder>
   <form role="search" aria-label="Provider lookup" class="provider-search" data-provider-search>
     <label for="provider-search">Company name, city or phone number</label>
-    <div class="provider-search__field">
-      <input
-        class="utility-field"
-        id="provider-search"
-        type="search"
-        placeholder="Try Replay or Vernon"
-        autocomplete="off"
-        autocapitalize="none"
-        spellcheck="false"
-        aria-controls="provider-results"
-        maxlength="100"
-        disabled
-        data-provider-input
-      />
-      <button type="reset" class="provider-search__clear" data-provider-clear disabled>Clear</button>
-    </div>
+    <Lookup id="provider-search" placeholder="Try Replay or Vernon" results="provider-results" provider
+      label="Search by service" choices={['Alarm installation','Monitoring','Answering','Worker safety']} />
     <p class="utility-note" role="status" data-provider-status>Service teams are listed below.</p>
   </form>
 
@@ -191,33 +178,7 @@ const providerAliases: Record<string, string> = {
     margin-bottom:1rem;
   }
 
-  .provider-search__field { position:relative; }
-  .provider-search__field input { padding-inline-end:4.4em; }
   .provider-search p { color:var(--muted); margin-top:.68rem; font-size:var(--small); }
-  .provider-search__clear { position:absolute; right:.25rem; inset-block:.32rem; }
-  .provider-search__clear:focus-visible { outline-offset:-3px; }
-
-  input[type='search']::-webkit-search-cancel-button {
-    appearance: none;
-  }
-
-  .provider-search__clear {
-    min-block-size: 44px;
-    flex: none;
-    padding-inline: .73rem;
-    color: var(--ink);
-    border: 0;
-    border-radius: .3rem;
-    background: transparent;
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-color: #8f9094;
-    text-underline-offset: .22em;
-  }
-
-  .provider-search__clear:disabled {
-    display: none;
-  }
 
   .provider-list {
     padding: 0;

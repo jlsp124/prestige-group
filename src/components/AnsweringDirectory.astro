@@ -1,4 +1,5 @@
 ---
+import Lookup from './utility/Lookup.astro';
 import Arrow from './Arrow.astro';
 import { marketContacts } from '../content/market-contacts';
 
@@ -30,30 +31,20 @@ const provinces = [
           : <h2 id="markets-heading">Answering locations</h2>}
         <p class="lead">Find your city or the name on your bill. Some teams answer calls for several communities.</p>
       </div>
-
     </div>
     <div class="paper">
       <div class="wrap directory-body">
         <div class="directory-tools">
           <form role="search" aria-label="Answering locations" class="directory-search" data-location-filter>
             <label for="answering-city-search">City or provider name</label>
-            <div class="directory-field">
-              <span class="directory-field__icon" aria-hidden="true"></span>
-              <input
-                id="answering-city-search"
-                disabled
-                maxlength="100"
-                type="search"
-                autocomplete="off"
-                autocapitalize="none"
-                spellcheck="false"
-                placeholder="Try Vernon or Replay"
-                aria-controls="answering-city-results"
-              />
-              <button type="reset" disabled aria-label="Clear search">Clear</button>
-            </div>
+            <Lookup id="answering-city-search" placeholder="Try Vernon or Replay" results="answering-city-results"
+              label="Browse by province" choices={provinces.map(({name})=>name)} />
             <p class="directory-count" role="status" data-location-count>{marketContacts.length} locations</p>
           </form>
+          <figure class="street-preview" hidden data-city-preview aria-hidden="true">
+            <div class="street-frame" data-city-frame></div>
+            <figcaption></figcaption>
+          </figure>
         </div>
 
         <div class="directory-content">
@@ -67,9 +58,13 @@ const provinces = [
                 <ul role="list">
                   {markets.map(market => (
                     <li data-market={market.match} data-digits={market.digits}>
-                      <a tabindex="0" href={market.path}>
-                        <span class="directory-city">{market.city}</span>{' '}
+                      <a tabindex="0" href={market.path} data-street={market.slug}>
+                        <span class="directory-city" data-label>{market.city}</span>{' '}
                         {market.legacyName && <span class="directory-provider">{market.legacyName}</span>}
+                        <picture class="street-thumb" aria-hidden="true">
+                          <source media="(min-width:22.01rem) and (max-width:48rem)" srcset={'/streets/'+market.slug+'-180.webp'}/>
+                          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" width="180" height="144" loading="lazy" decoding="async" data-engraving={market.slug} />
+                        </picture>
                         <Arrow class="directory-arrow" size={20} />
                       </a>
                     </li>
@@ -96,9 +91,10 @@ const provinces = [
 </section>
 
 <script>
+  import { connectStreets } from '../scripts/streets';
   import { queryFor, searchable } from '../scripts/lookup';
 
-  const directory = document.querySelector('[data-answering-directory]');
+  const directory = document.querySelector<HTMLElement>('[data-answering-directory]');
   const form = directory?.querySelector<HTMLFormElement>('[data-location-filter]');
   const input = form?.querySelector('input');
   const count = form?.querySelector('[data-location-count]');
@@ -111,7 +107,8 @@ const provinces = [
     return { section, markets };
   });
 
-  if (form && input && count && empty && reset) {
+  if (directory && form && input && count && empty && reset) {
+    const updatePreview = connectStreets(directory);
     const filterLocations = () => {
       const query = queryFor(input.value);
       let total = 0;
@@ -128,6 +125,7 @@ const provinces = [
       }
 
       empty.hidden = total > 0;
+      updatePreview();
       const message = `${total} ${total === 1 ? 'location' : 'locations'}`;
       if (count.textContent !== message) count.textContent = message;
     };
@@ -157,7 +155,7 @@ const provinces = [
     window.addEventListener('pageshow', filterLocations);
     filterLocations();
     input.disabled = false;
-    const clear = form.querySelector('button');
+    const clear = form.querySelector<HTMLButtonElement>('button[type=reset]');
     if (clear) clear.disabled = false;
   }
 </script>
@@ -172,17 +170,6 @@ const provinces = [
   .directory-tools { position:sticky; top:calc(var(--scroll-offset) + 2rem); }
   .directory-search { margin-bottom:1.4rem; }
   .directory-search label,.directory-help p { display:block; font-size:clamp(1.12rem,1.42vw,1.47rem); font-weight:510; line-height:1.32; letter-spacing:-.018em; }
-  .directory-field { margin-top:.95rem; position:relative; display:flex; background:#fff; border:1px solid var(--outline); border-radius:.4rem; }
-  .directory-field:focus-within { outline:3px solid var(--focus); outline-offset:3px; }
-  .directory-field__icon { position:absolute; left:1rem; top:50%; translate:0 -60%; width:1rem; height:1rem; border:1.5px solid; border-radius:50%; pointer-events:none; }
-  .directory-field__icon::after { content:''; position:absolute; width:.48rem; height:1.5px; background:currentColor; bottom:-.18rem; right:-.3rem; rotate:45deg; }
-  .directory-field input { padding:.85rem 0 .85rem 2.72rem; border:0; outline:0; background:transparent; font-size:max(16px,1rem); width:100%; min-width:0; min-height:54px; }
-  .directory-field input::placeholder { color:var(--subtle); opacity:1; }
-  input::-webkit-search-cancel-button { appearance:none; }
-  .directory-field button, .directory-empty button { min-height:44px; color:var(--ink); background:transparent; border:0; font:490 1rem/1.3 var(--body); text-decoration:underline; text-underline-offset:.24em; padding-inline:.9rem; }
-  .directory-field button { flex:none; white-space:nowrap; }
-  .directory-field button:focus-visible { outline-offset:-6px; }
-  .directory-field:has(input:placeholder-shown) button { display:none; }
   .directory-count { color:var(--muted); margin-top:.7rem; font-size:var(--small); }
   .directory-help { margin-top:2.15rem; display:flex; flex-wrap:wrap; column-gap:1.45rem; align-items:center; }
   .directory-help p { width:100%; margin-bottom:.5rem; }
@@ -216,5 +203,37 @@ const provinces = [
     .directory-help { margin-top:1.85rem; }
     .directory-search { margin-bottom:.5rem; }
     li a { padding-block:1rem; }
+  }
+  .street-preview { margin:1rem auto 0; width:min(100%,41svh); text-align:center; }
+  .street-frame { position:relative; aspect-ratio:5/4; }
+  .street-frame :global(img) { position:absolute; inset:0; width:100%; height:auto; }
+  .street-preview figcaption { margin-top:.15rem; text-wrap:balance; }
+  .street-thumb { display:none; }
+  .directory-tools:has([data-expanded]) .street-preview { visibility:hidden; }
+  li a { position:relative; }
+  li a::after {
+    content:'';
+    position:absolute;
+    inset:auto 0 -1px;
+    height:2px;
+    background:var(--signal);
+    transform-origin:right;
+    transform:scaleX(0);
+    transition:transform var(--change) var(--ease);
+  }
+  li a:is(:hover,:focus-visible)::after { transform-origin:left; transform:scaleX(1); }
+  @media(max-width:48rem), (max-height:38.99rem) {
+    .street-preview { display:none; }
+  }
+  @media(max-width:48rem) {
+    li a { grid-template-columns:minmax(0,1fr) clamp(3.8rem,16vw,5.7rem) auto; column-gap:.75rem; }
+    li a :global(svg) { grid-area:1/3/3/4; }
+    .street-thumb { display:block; grid-area:1/2/3/3; }
+    .street-thumb img { width:100%; height:auto; display:block; }
+  }
+  @media (max-width:22rem) {
+    li a { grid-template-columns:minmax(0,1fr) auto; column-gap:.75rem; }
+    li a :global(svg) { grid-area:1/2/3/3; }
+    .street-thumb { display:none; }
   }
 </style>
