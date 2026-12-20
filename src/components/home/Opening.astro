@@ -1,0 +1,26 @@
+---
+import { opening } from '../../content/home';
+import DivisionIndex from '../DivisionIndex.astro';
+import Arrow from '../Arrow.astro';
+const [line1, line2] = opening.title.split(' & ');
+const srcset = (format: string) => [640,960,1440,1920,2400].map(w => '/glass/arches-'+ w + '.' + format + ' ' + w + 'w').join(', ');
+const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (max-width: 41rem) 122vw, (min-width: 135rem) 98rem, 73vw';
+---
+<section class="hero opening" aria-labelledby="opening-title">
+  <div class="opening__art" aria-hidden="true" data-glass>
+    <div class="glass-piece">
+      <picture>
+        <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+        <img src="/glass/arches-1440.webp" srcset={srcset('webp')} sizes={sizes} width="1440" height="1440" fetchpriority="high" alt="" />
+      </picture>
+    </div>
+  </div>
+  <div class="wrap opening__content">
+    <div class="opening__copy">
+      <h1 id="opening-title">{line1} <br/>&amp; {line2}</h1>
+      <p>{opening.description}</p>
+      <a href="#services" class="action">Explore services <Arrow direction="down" size={22} /></a>
+    </div>
+    <DivisionIndex />
+  </div>
+</section>

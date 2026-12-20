@@ -1,42 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Camera from '../components/Camera.astro';
-import DivisionIndex from '../components/DivisionIndex.astro';
+import Opening from '../components/home/Opening.astro';
+import Services from '../components/home/Services.astro';
+import AfterHours from '../components/home/AfterHours.astro';
+import Applications from '../components/home/Applications.astro';
+import Teams from '../components/home/Teams.astro';
+import Questions from '../components/Questions.astro';
+import Closing from '../components/home/Closing.astro';
+import { commonQuestions } from '../content/home';
 import '../styles/home.css';
 ---
 <BaseLayout
   title="Prestige Group"
   description="Security systems, alarm and video monitoring, live telephone answering and worker check-ins. Choose a service or call your current provider."
   className="home"
-  shareImage="/optics/still-1024.webp"
 >
-  <Fragment slot="head">
-    <link rel="preload" href="/fonts/prestige-letters.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline>
-      // The return and reduced-motion path is a complete, static document.
-      (() => {
-        if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const root = document.documentElement;
-        try {
-          if (sessionStorage.getItem('prestige:glass')) return;
-          sessionStorage.setItem('prestige:glass', '1');
-        } catch { if (document.referrer.startsWith(location.origin + '/')) return; }
-        root.dataset.exposing = 'true';
-        const finish = () => { delete root.dataset.exposing; };
-        setTimeout(finish, 3300);
-        window.addEventListener('pagehide', finish, { once:true });
-        for(const type of ['keydown','pointerdown','wheel']) {
-          window.addEventListener(type,finish,{passive:true,once:true});
-        }
-      })();
-    </script>
-  </Fragment>
-  <section class="hero glass-hero" id="services" aria-labelledby="prestige-name">
-    <div class="glass-stage">
-      <Camera />
-      <h1 id="prestige-name" class="wordmark" aria-label="Prestige Group"><span>Prestige Group</span></h1>
-      <button type="button" class="skip-reveal">Skip intro</button>
-    </div>
-    <DivisionIndex />
-  </section>
+  <Opening />
+  <Services />
+  <AfterHours />
+  <Applications />
+  <Teams />
+  <Questions questions={commonQuestions} light />
+  <Closing />
 </BaseLayout>

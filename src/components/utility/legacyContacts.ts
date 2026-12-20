@@ -4,7 +4,7 @@ export const legacyContacts = [
     name: 'Hewberry Alarms',
     location: 'Vernon, B.C.',
     work: 'Alarm systems, video surveillance and access control',
-    description: 'Installs alarms, cameras and door access systems. Talk to the Vernon team about wiring before the walls close up on a new build or renovation.',
+    description: 'Hewberry installs alarms, cameras and door access systems. Ask about wiring before the walls close up on a new build or renovation.',
     phone: '778-475-4320',
     telephone: '+17784754320',
     providerUrl: 'https://www.hewberryalarms.ca/contact/',

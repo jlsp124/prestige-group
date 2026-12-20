@@ -38,7 +38,7 @@ Selected [the optical opening and Onest](DESIGN.md) after three concepts, three 
 
 ## Motion specifications and component inventory
 
-Retain native scrolling, browser navigation, usable server-rendered content and a static first view. Keep the shared header, call and menu paths, service and company links, support finder, regional search, FAQ controls and the editable, local-only quote.
+The [opening](src/components/home/Opening.astro) is complete static HTML. A native menu, call dialog and shared directory lead to ordinary links, the account finder and the editable local worksheet. Four independent links work on the opening view. [Full service descriptions](src/components/home/Services.astro) follow, with a separate picture on each phone link. The desktop image follows focus or pointer entry. An example call, three settings, team directory, native disclosures and a separate view of the arches connect the rest of the page.
 
 ## Interaction inventory
 
@@ -54,7 +54,7 @@ Baseline build restored after repairing missing optional nested WASI records und
 
 ## Remaining defects
 
-Preserve desktop and phone service shortcuts from the baseline. The first phone composition left them below the fold. The [revised phone proof](docs/optical/studies/direction-g-390.webp) restores all four. Adjust top separation at 320.
+The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored four visible shortcuts. In the build the artwork uses the height left by the title, action and direct links. A second inspection at 320 × 568 and 768 × 844 confirmed the picture no longer intersects the words. Include focus and pointer changes under the stationary pointer in the interruption pass.
 
 A source-by-source comparison against the original ignored HTML requires the original file. Keep a record of any additional unverified work here.
 

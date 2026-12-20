@@ -1,21 +1,21 @@
 ---
-import {divisions} from '../content/site';
-const descriptions = {
-  security: 'Alarms, cameras and door access',
-  monitoring: 'Alarm signals and video review',
-  answering: 'Live calls and dispatch',
-  safety: 'Check-ins and equipment alerts',
+import { divisions } from '../content/site';
+import type { Division } from '../content/schema';
+import Arrow from './Arrow.astro';
+
+const short: Record<Division, string> = {
+  security: 'Security systems',
+  monitoring: 'Monitoring',
+  answering: 'Live answering',
+  safety: 'Worker safety',
 };
 ---
-<nav class="wrap service-index" aria-label="Choose a service">
-  {Object.entries(divisions).map(([key,{label,href}])=>(
-    <a href={href} tabindex="0" data-service={key}>
-      <span class="service-index__title">{label}
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 17 17 3M3 3h14v14" stroke="currentColor" stroke-width="1.55"/>
-        </svg>
-      </span>
-      <span class="service-index__detail">{descriptions[key as keyof typeof descriptions]}</span>
+<nav class="service-index" aria-label="Choose a service">
+  {Object.entries(divisions).map(([key,{label,href}]) => (
+    <a class="direct" href={href} data-service={key}>
+      <span class="service-index__title">{label}</span>
+      <span class="service-index__short">{short[key as Division]}</span>
+      <Arrow direction="diagonal" size={18} />
     </a>
   ))}
 </nav>

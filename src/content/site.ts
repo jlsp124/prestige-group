@@ -19,3 +19,12 @@ export const pagePaths = [
   '/quote/',
   '/support/',
 ];
+
+export function serviceFor(path: string) {
+  return (Object.keys(divisions) as Division[]).find(key => path.startsWith(divisions[key].href));
+}
+
+export function quoteFor(path: string) {
+  const service = serviceFor(path);
+  return service ? '/quote/?service=' + service : '/quote/';
+}

@@ -1,0 +1,17 @@
+---
+import Arrow from '../Arrow.astro';
+---
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap">
+    <img src="/glass/return-720.webp" srcset="/glass/return-720.webp 720w, /glass/return-1440.webp 1440w" sizes="(max-width: 46rem) 110vw, 60vw" width="1440" height="774" loading="lazy" alt="" />
+    <div class="closing-copy">
+      <h2 id="closing-title">Talk to a service team</h2>
+      <p class="lead">Call with a question or find out what you’ll need for a quote.</p>
+      <div class="action-row">
+        <a class="action" href="/quote/">Get a quote <Arrow direction="diagonal" /></a>
+        <a class="action action--secondary" href="/contact/" data-call>Call a team <Arrow direction="diagonal" /></a>
+      </div>
+      <a class="text-link" href="/support/">Get help with existing service <Arrow size={18} /></a>
+    </div>
+  </div>
+</section>

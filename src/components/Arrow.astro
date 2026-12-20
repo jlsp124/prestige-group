@@ -1,7 +1,14 @@
 ---
-interface Props { class?: string; size?: number; }
-const { class: className, size = 19 } = Astro.props;
+interface Props { class?: string; size?: number; direction?: 'right' | 'up' | 'down' | 'diagonal' | 'left' }
+const { class: className, size = 20, direction = 'right' } = Astro.props;
+const paths = {
+  right: 'M2.5 10h15m-6-6 6 6-6 6',
+  up: 'M10 18V2.5m-6 6 6-6 6 6',
+  down: 'M10 2v15.5m-6-6 6 6 6-6',
+  left: 'M17.5 10h-15m6-6-6 6 6 6',
+  diagonal: 'M4 16 16 4M4.5 4H16v11.5'
+};
 ---
-<svg class={className} width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-  <path d="M3.5 10h12.3m-4.7-4.7 4.7 4.7-4.7 4.7" stroke="currentColor" stroke-width="1.45" stroke-linecap="square" stroke-linejoin="miter" />
+<svg class:list={['arrow', 'arrow--'+direction, className]} width={size} height={size} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+  <path d={paths[direction]} stroke="currentColor" stroke-width="1.45" stroke-linejoin="miter" />
 </svg>

@@ -21,3 +21,9 @@ Inspected [12 selected material tests](../../docs/optical/studies/light.webp) fr
 The call diagram originally used 104,514 bytes of raw SVG in the built HTML. A new project drawing reuses two cubic paths across 15 layers, 6,300 bytes or 1,002 gzip. Checked the changed routine and urgent states on the running answering page. Both questions and responses remained readable. Confirm again in the final composition.
 
 Compared a 530 × 900 pixel crop of the full 2,400 px master against AVIF and WebP. The AVIF holds the thin red line and specular edges at full size, with a little smoothing in the dark glass. Use it first (32,474 to 153,188 bytes), with WebP as the fallback. The 960 px square for a 390 px 2× phone is 52,365 bytes.
+
+## Home implementation
+
+Inspected the actual page at twelve opening sizes including 844 × 390. The earlier visual proof put the picture behind the title at 320 and 768, so give it the spare space in a flexible column. The wide image also has a stronger falloff to keep the edge clear of the letter g. Checked the longer page at 320, 390, 768 and 1440. Replaced a second water leak with a temperature alarm. Shortened the radio labels so all three fit a row at 320.
+
+Chrome smoke test at 320, 390, 768, 1024 and 1440. Verified direct links in view, Explore, focus and pointer changes, three native radio positions, question expansion, Call, Back, Forward, Escape, top link, menu, job-specific phone order and service prefill on wider screens. Moving the pointer away and back distinguished a real pointer entry from an element already underneath it after a change by keyboard. Check both input orders during the motion review.

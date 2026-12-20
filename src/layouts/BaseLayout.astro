@@ -10,7 +10,7 @@ interface Props {
   shareImage?: string;
 }
 
-const { title, description, className, shareImage = '/optics/still-1024.webp' } = Astro.props;
+const { title, description, className, shareImage = '/glass/arches-1440.webp' } = Astro.props;
 const fullTitle = title === 'Prestige Group' ? title + ' | Security, monitoring and telephone answering' : title + ' | Prestige Group';
 const publicOrigin = Astro.site && !['localhost', '127.0.0.1'].includes(Astro.site.hostname);
 const canonical = publicOrigin ? new URL(Astro.url.pathname, Astro.site) : undefined;
@@ -20,9 +20,9 @@ const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
 <html lang="en-CA" data-type="service" id="top" data-radius="round" data-buttons="pill" data-motion="quiet">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#050506" />
+    <meta name="theme-color" content="#070a10" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
     <title>{fullTitle}</title>
@@ -33,8 +33,8 @@ const socialImage = canonical ? new URL(shareImage, canonical) : shareImage;
     <meta property="og:type" content="website" />
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="/mark-small.svg" />
-    <link rel="stylesheet" href="/taste/motion/motion.css" />
+    <link rel="icon" type="image/svg+xml" href="/shield.svg" />
+    <link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body class={className}>
