@@ -1430,3 +1430,53 @@ test("the renovation switch redraws the side wall in place without a script",asy
     await expect.poll(y).toBe(position);
   }finally { await ctx.close(); }
 });
+
+test("the example film honours manual pause, plays once and can be replayed",async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:1280,height:720});
+  await page.goto('/monitoring/remote-video-monitoring/');
+  const control=page.locator('[data-video-control]');
+  const video=page.locator('video');
+  const stopped=()=>video.evaluate((v:HTMLVideoElement)=>v.paused);
+  await expect(control).toBeInViewport({ratio:.98});
+  await expect(control).toHaveAccessibleName('Pause example video');
+  await control.click();
+  await expect(control).toHaveAccessibleName('Play example video');
+  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));
+  await expect(control).not.toBeInViewport();
+  await page.evaluate(()=>scrollTo(0,0));
+  await expect(control).toBeInViewport();
+  await expect.poll(stopped).toBe(true);
+  await control.press("Space");
+  await expect.poll(stopped).toBe(false);
+  await expect(control).toHaveAccessibleName('Replay example video',{timeout:10000});
+  await control.press("Enter");
+  await expect(control).toHaveAccessibleName('Pause example video');
+  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));
+  await expect.poll(stopped).toBe(true);
+});
+
+test("reduced motion and data saving require deliberate play and preserve the still if unavailable",async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const route="/monitoring/remote-video-monitoring/";
+  await page.goto(route);
+  const video=page.locator('video');
+  await expect(video).not.toHaveAttribute("src",/.+/);
+  await page.getByRole("button",{name:"Play example video"}).click();
+  await expect(video).toBeVisible();
+  await page.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto(route);
+  await expect(video).not.toHaveAttribute("src",/.+/);
+  // Some native players load outside the browser route interceptor. Give
+  // the player a real missing local source and let it report the failure.
+  // WebKit may load even with preload="none". Start both in one task.
+  await video.evaluate((v:HTMLVideoElement)=>{
+    v.src='/optics/missing-film.mp4';
+    v.parentElement!.querySelector('button')!.click();
+  });
+  await expect(page.getByText(/Video unavailable/)).toBeVisible({timeout:10000});
+  await expect(video).toBeHidden();
+  await expect(page.locator('[data-film] img')).toBeVisible();
+  await expect(page.locator('.division-phone__link')).toBeVisible();
+});

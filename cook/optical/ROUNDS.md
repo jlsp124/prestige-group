@@ -111,3 +111,9 @@ The first attempt cropped the left role and lowered the schedule past the bottom
 ### A renovation
 
 Adding an entrance is easier to understand in a drawing. This guide now opens with a technician photograph, a row of section links, a shop plan and a shorter pair of topics. The first horizontal index orphaned a single link at 1024 px. It now resolves to two columns at that size. On mobile the first draft placed the next heading immediately under the switch. Giving the illustration a full lower margin separates the two actions. Tap and Space work without script in Chromium, WebKit and Firefox.
+
+### The property film
+
+The former opening cropped the entrance into a narrow portrait and offered no way to freeze a frame. The new wide opening shades its left edge for reading and moves the film below the copy on small screens. The first laptop view cut into Pause. Aligning the button with the phone action and checking visibility before autoplay keeps it accessible at 1280 × 720. After its 4.33 seconds it stops on the last frame. No repeat until requested.
+
+Chromium, Firefox and WebKit passed the separate pause, replay, reduced motion, data saving and missing-file checks. On Windows some native media requests continued past a Playwright request interception. The test now points the actual element at a missing local file. The visible message and stable poster were verified from the media error event.

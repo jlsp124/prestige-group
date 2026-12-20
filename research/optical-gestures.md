@@ -81,4 +81,8 @@ Use the period selector on [Webflow Pricing](https://webflow.com/pricing). Its 4
 
 [The alarm guide](http://127.0.0.1:4321/security/alarm-systems/#topic-1) uses the same timing, a larger hit target and Prestige’s own paper and dark red. [Watch both switches](http://127.0.0.1:4322/docs/optical/motion.html#lever). The [second comparison](http://127.0.0.1:4322/docs/optical/motion.html#wall) shows the first traced curve on [GSAP SVG](https://gsap.com/svg/) alongside a 724 ms drawn swing arc. The door rotates about the same hinge and its arrow settles after the opening. The native checkbox also works with scripts off.
 
+## Playing a short example
+
+The [iPhone page](https://www.apple.com/ca/iphone/) has a small play/pause control by its first moving gallery. The symbol indicates the next action. [Watch the two controls](http://127.0.0.1:4322/docs/optical/motion.html#film). On the [remote video guide](http://127.0.0.1:4321/monitoring/remote-video-monitoring/), a 48 px circular control stays beside the example. It becomes a replay button at the end. The film starts at most once without an explicit request. Pausing by hand persists across scroll and tab changes. Data saving, slow connections and reduced motion start with the photograph. A missing film leaves that photograph and a status message.
+
 These are measurements of movement in the browser. A sampling interval of about 16.7 ms, capture cost and application scheduling limit precision. They do not establish a third-party easing function. Direct element positions and full image captures were checked independently. The raw observations stay inside the ignored local `references/captures/encore/` directory.

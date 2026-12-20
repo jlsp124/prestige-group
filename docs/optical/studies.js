@@ -119,5 +119,8 @@ const studies = [
     'Toggle Show the side door. The change uses the same 300 ms curve. Only the drawing and the switch change. Webflow is credited as a collaborator on the winning Niika project.'],
   ['wall','Drawing a door','Trace an arc from a hinge','signal','Alarm systems','/security/alarm-systems/#topic-1',
     'Reload and watch the first loop of the line draw itself.',
-    'Show the side door. The small arc traces the swing of the door. Its hatching and arrow hold while the switch is on. The moving hinge is specific to this example.']
+    'Show the side door. The small arc traces the swing of the door. Its hatching and arrow hold while the switch is on. The moving hinge is specific to this example.'],
+  ['film','Video control','Show the next available action','iphone','Video monitoring','/monitoring/remote-video-monitoring/',
+    'Pause the gallery using the small circular control. The symbol switches immediately. Play again to resume.',
+    'Pause the short property film. Play resumes at the same frame. At the end the button offers replay. Reduced motion and data saving start with a still.','detail']
 ];

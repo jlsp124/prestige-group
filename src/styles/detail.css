@@ -188,3 +188,58 @@
 @media(min-width:49.01rem) and (max-width:68rem) {
   .guide-spread .guide-topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+.guide-film { position:relative; isolation:isolate; }
+.guide-film :is(.breadcrumb,h1,.service-intro) { position:relative; z-index:1; }
+.guide-film .interior-lead,.guide-film .division-phone__provider { color:#eeeff2; }
+.guide-film .guide-visual { background:var(--night); }
+.guide-film .guide-visual::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#070a10cf,transparent 40%);
+  pointer-events:none;
+}
+.guide-reading { padding-top:0; }
+.guide-reading .wrap { display:block; }
+.guide-reading .guide-answers section {
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  column-gap:var(--gap);
+  align-content:start;
+  padding-block:var(--space);
+  border-bottom:1px solid var(--line);
+  margin:0;
+}
+.guide-reading .guide-answers h2 { align-self:start; max-width:15ch; }
+.guide-reading .guide-answers p { margin:0; }
+.guide-reading .guide-answers :is(.text-link,ul) { grid-column:2; }
+@media(min-width:49.01rem) {
+  .guide-film { --film-space:clamp(3rem,min(7.8vw,12svh),9rem); padding-bottom:var(--film-space); }
+  .guide-film .breadcrumb { margin-bottom:clamp(2.65rem,min(8.27vw,12svh),9rem); }
+  .guide-film .guide-grid { grid-template-columns:minmax(0,1.11fr) minmax(0,.89fr); }
+  .guide-film h1 { max-width:13ch; font-size:clamp(2.75rem,5.66vw,6.65rem); }
+  .guide-film .service-intro { max-width:34rem; }
+  .guide-film .guide-visual {
+    z-index:0;
+    position:absolute;
+    inset:0;
+    min-height:0;
+    width:100%;
+    height:100%;
+    margin:0;
+  }
+  .guide-film .guide-visual :is(video,img) { object-position:60% 67%; filter:none; }
+  .guide-film .guide-visual::after {
+    background:
+      linear-gradient(90deg,#070a10f7 0%,#070a10d9 31%,#070a10c9 49%,#070a1019 78%),
+      linear-gradient(to top,#070a10e3,#070a107d 22%,transparent 42%);
+  }
+}
+@media(max-width:49rem) {
+  .guide-film .guide-visual { aspect-ratio:1.53; }
+  .guide-film .guide-visual :is(video,img) { object-position:72% 50%; filter:none; }
+  .guide-reading .guide-answers section { display:block; }
+  .guide-reading .guide-answers h2 { max-width:none; }
+  .guide-reading .guide-answers p { margin-top:1rem; }
+}
