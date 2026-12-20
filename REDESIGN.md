@@ -1,0 +1,62 @@
+# Prestige Group redesign
+
+Service business · private local review · 20 December 2026
+
+## Project objectives and authority
+
+Give a homeowner, an office manager or someone looking at an old bill a short, reliable way to find a service or get help. Make the opening unmistakably Prestige. Give the rest of the site the same care as the opening.
+
+The current written commission authorizes a dark, architectural, optical direction with restrained infrared light, three rendered alternatives and autonomous selection. It explicitly calls for complete implementation, reversible local commits, independent reviews and at least three revisions. Run limit for this commission is the session deadline of 21 December 03:54 UTC, with the ten planning budgets in the brief used as guides. No new spend. No deployment, publication, account changes, DNS, live redirects or customer submissions. This records the project owner's direction for the private build. The end client has not approved a new identity or a public launch.
+
+This branch starts from the December installation at `017409c` (the descendant of `main` at `fb98dbc`). Preserve the December and November Creative Engine records unchanged. Record this run here and in [the new ledger](cook/optical/ROUNDS.md). The global Creative Engine executable was unavailable on this Windows account. Follow the repository's recorded brief, direction checkpoint, evidence, independent review and revision workflow here. The [Taste Skill version](public/taste/README.txt) matches the installed motion kit. Apply the customer brief where generic defaults conflict, especially on phone contacts, artwork and section length.
+
+## Research findings and business facts
+
+The original HTML and local extracts were absent on this checkout. Use [the 23-source inventory](docs/page-coverage.md), [prior parity review](docs/content-parity-review.md) and [provider research](research/infrared-providers.md) as leads. Keep provider facts separate from the proposed group identity.
+
+[New provider and claim register](research/optical-business.md) and [visitor journeys with route decisions](docs/visitor-journeys.md). Hewberry's direct contact and catalogue now load. Use the official contact in place of the challenged directory. Keep the login fallback because the published portal fails normal TLS verification. All twelve source answering profiles returned 200 and were read. Support a direct, separately corroborated Replay phone path for Prince George.
+
+## Outstanding client questions
+
+See [client decisions](docs/client-review.md). Hold legal group membership, scope and date of a merger, general geographic guarantees, certification badges, customer counts, the final signage vector and all unapproved account and quote integrations.
+
+## Information architecture and content inventory
+
+Retain all 23 source destinations, seven additional routes and an actual HTTP 404. Map the four choices to installation, monitoring, answering and worker check-ins. Existing customers need a separate fast path to a verified phone number or provider listing.
+
+## Creative direction and typography decisions
+
+Compare glass, environment and type as separate openings. Preserve the existing shield. Test real Canadian service language, provider names, numbers and controls in five or more type families before selecting a system.
+
+## Motion specifications and component inventory
+
+Retain native scrolling, browser navigation, usable server-rendered content and a static first view. Keep the shared header, call and menu paths, service and company links, support finder, regional search, FAQ controls and the editable, local-only quote.
+
+## Interaction inventory
+
+Review pointer, keyboard, touch, reduced motion, interruption, history, bad input, empty results, script failure and slow media. Include telephone and portal help, service-specific quotes and recovery from a missing link.
+
+## Search strategy
+
+Preserve established paths. Keep the review private and test any production metadata in isolation. No external submissions.
+
+## Performance measurements, accessibility and visual review
+
+Baseline build restored after repairing missing optional nested WASI records under npm 11.19.1. Measure the final build on loopback, distinguish lab data from field experience and retain desktop and phone evidence at every review.
+
+## Remaining defects
+
+A source-by-source comparison against the original ignored HTML requires the original file. Keep a record of any additional unverified work here.
+
+## Completion checklist
+
+- [x] 1. Recheck business evidence, map every route and visitor journey
+- [ ] 2. Write and edit the entire site and its task states
+- [ ] 3. Study live references, timings, licences and interaction patterns
+- [ ] 4. Compare rendered openings and type and choose a system
+- [ ] 5. Produce and verify original assets and fallbacks
+- [ ] 6. Implement the full private site and preserve functionality
+- [ ] 7. Refine motion and interaction, including interruption
+- [ ] 8. Verify intent, metadata, text extraction and indexing boundaries
+- [ ] 9. Test responsive, accessible and performant use
+- [ ] 10. Independent review, three revisions, final comparisons, recordings and build
