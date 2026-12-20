@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import Industrial from '../components/guides/Industrial.astro';
 import Guide from '../components/guides/Guide.astro';
 import DivisionPage from '../components/DivisionPage.astro';
 import StreetTransition from '../components/StreetTransition.astro';
@@ -43,7 +44,7 @@ const [questionTitle,next] = tasks[page.path] ?? ['Common questions', 'Call a se
   {isMarket ? <MarketPage page={page} /> : (
     <>
       {overview ? <DivisionPage page={page} /> : (
-        <Guide page={page} questionTitle={questionTitle} />
+        page.image==='intercom' ? <Industrial page={page} /> : <Guide page={page} questionTitle={questionTitle} />
       )}
       {!!page.questions?.length && <Questions title={questionTitle} questions={page.questions} light />}
       <section class="next-step" aria-labelledby="next-title">

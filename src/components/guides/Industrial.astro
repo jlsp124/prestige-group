@@ -1,0 +1,150 @@
+---
+import type { DetailPage } from '../../content/schema';
+import { divisions } from '../../content/site';
+import Arrow from '../Arrow.astro';
+import Photo from '../Photo.astro';
+import ServiceIntro from '../ServiceIntro.astro';
+
+interface Props { page: DetailPage }
+const { page } = Astro.props;
+const division = divisions[page.division];
+const [elevator,site,shift] = page.sections;
+---
+<section class="hero guide lift" aria-labelledby="guide-title">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={division.href}><Arrow size={18} direction="left"/>{division.label}</a>
+    </nav>
+    <div class="building" data-building>
+      <div class="introduction">
+        <h1 id="guide-title">{page.title}</h1>
+        <ServiceIntro page={page} />
+      </div>
+      <figure>
+        <div class="fascia">
+          <Photo image="intercom" priority="high" />
+          <video muted playsinline preload="none" aria-hidden="true" hidden></video>
+        </div>
+        <figcaption>Illustration of an elevator call button</figcaption>
+      </figure>
+      <section id="topic-1" class="lift-topic" tabindex="-1" data-topic>
+        <h2 data-reveal="right">{elevator.heading}</h2>
+        <p>{elevator.body}</p>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="topic-2" class="well lift-topic" tabindex="-1" data-topic>
+  <div class="sunset">
+    <img src="/images/well-wide.webp" alt="Silhouette of an oil pumpjack at sunset"
+      width="1900" height="1299" loading="lazy" decoding="async"
+      srcset="/images/well-compact.webp 820w, /images/well-wide.webp 1900w"
+      sizes="(max-width:49rem) 100vw, 80vw" />
+  </div>
+  <div class="wrap">
+    <h2 data-reveal="left">{site.heading.replace('well-site','well‑site')}</h2>
+    <p>{site.body}</p>
+  </div>
+</section>
+<section id="topic-3" class="handover paper lift-topic" tabindex="-1" data-topic>
+  <div class="wrap">
+    <h2 data-reveal="left">{shift.heading}</h2>
+    <p>{shift.body}</p>
+  </div>
+</section>
+<script>
+  import '../../scripts/intercom';
+</script>
+<style>
+  .lift { padding-bottom:0; }
+  .building {
+    display:grid;
+    grid-template-columns:minmax(0,.94fr) minmax(0,1fr);
+    column-gap:8%;
+    align-items:start;
+  }
+  .introduction { grid-column:2; align-self:center; }
+  h1 { margin-bottom:clamp(1.45rem,2.25vw,2.6rem); }
+  figure {
+    grid-area:1/1/3;
+    width:min(100%,max(28rem,calc(86svh - var(--header-box))));
+    position:sticky;
+    top:calc(var(--header-box) + 1.15rem);
+  }
+  .fascia { position:relative; }
+  video { position:absolute; inset:0; width:100%; height:100%; }
+  figcaption { margin-top:.92rem; }
+  .lift-topic h2 { font-size:clamp(1.8rem,3.07vw,3.6rem); }
+  .lift-topic p {
+    margin-top:1.25rem;
+    font-size:clamp(1.065rem,1.36vw,1.42rem);
+    color:var(--muted);
+    line-height:1.56;
+    max-width:51ch;
+  }
+  #topic-1 {
+    grid-column:2;
+    margin-top:clamp(5.25rem,10vw,10rem);
+    padding-top:clamp(1.9rem,3.1vw,3.5rem);
+    border-top:1px solid var(--line);
+    align-self:end;
+  }
+  .well {
+    display:grid;
+    align-items:center;
+    position:relative;
+    isolation:isolate;
+    min-height:clamp(28rem,47vw,63rem);
+    margin-top:var(--space);
+    padding-block:var(--space);
+  }
+  .sunset {
+    position:absolute;
+    inset:0 0 0 21%;
+    z-index:-1;
+  }
+  .sunset img { width:100%; height:100%; object-fit:cover; object-position:67% 70%; }
+  .sunset::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(90deg,var(--night),#070a10c7 20%,transparent 60%),
+      linear-gradient(180deg,var(--night),transparent 34%);
+  }
+  .well h2 { max-width:15ch; font-size:clamp(2rem,4.8vw,5.5rem); }
+  .well p { width:43%; color:#ebeef3; text-wrap:pretty; }
+  .handover .wrap {
+    display:grid;
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    gap:var(--gap);
+    padding-block:clamp(4.5rem,8vw,9.5rem);
+    border-bottom:1px solid var(--line);
+  }
+  .handover h2 { max-width:13ch; }
+  .handover p { margin:0; }
+  @media(min-width:49.01rem) and (max-height:50rem) {
+    .lift .breadcrumb { margin-bottom:1.35rem; }
+    figure { width:min(100%,max(23rem,calc(78svh - var(--header-box)))); }
+  }
+  @media(max-height:37rem) {
+    figure { position:static; }
+  }
+  @media(max-width:58rem) {
+    .building { column-gap:5%; }
+  }
+  @media(max-width:49rem) {
+    .building { display:block; }
+    .building figure { position:relative; top:auto; margin:var(--space) auto 0; width:min(100%,34rem); }
+    #topic-1 { border:0; margin-top:var(--space); padding:0; }
+    .well { margin-top:var(--space); display:flex; flex-direction:column; min-height:0; padding:0 0 var(--space); }
+    .sunset { width:100%; position:relative; inset:auto; }
+    .sunset img { aspect-ratio:1.82; height:auto; }
+    .sunset::after { background:linear-gradient(180deg,var(--night),transparent 35%,transparent 65%,var(--night)); }
+    .well h2 { max-width:none; font-size:clamp(2rem,6.85vw,3.15rem); }
+    .well p { width:auto; color:var(--muted); }
+    .handover .wrap { display:block; }
+    .handover h2 { max-width:none; }
+    .handover p { margin-top:1.25rem; }
+  }
+</style>

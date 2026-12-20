@@ -1576,3 +1576,68 @@ test("sample conversations stay together, even when skipping the reply",async({p
   expect(await active.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
   await expect(figure.locator('a[href^="tel:"]')).toHaveCount(0);
 });
+
+test("the intercom changes perspective with the reader and rewinds on return",async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/worker-safety/industrial-monitoring/');
+  const art=page.locator('[data-building] video');
+  await expect(art).not.toHaveAttribute('src',/.+/);
+  const fraction=()=>art.evaluate((v:HTMLVideoElement)=>v.seeking || v.readyState<2 ? NaN : v.currentTime/v.duration);
+  const read=async(y:number)=>page.evaluate(pos=>window.scrollTo(0,pos),y);
+  await read(345);
+  await expect(art).toBeVisible({timeout:9000});
+  await expect.poll(fraction).toBeGreaterThan(.78);
+  expect(await art.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
+  await read(126);
+  await expect.poll(fraction).toBeLessThan(.4);
+  await read(370);
+  await read(0);
+  await expect(art).toBeHidden();
+  await expect(page.locator('[data-building] img')).toBeVisible();
+  await read(435);
+  await expect(art).toBeVisible();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(art).toBeHidden();
+  await expect(page.getByText('Illustration of an elevator call button')).toBeVisible();
+});
+
+test("data saving and reduced motion keep the elevator illustration on a phone",async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/worker-safety/industrial-monitoring/');
+  const still=page.locator('[data-building] img');
+  await still.scrollIntoViewIfNeeded();
+  const art=page.locator('[data-building] video');
+  await expect(art).not.toHaveAttribute('src',/.+/);
+  await page.addInitScript(()=>Object.defineProperty(navigator,"connection",{value:{saveData:true}}));
+  await page.reload();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await still.scrollIntoViewIfNeeded();
+  await expect(art).not.toHaveAttribute('src',/.+/);
+  await expect(still).toBeVisible();
+  await expect(page.locator('[data-building] figure :is(button,a)')).toHaveCount(0);
+});
+
+test("a response with no byte ranges does not retry an intercom angle indefinitely",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  const response=await page.request.get('/optics/intercom.mp4');
+  await page.route('**/optics/intercom.mp4',async route=>route.fulfill({
+    status:200,body:await response.body(),contentType:'video/mp4',
+  }));
+  await page.goto('/worker-safety/industrial-monitoring/');
+  const art=page.locator('[data-building] video');
+  await art.evaluate((v:HTMLVideoElement)=>{
+    v.dataset.count="0";
+    v.addEventListener("seeked",()=>v.dataset.count=String(Number(v.dataset.count)+1));
+    scrollTo(0,335);
+  });
+  await expect(art).toHaveAttribute('src',/intercom\.mp4/);
+  await page.waitForFunction(()=>{
+    const v=document.querySelector('video')!;
+    return v.readyState>=2 || !!v.error;
+  });
+  await page.waitForTimeout(350);
+  expect(Number(await art.getAttribute('data-count'))).toBeLessThan(3);
+  await expect(page.locator('[data-building] img')).toBeVisible();
+});

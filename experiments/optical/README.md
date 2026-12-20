@@ -43,11 +43,13 @@ The extra phone [shortcut proof](../../docs/optical/studies/direction-g-390.webp
 
 ## Elevator call button
 
-The [intercom study](intercom.py) has its own original turned bezel, microphone and speaker grille, receiver silhouette, steel brushing, surface relief and softboxes. No product or client material went into the model. The camera settings reproduce the selected angle, study M. Run the following commands after setting `$blender` as above.
+The [intercom study](intercom.py) has its own original turned bezel, microphone and speaker grille, receiver silhouette, steel brushing, surface relief and softboxes. No product or client material went into the model. The still and the first film frame use the same camera. The lens turns from the original oblique angle to a centred view as the aperture narrows. Run the following commands after setting `$blender` as above.
 
 ```powershell
-& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 9 --python experiments/optical/intercom.py -- --size 1920 --samples 56 --save
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 7 --python experiments/optical/intercom.py -- --label turn-still --size 1584 --samples 43 --save --aspect .95652 --azimuth -29 --tip 43 --roll 21 --shift .111 --slide .063 --scale 1.75 --aperture .34 --turn
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 7 --python experiments/optical/intercom.py -- --label turn --frames 47 --size 792 --samples 14 --aspect .95652 --azimuth -29 --tip 43 --roll 21 --shift .111 --slide .063 --scale 1.75 --aperture .34 --turn
 node experiments/optical/export.mjs intercom
+& $env:FFMPEG -y -v error -framerate 30 -i cook/checkpoints/local/intercom/turn-%03d.png -an -c:v libx264 -g 3 -bf 0 -crf 25 -preset slow -pix_fmt yuv420p -movflags +faststart public/optics/intercom.mp4
 ```
 
 The intermediate scene and PNG remain in the ignored `cook/checkpoints/local/intercom` folder. An illustration caption is part of the visible guide. Do not identify the model as a brand or as a piece of installed equipment.

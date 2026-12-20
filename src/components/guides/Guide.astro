@@ -39,7 +39,6 @@ const Illustration = examples[art];
       {Illustration ? <Illustration /> : (
         <figure class:list={['guide-visual','guide-visual--'+art]}>
           <Photo image={art} priority="high" />
-          {art === 'intercom' && <figcaption>Illustration of an elevator call button</figcaption>}
         </figure>
       )}
     </div>

@@ -21,6 +21,8 @@ p.add_argument('--shift', type=float, default=.21)
 p.add_argument('--slide', type=float, default=.12)
 p.add_argument('--aperture', type=float, default=.26)
 p.add_argument('--key', type=float, default=.4)
+p.add_argument('--turn', action='store_true')
+p.add_argument('--frames', type=int, default=1)
 p.add_argument('--save', action='store_true')
 args = p.parse_args(sys.argv[sys.argv.index('--')+1:])
 
@@ -225,17 +227,37 @@ cam=add('Detail',camera_data)
 scene.camera=cam
 camera_data.lens=71
 camera_data.sensor_fit='HORIZONTAL'
-target=Vector((args.slide,args.shift,.065))
-ray=Vector((tan(radians(args.azimuth)),tan(radians(args.tip)),1)).normalized()
-cam.location=target+ray*args.scale*camera_data.lens/36
-right=Vector((0,1,0)).cross(ray).normalized()
-up=ray.cross(right)
-frame=Matrix((right,up,ray)).transposed()
-cam.rotation_euler=(frame @ Matrix.Rotation(radians(args.roll),3,'Z')).to_euler()
-camera_data.dof.use_dof=True
-camera_data.dof.focus_distance=(cam.location-Vector((0,0,.088))).dot(ray)
-camera_data.dof.aperture_fstop=args.aperture
-camera_data.dof.aperture_blades=9
-if args.save:
-    bpy.ops.wm.save_as_mainfile(filepath=str(root/(args.label+'.blend')))
-bpy.ops.render.render(write_still=True)
+
+def pose(t):
+    if args.turn:
+        azimuth=args.azimuth*(1-t)
+        tip=args.tip*(1-t)
+        roll=args.roll*(1-t)
+        size=args.scale+(2.217-args.scale)*t
+        slide=args.slide*(1-t)
+        shift=args.shift+(.35-args.shift)*t
+        lamp=lens.node_tree.nodes['Principled BSDF']
+        lamp.inputs['Emission Strength'].default_value=args.light+1.65*t
+    else:
+        azimuth,tip,roll=args.azimuth,args.tip,args.roll
+        size,slide,shift=args.scale,args.slide,args.shift
+    target=Vector((slide,shift,.065))
+    ray=Vector((tan(radians(azimuth)),tan(radians(tip)),1)).normalized()
+    cam.location=target+ray*size*camera_data.lens/36
+    right=Vector((0,1,0)).cross(ray).normalized()
+    up=ray.cross(right)
+    frame=Matrix((right,up,ray)).transposed()
+    cam.rotation_euler=(frame @ Matrix.Rotation(radians(roll),3,'Z')).to_euler()
+    camera_data.dof.use_dof=True
+    camera_data.dof.focus_distance=(cam.location-Vector((0,0,.088))).dot(ray)
+    camera_data.dof.aperture_fstop=args.aperture+.38*t
+    camera_data.dof.aperture_blades=9
+
+for i in range(args.frames):
+    pose(i/max(1,args.frames-1))
+    if args.frames>1:
+        scene.render.image_settings.color_depth='8'
+        scene.render.filepath=str(root/(args.label+'-%03d.png'%i))
+    if args.save and i==0:
+        bpy.ops.wm.save_as_mainfile(filepath=str(root/(args.label+'.blend')))
+    bpy.ops.render.render(write_still=True)

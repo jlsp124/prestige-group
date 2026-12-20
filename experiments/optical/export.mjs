@@ -62,10 +62,10 @@ if (use('scenes')) {
   await encode(resolve('public/optics/property.webp'),resolve(images,'property-compact'),800,86);
 }
 if (use('intercom')) {
-  const source = resolve('cook/checkpoints/local/intercom/intercom.png');
-  for(const [label,width] of [['wide',1680],['compact',840]]) {
-    await encode(source,resolve(images,'intercom-'+label),width,88);
-    await encode(source,resolve(images,'intercom-'+label),width,64,true);
+  const source = resolve('cook/checkpoints/local/intercom/turn-still.png');
+  for(const [label,width] of [['wide',1584],['compact',792]]) {
+    await encode(source,resolve(images,'intercom-'+label),width,84);
+    await encode(source,resolve(images,'intercom-'+label),width,59,true);
   }
 }
 if (use('reflection')) {

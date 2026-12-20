@@ -134,5 +134,8 @@ const studies = [
     'Select Heat fails. Watch the key move from the main role into the backup row as the caretaker takes the first call. Door opens reverses it. Nothing changes on an account.'],
   ['speech','Two speakers','Bring a reply in from the other side','issuing','Live answering','/answering/live-answering/',
     'Scroll to Enable your agents to spend on the internet. The first message comes from the right. Three dots expand on the left, then the words appear inside that shape.',
-    'Choose Next example. Here the reply takes about a second. Both lines can be read immediately with motion off. The booking and repair calls are written examples.']
+    'Choose Next example. Here the reply takes about a second. Both lines can be read immediately with motion off. The booking and repair calls are written examples.'],
+  ['turn','Seeing the whole panel','Turn a physical object to face the reader','mac','Industrial monitoring','/worker-safety/industrial-monitoring/',
+    'Find the design section headed Looks small. Lives large. Scroll slowly until the top turns away and the front ports appear. Scroll up to retrace the turn.',
+    'Scroll from the angled intercom to Elevator emergency phones. The view rotates and widens until the speaker and receiver face you. Scroll back to restore the first angle. The image is an illustration.']
 ];

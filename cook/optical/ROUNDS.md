@@ -133,3 +133,9 @@ The first screen capture showed squeezed circles because the intrinsic image hei
 ### Live answering
 
 The booking and repair examples now have a caller and an operator. A neutral wall behind the telephone gives the exchange a place to emerge. The full-size first pass at 1280 × 720 put the control on the lower edge. A shallower crop at that height and a shorter opening gap brought it higher. A narrow phone at 200% split one long word. More natural wording and smaller side padding helped. Keyboard, rapid reversal, stable phone control position and reduced motion passed in Chromium, WebKit and Firefox. See [both recordings](http://127.0.0.1:4322/docs/optical/motion.html#speech).
+
+### Industrial monitoring
+
+A new moving camera in the original intercom scene keeps the call symbol on the left of the text, widens to show the grille, then releases the illustration. The pumpjack at dusk shifts attention to the right. Corrected a clipped caption at laptop height and the break in well-site on tablet.
+
+Tested 1, 3 and 5 frame key intervals. Selected a 538,479 byte file. In a diagnostic with a server returning an unseekable response, an earlier seek handler could repeatedly request an unavailable timestamp. It now checks seekability and records the requested frame. The same diagnostic produced zero requests to change time. WebKit sometimes resolved an initial jump at time zero. It now establishes the starting frame first. Movement, reverse, phone fallback and an unseekable response passed in Chromium, WebKit and Firefox. [Watch the comparison](http://127.0.0.1:4322/docs/optical/motion.html#turn).

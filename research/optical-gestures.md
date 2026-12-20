@@ -104,3 +104,9 @@ On [GSAP UI](https://gsap.com/ui/) scroll to the first blue card under Flip, abo
 At [Stripe Issuing](https://stripe.com/en-ca/issuing) scroll to the example about agents spending on the internet. At 10.9 s the upper right line enters. A small three-dot reply arrives on the left at 11.6 s and opens to full width by roughly 13.3 s. The letters follow. [The Stripe award](https://www.cssawards.org/sites/stripe) applies to the company’s main site.
 
 [Compare the motion](http://127.0.0.1:4322/docs/optical/motion.html#speech). At [Live answering](http://127.0.0.1:4321/answering/live-answering/) choose Next example. The operator’s bubble unfolds from three small dots. The answer appears about a second after the caller arrives and is available at once to assistive technology. Both voices are part of an example. Neither a reply field nor a network connection exists here.
+
+## The front of a physical object
+
+Find the design section on [Apple’s Mac mini page](https://www.apple.com/ca/mac-mini/). It has a [Webby Award](https://winners.webbyawards.com/2025/websites-and-mobile-sites/mobile-features-design/best-mobile-visual-design-function-mobile-features/332646/mac-mini). Scroll slowly from the square top through to the front ports. On the captured desktop a smooth move from 3320 to 3935 px reveals the turn, then reversing scroll restores the top.
+
+[Compare both directions](http://127.0.0.1:4322/docs/optical/motion.html#turn). In [Industrial and elevator monitoring](http://127.0.0.1:4321/worker-safety/industrial-monitoring/), the camera turns from the receiver towards an entire intercom, bringing the speaker into focus. The object changes perspective in 47 rendered steps. The page never takes control of the wheel. Turning motion off, blocking a range request or saving data leaves the first angle and caption intact.
