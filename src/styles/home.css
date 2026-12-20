@@ -36,7 +36,7 @@
 .glass-piece picture { position:relative; }
 .glass-fallback { position:absolute; inset:0; background-size:cover; filter:blur(3px); opacity:.83; }
 .opening[data-entrance] .glass-fallback { visibility:hidden; }
-@media (prefers-reduced-motion:no-preference) {
+@media screen {
   .glass-piece { transform-origin:63% 38%; }
   .glass-piece picture {
     translate:var(--look-x, 0px) var(--look-y, 0px);
@@ -76,8 +76,8 @@
   @keyframes set-heading { from { transform:translateX(.34rem); } to { transform:none; } }
   @keyframes set-brand { from { transform:scale(.93); } to { transform:none; } }
 }
-@media (prefers-reduced-motion:no-preference) and (any-hover:hover) and (any-pointer:fine) {
-  [data-glass][data-responsive] .glass-piece picture::after {
+@media (any-hover:hover) and (any-pointer:fine) {
+  [data-effects=on] [data-glass][data-responsive] .glass-piece picture::after {
     content:"";
     position:absolute;
     inset:0;
@@ -112,8 +112,8 @@
   color: #ccd0da;
 }
 .opening__copy p span { display:inline-block; max-width:100%; }
+.opening__commands { margin-top: clamp(1.75rem, 2.96vw, 3.25rem); }
 .opening__copy .action {
-  margin-top: clamp(1.75rem, 2.96vw, 3.25rem);
   min-height: 58px;
   gap: 1.68em;
   padding-inline: 1.55em 1.38em;
@@ -157,7 +157,7 @@
 @media (min-aspect-ratio: 9/5) {
   .glass-piece { top: calc(13% - min(7vw, 9.8rem)); }
   .opening__copy p { margin-top: 1.35rem; }
-  .opening__copy .action { margin-top: 1.75rem; }
+  .opening__commands { margin-top: 1.75rem; }
 }
 @media (max-width: 52rem) and (orientation: portrait), (max-width: 41rem) and (height > 31rem), (width < 32rem) {
   .opening {
@@ -189,7 +189,8 @@
     font-size: clamp(1rem,4.35vw,1.24rem);
     line-height: 1.46;
   }
-  .opening__copy .action { margin-top: 1.375rem; min-height: 54px; gap: 1.32em; padding: .89em 1.35em; }
+  .opening__commands { margin-top: 1.375rem; }
+  .opening__copy .action { min-height: 54px; gap: 1.32em; padding: .89em 1.35em; }
   .service-index {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -203,7 +204,8 @@
   .opening__art { flex-basis: 6.5rem; margin-bottom: .72rem; }
   .opening__copy { margin-bottom: 1.25rem; }
   .opening__copy p { margin-top: .75rem; font-size: 1rem; line-height: 1.4; }
-  .opening__copy .action { margin-top: 1.06rem; min-height: 46px; padding-block: .7em; }
+  .opening__commands { margin-top: 1.06rem; }
+  .opening__copy .action { min-height: 46px; padding-block: .7em; }
   .service-index { padding-block: .125rem max(.5rem,env(safe-area-inset-bottom)); }
   .service-index a { min-height: 44px; }
 }
@@ -212,7 +214,8 @@
   .opening__copy { padding-block: .6rem 1rem; }
   .opening__copy h1 { font-size: clamp(1.85rem,5.5vw,2.375rem); }
   .opening__copy p { max-width: 50vw; margin-top: .75rem; font-size: 1rem; line-height: 1.36; }
-  .opening__copy .action { margin-top: 1rem; min-height: 44px; padding-block: .65em; }
+  .opening__commands { margin-top: 1rem; }
+  .opening__copy .action { min-height: 44px; padding-block: .65em; }
   .opening { --rail-height: 3.5rem; }
 }
 @media (max-height: 31rem) and (32rem <= width <= 41rem) {
@@ -232,7 +235,7 @@
   .masthead__inner {padding-block:.375rem; }
   .opening__copy {padding-block:.22rem .6rem;}
   .opening__copy p {margin-top:.56rem; }
-  .opening__copy .action {margin-top:.7rem; }
+  .opening__commands {margin-top:.7rem; }
 }
 
 /* The spread has a single image on wide screens and an image for each link on touch layouts. */
@@ -351,7 +354,7 @@
   .applications:has(#setting-1:checked) #example-1,
   .applications:has(#setting-2:checked) #example-2 { visibility: visible; }
 }
-@media (prefers-reduced-motion:no-preference) {
+@media screen {
   .applications:has(#setting-0:checked) #example-0,
   .applications:has(#setting-1:checked) #example-1,
   .applications:has(#setting-2:checked) #example-2 {
@@ -482,4 +485,22 @@
   .opening__copy p { text-wrap:balance; }
   .applications label span { padding-inline: .72em; }
   .closing .action { width:100%; }
+}
+
+.opening__commands {
+  width:100%;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem clamp(.8rem,2.25vw,2.75rem);
+  align-items:center;
+}
+@media (max-width: 52rem) and (orientation: portrait), (max-width: 41rem) and (height > 31rem), (width < 32rem) {
+  .opening__commands { gap:.4rem .75rem; }
+}
+@media (max-width:27rem) {
+  .opening__commands .motion-status { font-size:.85rem; }
+  .opening__commands .motion-toggle { gap:.45rem; }
+}
+@media (max-width:24rem) {
+  .opening__commands .motion-status { display:none; }
 }

@@ -245,7 +245,7 @@
 }
 
 .call-wave__mode--urgent .call-wave__trace { stroke-dashoffset:0; }
-@media (prefers-reduced-motion:no-preference) {
+@media screen {
   .call-wave__mode { transition:opacity var(--change); }
   .call-example:has([value="routine"]:checked) .call-example__story--routine,
   .call-example:has([value="urgent"]:checked) .call-example__story--urgent {

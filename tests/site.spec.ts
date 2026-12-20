@@ -1077,3 +1077,49 @@ test("the opening finishes when a browser withholds paint timing", async ({page}
   await expect(page.locator(".glass-piece img")).toHaveCSS("opacity","1");
   await expect(page.locator(".glass-piece")).toHaveCSS("will-change","auto");
 });
+
+test("motion is an explicit tab choice and a system change cancels it", async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  const toggle=page.locator('.opening [data-motion-toggle]');
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+  const root=page.locator('html');
+  await expect(root).toHaveAttribute('data-effects','off');
+  await toggle.focus();
+  await page.keyboard.press('Space');
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('prestige:light'))).toBe('1');
+  await page.locator('.support-link').click();
+  await expect(root).toHaveAttribute('data-effects','on');
+  const end=page.locator('footer [data-motion-toggle]');
+  await expect(end).toHaveAttribute('aria-pressed','true');
+  await end.click();
+  await expect(root).toHaveAttribute('data-effects','off');
+  await page.goBack();
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await expect(toggle).toHaveAttribute('aria-pressed','true');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(toggle).toHaveAttribute('aria-pressed','false');
+  await expect.poll(()=>page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
+});
+
+test("rolling letters keep a single accessible name and a fixed hit target", async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+  const control=page.getByRole('link',{name:'Explore services',exact:true});
+  const before=await control.boundingBox();
+  await page.keyboard.press('Tab');
+  await control.focus();
+  const wave=control.locator('.letter-roll');
+  await expect(wave).toHaveAttribute('aria-hidden','true');
+  await expect(control).toHaveAccessibleName('Explore services');
+  const after=await control.boundingBox();
+  expect(after).toEqual(before);
+  await expect(wave).toHaveCount(0);
+  await expect(control).toHaveText('Explore services');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('.nav-link.support-link').hover();
+  await expect(page.locator('[data-rolling]')).toHaveCount(0);
+});

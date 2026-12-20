@@ -2,6 +2,7 @@
 import { opening } from '../../content/home';
 import DivisionIndex from '../DivisionIndex.astro';
 import Arrow from '../Arrow.astro';
+import MotionSwitch from '../MotionSwitch.astro';
 import sharp from 'sharp';
 // Embedded only on this page. Even a broken image request leaves the composition intact.
 const preview = await sharp('public/glass/arches-640.webp').resize(144).webp({quality:54}).toBuffer();
@@ -31,45 +32,48 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32
         if (connection?.saveData || /2g|3g/.test(connection?.effectiveType)
           || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2) return;
         art.dataset.responsive = '';
-        const motion = matchMedia('(prefers-reduced-motion: reduce)');
-        if (motion.matches || document.hidden || location.hash
-          || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+        const enabled = () => document.documentElement.dataset.effects === 'on';
         const key = 'prestige:light';
-        try { if (sessionStorage.getItem(key)) return; } catch { return; }
         const opening = art.parentElement;
         const finish = () => {
           delete opening.dataset.entrance;
           removeEventListener('pagehide', finish);
           document.removeEventListener('visibilitychange', finish);
-          motion.removeEventListener('change', finish);
+          art.removeEventListener('animationend', settle);
         };
-        if (!motion.addEventListener || !image.decode) return;
-        addEventListener('pagehide', finish);
-        document.addEventListener('visibilitychange', finish);
-        motion.addEventListener('change', finish);
-        opening.dataset.entrance = 'waiting';
-        // On a cold compositor the image can decode before a single frame
-        // reaches the screen. Start on the first painted plate. Bound the
-        // check in case the browser suppresses paint timing information.
-        const canMeasure = window.PerformanceObserver?.supportedEntryTypes?.includes('paint');
-        let checked = 0;
-        const expose = () => {
-          if (!opening.dataset.entrance || scrollY > 16) return finish();
-          if (canMeasure && checked++ < 3 && !performance.getEntriesByType('paint').length) {
-            requestAnimationFrame(expose);
-            return;
+        const settle = event => {
+          if (event.animationName === 'develop-glass') finish();
+        };
+        const present = manual => {
+          if (!enabled() || document.hidden || !image.decode || scrollY > 16) return;
+          if (!manual) {
+            if (location.hash || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+            try { if (sessionStorage.getItem(key)) return; } catch { return; }
           }
-          opening.dataset.entrance = 'lit';
-          try { sessionStorage.setItem(key, '1'); } catch {}
-          const settle = event => {
-            if (event.animationName === 'develop-glass') {
-              finish();
-              art.removeEventListener('animationend', settle);
+          addEventListener('pagehide', finish);
+          document.addEventListener('visibilitychange', finish);
+          opening.dataset.entrance = 'waiting';
+          // Wait for a painted plate on cold compositors. Bound this check
+          // on browsers that do not expose paint timing.
+          const canMeasure = window.PerformanceObserver?.supportedEntryTypes?.includes('paint');
+          let checked = 0;
+          const expose = () => {
+            if (!opening.dataset.entrance || scrollY > 16) return finish();
+            if (canMeasure && checked++ < 3 && !performance.getEntriesByType('paint').length) {
+              requestAnimationFrame(expose);
+              return;
             }
+            opening.dataset.entrance = 'lit';
+            try { sessionStorage.setItem(key, '1'); } catch {}
+            art.addEventListener('animationend', settle);
           };
-          art.addEventListener('animationend', settle);
+          image.decode().then(() => requestAnimationFrame(expose), finish);
         };
-        image.decode().then(() => requestAnimationFrame(expose), finish);
+        addEventListener('prestige:motion', e => {
+          finish();
+          if (e.detail?.fromButton && enabled()) present(true);
+        });
+        present(false);
       })();
     </script>
   </div>
@@ -77,7 +81,10 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32
     <div class="opening__copy">
       <h1 id="opening-title">{line1} <br/>&amp; {line2}</h1>
       <p>{opening.description.split(/(\w+-\w+)/).map(part => part.includes('-') ? <span>{part}</span> : part)}</p>
-      <a tabindex="0" href="#services" class="action">Explore services <Arrow direction="down" size={22} /></a>
+      <div class="opening__commands">
+        <a tabindex="0" href="#services" class="action">Explore services <Arrow direction="down" size={22} /></a>
+        <MotionSwitch />
+      </div>
     </div>
     <DivisionIndex />
   </div>

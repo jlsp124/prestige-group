@@ -1,7 +1,7 @@
+import { motionEnabled } from './motion';
 // Light follows a pointer while the studio is in view. There is no idle render loop.
 const art = document.querySelector<HTMLElement>('[data-glass][data-responsive]');
 const piece = art?.querySelector<HTMLElement>('.glass-piece');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(any-hover:hover) and (any-pointer:fine)');
 
 if (art && piece && 'IntersectionObserver' in window) {
@@ -13,7 +13,7 @@ if (art && piece && 'IntersectionObserver' in window) {
     session?.abort();
     session = undefined;
     piece.removeAttribute('style');
-    if (!onScreen || reduced.matches || document.hidden) return;
+    if (!onScreen || !motionEnabled() || document.hidden) return;
     session = new AbortController();
     const { signal } = session;
     const passive = { passive:true, signal };
@@ -59,7 +59,7 @@ if (art && piece && 'IntersectionObserver' in window) {
     activate();
   });
   observer.observe(art);
-  reduced.addEventListener('change', activate);
+  window.addEventListener('prestige:motion', activate);
   fine.addEventListener('change', activate);
   document.addEventListener('visibilitychange', activate);
   addEventListener('pagehide', () => {

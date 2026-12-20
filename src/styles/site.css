@@ -213,12 +213,12 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
 @media (hover:hover) {
   .action:not(:disabled):hover { background: #dfe6f2; color: var(--night); }
   .paper .action:not(:disabled):hover { background: #27354e; color: var(--white); }
-  .action--secondary:not(:disabled):hover { background: var(--ink); border-color: var(--ink); }
-  .paper .action--secondary:not(:disabled):hover { background: var(--ink); color: var(--surface); }
+  .action--secondary:not(:disabled):hover { background: #243146; color:var(--white); border-color: #c8d4e8; }
+  .paper .action--secondary:not(:disabled):hover { background: #d4dce4; color: var(--ink); border-color:var(--ink); }
 }
 .action:not(:disabled):active { background:#c4cfdf; border-color:transparent; color:var(--night); transition-duration:var(--press); }
 .paper .action:not(:disabled):active { background:#283a57; color:var(--white); }
-@media (prefers-reduced-motion:no-preference) {
+:where(html[data-effects=on]) {
   .action:active:not(:disabled) { transform: scale(.978); }
   :is(.action, .text-link):is(:hover,:focus-visible) .arrow--right { transform: translateX(3px); }
   :is(.action, .text-link, .direct):is(:hover,:focus-visible) .arrow--diagonal { transform: translate(2px,-2px); }
@@ -226,9 +226,6 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
 }
 .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .7rem; font-size: 1rem; color: var(--muted); }
 .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
-}
 @media (forced-colors:active) {
   :focus-visible,.option-input:focus { outline-color: Highlight; }
   .action,.option-input { border-color: ButtonText; }

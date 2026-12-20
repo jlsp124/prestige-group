@@ -313,7 +313,7 @@ const steps = [
   }
   .station-scene__place--station span { position: relative; }
 
-  @media (prefers-reduced-motion: no-preference) {
+  @media screen {
     .station-scene__map[data-station-arrival] .station-scene__place--station span::after {
       content: '';
       position: absolute;
@@ -372,7 +372,20 @@ const steps = [
 
   /* A static illustration sits beside a shorter reading column. The example
      stays in source order and still works with native fragment links. */
-  @media (min-width:761px) and (prefers-reduced-motion:reduce), (min-width:761px) and (max-height:510px) {
+  @media (min-width:761px) {
+    :global(:where(html:not([data-effects="on"]))) .station-story__sequence, :global(:where(html:not([data-effects="on"]))) .station-story__intro {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      column-gap:clamp(2rem,5.3vw,6.3rem);
+    }
+    :global(:where(html:not([data-effects="on"]))) .station-story__intro { grid-area:1/1/auto/-1; align-items:end; }
+    :global(:where(html:not([data-effects="on"]))) .station-story__intro h2 { max-inline-size:16ch; }
+    :global(:where(html:not([data-effects="on"]))) .station-story__intro p { margin-bottom:.28em; }
+    :global(:where(html:not([data-effects="on"]))) .station-story__display { grid-area:2/2; max-inline-size:none; }
+    :global(:where(html:not([data-effects="on"]))) .station-story__step { min-block-size:auto; padding-block:clamp(1.3rem,1.84vw,2.45rem); }
+    :global(:where(html:not([data-effects="on"]))) .station-story__step p { max-inline-size:49ch; margin-block:.64rem .38rem; }
+    :global(:where(html:not([data-effects="on"]))) .station-story__step h3 { font-size:clamp(1.4rem,2.23vw,2.4rem); max-inline-size:none; }
+  }
+  @media (min-width:761px) and (max-height:510px) {
     .station-story__sequence, .station-story__intro {
       grid-template-columns:repeat(2,minmax(0,1fr));
       column-gap:clamp(2rem,5.3vw,6.3rem);
@@ -460,7 +473,7 @@ const steps = [
     .station-story[data-station-pin] .station-story__display { position: static; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
+  :global(:where(html:not([data-effects="on"]))) {
     .station-story[data-station-pin] .station-story__display { position: static; }
     .station-scene__photograph { transition: none !important; transform: none; clip-path: none; }
     .station-story__nav a::after { transition: none; }

@@ -11,12 +11,12 @@ button[type="reset"]:disabled { opacity:.56; }
 .call-list strong { transition:color var(--quick); }
 [data-disclosure] summary { transition:color var(--feedback); }
 .menu-services a .arrow { transition:transform var(--change) var(--ease), color var(--quick); }
-@media (prefers-reduced-motion:no-preference) {
-  html[data-explore] { scroll-behavior:smooth; }
-  :where(.mobile-menu summary,.call-close,button[type="reset"]):active:not(:disabled),
-  .option:active { transform:scale(.965); }
-  :is(.menu-services,.installation-types,.monitoring-options__links,.next-step) a:is(:hover,:focus-visible) .arrow--right,
-  .service-choice:is(:hover,:focus-visible) .arrow { transform:translateX(3px); }
+@media screen {
+  html[data-effects="on"][data-explore] { scroll-behavior:smooth; }
+  [data-effects=on] :where(.mobile-menu summary,.call-close,button[type="reset"]):active:not(:disabled),
+  [data-effects=on] .option:active { transform:scale(.965); }
+  [data-effects=on] :is(.menu-services,.installation-types,.monitoring-options__links,.next-step) a:is(:hover,:focus-visible) .arrow--right,
+  [data-effects=on] .service-choice:is(:hover,:focus-visible) .arrow { transform:translateX(3px); }
   [data-menu] .menu-panel {
     transform:translateY(-8px);
     transition:transform var(--exit) var(--ease);
@@ -102,4 +102,103 @@ button[type="reset"]:disabled { opacity:.56; }
       animation-range:entry 0% entry 100%;
     }
   }
+}
+
+/* The same control appears in the opening and the footer. It deliberately
+   goes away if the preference script is unavailable. */
+.motion-toggle {
+  display: none;
+  align-items:center;
+  justify-content:center;
+  gap:.66rem;
+  min-height:44px;
+  min-width:44px;
+  border:0;
+  background:none;
+  border-radius:3rem;
+  color:var(--muted);
+  font-size:.935rem;
+  font-weight:470;
+  line-height:1.32;
+  padding:0;
+}
+[data-effects] .motion-toggle { display:inline-flex; }
+.motion-glyph {
+  display:grid;
+  place-items:center;
+  width:2.25rem;
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid var(--outline);
+  color:var(--white);
+  transition:color var(--quick), background var(--quick);
+}
+.motion-toggle:is(:hover,:focus-visible) .motion-glyph { background:var(--ink); color:var(--night); }
+.motion-toggle:active .motion-glyph { background:#c4cfdf; color:var(--night); }
+.motion-glyph svg { width:1.16rem; height:1.16rem; }
+.motion-status { width:5.15em; text-align:left; }
+[data-effects="off"] .motion-pause, [data-effects="on"] .motion-play { display:none; }
+:root:not([data-effects="on"]) {
+  &, *, *::before, *::after {
+    scroll-behavior:auto !important;
+    animation:none !important;
+    transition:none !important;
+  }
+  *::backdrop { transition:none !important; animation:none !important; }
+  *::details-content { transition:none !important; }
+}
+
+/* Continuous, unfragmented text remains in the link while a second, purely
+   visual line replaces each letter. The two lines meet at the same baseline. */
+:where(.nav-link,.action,.service-index a,.menu-services a,.menu-second a,.text-link,.foot-link,[data-label]) {
+  position:relative;
+}
+[data-rolling] { -webkit-text-fill-color:transparent; }
+.letter-roll {
+  -webkit-text-fill-color:currentColor;
+  position:absolute;
+  inset:50% 0 auto;
+  translate:0 -50%;
+  height:1.22em;
+  line-height:1.22;
+  overflow:clip;
+  pointer-events:none;
+  user-select:none;
+  white-space:nowrap;
+  text-align:left;
+}
+.letter-roll > span {
+  position:absolute;
+  top:0;
+  height:1.22em;
+  animation:roll-ink 470ms cubic-bezier(.22,.9,.35,1) both;
+}
+.letter-roll--short > span { animation-duration:245ms; animation-timing-function:cubic-bezier(.2,1.4,.42,1); }
+.letter-roll > span::before {
+  content:attr(data-glyph);
+  text-shadow:0 1.22em currentColor;
+}
+@keyframes roll-ink { from { transform:translateY(0); } to { transform:translateY(-100%); } }
+
+.arrow { --arrow-x:110%; --arrow-y:0%; overflow:hidden; }
+.arrow--up { --arrow-x:0%; --arrow-y:-110%; }
+.arrow--down { --arrow-x:0%; --arrow-y:110%; }
+.arrow--left { --arrow-x:-110%; }
+.arrow--diagonal { --arrow-x:90%; --arrow-y:-90%; }
+[data-effects=on] :is(a,button):is(:hover,:focus-visible) .arrow path {
+  animation:carry-arrow 435ms cubic-bezier(.32,0,.15,1) both;
+}
+@keyframes carry-arrow {
+  0% { transform:none; }
+  41% { transform:translate(var(--arrow-x),var(--arrow-y)); }
+  41.01% { transform:translate(calc(-1 * var(--arrow-x)),calc(-1 * var(--arrow-y))); }
+  100% { transform:none; }
+}
+.brand__shield::after { transition:opacity var(--change) var(--ease); }
+[data-effects=on] .brand:is(:hover,:focus-visible) .brand__shield::after {
+  animation:seal-light 665ms var(--ease) both;
+}
+@keyframes seal-light {
+  from { clip-path:polygon(-75% 0,-70% 0,-110% 100%,-115% 100%); }
+  to { clip-path:polygon(-5% 0,154% 0,114% 100%,-45% 100%); }
 }

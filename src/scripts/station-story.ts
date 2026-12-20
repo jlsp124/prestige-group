@@ -1,3 +1,4 @@
+import { motionEnabled } from './motion';
 import { decodePoints, paintStation, stationPlot } from "./station-render";
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -15,7 +16,6 @@ function installStationStory(root: HTMLElement) {
   const steps = menu.map((link) => document.getElementById(link.hash.slice(1)));
   if (!stage || !display || !map || !canvas || !still || !steps.length || steps.some((step) => !step)) return;
 
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const pointer = matchMedia("(hover: hover) and (pointer: fine)");
   const narrow = matchMedia("(max-width: 760px)");
   const photos = Array.from(stage.querySelectorAll<HTMLElement>("[data-station-photo]"));
@@ -89,7 +89,7 @@ function installStationStory(root: HTMLElement) {
   }
 
   function loadGlobe() {
-    if (!canvas || requested || motion.matches || constrained || document.hidden) return;
+    if (!canvas || requested || !motionEnabled() || constrained || document.hidden) return;
     requested = true;
     pen = canvas.getContext("2d",fixed ? {willReadFrequently:true} : {});
     if (!pen) return;
@@ -135,14 +135,14 @@ function installStationStory(root: HTMLElement) {
     screen = window.innerHeight;
     const header = document.querySelector(".masthead")?.clientHeight ?? 0;
     const space = narrow.matches ? Math.min(screen * .68, screen - 212) : screen * .94;
-    const pinned = !constrained && !motion.matches && screen > 510 && height + header < space;
+    const pinned = !constrained && motionEnabled() && screen > 510 && height + header < space;
     root.toggleAttribute("data-station-pin", pinned);
     if (narrow.matches && pinned) root.style.setProperty("--station-step-offset", (height + 9) + "px");
     else root.style.removeProperty("--station-step-offset");
     const landing = parseFloat(getComputedStyle(steps[0]!).scrollMarginTop);
     readingLine = Math.max(landing + 24, screen * (narrow.matches || screen <= 510 ? .21 : .51));
 
-    if (!pen || motion.matches) return queue();
+    if (!pen || !motionEnabled()) return queue();
     const ratio = Math.min(fixed ? 1.75 : 2, window.devicePixelRatio || 1);
     frameScale = Math.min(width * ratio, 1440) / stationPlot.width;
     const pixelWidth = Math.max(1, Math.round(stationPlot.width * frameScale));
@@ -169,7 +169,7 @@ function installStationStory(root: HTMLElement) {
     }
     if (index !== active) showActive(index);
 
-    if (motion.matches || contextLost || !pen || !dots || stage.dataset.stationScene !== "alert" || !frameScale) return;
+    if (!motionEnabled() || contextLost || !pen || !dots || stage.dataset.stationScene !== "alert" || !frameScale) return;
     const mapRect = canvas.getBoundingClientRect();
     const arrival = clamp((screen * .93 - mapRect.top) / Math.min(screen * .57, mapRect.height * .95));
     const first = steps[0]?.getBoundingClientRect();
@@ -208,7 +208,7 @@ function installStationStory(root: HTMLElement) {
   }
 
   stage.addEventListener("pointermove", (event) => {
-    if (!pen || fixed || !pointer.matches || motion.matches || event.pointerType === "touch" || stage.dataset.stationScene !== "alert") return;
+    if (!pen || fixed || !pointer.matches || !motionEnabled() || event.pointerType === "touch" || stage.dataset.stationScene !== "alert") return;
     const bounds = stage.getBoundingClientRect();
     targetYaw = (clamp((event.clientX - bounds.left) / bounds.width) - .5) * 13;
     targetPitch = (clamp((event.clientY - bounds.top) / bounds.height) - .5) * 9;
@@ -243,8 +243,8 @@ function installStationStory(root: HTMLElement) {
     });
   });
 
-  motion.addEventListener("change", () => {
-    if (motion.matches) {
+  window.addEventListener('prestige:motion', () => {
+    if (!motionEnabled()) {
       yaw = pitch = targetYaw = targetPitch = 0;
       map.removeAttribute("data-station-live");
       map.removeAttribute("data-station-arrival");
