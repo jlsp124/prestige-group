@@ -43,6 +43,10 @@ The [first proof](docs/optical/studies/type-1.webp), [second proof](docs/optical
 | Albert Sans | 451 / 282 | Compact and orderly, the most lightly cut of the single-storey endings visually. |
 | Plus Jakarta Sans | 457 / 290 | Generous bowls, wide uppercase and a compact terminal. Phone measure similar to Onest with a busier button. |
 
+## Identity after the live review
+
+The owner found the dark mark hard to like, the layout too tight and the interactions too still. The [new identity study](assets/identity/optical/README.md) opens the shield to cut a P into the surface. Use the red inset as a single point of light. Set Prestige at 605 and Group at 405, left aligned with the 1.6 em shield on both sizes. Keep the original shield in all the earlier studies.
+
 ## Type and spacing rules
 
 Start from a 16 px browser default, allow it to grow and use rem boundaries. Use the optical left edge for large first letters. Do not hard-break prose. Balance headings and avoid single short last words in supporting text. Keep phone numbers on a single line where the available width allows. A long provider or route can always wrap.
@@ -63,7 +67,7 @@ Start from a 16 px browser default, allow it to grow and use rem boundaries. Use
 | Button | 16–18 | 540 | 1.28 / −.01 |
 | Label / error | 15–17 | 535 / 480 | 1.45 / 0 |
 
-Use 12 tracks with 5.2% outer margins on the wide canvas and a capped reading width on very large screens. Collapse the header before labels collide. Tablet can keep two editorial columns when they still fit. Use 18–28 px phone gutters, no fixed minimum device width and a full-width picture where additional margins cost important information. Horizontal rails set the baseline for the next section. Keep prose near 50–64 characters and avoid making intro copy fill every column. Use a 4 px spacing unit, 8–16 for related controls, 20–32 for related text, 36–64 between groups and 64–148 between sections.
+Use 12 tracks with 6.5% outer margins on the wide canvas and a capped reading width on very large screens. Collapse the header before labels collide. Tablet can keep two editorial columns when they still fit. Use 18–28 px phone gutters, no fixed minimum device width and a full-width picture where additional margins cost important information. Horizontal rails set the baseline for the next section. Keep prose near 50–64 characters and avoid making intro copy fill every column. Use a 4 px spacing unit, 8–16 for related controls, 20–32 for related text, 41–86 between groups and 74–184 between full sections.
 
 ## Materials and components
 
@@ -74,6 +78,6 @@ Use 12 tracks with 5.2% outer margins on the wide canvas and a capped reading wi
 
 ## Production details
 
-The [second review](docs/optical/review.md) sets a 19.5 em desktop opening paragraph, first-line alignment for the larger heading and smaller lead, a five-column measure before team descriptions and the same start for FAQ text. Use a 44 px minimum for individual company links and a 46 px minimum for example switches. The switches use Onest 495 in both states to hold the word shapes steady. Keyboard focus is 3 px on the control itself, in light blue #9BCCFF on ink and #254B9B on paper. The injected header offsets track real text growth.
+The [second review](docs/optical/review.md) and live feedback set a 20.3 em desktop opening paragraph, first-line alignment for the larger heading and smaller lead, a five-column measure before team descriptions and the same start for FAQ text. Use a 44 px minimum for individual company links and a 46 px minimum for example switches. The switches use Onest 495 in both states to hold the word shapes steady. Keyboard focus is 3 px on the control itself, in light blue #9BCCFF on ink and #254B9B on paper. The injected header offsets track real text growth.
 
 The opening has a single subject. The [closing view](docs/optical/studies/return.webp) of the same object turns the light back toward the caller. The [intercom model](docs/optical/studies/intercom.webp) carries that light into a concrete service example. Preserve its caption with the image. Static files from both scenes are packaged in [the asset register](assets/production-manifest.md).

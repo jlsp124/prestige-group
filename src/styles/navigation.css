@@ -12,15 +12,34 @@
 .masthead__inner, .primary-nav, .quick-nav, .brand { display: flex; align-items: center; }
 .masthead__inner { min-height: var(--nav-height); gap: .65rem; justify-content: space-between; flex-wrap: wrap; padding-block: .5rem; }
 .brand {
-  gap: .35em;
-  font: 570 clamp(1.32rem,1.75vw,1.75rem)/1.12 var(--body);
-  letter-spacing: -.038em;
-  margin-left: -.1em; /* Transparent left edge of the shield. */
+  gap: .4em;
+  font: 605 clamp(1.34rem,1.79vw,1.86rem)/1.12 var(--body);
+  letter-spacing: -.036em;
   min-height: 44px;
+  margin-left: -.046em;
   text-decoration: none;
 }
-.brand__shield { width: 1.56em; height: auto; flex: none; filter: drop-shadow(0 0 .65px #d8defe); }
+.brand__text span { font-weight: 405; letter-spacing: -.042em; }
+.brand__shield {
+  position:relative;
+  display:block;
+  width:1.6em;
+  aspect-ratio:42/46;
+  flex:none;
+}
 .brand__shield svg { display:block; width:100%; height:auto; }
+.brand__shield::before, .brand__shield::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:center / 100% 100% no-repeat url('/glass/shield.webp');
+}
+.brand__shield::after { opacity:0; background-image:url('/glass/shield-lit.webp'); }
+:is(.brand:focus-visible,.brand:hover) .brand__shield::after { opacity:1; }
+@media (forced-colors:active){
+  .brand__shield svg path { fill:LinkText; }
+  .brand__shield::before, .brand__shield::after { display:none; }
+}
 .primary-nav, .quick-nav { gap: clamp(1rem,2.36vw,2.8rem); flex-wrap: wrap; }
 .masthead .nav-link,.masthead .quote-direct {
   font: 470 clamp(.96rem,.82rem + .21vw,1.1rem)/1.28 var(--body);

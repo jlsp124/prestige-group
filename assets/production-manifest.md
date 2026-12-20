@@ -4,7 +4,7 @@ Checked 20 December 2026. These are **review assets**. Confirm identity, release
 
 ## Identity and typography
 
-- [Signage shield](../public/shield.svg) is the existing [client review vector](../experiments/infrared/retired/review-mark.svg). The same navy path, two arcs and circular emitter are preserved. The header and footer include the same SVG at build time, so blocked image requests cannot break the identity. A subtle CSS edge helps the mark survive on black. Local use only. Confirm the original approved vector and the new live name setting separately. Earlier digital variations are recorded in the [previous manifest](infrared-manifest.md).
+- The [signage study](../experiments/infrared/retired/review-mark.svg) retains the client's navy shield, both arcs and the small point intact. Keep it for comparison with the physical sign. The owner requested an original web mark during review. The new [open P](identity/optical/README.md) has a [Blender source](../experiments/optical/identity.py), two digital light exposures and an inline [vector](../public/shield.svg) for the tab and blocked images. No stock or third-party model, font outlines or borrowed path geometry in the new symbol. Confirm the approved vector and digital use with the end client. Earlier variations are in the [previous manifest](infrared-manifest.md).
 - [Onest](../public/fonts/onest.woff2) by the Onest Project Authors. [Fontsource Variable 5.3.2](https://www.npmjs.com/package/@fontsource-variable/onest/v/5.3.2), normal Latin weight axis 100–900, 33,760 bytes, no local changes. SHA-256 `052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828`. Distribute the [SIL OFL 1.1 and attribution](../public/font-licenses/onest-OFL.txt) alongside the font. The [other type proofs](../DESIGN.md) are screenshots. Trial package versions and handling are listed in [the studio README](../experiments/optical/README.md).
 
 ## Original work and generated material
@@ -61,4 +61,4 @@ Astro and its checker use MIT. TypeScript, Playwright, sharp and the [web-vitals
 
 ## Social cards
 
-The seven JPEGs in `public/share/` use only the original studio views, Onest and the existing shield. Each is 1200 × 630 px. The transparent 420 × 460 PNG is a raster copy of the unchanged signage mark for organization metadata. [Render script](../experiments/optical/share.mjs) and [title lines](../src/content/shares.ts). No network calls or stock imagery. The existing client mark and operating name still need release approval.
+The seven JPEGs in `public/share/` use only the original studio views, Onest and the new glass P. Each is 1200 × 630 px. The transparent 420 × 460 PNG is a raster copy of the proposed glass P for organization metadata. [Render script](../experiments/optical/share.mjs) and [title lines](../src/content/shares.ts). No network calls or stock imagery. The proposed mark and operating name still need release approval.

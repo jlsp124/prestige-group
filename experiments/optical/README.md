@@ -51,3 +51,16 @@ node experiments/optical/export.mjs intercom
 ```
 
 The intermediate scene and PNG remain in the ignored `cook/checkpoints/local/intercom` folder. An illustration caption is part of the visible guide. Do not identify the model as a brand or as a piece of installed equipment.
+
+## Digital identity
+
+The first studies use the [flat client review symbol](../infrared/retired/review-mark.svg). Recreate the two lighting states of the subsequent [web proposal](../../assets/identity/optical/README.md) in the same Blender environment, then export both and the sharing images.
+
+```powershell
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/identity.py -- round --standard --exposure -.7 --studio 10 --matte .02 --radius .84 --label shield --samples 96 --size 1260 --save
+& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 6 --python experiments/optical/identity.py -- round --standard --exposure -.58 --studio 7 --matte .02 --radius .84 --label bright --samples 80 --size 504
+node experiments/optical/export.mjs identity
+node experiments/optical/share.mjs
+```
+
+The script builds geometry from the same three contours as the fallback. Variants point and dot, studios 1 through 10, and glass, porcelain and metal materials compare construction and reflection. No imported model or texture.

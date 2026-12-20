@@ -19,6 +19,19 @@ async function encode(source, dest, width, quality, avif = false) {
   const {width:w, height:h, size} = await options.toFile(path);
   console.log(relative('.',path), w, h, size);
 }
+if (use('identity')) {
+  const masters = resolve('cook/checkpoints/local/identity');
+  await mkdir(glass,{recursive:true});
+  await mkdir('public/share',{recursive:true});
+  await mkdir('assets/identity/optical',{recursive:true});
+  const master = resolve(masters,'shield.png');
+  await sharp(master).resize(420).png().toFile('public/share/shield.png');
+  await sharp(master).png().toFile('assets/identity/optical/Prestige-glass.png');
+  for (const [id,name] of [['shield','shield'],['bright','shield-lit']]) {
+    const {size} = await sharp(resolve(masters,id+'.png')).resize(126).webp({quality:92,alphaQuality:100,effort:6}).toFile(resolve(glass,name+'.webp'));
+    console.log(name,size);
+  }
+}
 if (use('scenes')) {
   for(const id of ['day','operator']) {
     for(const crop of ['wide','compact']) {
