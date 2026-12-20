@@ -21,7 +21,6 @@
 .guide-visual--intercom img { position:absolute; object-position:40% 55%; filter:none; }
 .guide-visual--intercom figcaption { padding-block-start:.7rem; }
 .guide-visual--wiring img { object-position:50% top; }
-.guide-visual--station img { object-position:50% 59%; }
 .guide-wide .guide-grid { grid-template-rows:auto auto; row-gap:var(--space); }
 .guide-wide h1 { align-self:start; }
 .guide-wide .service-intro { grid-area:1/2; padding-top:.35rem; }
@@ -130,9 +129,9 @@
 }
 
 @media(min-width:49.01rem) {
-  .guide-access .guide-grid { grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); }
-  .guide-access h1 { grid-column:2; }
-  .guide-access .service-intro { grid-area:2/2; }
+  .guide-reverse .guide-grid { grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr); }
+  .guide-reverse h1 { grid-column:2; }
+  .guide-reverse .service-intro { grid-area:2/2; }
   .guide-entries .wrap { grid-template-columns:minmax(0,7fr) minmax(0,5fr); }
   .guide-entries .guide-topics { grid-area:1/2; padding:0 0 0 8%; }
   .guide-entries .guide-answers section { grid-column:1; }
@@ -271,4 +270,27 @@
 }
 @media (max-width:49rem) {
   .guide-sensors .detector { margin-bottom:2rem; }
+}
+
+.dispatch-photo img { aspect-ratio:1.55; width:100%; object-fit:cover; }
+@media (min-width:49.01rem) {
+  .guide-log .wrap { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space) 8%; }
+  .guide-log .guide-answers { display:contents; }
+  .guide-log .guide-margin { grid-area:1/1; align-self:center; }
+  .guide-log .guide-topics { padding-right:0; position:static; }
+  .guide-log .dispatch-photo { grid-area:1/2; }
+  .guide-log .guide-answers section + section { margin:0; }
+  .guide-log .guide-answers #topic-3 {
+    display:grid;
+    grid-column:1/-1;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8%;
+    border-top:1px solid var(--line);
+    padding-top:var(--space);
+  }
+  .guide-log .guide-answers #topic-3 p { margin-top:0; }
+}
+@media (max-width:49rem) {
+  .guide-log { padding-top:0; }
+  .dispatch-photo { margin:0 calc(-1 * var(--gutter)) var(--space); }
 }

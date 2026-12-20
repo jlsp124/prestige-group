@@ -1515,3 +1515,38 @@ test("the water plate stays still for data saving and reduced motion",async({pag
   await expect(film).not.toHaveAttribute('src',/.+/);
   await expect(pool.locator('img')).toBeVisible();
 });
+
+test("changing the signal changes both the spoken and visible call order",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/monitoring/alarm-monitoring/");
+  const door=page.getByRole('radio',{name:'Door opens'});
+  const heat=page.getByRole('radio',{name:'Heat fails'});
+  const names=page.locator('[data-call-order] ol:visible strong');
+  await expect(door).toHaveAccessibleDescription(/First call, Keyholder.*Backup, Caretaker/);
+  await expect(heat).toHaveAccessibleDescription(/First call, Caretaker.*Backup, Keyholder/);
+  await expect(names).toHaveText(['Keyholder','Caretaker']);
+  await door.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(heat).toBeChecked();
+  await expect(heat).toBeFocused();
+  await expect(names).toHaveText(['Caretaker','Keyholder']);
+  await door.click();
+  await heat.click();
+  await door.click();
+  await expect(names).toHaveText(['Keyholder','Caretaker']);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await heat.click();
+  await expect(names).toHaveText(['Caretaker','Keyholder']);
+  expect(await page.locator('.relief').evaluateAll(arts=>arts.flatMap(el=>el.getAnimations()).filter(a=>a.playState==='running').length)).toBe(0);
+});
+
+test("the example signal needs no script and the order remains readable on a narrow phone",async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:320,height:640},hasTouch:true});
+  const p=await ctx.newPage();
+  await p.goto("/monitoring/alarm-monitoring/");
+  await p.getByRole('radio',{name:"Heat fails"}).tap();
+  await expect(p.locator('#calls-1')).toBeVisible();
+  await expect(p.locator('#calls-0')).toBeHidden();
+  await expect(p.locator('#calls-1 strong')).toHaveText(['Caretaker','Keyholder']);
+  await ctx.close();
+});

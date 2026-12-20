@@ -133,3 +133,15 @@ Use Blender 4.5, Cycles, Sharp from this checkout and a local FFmpeg with libx26
 & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 8 --python experiments/optical/water.py -- drop --size 960 --samples 17 --frames 53 --from-t .41 --to-t 1.076
 node experiments/optical/encode-water.mjs
 ```
+
+## The call list
+
+Each [disc](relief.py) is a circular black body, an inlaid red arc, metal bezel and a flat extruded symbol under a transparent convex lens. The glossier surface has a little more curvature and an additional light source. The relief determines which role it belongs to and the row states the priority in text.
+
+```powershell
+foreach ($symbol in @('key','wrench')) {
+  & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 7 --python experiments/optical/relief.py -- $symbol --size 576 --samples 58 --save
+  & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 --threads 7 --python experiments/optical/relief.py -- $symbol --reflection --label "$symbol-lit" --size 576 --samples 58 --save
+}
+node experiments/optical/dials.mjs
+```

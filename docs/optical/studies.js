@@ -14,6 +14,7 @@ const credits = {
 };
 
 const sources = {
+  gsui: ['GSAP UI','https://gsap.com/ui/','gsap'],
   monet: ['Monet 100', 'https://100yearsmonet.com/', 'giverny'],
   webflow: ['Webflow Pricing','https://webflow.com/pricing','webflow'],
   issuing: ['Stripe Issuing','https://stripe.com/en-ca/issuing','stripe'],
@@ -127,5 +128,8 @@ const studies = [
     'Pause the short property film. Play resumes at the same frame. At the end the button offers replay. Reduced motion and data saving start with a still.','detail'],
   ['water','Water on contact','Let the reflection carry the impact','monet','Fire and water detection','/monitoring/fire-flood/',
     'Choose Enter, skip the opening film and move once onto the water below the paintings. Wait with the pointer still. Reflections spread away from the contact.',
-    'Move onto the water, tap the image or tab to the station number. The red reflection travels outwards once. The falling drop and central point of impact belong to Prestige.']
+    'Move onto the water, tap the image or tab to the station number. The red reflection travels outwards once. The falling drop and central point of impact belong to Prestige.'],
+  ['roster','Contact priority','Fold the same profile into a row','gsui','Alarm monitoring','/monitoring/alarm-monitoring/',
+    'Scroll to Flip and click the blue profile just below “Makes the Impossible, Possible.” The circle in the centre moves to the left of a compact row. Click again to expand it.',
+    'Select Heat fails. Watch the key move from the main role into the backup row as the caretaker takes the first call. Door opens reverses it. Nothing changes on an account.']
 ];

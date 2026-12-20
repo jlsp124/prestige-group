@@ -95,3 +95,7 @@ The [original line drawing](../src/components/guides/SidePlan.astro) uses inline
 ## Water
 
 `public/water/impact-*.webp` and `impact.mp4`. Original Blender illustration for Fire and water detection made on 20 December 2026. Analytical surface of revolution with one periodic impact, a glass interface, red and blue studio lights. [Scene and reproducible settings](../experiments/optical/README.md#water). No camera footage, brand, stock textures, audio or third-party animation frames. The wall-mounted fire alarm below uses the separate credited photograph above.
+
+## Alarm call list
+
+`public/dials/*.webp`. Original illustrations of a key and wrench, each in two lighting conditions, created on 20 December 2026 for this design using the local [Blender scene](../experiments/optical/README.md#the-call-list). No third-party artwork or real key pattern. Fictional roles demonstrate an example order. The guidance text and actual monitoring team remain separate.

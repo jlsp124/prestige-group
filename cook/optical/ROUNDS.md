@@ -123,3 +123,9 @@ Chromium, Firefox and WebKit passed the separate pause, replay, reduced motion, 
 The detector image cropped the bottom of the alarm at 390 px and the flat water reflected two hard rectangular edges. The fire photo now retains its whole composition at either ratio. The water study uses feathered light sources and a periodic impact to put the precise same frame at the entrance and exit. At 820 px two pairs of topics replace a row that left one link alone. The original 1,153,308 byte motion plate was reduced to 417,715 bytes after inspecting three encodes. The still at 580 px is 23,796 bytes.
 
 The interaction in [Monet 100](../../research/optical-gestures.md#water-on-contact) appears in a [paired recording](http://127.0.0.1:4322/docs/optical/motion.html#water). The control tests passed on the final encode in Chromium, WebKit and Firefox. Entry, keyboard focus, return to the original frame, reduced motion, motion changes mid-shot and data saving were checked.
+
+### Alarm monitoring
+
+The list used to be a paragraph. A keyholder and a caretaker now trade places when the signal changes. Both ordered lists work as HTML with CSS and a real pair of radio inputs. [The production reference](http://127.0.0.1:4322/docs/optical/motion.html#roster) keeps an object in view as it moves into a row.
+
+The first screen capture showed squeezed circles because the intrinsic image height had won. Another at 1,015 ms showed a caption crossing one icon. Preserving the square ratio and letting the icons clear the centre before letterforms return solved both problems. At twice the type size on a narrow screen there is no room for the paths, so the change is immediate. Chromium, Firefox and WebKit passed keyboard, reversal, reduced motion and script-free touch checks.
