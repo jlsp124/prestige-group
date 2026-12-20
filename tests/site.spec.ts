@@ -1158,3 +1158,28 @@ test("no WebGL still gives the reflection on demand, and reduced motion cancels 
   await expect(piece).not.toHaveAttribute('data-sweep','');
   await expect(piece.locator('img')).toBeVisible();
 });
+
+test('one service link covers both the photograph and its unbroken menu title',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  const menu=page.locator('.service-menu');
+  const button=menu.locator('summary');
+  for(const w of [1024,1152,1440]) {
+    await page.setViewportSize({width:w,height:850});
+    await button.click();
+    await expect(button).toHaveAccessibleName('Services');
+    expect(await button.evaluate(el=>{
+      const label=el.querySelector('[data-label]')!;
+      return label.clientHeight/parseFloat(getComputedStyle(label).lineHeight);
+    })).toBeLessThan(1.1);
+    const item=menu.getByRole('link',{name:'Alarm and video monitoring'});
+    const photo=item.locator('.menu-photo');
+    await photo.hover();
+    await expect(item).toHaveAccessibleName('Alarm and video monitoring');
+    await expect.poll(()=>photo.evaluate(el=>getComputedStyle(el,'::before').opacity)).toBe("1");
+    if(w===1440) {
+      await photo.click();
+      await expect(page).toHaveURL(/\/monitoring\/$/);
+    } else await page.keyboard.press('Escape');
+  }
+});

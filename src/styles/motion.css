@@ -17,39 +17,47 @@ button[type="reset"]:disabled { opacity:.56; }
   [data-effects=on] .option:active { transform:scale(.965); }
   [data-effects=on] :is(.menu-services,.installation-types,.monitoring-options__links,.next-step) a:is(:hover,:focus-visible) .arrow--right,
   [data-effects=on] .service-choice:is(:hover,:focus-visible) .arrow { transform:translateX(3px); }
-  [data-menu] .menu-panel {
-    transform:translateY(-8px);
-    transition:transform var(--exit) var(--ease);
-    pointer-events:none;
-  }
-  [data-menu][open] .menu-panel {
-    transform:none;
-    transition-duration:var(--navigation);
-    pointer-events:auto;
-  }
-  [data-menu] .menu-shade { opacity:0; transition:opacity var(--exit); }
-  [data-menu][open] .menu-shade { opacity:1; }
+  [data-menu] .menu-panel { pointer-events:none; }
+  [data-menu][open] .menu-panel { pointer-events:auto; }
+  [data-menu] .menu-shade { opacity:0; transition:opacity var(--quick); }
+  [data-menu][open] .menu-shade { opacity:1; transition-duration:var(--change); }
   [data-menu] .menu-list {
-    clip-path:inset(0 -5rem 100%);
-    transition:clip-path var(--exit) ease-in;
+    clip-path:ellipse(125% 0% at 50% 0%);
+    transition:clip-path var(--quick) ease-in;
   }
-  [data-menu][open] .menu-list { clip-path:inset(-1rem -5rem -4rem); transition:clip-path var(--navigation) var(--ease); }
-  [data-menu]::details-content { transition:content-visibility var(--exit) allow-discrete; }
-  /* Discrete closing must never defer the first keyboard focus on open. */
+  [data-menu][open] .menu-list {
+    clip-path:ellipse(125% 116% at 50% 0%);
+    transition:clip-path 500ms cubic-bezier(.57,0,.07,1);
+  }
+  [data-menu]::details-content { transition:content-visibility var(--quick) allow-discrete; }
   [data-menu][open]::details-content { transition:none; }
   [data-menu]:not([open]) .menu-list { interactivity:inert; }
+  /* A key can go straight to the final destination during the first frame. */
   [data-menu][open] .menu-list:has(:focus-visible) { transition:none; }
-  [data-menu][open] .menu-services li { animation:menu-line var(--navigation) var(--ease) backwards; }
-  [data-menu][open] .menu-services li:nth-child(2) { animation-delay:calc(var(--stagger) * .5); }
-  [data-menu][open] .menu-services li:nth-child(3) { animation-delay:var(--stagger); }
-  [data-menu][open] .menu-services li:nth-child(4) { animation-delay:calc(var(--stagger) * 1.5); }
-  @keyframes menu-line { from { opacity:.86; translate:0 -4px; } }
+  .menu-services li { --index:0; }
+  .menu-services li:nth-child(2) { --index:1; }
+  .menu-services li:nth-child(3) { --index:2; }
+  .menu-services li:nth-child(4) { --index:3; }
+  [data-menu][open] .menu-services :is([data-label],.arrow) {
+    animation:menu-line 445ms var(--ease) calc(115ms + var(--index)*var(--stagger)) backwards;
+  }
+  [data-menu][open] .menu-photo {
+    animation:menu-plate 550ms var(--ease) calc(92ms + var(--index)*60ms) backwards;
+  }
+  [data-menu][open] .menu-list :is(.text-link,.menu-second,.menu-quote) {
+    animation:menu-line var(--change) var(--ease) 255ms backwards;
+  }
+  [data-menu][open] .menu-list:has(:focus-visible) :is([data-label],.arrow,.menu-photo,.text-link,.menu-second,.menu-quote) {
+    animation:none;
+  }
+  @keyframes menu-line { from { clip-path:inset(0 0 100%); translate:0 .52em; } to { clip-path:inset(-1rem); translate:0 0; } }
+  @keyframes menu-plate { from { clip-path:ellipse(102% 0% at 50% 0); } to { clip-path:ellipse(102% 117% at 50% 0); } }
   .call-sheet {
     opacity:0;
-    transform:translateY(.7rem);
+    transform:translateY(.5rem) scale(.97);
     transition:opacity var(--exit), transform var(--exit), display var(--exit) allow-discrete, overlay var(--exit) allow-discrete;
   }
-  .call-sheet[open] { opacity:1; transform:none; transition-duration:var(--navigation); transition-timing-function:var(--ease); }
+  .call-sheet[open] { opacity:1; transform:none; transition-duration:var(--change); transition-timing-function:var(--ease); }
   .call-sheet::backdrop {
     opacity:0;
     transition:opacity var(--exit), display var(--exit) allow-discrete, overlay var(--exit) allow-discrete;
@@ -57,11 +65,10 @@ button[type="reset"]:disabled { opacity:.56; }
   .call-sheet[open]::backdrop { opacity:1; }
   .call-sheet:not([open]),.call-sheet:not([open])::backdrop { pointer-events:none; }
   @starting-style {
-    .call-sheet[open] { opacity:1; transform:translateY(.7rem); }
+    .call-sheet[open] { opacity:0; transform:translateY(.5rem) scale(.97); }
     .call-sheet[open]::backdrop { opacity:0; }
-    [data-menu][open] .menu-panel { transform:translateY(-8px); }
     [data-menu][open] .menu-shade { opacity:0; }
-    [data-menu][open] .menu-list { clip-path:inset(0 -5rem 55%); }
+    [data-menu][open] .menu-list { clip-path:ellipse(125% 0% at 50% 0%); }
   }
   @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
     [data-disclosure]::details-content {
@@ -201,4 +208,30 @@ button[type="reset"]:disabled { opacity:.56; }
 @keyframes seal-light {
   from { clip-path:polygon(-75% 0,-70% 0,-110% 100%,-115% 100%); }
   to { clip-path:polygon(-5% 0,154% 0,114% 100%,-45% 100%); }
+}
+
+/* A lens ripple passes through the mark once and leaves the name legible. */
+[data-effects=on] .brand {
+  position:relative;
+  isolation:isolate;
+}
+[data-effects=on] .brand:is(:hover,:focus-visible)::after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:-1;
+  inset:-.38em -.78em;
+  border-radius:50%;
+  background:radial-gradient(ellipse 50% 70% at 38% 50%,transparent 34%,#9bb3e338 43%,#a9caff4f 49%,#eff8ff56 52%,#fc575d45 55%,#8daeff32 59%,transparent 67%);
+  mask-image:radial-gradient(ellipse closest-side,#000 20%,transparent);
+  transform-origin:38% 50%;
+  animation:seal-wave 875ms var(--ease) both;
+}
+@keyframes seal-wave {
+  0% { opacity:0; transform:scale(.16,.38); }
+  32% { opacity:1; }
+  100% { opacity:0; transform:scale(2,1.58); }
+}
+@media (forced-colors:active) {
+  [data-effects=on] .brand::after { display:none; }
 }

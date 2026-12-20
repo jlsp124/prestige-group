@@ -83,26 +83,28 @@ const indexable = import.meta.env.PROD && __PRESTIGE_INDEXABLE__ && Astro.site?.
         });
       })();
 
-      // Some WebKit history returns restore the reading position, then focus
-      // the original fragment at load. Keep the first, browser-restored offset.
-      if (location.hash) addEventListener('pagereveal', () => {
-        const nav = performance.getEntriesByType('navigation')[0];
-        if (nav?.type !== 'back_forward' || !scrollY) return;
-        const y = scrollY;
+      // WebKit can re-focus the fragment after restoring scroll. Depending
+      // on cache timing the first restored offset is visible at pagereveal,
+      // at the following scroll event, or just before DOMContentLoaded.
+      if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
         const hash = location.hash;
+        let y = 0;
+        const remember = () => { if (!y && scrollY > 0) y = scrollY; };
+        addEventListener('pagereveal', remember, {once:true});
+        addEventListener('scroll', remember, {passive:true});
+        document.addEventListener('DOMContentLoaded', remember, {once:true});
         addEventListener('pageshow', event => {
-          if (!event.persisted && hash === location.hash && y !== scrollY &&
-            document.activeElement === document.getElementById(hash.slice(1))) {
-            const fragmentY = scrollY;
-            const restore = () => {
-              if (location.hash === hash && scrollY === fragmentY) scrollTo(0,y);
-            };
-            restore();
-            // A second layout can reapply the same fragment position.
-            requestAnimationFrame(() => requestAnimationFrame(restore));
-          }
+          removeEventListener('scroll',remember);
+          if (!y || event.persisted || hash !== location.hash ||
+              document.activeElement !== document.getElementById(hash.slice(1))) return;
+          const fragmentY = scrollY;
+          const restore = () => {
+            if (location.hash === hash && y !== fragmentY && scrollY === fragmentY) scrollTo(0,y);
+          };
+          restore();
+          requestAnimationFrame(() => requestAnimationFrame(restore));
         }, {once:true});
-      }, {once:true});
+      }
     </script>
     <slot name="head" />
   </head>
