@@ -282,3 +282,15 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
   .option-input:checked { border:2px solid Highlight; }
   .option-input:checked + span { text-decoration:underline; }
 }
+
+/* Continue the cool edge of the shield across the compact header.
+   Fade into the same ink as the menu below. */
+@media (width < 64rem) {
+  .masthead { background:linear-gradient(180deg,#111826,#0d121b 28%,var(--night) 97%); }
+}
+@media (41rem < width < 64rem) {
+  :root { --nav-height:4.15rem; }
+  .masthead__inner .brand { font-size:1.18rem; }
+  .masthead .quote-direct { min-height:44px; padding:.6em 1em; }
+  .masthead .nav-link,.masthead .quote-direct { font-size:.94rem; }
+}

@@ -1238,6 +1238,12 @@ test("rolling letters keep a single accessible name and a fixed hit target", asy
   expect(after).toEqual(before);
   await expect(wave).toHaveCount(0);
   await expect(control).toHaveText('Explore services');
+  // The same motion preference should keep routine navigation quiet.
+  for (const selector of ['.support-link', '.service-index a', '.teams .direct', '.foot-link']) {
+    const utility = page.locator(selector).first();
+    await utility.focus();
+    await expect(utility.locator('.letter-roll')).toHaveCount(0);
+  }
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('.nav-link.support-link').hover();
   await expect(page.locator('[data-rolling]')).toHaveCount(0);

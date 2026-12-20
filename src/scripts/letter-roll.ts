@@ -6,17 +6,17 @@ import { motionEnabled } from './motion';
 const active = new Map<HTMLElement, () => void>();
 const forced = matchMedia('(forced-colors: active)');
 const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+// Reserve the roll for a lead action, the two editorial header links
+// and a service name. Repeated choices and utility links keep still.
 const controls = [
-  '.action:not([href^="tel:"])', '.nav-link', '.service-index a',
-  '.service-choice', '.teams .direct', '.menu-services a', '.menu-second a', '.text-link:not([href^="tel:"])',
-  '.installation-types a', '.monitoring-options__links a', '.directory-results a', '.lookup [data-use]',
-  '.site-footer .foot-link:not([href^="tel:"])',
+  '.action:not(.action--secondary, [href^="tel:"])',
+  '.primary-nav > a.nav-link', '.service-choice', '.menu-services a',
 ].join(', ');
 
 function roll(control: HTMLElement) {
   if (!motionEnabled() || forced.matches || active.has(control) || document.hidden ||
       control.matches(':disabled') || document.fonts.status !== 'loaded') return;
-  const small = control.matches('.nav-link,.foot-link,.menu-second a');
+  const small = control.matches('.nav-link');
   const menu = control.matches('.menu-services a');
   const label = control.querySelector<HTMLElement>('[data-label]') || control;
   const bounds = label.getBoundingClientRect();
@@ -40,9 +40,7 @@ function roll(control: HTMLElement) {
       if (!r.width || !r.height) continue;
       if (chars.length && Math.abs(r.top+r.height/2-centre)>1) return;
       centre=r.top+r.height/2;
-      let letter=node.data[i];
-      if (!chars.length && control.matches('.service-index a')) letter=letter.toUpperCase();
-      chars.push({letter,left:r.left-bounds.left-label.clientLeft});
+      chars.push({letter:node.data[i],left:r.left-bounds.left-label.clientLeft});
     }
   }
   if (chars.length<2 || chars.length>35) return;

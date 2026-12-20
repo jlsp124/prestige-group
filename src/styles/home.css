@@ -626,3 +626,40 @@
 @media (max-width:24rem) {
   .opening__commands .motion-status { display:none; }
 }
+
+/* A short, tablet-width window has room beside the copy for an image.
+   Keep the portrait glass layout intact when the height exceeds the width. */
+@media (43rem <= width <= 54rem) and (orientation:landscape) {
+  .opening { --opening-height:min(88svh,95vw); --art-width:61vw; --rail-height:3.9rem; }
+  .opening__copy .action { min-height:50px; padding-inline:1.25em; gap:1.1em; }
+  .opening__copy p { max-width: min(43vw,21em); font-size:1rem; }
+  .opening__commands { gap:.85rem; }
+  .opening__copy h1 { font-size:max(2.2rem,5vw); }
+}
+@media (43rem <= width <= 54rem) {
+  .intro-pair { grid-template-columns:minmax(0,1fr) 1.48fr; column-gap:6%; margin-bottom:2.1rem; align-items:start; }
+  .intro-pair p { text-wrap:pretty; }
+  .service-choice { grid-template-columns:18% 1fr auto; gap:1.8rem; padding-block:1.5rem; }
+  .service-choice .choice-photo { min-height:5.1rem; max-height:6rem; }
+  .choice-text { gap:.55rem; }
+  .choice-text strong { font-size:1.33rem; }
+  .after-layout { grid-template-columns:40% minmax(0,1fr); column-gap:6%; grid-template-rows:auto 1fr; align-items:start; }
+  .after-layout .kicker { font-size:.91rem; margin-bottom:1rem; }
+  .after-scene { grid-area:2/1; min-width:0; margin:0; align-self:stretch; }
+  .after-scene .photo { aspect-ratio:auto; height:100%; position:relative; min-height:16rem; }
+  .after-scene img { position:absolute; inset:0; object-position:60% center; }
+  .after-scene figcaption { text-align:left; padding:2.4rem 1rem 1rem; font-size:.84rem; }
+  .after-steps { grid-area:1/2/3; }
+  .after-steps ol { --step-gap:2rem; --step-inset:1rem; --number:1.9rem; }
+  .after-steps h3 { font-size:1.16rem; }
+  .after-steps p { margin-top:.5rem; }
+  .after-steps .text-link { margin-left:2.9rem; }
+  .application-heading { gap:1rem; }
+  .application-heading h2 { font-size:1.84rem; }
+  .application { grid-template-columns: .95fr 1fr; align-items:center; gap:6%; grid-template-rows:1fr; }
+  .application .photo { grid-area:1/2; align-self:stretch; aspect-ratio:auto; min-height:15rem; }
+  .application img { position:absolute; inset:0; }
+  .application p { font-size:1rem; }
+  .teams li { gap:.375rem 6%; grid-template-columns: 1fr 1.48fr; padding-block:1.5rem; }
+  .teams li h3 { font-size:1.18rem; }
+}
