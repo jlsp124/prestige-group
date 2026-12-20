@@ -1,0 +1,5 @@
+# Vite embeds shader source as strings. Keep their bytes and the public
+# vector and licence files identical in Windows and Linux builds.
+src/scripts/*.glsl text eol=lf
+public/**/*.svg text eol=lf
+public/font-licenses/*.txt text eol=lf
