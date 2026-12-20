@@ -63,6 +63,8 @@ async function switchTabs(ctx,page,label) {
     hidden:document.hidden,
     video:document.querySelector('video')?.paused,
     glass:document.querySelector('.glass-piece')?.style.cssText,
+    canvas:document.querySelectorAll('.reflected-light').length,
+    drawing:!!document.querySelector('[data-lit],[data-sweep]'),
   }));
   report.tabs.push({label,...state});
   await page.bringToFront();
@@ -70,8 +72,8 @@ async function switchTabs(ctx,page,label) {
   await frames(page);
   assert('Browser actually hid '+label,state.hidden);
   if (state.hidden) {
-    if (label==='video') assert('Paused hidden video',state.video);
-    if (label==='home') assert('Released hidden effects',state.glass==='');
+    if (label==='video' || label==='water') assert('Paused hidden '+label,state.video);
+    if (label==='home') assert('Released hidden effects',state.glass==='' && !state.canvas && !state.drawing);
   }
 }
 try {
@@ -83,9 +85,17 @@ try {
   const cdp=await ctx.newCDPSession(page);
   await visit(page,base+'/');
   await page.waitForFunction(()=>!document.querySelector('[data-entrance]'));
-  await page.mouse.move(1020,440);
+  const light = async()=>{
+    await page.mouse.move(1020,440);
+    await page.waitForSelector('.glass-piece[data-lit],.glass-piece[data-sweep]');
+  };
+  await light();
   await frames(page,20);
   assert('Started glass effect',!!(await page.locator('.glass-piece').getAttribute('style')));
+  report.glass=await page.evaluate(()=>{
+    const c=document.querySelector('.reflected-light');
+    return {renderer:c?'WebGL2':'image sweep',side:c?.width,source:document.querySelector('.glass-piece img')?.currentSrc.split('/').pop()};
+  });
   await switchTabs(ctx,page,'home');
   const active=await page.locator('.glass-piece').getAttribute('style');
   assert('Restored the opening on return',!!active);
@@ -94,6 +104,8 @@ try {
   assert('No glass effect at page end',!(await page.locator('.glass-piece').getAttribute('style')));
   await page.evaluate(()=>scrollTo(0,0));
   await frames(page);
+  await page.mouse.move(950,430);
+  await light();
   const before=await processes();
   const start=performance.now();
   for (let n=1;n<=100;n++) {
@@ -105,6 +117,8 @@ try {
   await frames(page,100);
   const after=await processes();
   report.processes={before,middle,after,movementMs:motion-start,settleAndIdleMs:performance.now()-motion};
+  await page.waitForFunction(()=>!document.querySelector('[data-lit],[data-sweep]'),null,{timeout:2500});
+  assert('Reflection settled after pointer release',await page.locator('.reflected-light:visible').count()===0);
   for (let i=0;i<=30;i++) {
     if ([0,5,15,30].includes(i)) {
       await frames(page,23);
@@ -138,6 +152,30 @@ try {
     duration:v.duration,width:v.videoWidth,height:v.videoHeight,
     dropped:v.getVideoPlaybackQuality()?.droppedVideoFrames,frames:v.getVideoPlaybackQuality()?.totalVideoFrames,
   }));
+  await visit(page,base+'/monitoring/fire-flood/');
+  await page.locator('[data-impact]').hover();
+  await page.waitForFunction(()=>document.querySelector('[data-impact] video')?.paused===false);
+  await switchTabs(ctx,page,'water');
+  await page.locator('[data-impact]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-impact] video')?.paused===false);
+  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));
+  await frames(page,5);
+  assert('Water stops out of view',await page.locator('[data-impact] video').evaluate(v=>v.paused&&v.hidden));
+  report.turns=[];
+  for (const path of ['/our-companies/','/worker-safety/industrial-monitoring/']) {
+    await visit(page,base+path);
+    await frames(page,4);
+    await page.evaluate(()=>scrollTo(0,160));
+    const turn=page.locator('main video').first();
+    await turn.waitFor({state:'visible',timeout:7000});
+    const state=await turn.evaluate(v=>({paused:v.paused,stamp:v.currentTime,length:v.duration,w:v.videoWidth,h:v.videoHeight}));
+    report.turns.push({path,...state});
+    assert('Manual seeks only '+path,state.paused && state.stamp>0);
+    await page.evaluate(()=>scrollTo(0,0));
+    await turn.waitFor({state:'hidden'});
+    await frames(page);
+    assert('Return to first still '+path,await turn.evaluate(v=>v.paused && v.hidden));
+  }
   await page.goto('about:blank');
   for (const mode of ['default','reduce','save','loss']) {
     const ctx=await browser.newContext({...pageContext,reducedMotion:mode==='reduce'?'reduce':'no-preference'});
@@ -145,7 +183,19 @@ try {
     if (mode==='save') await p.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
     if (mode==='loss') await p.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
     const files=[];
-    p.on('request',r=>{const path=new URL(r.url()).pathname; if (path.endsWith('.bin')||path.includes('/glass-')||path.endsWith('.mp4')) files.push(path);});
+    p.on('request',r=>{const path=new URL(r.url()).pathname; if (path.endsWith('.bin')||path.includes('/glass-')||path.endsWith('arches-reflect.avif')||path.endsWith('.mp4')) files.push(path);});
+    await visit(p,'/');
+    await frames(p,4);
+    await p.mouse.move(1020,440);
+    if(mode==='default'||mode==='loss') {
+      await p.waitForSelector('.glass-piece[data-lit],.glass-piece[data-sweep]',{timeout:5500});
+      if(mode==='loss') assert('No context uses light plate',await p.locator('.glass-piece[data-sweep]').count()===1);
+    } else {
+      await frames(p,6);
+      assert(mode+' no glass renderer',await p.locator('[data-lit],[data-sweep],.reflected-light').count()===0);
+    }
+    const glassFiles=files.splice(0);
+    if (mode==='loss') assert('No context skips reflection map',glassFiles.length===0);
     await visit(p,'/monitoring/#response');
     if (mode==='default') await p.waitForSelector('[data-station-live]');
     await frames(p,6);
@@ -161,7 +211,7 @@ try {
       assert(mode+' no movie',await p.locator('video').evaluate(v=>v.paused && !v.currentSrc));
     }
     assert('Static and live '+mode,stage.poster>0 && (mode==='default' ? stage.live : !stage.live && files.length===0));
-    report.devices.push({mode,stage,files});
+    report.devices.push({mode,stage,files,glassFiles});
     await ctx.close();
   }
 } finally {

@@ -11,7 +11,7 @@ await mkdir(out,{recursive:true});
 const result=[];
 try {
   for(const rate of [1,4]) {
-    const ctx=await browser.newContext({isMobile:true,hasTouch:true,deviceScaleFactor:2,viewport:{width:390,height:844}});
+    const ctx=await browser.newContext({reducedMotion:'no-preference',isMobile:true,hasTouch:true,deviceScaleFactor:2,viewport:{width:390,height:844}});
     const page=await ctx.newPage();
     const cdp=await ctx.newCDPSession(page);
     await cdp.send('Emulation.setCPUThrottlingRate',{rate});
