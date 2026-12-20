@@ -12,17 +12,6 @@ button[type="reset"]:disabled { opacity:.56; }
 [data-disclosure] summary { transition:color var(--feedback); }
 .menu-services a .arrow { transition:transform var(--change) var(--ease), color var(--quick); }
 @media (prefers-reduced-motion:no-preference) {
-  @view-transition { navigation:auto; }
-  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
-    animation-duration:var(--route);
-    animation-timing-function:ease-in-out;
-  }
-  @media (min-height:31.01rem) and (min-width:18.01rem) {
-    .masthead { view-transition-name:header; }
-    ::view-transition-group(header), ::view-transition-old(header), ::view-transition-new(header) {
-      animation-duration:var(--feedback);
-    }
-  }
   html[data-explore] { scroll-behavior:smooth; }
   :where(.mobile-menu summary,.call-close,button[type="reset"]):active:not(:disabled),
   .option:active { transform:scale(.965); }

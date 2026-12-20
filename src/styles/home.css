@@ -57,8 +57,11 @@
     background:url(/glass/glint.webp) center/contain;
     opacity:0;
   }
-  .opening[data-entrance="waiting"] .glass-piece { transform:scale(1.071) rotate(-2deg); }
+  .opening[data-entrance="waiting"] .glass-piece { transform:scale(1.071) rotate(-2deg); will-change:transform; }
   .opening[data-entrance="waiting"] .glass-piece img { opacity:.11; }
+  .opening[data-entrance="waiting"] .glass-piece img,
+  .opening[data-entrance="waiting"] .glass-piece::after,
+  .opening[data-entrance="waiting"] .glass-piece picture::after { will-change:opacity; }
   .opening[data-entrance="lit"] .glass-piece { animation:develop-glass var(--cinema) cubic-bezier(.18,.58,.24,1) both; }
   .opening[data-entrance="lit"] .glass-piece img { animation:key-light var(--section) var(--settle) both; }
   .opening[data-entrance="lit"] .glass-piece::after { animation:filament var(--cinema) ease both; }
@@ -329,8 +332,15 @@
   gap: 6%;
   align-items: center;
 }
-.application .photo { aspect-ratio: 1.76; }
-.application img { height: 100%; }
+.application .photo { aspect-ratio:1.76; position:relative; background:var(--wide) center/cover; }
+.application img { height:100%; }
+.application img[data-unavailable] { opacity:0; }
+@media (max-width:767px) {
+  .application .photo { background-image:var(--compact); }
+}
+/* Preserve the native alternative on a solid surface if the request fails. */
+.application img::before { content:""; display:block; position:absolute; inset:0; background:var(--navy); }
+.application img::after { content:attr(alt); position:absolute; inset:1em; }
 .application h3 { max-width: 19ch; }
 .application p { max-width: 40ch; color: var(--muted); margin-top: 1.25rem; font-size: clamp(1.065rem,1.36vw,1.41rem); }
 .application .text-link { margin-top: 1.65rem; }
@@ -346,7 +356,7 @@
   .applications:has(#setting-1:checked) #example-1,
   .applications:has(#setting-2:checked) #example-2 {
     > div { animation:resolve var(--change) var(--ease); }
-    img { animation:catch-light var(--reveal) var(--ease); }
+    img:not([data-unavailable]) { animation:catch-light var(--reveal) var(--ease); }
   }
 }
 @supports not selector(article:has(img)) {

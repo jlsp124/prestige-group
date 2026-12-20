@@ -8,7 +8,12 @@ function dismissAll() { menus.forEach(menu => dismiss(menu)); }
 menus.forEach(menu => {
   menu.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.matches('.menu-shade')) dismiss(menu, true);
-    else if (event.target instanceof Element && event.target.closest('a')) dismiss(menu);
+    else if (event.target instanceof Element) {
+      const link = event.target.closest('a');
+      // A new page replaces the menu directly, even on a slow connection.
+      // Only a same-page destination needs to uncover the current document.
+      if (link && link.pathname === location.pathname && link.search === location.search) dismiss(menu);
+    }
   });
   menu.addEventListener('focusout', event => {
     if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) dismiss(menu);
@@ -22,6 +27,7 @@ document.addEventListener('pointerdown', event => {
     if (menu.open && event.target instanceof Node && !menu.contains(event.target)) dismiss(menu);
   }
 });
+window.addEventListener('pagehide', dismissAll);
 window.addEventListener('pageshow', event => {
   if (event.persisted) dismissAll();
 });
@@ -45,29 +51,43 @@ function markHeader() { header.toggleAttribute('data-scrolled', window.scrollY >
 markHeader();
 window.addEventListener('scroll', markHeader, {passive: true});
 
-// Reverse Tab can land on a field the browser considers on-screen, but
-// underneath the sticky banner. Leave ordinary pointer and anchor behaviour alone.
+// Native Tab sometimes leaves a field under the banner or clips its bottom
+// edge at large text sizes. Leave ordinary pointer and anchor behaviour alone.
 document.addEventListener('focusin', event => {
   const el = event.target;
   if (!(el instanceof HTMLElement) || el.tabIndex < 0 || !el.matches(':focus-visible') ||
       !el.closest('main,footer') || getComputedStyle(header).position !== 'sticky') return;
-  const top = el.getBoundingClientRect().top;
+  const {top, bottom, height} = el.getBoundingClientRect();
   const edge = header.getBoundingClientRect().bottom;
   if (top >= 0 && top < edge+6) window.scrollBy({top:top-edge-12, behavior:'instant'});
+  else if (top < innerHeight && bottom > innerHeight-6 && height <= innerHeight-edge-24) {
+    window.scrollBy({top:bottom-innerHeight+12, behavior:'instant'});
+  }
 });
 
 const sheet = document.querySelector<HTMLDialogElement>('[data-call-sheet]');
 if (sheet && typeof sheet.showModal === 'function') {
+  const triggers = document.querySelectorAll<HTMLAnchorElement>('a[data-call]');
+  let opener: HTMLAnchorElement | undefined;
   const show = () => {
     dismissAll();
+    const { callIndex, callY } = history.state;
+    opener = triggers[callIndex] || triggers[0];
     if (!sheet.open) sheet.showModal();
+    // Back from Support can reconstruct the document under an open dialog.
+    if (Number.isFinite(callY) && scrollY !== callY) scrollTo({top:callY,behavior:'instant'});
   };
-  document.querySelectorAll<HTMLAnchorElement>('a[data-call]').forEach(link => {
+  triggers.forEach((link, index) => {
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button !== 0) return;
       event.preventDefault();
-      if (!history.state?.prestigeCall) history.pushState({...history.state, prestigeCall:true},'');
+      if (!history.state?.prestigeCall) {
+        // The entries have the same URL. Resolving a stale fragment again on
+        // Back would move the reader from the current paragraph to that anchor.
+        if (location.hash) history.scrollRestoration = 'manual';
+        history.pushState({...history.state, prestigeCall:true, callIndex:index, callY:scrollY},'');
+      }
       show();
     });
   });
@@ -79,7 +99,21 @@ if (sheet && typeof sheet.showModal === 'function') {
   });
   const restore = () => {
     if (history.state?.prestigeCall) show();
-    else if (sheet.open) sheet.close();
+    else if (opener) {
+      const link = opener;
+      opener = undefined;
+      if (sheet.open) sheet.close();
+      requestAnimationFrame(() => {
+        if (sheet.open) return;
+        // Chromium resolves the fragment after popstate. Resume normal browser
+        // restoration only once that traversal (including focus) has settled.
+        if (location.hash) history.scrollRestoration = 'auto';
+        const active = document.activeElement;
+        if (active === document.body || (location.hash && active === document.getElementById(location.hash.slice(1)))) {
+          link.focus({preventScroll:true});
+        }
+      });
+    }
   };
   addEventListener('popstate', restore);
   addEventListener('pageshow',restore);
@@ -93,16 +127,4 @@ document.querySelector('.opening__copy a[href="#services"]')?.addEventListener('
   requestAnimationFrame(() => { delete root.dataset.explore; });
 });
 
-// A history restore or a fragment should land directly at its final position.
-interface PageSwap extends Event {
-  viewTransition?: { skipTransition():void };
-  activation?: { navigationType?:string };
-}
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-window.addEventListener('pageswap', (event:PageSwap) => {
-  if (event.activation?.navigationType === 'traverse' || sheet?.open) event.viewTransition?.skipTransition();
-});
-window.addEventListener('pagereveal', (event:PageSwap) => {
-  if (location.hash || reducedMotion.matches) event.viewTransition?.skipTransition();
-});
 export {};

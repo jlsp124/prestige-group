@@ -48,7 +48,6 @@
   --change: 320ms;
   --navigation: 275ms;
   --exit: 145ms;
-  --route: 180ms;
   --text: 480ms;
   --reveal: 680ms;
   --section: 730ms;
@@ -125,7 +124,10 @@ button,summary { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-a,button,summary { -webkit-tap-highlight-color: rgb(140 165 207 / 24%); touch-action: manipulation; }
+a,button,summary,.option-input { -webkit-tap-highlight-color:rgb(140 165 207 / 24%); touch-action:manipulation; }
+.action,.option,.option-input,.call-close,.masthead a,.masthead summary { -webkit-tap-highlight-color:transparent; }
+.masthead :is(summary,.brand):active { color:var(--accent); }
+.call-close:active { background:var(--ink); color:var(--night); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 main:focus-visible,section:focus-visible { outline-offset: -3px; }
 ::selection { background: #a72e35; color: white; }
@@ -153,6 +155,7 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
   transition:border-color var(--quick);
 }
 .option-input:hover { border-color:var(--ink); }
+.option-input:active:not(:checked) { background:var(--line); }
 .option-input:checked { background:var(--ink); border-color:transparent; }
 /* Arrow keys move native radio focus in WebKit without :focus-visible. */
 .option-input:focus { outline:3px solid var(--focus); outline-offset:3px; }
@@ -213,8 +216,10 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
   .action--secondary:not(:disabled):hover { background: var(--ink); border-color: var(--ink); }
   .paper .action--secondary:not(:disabled):hover { background: var(--ink); color: var(--surface); }
 }
+.action:not(:disabled):active { background:#c4cfdf; border-color:transparent; color:var(--night); transition-duration:var(--press); }
+.paper .action:not(:disabled):active { background:#283a57; color:var(--white); }
 @media (prefers-reduced-motion:no-preference) {
-  .action:active:not(:disabled) { transform: scale(.978); transition-duration: var(--press); }
+  .action:active:not(:disabled) { transform: scale(.978); }
   :is(.action, .text-link):is(:hover,:focus-visible) .arrow--right { transform: translateX(3px); }
   :is(.action, .text-link, .direct):is(:hover,:focus-visible) .arrow--diagonal { transform: translate(2px,-2px); }
   .action:is(:hover,:focus-visible) .arrow--down { transform: translateY(3px); }

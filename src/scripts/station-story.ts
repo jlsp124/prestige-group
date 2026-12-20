@@ -37,6 +37,7 @@ function installStationStory(root: HTMLElement) {
   let requested = false;
   let dots: Float32Array | undefined;
   let screen = 0;
+  let readingLine = 0;
   let needsFrame = true;
   let frame = 0;
   let yaw = 0;
@@ -133,10 +134,13 @@ function installStationStory(root: HTMLElement) {
     const height = display.offsetHeight;
     screen = window.innerHeight;
     const header = document.querySelector(".masthead")?.clientHeight ?? 0;
-    const pinned = !constrained && !motion.matches && screen > 510 && height + header < screen * (narrow.matches ? .68 : .94);
+    const space = narrow.matches ? Math.min(screen * .68, screen - 212) : screen * .94;
+    const pinned = !constrained && !motion.matches && screen > 510 && height + header < space;
     root.toggleAttribute("data-station-pin", pinned);
     if (narrow.matches && pinned) root.style.setProperty("--station-step-offset", (height + 9) + "px");
     else root.style.removeProperty("--station-step-offset");
+    const landing = parseFloat(getComputedStyle(steps[0]!).scrollMarginTop);
+    readingLine = Math.max(landing + 24, screen * (narrow.matches || screen <= 510 ? .21 : .51));
 
     if (!pen || motion.matches) return queue();
     const ratio = Math.min(fixed ? 1.75 : 2, window.devicePixelRatio || 1);
@@ -156,10 +160,9 @@ function installStationStory(root: HTMLElement) {
     if (!entered || document.hidden || !stage || !map || !display || !canvas) return;
 
     const mobileStage = narrow.matches && root.hasAttribute("data-station-pin");
-    const compactFlow = narrow.matches || screen <= 510;
     const line = mobileStage
       ? Math.max(screen * .22, Math.min(screen * .78, display.getBoundingClientRect().bottom + 54))
-      : screen * (compactFlow ? .21 : .49);
+      : readingLine;
     let index = 0;
     for (let i = 1; i < steps.length; i++) {
       if ((steps[i]?.getBoundingClientRect().top ?? Infinity) < line) index = i;
@@ -216,6 +219,21 @@ function installStationStory(root: HTMLElement) {
     targetPitch = 0;
     queue();
   }, { passive: true });
+
+  // The browser can centre the next Tab target behind the pinned photograph.
+  // Show its full step when it fits, otherwise keep the link in the lower pane.
+  root.addEventListener('focusin', (event) => {
+    const link = event.target;
+    if (!narrow.matches || !root.hasAttribute('data-station-pin') ||
+        !(link instanceof HTMLAnchorElement) || !link.matches(':focus-visible')) return;
+    const step = link.closest('[data-station-step]');
+    if (!step) return;
+    const rect = link.getBoundingClientRect();
+    if (rect.top < display.getBoundingClientRect().bottom + 8 || rect.bottom > innerHeight - 8) {
+      const top = step.getBoundingClientRect().top - parseFloat(getComputedStyle(step).scrollMarginTop);
+      window.scrollBy({top:Math.max(top, rect.bottom + 12 - innerHeight), behavior:'instant'});
+    }
+  });
 
   menu.forEach((link, index) => {
     link.addEventListener("click", () => {

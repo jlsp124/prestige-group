@@ -9,14 +9,21 @@ const base=local(address);
 const dir=resolve(lab,'review',edition,'films');
 const hq=process.env.FILM_FORMAT==='jpeg';
 await mkdir(dir,{recursive:true});
-const browser=await launch();
-try {
-  for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)) {
-    const phone=width<600, height=phone?844:900;
+for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)) {
+  const phone=width<600, height=phone?844:900;
+  const browser=await launch('chromium',hq && phone?{args:['--force-device-scale-factor=2']}:{});
+  try {
     const viewport={width,height}, label=phone?'phone':'desktop';
     const folder=resolve(dir,label);
     const opts={viewport,deviceScaleFactor:phone?2:1,hasTouch:phone,isMobile:phone,reducedMotion:'no-preference'};
     if(!hq) opts.recordVideo={dir,size:viewport};
+    if (hq) {
+      // Let Chrome create the display surface in an empty tab. The recording
+      // starts in its own fresh context, with no access to the site's cache.
+      const blank=await browser.newPage({viewport,deviceScaleFactor:opts.deviceScaleFactor});
+      await blank.screenshot();
+      await blank.close();
+    }
     const ctx=await context(browser,base,opts);
     const p=await ctx.newPage();
     p.setDefaultTimeout(5500);
@@ -48,7 +55,7 @@ try {
     const view=async q=>one(q).evaluate(el=>{
       const rect=el.getBoundingClientRect();
       const header=document.querySelector('.masthead').getBoundingClientRect();
-      return {top:rect.top,bottom:rect.bottom,edge:Math.max(0,header.bottom),inMenu:!!el.closest('header.masthead,dialog')};
+      return {top:rect.top,bottom:rect.bottom,edge:Math.max(0,header.bottom),inMenu:!!el.closest('header.masthead,dialog,[data-station-nav]')};
     });
     async function roll(y,ms) {
       await p.evaluate(({y,ms})=>new Promise(done=>{
@@ -74,12 +81,14 @@ try {
       const el=one(q);
       const {top,edge,bottom,inMenu}=await view(q);
       if(!inMenu && (top<edge+8 || bottom>height-10)) await show(q,.32);
-      if(await el.evaluate(e=>e.matches('input[type=radio]'))) {
+      const direct=await el.evaluate(e=>e.matches('input[type=radio]')?'radio':e.closest('[data-station-nav]')?'step':'');
+      if(direct) {
         const box=await el.boundingBox();
         const x=box.x+box.width/2,y=box.y+box.height/2;
         if(phone) await p.touchscreen.tap(x,y);
         else { await p.mouse.move(x,y); await hold(135); await p.mouse.click(x,y,{delay:90}); }
-        if(!(await el.isChecked())) throw Error('Choice did not change '+q);
+        if(direct==='radio' && !(await el.isChecked())) throw Error('Choice did not change '+q);
+        if(direct==='step') await p.waitForURL(base+'/monitoring/'+await el.getAttribute('href'));
       } else if(phone)await el.tap();else{
         await el.hover(); await hold(120);
         await el.click({delay:90});
@@ -111,7 +120,8 @@ try {
       }
       mark('Opening and four services');
       await hit('.opening__copy a',1030);
-      if(phone) {await show('.home-services .choice-text',.12);await hold(900);}
+      await show('.service-list',.105);
+      if(phone) await hold(1050);
       else {
         for (const id of ['station','operator','worksite','equipment']) {
           await one('.home-services [data-choice='+id+']').hover();
@@ -195,8 +205,12 @@ try {
       if(hq){
         await cdp.send('Page.stopScreencast');
         await Promise.all(jobs);
-        const lines=frames.map(({name,t},i)=>"file '"+name+"'\nduration "+Math.max(.001,((frames[i+1]?.t??end)-t)*.001).toFixed(3));
-        await writeFile(resolve(folder,'frames.txt'),lines.join('\n')+"\nfile '"+frames.at(-1).name+"'\n");
+        // Match Chrome's millisecond clock. The default image time base
+        // quantizes the supplied durations to 40 ms at each scene change.
+        if (!frames.length) throw Error('The browser returned no frames.');
+        const entry=name=>"file '"+name+"'\noption framerate 1000";
+        const lines=frames.map(({name,t},i)=>entry(name)+"\nduration "+Math.max(.001,((frames[i+1]?.t??end)-t)*.001).toFixed(3));
+        await writeFile(resolve(folder,'frames.txt'),lines.join('\n')+"\n"+entry(frames.at(-1).name)+"\n");
         await save(resolve(folder,'times.json'),frames);
       }
       await ctx.close();
@@ -204,5 +218,5 @@ try {
       await save(resolve(dir,label+'.json'),{width,height,end,events,errors});
     }
     if(errors.length) process.exitCode=1;
-  }
-} finally {await browser.close();}
+  } finally {await browser.close();}
+}

@@ -48,8 +48,17 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32
         document.addEventListener('visibilitychange', finish);
         motion.addEventListener('change', finish);
         opening.dataset.entrance = 'waiting';
-        image.decode().then(() => requestAnimationFrame(() => {
+        // On a cold compositor the image can decode before a single frame
+        // reaches the screen. Start on the first painted plate. Bound the
+        // check in case the browser suppresses paint timing information.
+        const canMeasure = window.PerformanceObserver?.supportedEntryTypes?.includes('paint');
+        let checked = 0;
+        const expose = () => {
           if (!opening.dataset.entrance || scrollY > 16) return finish();
+          if (canMeasure && checked++ < 3 && !performance.getEntriesByType('paint').length) {
+            requestAnimationFrame(expose);
+            return;
+          }
           opening.dataset.entrance = 'lit';
           try { sessionStorage.setItem(key, '1'); } catch {}
           const settle = event => {
@@ -59,7 +68,8 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32
             }
           };
           art.addEventListener('animationend', settle);
-        }), finish);
+        };
+        image.decode().then(() => requestAnimationFrame(expose), finish);
       })();
     </script>
   </div>

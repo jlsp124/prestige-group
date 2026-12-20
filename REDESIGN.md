@@ -62,6 +62,8 @@ Baseline build restored after repairing missing optional nested WASI records und
 
 The second pass refined optical alignment, type measure, contact targets and photo framing. It introduced [another angle of the glass](docs/optical/revisions/02-glass.webp) and an [original elevator intercom](docs/optical/revisions/02-industrial.webp). Compared all 62 views again and checked the new radio focus and hit areas on three engines.
 
+The third pass covered the [phone example](docs/optical/revisions/03-example.webp), [navigation frames](docs/optical/revisions/03-route.webp) and [alarm sequence](docs/optical/revisions/03-monitoring.webp). Checked all 62 pairs again. Fixed a stale fragment on Call dismissal, missed keyboard links, image readiness on a cold browser, mixed scenes and the desktop reading layout with motion disabled. Added regression tests for these cases.
+
 ## Remaining defects
 
 The [revised phone proof](docs/optical/studies/direction-g-390.webp) restored four visible shortcuts. In the build the artwork uses the height left by the title, action and direct links. A second inspection at 320 × 568 and 768 × 844 confirmed the picture no longer intersects the words. The interruption tests caught translucent menu copy, a delayed focusable state and displaced scroll positions. The [updated controls](src/styles/motion.css) and scroll targets now preserve legibility and keyboard operation.

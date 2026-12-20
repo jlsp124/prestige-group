@@ -20,7 +20,7 @@ import { settings } from '../../content/home';
     <div class="applications-body">
       {settings.map(({image,heading,body,href,action},i) => (
         <article class="application" id={'example-'+i} aria-labelledby={'example-title-'+i}>
-          <Photo image={image} />
+          <Photo image={image} preview />
           <div>
             <h3 id={'example-title-'+i}>{heading}</h3>
             <p>{body}</p>

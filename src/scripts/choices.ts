@@ -58,4 +58,12 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
     link.addEventListener('focus', () => select(link));
   }
 }
+// Keep the matching preview beneath a failed picture. The original alt text
+// stays available, and a successful source change on resize clears this state.
+for (const image of document.querySelectorAll<HTMLImageElement>('.application img')) {
+  const check = () => image.toggleAttribute('data-unavailable', image.complete && !image.naturalWidth);
+  image.addEventListener('error', check);
+  image.addEventListener('load', check);
+  check();
+}
 export {};

@@ -952,3 +952,128 @@ test("the visible radio keeps its focus ring and size when the arrow keys change
     }
   }
 });
+
+test("closing and revisiting phone numbers keeps the reading position below a fragment", async ({page}) => {
+  const trigger=page.locator("header [data-call]");
+  const dialog=page.getByRole("dialog");
+  // Let the browser finish its own fragment and focus restoration after popstate.
+  const settled=async()=>page.evaluate(async()=>{
+    await document.fonts.ready;
+    await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+    return {y:scrollY, restore:history.scrollRestoration};
+  });
+  for (const width of [390,1440]) {
+    await page.setViewportSize({width,height:844});
+    await page.goto("/#services");
+    await settled();
+    await page.locator("#questions").evaluate(el=>el.scrollIntoView());
+    const {y}=await settled();
+    const checkPosition=async()=>{
+      await expect(dialog).toBeHidden();
+      await expect.poll(()=>page.evaluate(()=>!!history.state?.prestigeCall)).toBe(false);
+      const current=await settled();
+      expect(Math.abs(current.y-y)).toBeLessThan(2);
+      expect(current.restore).toBe('auto');
+      await expect(trigger).toBeFocused();
+    };
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await checkPosition();
+    await trigger.click();
+    await page.goBack();
+    await checkPosition();
+    await page.goForward();
+    await expect(dialog).toBeVisible();
+    expect(Math.abs((await settled()).y-y)).toBeLessThan(2);
+    await dialog.locator('a[href="/support/"]').click();
+    await expect(page).toHaveURL(/\/support\/$/);
+    await page.goBack();
+    await expect(dialog).toBeVisible();
+    await dialog.locator('.call-close').click();
+    await checkPosition();
+    await page.locator('.support-link').click();
+    await expect(page).toHaveURL(/\/support\/$/);
+    await page.goBack();
+    await expect(dialog).toBeHidden();
+    expect(Math.abs((await settled()).y-y)).toBeLessThan(2);
+  }
+});
+
+test("each example has a matching picture while its source loads or fails", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  let release!: () => void;
+  const held=new Promise<void>(resolve=>release=resolve);
+  await page.route("**/images/day-*.webp",async route=>{await held; await route.continue();});
+  await page.route("**/images/field-*.webp",route=>route.abort());
+  await page.goto("/",{waitUntil:"domcontentloaded"});
+  const ready=page.locator("#example-1 img");
+  const visible=page.locator(".application:visible");
+  const image=()=>visible.locator("picture").evaluate(el=>getComputedStyle(el).backgroundImage);
+  await page.locator("#setting-1").click();
+  await expect(visible.getByRole("link")).toHaveAttribute("href","/security/video-surveillance/");
+  const loading=await image();
+  expect(loading).toContain("data:image/webp");
+  expect(await ready.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBe(0);
+  await page.locator("#setting-2").click();
+  const job=await image();
+  expect(job).toContain("data:image/webp");
+  expect(job).not.toBe(loading);
+  release();
+  await ready.evaluate((img:HTMLImageElement)=>img.decode());
+  await expect(visible.locator("img")).toHaveAttribute("data-unavailable","");
+  await expect(visible.locator("img")).toHaveAccessibleName(/worker with a hard hat/i);
+  await expect(visible.getByRole("link")).toHaveAttribute("href","/worker-safety/");
+  expect(await image()).toBe(job);
+  await page.locator("#setting-1").click();
+  await expect(ready).toBeVisible();
+  await expect(ready).not.toHaveAttribute("data-unavailable","");
+});
+
+test("alarm steps keep their controls and focused links clear of both sticky surfaces", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  const root=page.locator("[data-station-story]");
+  const nav=root.locator("[data-station-nav]");
+  for(const [width,height] of [[360,640],[390,844],[820,500],[1440,900],[2560,1440]]){
+    await page.setViewportSize({width,height});
+    await page.goto("/monitoring/#response");
+    await expect(root).toHaveAttribute("data-station-ready","");
+    await page.evaluate(()=>document.fonts.ready);
+    for(const key of ["review","plan"]){
+      const button=nav.locator('a[href="#alarm-'+key+'"]');
+      await button.click();
+      await expect(page).toHaveURL(new RegExp("#alarm-"+key+"$"));
+      await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      await expect(button).toHaveAttribute("aria-current","step");
+      await expect(page.locator("#alarm-"+key+" a")).toBeInViewport({ratio:.98});
+      const covered=await nav.evaluate(n=>n.closest("[data-station-pin]") &&
+        n.getBoundingClientRect().top < document.querySelector('header')!.getBoundingClientRect().bottom - 1);
+      expect(covered).toBeFalsy();
+    }
+    if(width>390) continue;
+    await nav.locator("a").last().focus();
+    for(const [index,key] of [[0,"Tab"],[1,"Tab"],[2,"Tab"],[1,"Shift+Tab"],[0,"Shift+Tab"]] as const){
+      const link=root.locator("article a").nth(index);
+      await page.keyboard.press(key);
+      await expect(link).toBeFocused();
+      await expect.poll(()=>link.evaluate(a=>{
+        const r=a.getBoundingClientRect();
+        return a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+      })).toBe(true);
+    }
+  }
+});
+
+test("the opening finishes when a browser withholds paint timing", async ({page}) => {
+  await page.addInitScript(()=>{
+    const entries=performance.getEntriesByType.bind(performance);
+    performance.getEntriesByType = type=>type==="paint"?[]:entries(type);
+  });
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/");
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem("prestige:light"))).toBe("1");
+  await expect(page.locator(".opening")).not.toHaveAttribute("data-entrance",/.+/);
+  await expect(page.locator(".glass-piece img")).toHaveCSS("opacity","1");
+  await expect(page.locator(".glass-piece")).toHaveCSS("will-change","auto");
+});

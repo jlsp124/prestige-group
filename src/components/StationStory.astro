@@ -41,7 +41,7 @@ const steps = [
       <div class="station-story__display">
         <nav class="station-story__nav" aria-label="Steps in an alarm response" data-station-nav>
           {steps.map(({ key, label }, index) => (
-            <><a href={'#alarm-' + key} aria-current={index === 0 ? 'step' : undefined}>{label}</a>{' '}</>
+            <><a tabindex="0" href={'#alarm-' + key} aria-current={index === 0 ? 'step' : undefined}>{label}</a>{' '}</>
           ))}
         </nav>
 
@@ -83,7 +83,7 @@ const steps = [
           <article id={'alarm-' + key} class="station-story__step" data-station-step={key} tabindex="-1">
             <h3>{title}</h3>
             <p>{description}</p>
-            <a class="text-link" href={href}>
+            <a tabindex="0" class="text-link" href={href}>
               {link}
               <Arrow size={17} />
             </a>
@@ -106,7 +106,7 @@ const steps = [
     --station-panel: var(--navy);
     --station-grid: var(--line);
     --station-red: var(--signal);
-    --station-step-offset: max(1rem, 43vh - var(--scroll-offset));
+    --station-step-offset: max(1rem, 46vh - var(--scroll-offset));
     isolation: isolate;
     position: relative;
     padding-block: clamp(3.6rem, 8.3vw, 8rem) clamp(3.2rem, 6vw, 6.5rem);
@@ -144,7 +144,9 @@ const steps = [
   .station-story__display {
     grid-area: 1 / 2 / span 2;
     min-inline-size: 0;
-    max-inline-size: calc(62svh * 760 / 642);
+    /* Leave space for the navigation above the final step when the sticky
+       figure reaches the end of the grid, also on large desktop displays. */
+    max-inline-size: calc(min(60svh, 48rem) * 760 / 642);
     inline-size: 100%;
     align-self: start;
     justify-self: end;
@@ -163,6 +165,7 @@ const steps = [
     display: grid;
     align-content: center;
     min-block-size: 54px;
+    -webkit-tap-highlight-color:transparent;
     color: var(--muted);
     font: 510 clamp(.875rem, 1.25vw, 1.125rem) / 1.2 var(--body);
     text-decoration: none;
@@ -182,13 +185,30 @@ const steps = [
   .station-story__nav a:is([aria-current="step"], :hover, :focus-visible) { color: var(--station-white); }
   .station-story__nav a:is([aria-current="step"], :focus-visible)::after { transform: scaleX(1); }
   .station-story__nav a:focus-visible { outline-offset: -2px; }
+  .station-story__nav a:active { color:var(--accent); }
 
   .station-story__step {
+    position:relative;
     padding-block: clamp(1.75rem, 4.1vw, 3.5rem);
-    min-block-size: clamp(15rem, 34vh, 21.5rem);
+    min-block-size: clamp(15rem, 34vh, 23rem);
     border-bottom: 1px solid var(--station-grid);
     scroll-margin-block-start: calc(var(--scroll-offset) + .75rem + var(--station-step-offset));
   }
+
+  .station-story__step::before {
+    content:"";
+    position:absolute;
+    inset:-2px auto auto 0;
+    width:3.75rem;
+    height:2px;
+    background:var(--station-red);
+    transform-origin:left;
+    transform:scaleX(0);
+    transition:transform 240ms var(--ease);
+  }
+  [data-station-active="alert"] #alarm-alert::before,
+  [data-station-active="review"] #alarm-review::before,
+  [data-station-active="plan"] #alarm-plan::before { transform:scaleX(1); }
 
   .station-story__step:focus-visible {
     outline: 1px solid #c4787b;
@@ -334,13 +354,36 @@ const steps = [
 
   .station-scene__photograph--plan :global(img) { object-position: 53% 48%; }
 
+  /* Keep the last photograph behind the incoming one until the new edge
+     has crossed it. The map should appear only on the alarm step. */
+  :where(.station-scene:not([data-station-scene="alert"])) .station-scene__photograph {
+    transition-duration: 0s;
+    transition-delay: 650ms;
+  }
   .station-scene[data-station-scene="review"] .station-scene__photograph--review,
   .station-scene[data-station-scene="plan"] .station-scene__photograph--plan {
+    z-index: 2;
     opacity: 1;
     visibility: visible;
     transform: scale(1);
     clip-path: inset(0);
     transition: opacity 360ms ease, clip-path 650ms var(--ease), transform 850ms var(--ease);
+  }
+
+  /* A static illustration sits beside a shorter reading column. The example
+     stays in source order and still works with native fragment links. */
+  @media (min-width:761px) and (prefers-reduced-motion:reduce), (min-width:761px) and (max-height:510px) {
+    .station-story__sequence, .station-story__intro {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      column-gap:clamp(2rem,5.3vw,6.3rem);
+    }
+    .station-story__intro { grid-area:1/1/auto/-1; align-items:end; }
+    .station-story__intro h2 { max-inline-size:16ch; }
+    .station-story__intro p { margin-bottom:.28em; }
+    .station-story__display { grid-area:2/2; max-inline-size:none; }
+    .station-story__step { min-block-size:auto; padding-block:clamp(1.3rem,1.84vw,2.45rem); }
+    .station-story__step p { max-inline-size:49ch; margin-block:.64rem .38rem; }
+    .station-story__step h3 { font-size:clamp(1.4rem,2.23vw,2.4rem); max-inline-size:none; }
   }
 
   @media (max-width: 760px) {
@@ -385,6 +428,14 @@ const steps = [
     .station-scene__place--property { left: 4%; }
   }
 
+  @media (max-width:760px) and (max-height:700px) {
+    .station-story__nav a { min-block-size:45px; }
+    .station-story__step { padding-block:1rem; }
+    .station-story__step h3 { font-size:1.48rem; }
+    .station-story__step p { margin-block:.6rem .42rem; }
+    .station-story__display { padding-block-end:.34rem; }
+  }
+
   /* Keep the two geographic labels readable when the user enlarges text. */
   @media (max-width: 21rem) {
     .station-scene__place--station { left: auto; right: 2%; max-inline-size: 45%; }
@@ -405,7 +456,7 @@ const steps = [
   }
 
   @media (max-height: 510px) {
-    .station-story { --station-step-offset: 13vh; }
+    .station-story { --station-step-offset: max(.5rem, 13vh - var(--scroll-offset)); }
     .station-story[data-station-pin] .station-story__display { position: static; }
   }
 
