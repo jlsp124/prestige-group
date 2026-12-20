@@ -1,6 +1,8 @@
 # Client review source
 
-The byte-for-byte preserved file lives locally in `client-brief/original/Prestige-Group-Website-REVIEW.html`. Its SHA-256 is:
+The original review file belongs in the ignored path `client-brief/original/Prestige-Group-Website-REVIEW.html`. It was absent from the December 20 checkout. The redesign used the [23-page inventory](../docs/page-coverage.md), the [earlier comparison](../docs/content-parity-review.md) and the [updated public evidence](../research/optical-business.md). A new comparison with the original is still outstanding.
+
+The extractor expects the following previously recorded SHA-256.
 
 ```
 3ac26e347916ed269593f8cfbd76bc41749b9bc3095b845f2ebb08763e82725c

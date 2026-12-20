@@ -134,3 +134,94 @@ One desktop load showed an unexpected shift of 0.02255 at the Call button and th
 The first trial still moved the button by 12 px. The margin below the grid collapsed through its navigation wrapper. Giving that wrapper its own formatting context made the changeover stable. In a comparison at ten widths from 320 to 2560 in Chromium, WebKit and Firefox, all six choices, the call block, the support link and the first entry field kept their measured positions. A [regression test](../../tests/site.spec.ts) holds back the first module and checks that focus on Worker safety reaches the corresponding radio. Space still selects it. A separate script-free path follows Alarm monitoring to the phone list.
 
 I also compared the loaded pages at the same 30 sizes and engines. Twenty-eight full-page images matched byte for byte. On the two widest Chromium captures the lower signature differed by at most one level on a 255-level channel. The worksheet itself was identical. Outside the quote document and its page-specific stylesheet the two exports matched across the other 268 files.
+
+## Eighth inspection · tapping just after closing Menu
+
+A visitor can close Menu and immediately switch from Home to Business. On a throttled phone, the [ivory selection](motion.html#selector) sometimes took longer to react than to travel half the distance. I repeated the same input with an instant menu exit, the blur turned off and the incoming section reveals stopped. All three variations still had at least one tap above 200 ms. Kept the [curved exit](motion.html#menu) and the photography.
+
+The Chrome trace showed four large style updates in the first 145 ms of one input. Three affected 443 elements each and one affected 448. Two rules on the entire page were listening for changes. One brings in the small glass shield on a first visit. The other takes down the closing menu immediately when keyboard focus reaches the content. I changed the subject of both rules to the banner. No extra script or timer. The repeat trace had at most 127 elements in a single update.
+
+I tested the [Business choice](http://127.0.0.1:4321/#applications-title) four times in each condition on both builds. These are median click durations reported by Event Timing with touch, 390 × 844, double-density pixels and a fourfold CPU slowdown. The one-off traces were separate from the timed runs.
+
+| After closing Menu | Before | After |
+| --- | ---: | ---: |
+| Go directly to the control and tap | 220 ms | 144 ms |
+| Scroll for 965 ms and tap | 180 ms | 104 ms |
+| Scroll for 965 ms, pause for 600 ms and tap | 128 ms | 76 ms |
+
+The [individual readings](../../tests/results.json) are under `lab.switchComparison`. These samples describe one interaction on this computer. The [whole-site measurements](../performance.md) include Call, opening Menu, page choices and the other routes. In Chrome, Firefox and WebKit, the shield still animated on arrival and stayed still with reduced motion. On a phone viewport, Escape followed by Tab still exposed Explore services immediately.
+
+## Ninth inspection · moving numbers on a slow connection
+
+An ordinary desktop visit to Support reported a small movement at the directory link. I intercepted the first script requests and compared the same links before and after starting the application at 390 and 1440 px on every page. On the phone the first number on Support moved down by 153.5 px, and the first city on Answering locations moved by 160 px. Someone trying to tap Vernon could end up on the wrong row. Other pages kept their existing controls in place.
+
+The [directory comparison](revisions/10-directories.webp) shows Support across the top and Answering locations below. Read from left to right. The previous page while waiting, the revised page while waiting, then the working field. The names and phone numbers are ordinary links from the start. A short tip about Find in the browser occupies the space for the filter. If scripting is fully disabled, the complete list takes priority and the space is not needed.
+
+I tested the two directories from 320 to 2560 px at 11 widths across three engines. All 66 comparisons kept the existing links in place. A small movement in the search icon remained in the first trial. Keeping the left inset constant removed the shift in all 22 Chrome runs. The [focus regression](../../tests/site.spec.ts) starts with the first telephone number or city already focused. It checks position, width, height and focus when search becomes available.
+
+The same test exposed a smaller movement at two captions. Play moved “Example property” to the left on startup. The daylight comparison prompt grew as the second picture decoded. The camera pages now reserve the final measures. I repeated the two caption checks at 11 widths in Chrome. No movements were measured. All ten full-page screenshots taken after startup matched the previous version exactly.
+
+## Tenth inspection · cold desktop menu
+
+The first visit in a fresh Chrome process was slower than later visits. On one launch the interaction took 224 ms. Event Timing assigned about 220 ms of that to presentation. A separate trace showed the GPU raster worker spending 105 ms on one task. Opening the menu without opening Call first reproduced the delay. Turning off the blur, hiding the glass arc or pausing before the click did not remove it.
+
+The four pictures all started to draw even though their masks were still closed. Removing the pictures reduced the delay. Changing the outer corners reduced it too. Kept the photographs, colour treatment, outer corners, glass arc, header and timing. The [photo rule](../../src/styles/motion.css) now reveals each plate at the instant its mask starts to open. The browser can skip the covered pictures. The names and hit areas remain in place. Arriving by keyboard releases all four pictures immediately.
+
+### Measuring the opening
+
+I used a new browser process for every observation, switched the order of the builds between rounds and used both Astro previews on loopback. Each visit opened and closed Call, pressed Services, pressed Escape and chose Business. The first condition held the menu for 725 ms. The second pressed Escape as soon as the open state was detected. These are the reported durations for the Services click, in ms.
+
+| Condition | Prior build | Revised build |
+| --- | --- | --- |
+| Let the pictures open | 280, 232, 248, 264 | 112, 128, 128, 112 |
+| Interrupt the opening | 208, 232, 264, 280 | 112, 112, 112, 144 |
+
+Across the eight launches per build the median fell from 256 to 112 ms. The longest animation callback gap in the four uninterrupted openings fell from a median 208 ms to 108.5 ms. The largest gap in the new series was 133 ms. A cold graphics driver can still miss frames. These are local observations from one machine. See `lab.menuComparison` in the [readings](../../tests/results.json) for the input and timing data.
+
+### Matching the frames
+
+The [sample sheet](revisions/11-menu-timing.webp) shows four frames on the way in at 115, 186, 279 and 500 ms and two on the way out at 182 and 238 ms. I paused the same animations at 16 opening times and nine closing times in Chrome, WebKit and Firefox on each build. A browser's private disclosure slot can disappear on wall time while its contents are paused. The controlled captures kept that slot paintable on both sides during the exit. The site still closes in 400 ms.
+
+The first comparison with the slot held had four differences at time zero. Three covered just the 1 px shadow under the banner, which was running on its own clock. One Chrome capture differed by one colour level in a patch of eight by six pixels. Pausing the full header together fixed the timing mismatch. All 75 final pairs matched pixel for pixel within each browser. Separate [journey tests](../../tests/site.spec.ts) used the normal clock for repeated opening, Escape, touch, image links and immediate keyboard focus.
+
+After these changes I repeated the delayed-script check on all 31 destinations at both widths. Chrome reported no movements of existing controls or layout shifts on those 62 visits. For the two camera guides and two search lists the eight ready-state images matched the earlier ones exactly.
+
+## Eleventh inspection · first tap on Call
+
+In the previous 279-visit sweep, the first cold phone visit to Regina took 224 ms to respond. The two later visits took 104 ms each. The directory deduplicates the local number. Different locations therefore have different lists and heights. Moving Regina to second or fourth in a phone-only run reproduced the delay. A trace of a slow opening showed a 138 ms raster operation in Chrome's GPU process. A second opening in the same browser lacked that pause. Tracing adds overhead and the trace alone cannot establish the exact graphics operation responsible.
+
+I tested the lighting separately from layout, scroll, blur and scale. Removing the blur made little difference. Square corners loaded quickly and lost the shape shared by the controls. The version I kept puts the gradient and one-pixel highlight on the inner rectangle. Its parent clips the corners. At narrow widths the surrounding page darkens a little more. A 125 px shadow returns once the sheet reaches its width limit. The radius, 97% starting scale, 320 ms opening, X and escape routes are unchanged. [Compare the movement with the Mac mini sheet](http://127.0.0.1:4322/docs/optical/motion.html#call).
+
+### Paired mobile launches
+
+Alternated which of `98520f2` and `e643ebf` opened first over eight rounds, with a fresh Chrome process per build in each round. Each process made two visits with separate caches and the [same phone settings](../performance.md). Four rounds started at home and four in Regina. The numbers below are Event Timing durations for the first click on Call in ms. The [readings](../../tests/results.json) retain both clicks and whole-visit INP separately under `lab.callComparison`.
+
+| First visit | Before | After | Median before / after |
+| --- | --- | --- | --- |
+| Home | 304, 288, 328, 304 | 104, 120, 120, 104 | 304 / 112 |
+| Regina | 320, 288, 384, 320 | 216, 168, 200, 184 | 320 / 192 |
+| Combined | Eight over 200 ms | One over 200 ms | 312 / 144 |
+
+The median wait from processing to presentation fell from 216 to 69 ms. The second visits had medians of 176 and 112 ms. When home came second it went from 120 to 128 ms. The evidence is strongest for the first visit. A direct arrival at Regina can still be slower than a visit within a session.
+
+### Matching the list and the light
+
+The [four portrait and two landscape views](revisions/12-call.webp) show home before and after, Regina before and after, then the start and end of the new Cobourg list in landscape. The comparison covered 12 page and viewport combinations in each of Chrome, WebKit and Firefox. Sizes and positions of the panel and its links matched in all 36 pairs. Each of the 12 scrollable panels reached the final number. Across the interior, inset 12 px from the edges, the largest difference in one eight-bit channel was five levels. The visible difference is mainly behind the sheet.
+
+I refreshed the phone and desktop Call images and both related contact sheets. The walkthroughs and gesture clip show the same movement with the earlier shadow. Use the updated images for the final light. The [contrast check](../accessibility.md#contrast) includes focus and the lower edge of the list.
+
+## Checking the pages against the gallery before the tablet revision
+
+I recaptured all 31 destinations at desktop and phone sizes after the script-delay, menu and Call changes. The originals used by the gallery matched its 62 full pages and 62 openings byte for byte. Compared the new 124 files with those originals. The [page comparison](../../scripts/compare-pages.mjs) reported matching heights throughout and no rows over its visual-change threshold.
+
+Every phone image matched the corresponding gallery file exactly. Desktop had 20 differing full pages and 12 differing openings. I decoded the images and examined crops around the largest changes on the 20 full pages at actual size. The largest observed difference was 13 levels in an eight-bit colour channel. One pixel across the full-page comparisons differed by more than 12 levels in any channel. The largest page mean, computed from the maximum channel difference of each pixel, was under 0.008 levels. The most visible differences affected letter edges and the footer mark. I found no change to the layout or a missing element. Retained the gallery images of the pages and refreshed the open Call state separately.
+
+## Final owner pass · less motion on everyday links
+
+At 759 × 728 the opening previously filled the entire viewport, followed by three stacked sections over 800 px each. The [comparison](revisions/13-tablet.webp) shows the after-hours example at the same width on each side. The earlier photo and story were 1,098 px tall. The revision places the picture and title beside the conversation in 688 px. The next panel reverses the alignment and takes 495 px. The header takes 66 px instead of 80. The examples keep their full text and the body uses the same font size. On narrower phones the text and scene stay in reading order.
+
+Removed the letter roll from repeated directories, utility links, telephone links, service shortcuts, secondary controls and the footer. Retained it on primary actions, the two desktop editorial links and principal service names. The large title, glass and shield keep their own movement. See [the component study](http://127.0.0.1:4322/docs/optical/motion.html#action).
+
+Chrome, WebKit and Firefox showed no horizontal overflow in 42 final home views. The same position and size checks include 759 × 728 and 774 × 728. At each of five intermediate widths in each browser, I opened and dismissed Menu, changed the illustrated example twice and returned to Home. The 14 Chrome pixel comparisons sampled 2,095 text regions. The lowest normal-text contrast was 8.09 to 1.
+
+I recaptured 62 full pages and 62 first screens at 390 and 1440 px and refreshed the [gallery](http://127.0.0.1:4322/#pages) and its control stills. All the full-page heights matched in this last comparison. The films predate the tablet layout and the quieter links. They show the earlier header tone and more letter movement. The gallery stills and live preview take precedence for these details.

@@ -32,17 +32,26 @@ The expanded check covered all 31 routes at all 13 sizes. It found two new failu
 | Check after correction | Minimum in the sample |
 | --- | --- |
 | 403 page views, 28,784 measured text rectangles | 5.65:1 |
+| Open Call panel, 1,953 visible text rectangles across 135 cases | 7.52:1 for ordinary text and 15.62:1 for large text |
 | Six paused opening states at five widths, 4,362 rectangles | 8.09:1 |
 | [Solid letter interiors](../scripts/check-surface-contrast.mjs), 40 checks with controls, the monitoring line and glass footer | 18.33:1 on the active example control, 8.09:1 on the monitoring description and 5.89:1 in the name |
 | [Fill reversal](../scripts/check-control-contrast.mjs), half-millisecond increments through five controls in both directions on two dark grounds | 6.65:1 |
 | [Camera caption](../scripts/check-video-contrast.mjs), 104 frames at each width, entire text box including spaces | 7.25:1 at 320, 11.98:1 at 390, 15.43:1 at 844 in landscape and 15.60:1 at 1440 |
 
+I repeated the pixel method on the [revised panel](optical/review.md#matching-the-list-and-the-light) using transparency on the dialog text alone. I used Home, Regina and Cobourg at the 13 widths above and at 783 and 784 px, either side of the shadow change. Each combination had a fresh page for opening, another with keyboard focus on the first service and another with the last entry under the pointer. Reloading the same history entry can intentionally restore Call. Using separate pages kept every test independent. See `contrast.dialog` in the [measurements](../tests/results.json).
+
 ## Beyond colour
 
+- On Support and Answering locations the first number or city could move by more than 150 px when search started. [The three states](optical/revisions/10-directories.webp) show the old position, the revised position during loading and the working search. At 11 widths in each engine the links kept their positions. With scripts off each list is available directly.
+- On the [quote page](../src/pages/quote.astro), the six initial links lead directly to contacts. If scripting arrives while a choice has focus, focus follows it into the group of radio buttons. Space selects the service. With scripting blocked, the direct links stay in place and the example worksheet stays unavailable. See the [delayed-load comparison](optical/revisions/09-before-scripts.webp).
 - The door schedule allows tapping the cards or their fixed role choices. The three native radios carry one accessible name apiece, each with one linked schedule. Decorative copies of the cards are hidden from the accessibility tree. Checks in all three engines found exactly Staff, Tenant and Contractor with the corresponding descriptions. Also tested keyboard selection and script-free touch. Actual speech output still needs a human check.
 - On enlarged text the return edge of a guide chevron extended past its link. The updated link reserves clearance. The phone menu has an inert closing state so an immediate Tab cannot enter a visually departing link. Opening with the keyboard exposes the target immediately.
 - [Phone tap comparison](optical/revisions/05-touch.webp) shows how the button silhouette survives release. A native focus ring or a deliberate 3 px outline remains in place. A separate check takes all three visible access cards through three roles at ten sizes and tests whether their centres are reachable.
 - Reduced motion skips the optional light changes, unrolling headings, changing picture masks, frame sequences and decorative scroll movement. Each choice and all useful instructions remain. [Motion details](motion.md) cover interruptions, fallback views and connection settings.
+
+## Final window checks
+
+After the layout and motion changes the [additional inspection](optical/review.md#final-owner-pass--less-motion-on-everyday-links) covered 14 home sizes on three engines and 2,095 Chrome text regions. I checked both sides of the intermediate layout, the preview window and the larger portrait layout. Headings and links remained visible. The wider matrix above came from the preceding full run.
 
 ## Still needed
 

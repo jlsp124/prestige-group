@@ -189,3 +189,39 @@ A held touch missed the browser's rectangle. Touchstart, click and frame traces 
 A dark glyph briefly remained on a returning dark button during an interrupted press. The ink and fill now use the same 185 ms curve and reverse together. The [control probe](../../scripts/check-control-contrast.mjs) samples the two directions at half-millisecond steps on five controls on two dark grounds. Lowest calculated ratio 6.65 to 1. Checked manual interruptions at 35, 70, 95, 145 and 255 ms.
 
 Three engines passed the new checks for tap treatment and the visible pass controls. The latter check changes the active pass three times at each of ten sizes. Parked, hidden cards had been reported outside the viewport in the first matrix run. Verify a real hit at the centre of every visible pass. Static page width still counts every box that can force horizontal scroll. The enlarged guide chevron now sits inside the link, including its outer corner.
+
+### Follow-up · private gallery and input cost
+
+After the three core revisions, the owner's comments prompted a second inspection of lettering, actual hand movements, the room around controls, menu continuity and the shield material. [The gallery](../../docs/optical/index.html) brings together the 31-page contact sheets, two walkthroughs and selected comparisons. Its [48 linked studies](../../docs/optical/motion.html#menu) record an observed gesture, live URL, award evidence, colours, timing and alternatives. Reference clips stay in the original ignored research folder.
+
+I returned to `017409c` in a separate local directory and rendered both before and after controls at twice their display size. A mouse hovering in a phone viewport had made an unselected service look filled after a validation attempt. Retook the mobile controls with actual browser touch events. Reviewed both [the open menu](../../docs/optical/revisions/08-menu.webp) and the lettering in the worksheet alongside the originals.
+
+Across the first 279-visit lab pass, thirteen of the 186 phone observations had an interaction cost above 200 ms. On the answering page three repeat runs exceeded that threshold. Removing background blur or halving the number of lines gave inconsistent results. A first trial of the call on touch draws the 21 curves, saving the route pulses for a selection. Direct paths removed the extra SVG instance trees. [The fifth inspection](../../docs/optical/review.md#fifth-inspection--the-first-tap-and-what-changes-after-it) records the 126 matched frame pairs and the spread in throttled results.
+
+An interaction that cannot set up WebGL 2 skips the 43.8 kB reflection map. A separate manual probe used the browser's context-loss extension on the 1007 px canvas during a stroke. The still remained loaded and the next service focus ran the registered light sweep. The sweep cleared. The regression test can also dispatch the loss event without a graphics driver.
+
+### Follow-up · page-specific styles
+
+The 25 addresses behind one catch-all template had received the same group of styles. The first alternative separated 13 location pages, four service overviews and eight guides. The 231 export files outside Astro's asset directory matched after removing generated style references, module hashes, scope tokens and whitespace. The first rendering nevertheless gave the film a grey provider line. The camera introduction was 65 px wider than intended at 768 px. Moved the local colour and line length onto the introduction and a shared component property. Added assertions against both. Repeated the browser comparison on 248 pages and widths with scripts disabled. [The contact line](../../docs/optical/revisions/08-ink.webp) is restored.
+
+Before adopting the scoped selector-parser update, compared the two installed dependency trees on three SVG inputs and two module loaders. With equal source line endings the two trial builds produced 267 identical files. A fresh offline checkout of the finished application at `05df1d0` produced the same 270 files as the local working copy after splitting the styles. See [verification and limitations](../../tests/evidence.md).
+
+### Follow-up · keep service choices ready
+
+The second complete lab sweep exposed a quote-page movement that usually disappeared before capture. I deferred the script, preserved six direct choices during start-up and carried focus across the handover to the radio group. At 390 px the position change fell from 309 px to zero. The [delayed-start comparison](../../docs/optical/revisions/09-before-scripts.webp) documents both versions. All six controls and their neighbours held their positions at the 30 engine and width combinations checked.
+
+A separate set of touch probes tested the Business switch after closing Menu. Cutting blur, closing immediately or disabling the section entrance still produced slow taps. Two rules on the body were causing the browser to restyle hundreds of elements on focus changes. Moved both to the header in `87c9c3b`. The [repeat traces and paired measurements](../../docs/optical/review.md#eighth-inspection--tapping-just-after-closing-menu) were taken separately. All three engines kept the opening animation and exposed the first page link as soon as Tab reached it.
+
+### Follow-up · cold browsers
+
+Holding client scripts across the site caught two more changes in the first useful links on a phone. Preserved their positions and the keyboard target on Support and Answering locations. Held the caption positions while Play and the second camera illustration become available. [Three stages of the directory](../../docs/optical/revisions/10-directories.webp) show the earlier version while waiting, the revised version while waiting and the active search.
+
+A fresh Chrome process spent over 200 ms on the first opening of Services. In the [timing study](../../docs/optical/review.md#measuring-the-opening) I compared eight cold starts per version, alternating build order. Preserved the original design and released the photographs on their existing stagger. All 75 synchronised comparisons of the header and sheet matched. Kept the revision in `98520f2`. The [frame study](../../docs/optical/revisions/11-menu-timing.webp) and [whole-site tests](../../tests/evidence.md) address different questions.
+
+### Follow-up · Call from a fresh browser
+
+Repeated phone timings showed that arriving at a city directly could be slower than opening Call after another page. Tested the shadow, blur, lighting, motion and dimensions separately. Kept the curve, highlight, blur and scale. Moving the gradient inside the panel and giving narrow screens a darker backdrop brought the [median first tap](../../docs/optical/review.md#paired-mobile-launches) from 312 to 144 ms. One of the eight fresh arrivals remained above 200 ms. Compared [portrait and landscape](../../docs/optical/revisions/12-call.webp) and all 36 matched views. See the [text contrast check](../../docs/accessibility.md#contrast).
+
+### Owner pass · preview window and lettering
+
+The owner asked for more of the page in view and fewer repeated text effects. At 759 px I put the story beside its image, reversed the next section and reduced the compact header. Kept the type roll for lead actions, two desktop navigation links and service choices. The [side-by-side inspection](../../docs/optical/review.md#final-owner-pass--less-motion-on-everyday-links) records the sizes, new checks and the limits of the earlier recordings. Source `e2b4b87`. Gallery `24fdd04`.
