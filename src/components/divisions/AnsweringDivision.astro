@@ -65,4 +65,10 @@ const { page } = Astro.props;
 </section>
 <script>
   import '../../scripts/switch';
+  const example=document.querySelector('.call-example');
+  if (example) {
+    const route = () => example.setAttribute('data-routing','');
+    example.querySelector('.call-example__options')?.addEventListener('click',route,{once:true});
+    example.addEventListener('change',route,{once:true});
+  }
 </script>

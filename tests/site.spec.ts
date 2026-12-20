@@ -1258,6 +1258,32 @@ test("installation questions keep the shop and its caption in sync", async ({ pa
   }
 });
 
+test("the signal draws first on touch and follows both telephone routes on selection",async ({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,viewport:{width:390,height:844},deviceScaleFactor:2,
+    reducedMotion:'no-preference',hasTouch:true,isMobile:browser.browserType().name()!=='firefox'});
+  try {
+    await blockOffSite(ctx,baseURL);
+    const page=await ctx.newPage();
+    await page.goto('/answering/');
+    const read=(mode:string)=>page.locator('.call-wave__mode--'+mode).evaluate(el=>
+      ['.voice-fan','.voice-light','.call-wave__trace','.stop-1 circle'].map(s=>getComputedStyle(el.querySelector(s)!).animationName));
+    const journey=['voice-open','voice-pass','voice-route','voice-stop'];
+    const still=['none','none','none','none'];
+    const touch=await page.evaluate(()=>matchMedia('(hover:none)').matches);
+    expect(await read('routine')).toEqual(touch?['voice-open','none','none','none']:journey);
+    await page.getByRole('radio',{name:'Urgent call',exact:true}).tap();
+    expect(await read('urgent')).toEqual(journey);
+    await expect(page.locator('.call-destination')).toContainText('Technician');
+    await page.getByRole('radio',{name:'Routine call',exact:true}).tap();
+    expect(await read('routine')).toEqual(journey);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await expect.poll(()=>read('routine')).toEqual(still);
+    await page.getByRole('radio',{name:'Urgent call',exact:true}).tap();
+    expect(await read('urgent')).toEqual(still);
+    await expect(page.locator('.call-destination').getByText('Technician')).toBeVisible();
+  } finally { await ctx.close(); }
+});
+
 test("example calls and shift changes keep their destinations through interruption", async ({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/answering/');

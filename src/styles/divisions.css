@@ -215,21 +215,24 @@
   }
   .call-example:has([value=routine]:checked) .call-wave__mode--routine,
   .call-example:has([value=urgent]:checked) .call-wave__mode--urgent {
-    --draw-voice:voice-open;
-    --send-voice:voice-pass;
-    --ring-voice:voice-stop;
-    --route-voice:voice-route;
+    & .voice-fan { animation:voice-open 920ms cubic-bezier(.22,.09,.31,1); }
+    & .voice-light { animation:voice-pass 1180ms cubic-bezier(.24,.06,.47,1) 76ms; }
+    & .call-wave__trace { animation:voice-route 1100ms cubic-bezier(.32,.15,.38,1) 106ms backwards; }
+    & .call-stop circle:first-child {
+      transform-origin:center;
+      transform-box:fill-box;
+      animation:voice-stop 430ms var(--ease);
+    }
+    & .stop-1 circle:first-child { animation-delay:450ms; }
+    & .stop-2 circle:first-child { animation-delay:957ms; }
   }
-  .voice-fan { animation:var(--draw-voice,none) 920ms cubic-bezier(.22,.09,.31,1); }
-  .voice-light { animation:var(--send-voice,none) 1180ms cubic-bezier(.24,.06,.47,1) 76ms; }
-  .call-wave__trace { animation:var(--route-voice,none) 1100ms cubic-bezier(.32,.15,.38,1) 106ms backwards; }
-  .call-stop circle:first-child {
-    transform-origin:center;
-    transform-box:fill-box;
-    animation:var(--ring-voice,none) 430ms var(--ease);
+  /* On touch, draw the wave on arrival. Save the separate trip to the
+     operator and destination for the visitor's first deliberate choice. */
+  @media (hover:none) {
+    .call-example:not([data-routing]) .call-wave .call-wave__mode {
+      & .voice-light, & .call-wave__trace, & .call-stop circle:first-child { animation:none; }
+    }
   }
-  .stop-1 circle:first-child { animation-delay:450ms; }
-  .stop-2 circle:first-child { animation-delay:957ms; }
   @keyframes voice-open {
     from { stroke-dasharray:1; stroke-dashoffset:1; }
     to { stroke-dasharray:1; stroke-dashoffset:0; }
