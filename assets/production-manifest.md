@@ -4,6 +4,8 @@ Updated 25 December 2026. The stock photographs and illustrative scenarios show 
 
 ## Identity and typography
 
+- [Manrope](../public/fonts/manrope.woff2) for site copy and navigation. Copyright 2018 The Manrope Project Authors. [Fontsource Variable 5.3.2](https://www.npmjs.com/package/@fontsource-variable/manrope/v/5.3.2), unmodified Latin variable normal, weights 200–800, 24,532 bytes. SHA-256 `8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e`. The [SIL Open Font License 1.1](../public/font-licenses/manrope-OFL.txt) is included with the local export. Geist remains the face of the wordmark.
+
 - The site uses the live [Prestige Group wordmark](../src/components/Brand.astro) and a compact two-letter [tab icon](../public/wordmark.svg). The [physical-signage study](../experiments/infrared/retired/review-mark.svg) remains on file. No authoritative production logo file was supplied. The proposed P and its derivatives have been retired.
 - [Geist](../public/fonts/geist.woff2), copyright 2024 The Geist Project Authors. [Fontsource Variable 5.3.1](https://www.npmjs.com/package/@fontsource-variable/geist/v/5.3.1), unmodified Latin variable normal, weights 100–900, 29,400 bytes. SHA-256 `19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1`. Include the [SIL Open Font License 1.1](../public/font-licenses/geist-OFL.txt). No remote font requests.
 

@@ -12,15 +12,11 @@ const symbols: Record<Division, string> = {
 <nav class="service-index" aria-label="Choose a service">
   {(Object.keys(divisions) as Division[]).map(key => (
     <>
-      <a tabindex="0" class="direct" href={divisions[key].href} data-service={key}>
+      <a tabindex="0" class="direct" href={divisions[key].href} data-service={key} aria-label={divisions[key].label}>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
           <path d={symbols[key]} />
         </svg>
-        <span>
-          {key === 'monitoring' ? <><span class="service-index__extra">Alarm and video </span>monitoring</>
-            : key === 'answering' ? <><span class="service-index__extra">Telephone </span>answering</>
-            : divisions[key].label}
-        </span>
+        <span>{key === 'monitoring' ? 'Monitoring' : key === 'answering' ? 'Answering' : divisions[key].label}</span>
       </a>{' '}
     </>
   ))}

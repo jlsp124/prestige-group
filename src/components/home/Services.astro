@@ -5,25 +5,25 @@ import { serviceIndex } from '../../content/home';
 import { divisions } from '../../content/site';
 ---
 <section class="home-services paper" id="services" aria-labelledby="services-title" tabindex="-1">
-  <div class="wrap">
-    <div class="intro-pair">
+  <div class="services-frame">
+    <div class="wrap">
       <h2 id="services-title">Find the right service</h2>
-      <p class="lead">Already a customer? <a tabindex="0" href="/support/">Look up the name on your bill.</a></p>
+      <nav class="service-list" data-choices aria-label="Compare services">
+        {serviceIndex.map(({division,image,summary}, i) => (
+          <a tabindex="0" class="service-choice" href={divisions[division].href} data-choice={image}>
+            <span class="choice-photo" aria-hidden="true" data-picture={image} data-selected={i===0 || undefined}>
+              <Photo image={image} alt="" choice={i===0 ? 'first' : 'alternate'} />
+            </span>
+            <span class="choice-text">
+              <strong data-label>{divisions[division].label}</strong>
+              <span>{summary}</span>
+            </span>
+            <Arrow size={22} />
+          </a>
+        ))}
+      </nav>
+      <p class="service-help">Already a customer? <a tabindex="0" href="/support/">Find your provider</a></p>
     </div>
-    <nav class="service-list" data-choices aria-label="Compare services">
-      {serviceIndex.map(({division,image,summary}, i) => (
-        <><a tabindex="0" class="service-choice" href={divisions[division].href} data-choice={image}>
-          <span class="choice-photo" aria-hidden="true" data-picture={image} data-selected={i===0 || undefined}>
-            <Photo image={image} alt="" choice={i===0 ? 'first' : 'alternate'} />
-          </span>
-          <span class="choice-text">
-            <strong data-label>{divisions[division].label}</strong>{' '}
-            <span>{summary}</span>
-          </span>
-          <Arrow size={24} />
-        </a>{' '}</>
-      ))}
-    </nav>
   </div>
 </section>
 <script>

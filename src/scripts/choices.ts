@@ -1,6 +1,9 @@
+import { followFrames } from './frames';
+
 // Every choice is a link. Wait for its illustration without ever delaying navigation.
 // A slow decode must not overwrite the visitor's newer selection.
 for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
+  const section = root.closest<HTMLElement>('.home-services');
   const frames = Array.from(root.querySelectorAll<HTMLElement>('[data-picture]'));
   const links = root.querySelectorAll<HTMLAnchorElement>('[data-choice]');
   let active = frames.find(frame => frame.hasAttribute('data-selected'));
@@ -41,6 +44,12 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
     lastLink = link;
     void choose(link);
   };
+  if (section) {
+    root.dataset.preview = '';
+    followFrames(section, links.length, i => {
+      if (!root.matches(':has(:focus-visible)')) select(links[i]);
+    }, true);
+  }
   // WebKit can emit a stationary pointermove after decoding a picture.
   // A repaint must not undo a newer keyboard selection.
   let pointerX: number | undefined;
@@ -54,7 +63,8 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-choices]')) {
       pointerY = event.clientY;
       select(link);
     };
-    link.addEventListener('pointerenter', point);
+    // Scrolling the list under a still pointer must not select a second row.
+    if (!section) link.addEventListener('pointerenter', point);
     link.addEventListener('pointermove', point, {passive:true});
     link.addEventListener('focus', () => select(link));
   }

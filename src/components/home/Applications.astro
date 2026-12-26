@@ -4,30 +4,32 @@ import Arrow from '../Arrow.astro';
 import { settings } from '../../content/home';
 ---
 <section class="applications" aria-labelledby="applications-title">
-  <div class="wrap">
-    <div class="application-heading">
-      <h2 id="applications-title">At home and on the job</h2>
-      <fieldset data-switch>
-        <legend class="sr-only">Choose a situation</legend>
-        {settings.map(({label}, i) => (
-          <><label class="option">
-            <input class="option-input" type="radio" name="setting" id={'setting-'+i} aria-controls={'example-'+i} checked={i === 0} />
-            <span>{label}</span>
-          </label>{' '}</>
+  <div class="applications-frame">
+    <div class="wrap">
+      <div class="application-heading">
+        <h2 id="applications-title">At home and on the job</h2>
+        <fieldset data-switch>
+          <legend class="sr-only">Choose a situation</legend>
+          {settings.map(({label}, i) => (
+            <><label class="option">
+              <input class="option-input" type="radio" name="setting" id={'setting-'+i} aria-controls={'example-'+i} checked={i === 0} />
+              <span>{label}</span>
+            </label>{' '}</>
+          ))}
+        </fieldset>
+      </div>
+      <div class="applications-body">
+        {settings.map(({image,heading,body,href,action},i) => (
+          <article class="application" id={'example-'+i} aria-labelledby={'example-title-'+i}>
+            <Photo image={image} preview />
+            <div>
+              <h3 id={'example-title-'+i}>{heading}</h3>
+              <p>{body}</p>
+              <a class="text-link" href={href}>{action} <Arrow size={18} /></a>
+            </div>
+          </article>
         ))}
-      </fieldset>
-    </div>
-    <div class="applications-body">
-      {settings.map(({image,heading,body,href,action},i) => (
-        <article class="application" id={'example-'+i} aria-labelledby={'example-title-'+i}>
-          <Photo image={image} preview />
-          <div>
-            <h3 id={'example-title-'+i}>{heading}</h3>
-            <p>{body}</p>
-            <a class="text-link" href={href}>{action} <Arrow size={18} /></a>
-          </div>
-        </article>
-      ))}
+      </div>
     </div>
   </div>
 </section>

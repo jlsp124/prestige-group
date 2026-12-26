@@ -1,4 +1,5 @@
 import { motionEnabled } from './motion';
+import { followFrames } from './frames';
 
 // Native radios are the real controls. This temporary plate crosses the
 // space between them only when the next choice sits on the same line.
@@ -90,7 +91,7 @@ for (const group of document.querySelectorAll<HTMLElement>('[data-switch]')) {
     };
   }
 
-  group.addEventListener('change', () => {
+  const change = () => {
     const from = index;
     index = read();
     if (index<0 || from<0 || index===from) return;
@@ -99,6 +100,17 @@ for (const group of document.querySelectorAll<HTMLElement>('[data-switch]')) {
     clear();
     movePlate(previous,radios[index].getBoundingClientRect());
     movePhotograph(from,index);
+  };
+  const section = group.closest<HTMLElement>('.applications');
+  const follow = section && followFrames(section, radios.length, i => {
+    // Never scroll a focused link out of the accessibility tree.
+    if (section.querySelector('.application:focus-within') || radios[i].checked) return;
+    radios[i].checked = true;
+    change();
+  }, true);
+  group.addEventListener('change', () => {
+    change();
+    if (section?.hasAttribute('data-pinned')) follow?.(index);
   });
   addEventListener('pageshow', () => { index=read(); });
   addEventListener('pagehide',clear);

@@ -145,6 +145,106 @@ test("every primary choice is a first-screen tap target even with motion disable
   }
 });
 
+test('the borderless shortcuts and full service chooser fit below the header', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  for (const [width,height] of [[320,568],[375,667],[390,844],[768,1024],[1024,768],[1280,720],
+    [1366,690],[1440,900],[1534,791],[1670,868],[1901,988],[2560,1080]]) {
+    await page.setViewportSize({width,height});
+    await page.evaluate(async () => { await document.fonts.ready; scrollTo(0,0); });
+    const shortcuts = page.locator('.service-index');
+    await expect(shortcuts).toHaveCSS('border-top-width','0px');
+    await expect(shortcuts).toBeInViewport({ratio:.99});
+    if (width >= 1024) {
+      const bounds = await shortcuts.locator('a').evaluateAll(els => els.map(el => el.getBoundingClientRect()));
+      expect(bounds.at(-1)!.right - bounds[0].left).toBeLessThan(width * .75);
+      expect(Math.abs(width - bounds.at(-1)!.right - bounds[0].left)).toBeLessThan(2);
+    }
+    await page.locator('.opening .action').click();
+    const top = await page.locator('.masthead').evaluate(el=>el.getBoundingClientRect().bottom);
+    await expect(page.locator('.service-choice')).toHaveCount(4);
+    const failed = await page.locator('.home-services :is(h2,a)').evaluateAll((els, inset) =>
+      els.filter(el => {
+        const r=el.getBoundingClientRect();
+        return r.top < inset-1 || r.bottom > innerHeight+1 || r.height < 1;
+      }).map(el=>el.textContent), top);
+    expect(failed, width+' × '+height).toEqual([]);
+  }
+});
+
+test('the desktop service photographs and situations follow the document in both directions',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.mouse.move(5,5);
+  for (const [selector,items] of [
+    ['.home-services',['equipment','station','operator','worksite']],
+    ['.applications',['setting-0','setting-1','setting-2']],
+  ] as const) {
+    const section=page.locator(selector);
+    await expect(section).toHaveAttribute('data-pinned','');
+    const stops=await section.evaluate((el, count)=>{
+      const frame=el.firstElementChild!;
+      const start=scrollY+el.getBoundingClientRect().top-parseFloat(getComputedStyle(frame).top);
+      return Array.from({length:count},(_,i)=>start+i*(el.clientHeight-frame.clientHeight)/(count-1));
+    },items.length);
+    for (const i of [...items.keys(),...Array.from(items.keys()).reverse().slice(1)]) {
+      await page.evaluate(y=>scrollTo(0,y),stops[i]);
+      if (selector==='.home-services') {
+        await expect(section.locator('[data-selected]')).toHaveAttribute('data-picture',items[i]);
+        await expect(section.locator('.service-help')).toBeInViewport({ratio:.99});
+      } else await expect(section.locator('input:checked')).toHaveId(items[i]);
+    }
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('main [data-pinned]')).toHaveCount(0);
+});
+
+test('only a fast vertical pixel burst gets a shorter tail on the motion-enabled home page', async ({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  const sample = () => page.evaluate(()=>{
+    const area = document.querySelector('main')!;
+    const wheel = (deltaY:number, extra:WheelEventInit = {}) =>
+      area.dispatchEvent(new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true,...extra}));
+    const native = [
+      wheel(800,{ctrlKey:true}), wheel(800,{metaKey:true}), wheel(800,{deltaX:1000}),
+      wheel(3,{deltaMode:WheelEvent.DOM_DELTA_LINE}), wheel(1,{deltaMode:WheelEvent.DOM_DELTA_PAGE}),
+      wheel(120), wheel(-120),
+    ];
+    scrollTo(0,0);
+    // Synthetic input does not have a default browser scroll. Apply only
+    // deltas that the page explicitly left for the browser to consume.
+    for (const delta of [38,125,226,345,450,480,432,391,340,277,195,132,80,60,42,20,9,4]) {
+      if (wheel(delta)) scrollBy(0,delta);
+    }
+    return {native,reverse:wheel(-55),position:scrollY/innerHeight};
+  });
+  const on=await sample();
+  expect(on.native.every(Boolean) && on.reverse).toBe(true);
+  expect(on.position).toBeGreaterThan(.72);
+  expect(on.position).toBeLessThan(1.2);
+  // An expensive paint just before the peak must not turn one gesture into
+  // two. Set event times explicitly so this doesn't depend on the test host.
+  const delayed = await page.evaluate(()=>{
+    scrollTo(0,0);
+    let time = performance.now();
+    const area = document.querySelector('main')!;
+    for (const deltaY of [38,125,226,345,450,480,432,391,340,277,195,132,80,60,42,20,9,4]) {
+      const event = new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true});
+      time += deltaY === 480 ? 250 : 12;
+      Object.defineProperty(event,'timeStamp',{value:time});
+      if (area.dispatchEvent(event)) scrollBy(0,deltaY);
+    }
+    return scrollY/innerHeight;
+  });
+  expect(delayed).toBeCloseTo(on.position, 2);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('html')).toHaveAttribute('data-effects','off');
+  expect((await sample()).position).toBeGreaterThan(3);
+});
+
 test("the entrance keeps core headings and actions available during early paint", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 900 });
   for (const path of ["/", `${directory}kamloops/`]) {
@@ -2121,7 +2221,7 @@ test("entering a service keeps a single readable title without animating the let
   expect(await arrived()).toBeNull();
 });
 
-for (const font of ['geist']) {
+for (const font of ['geist','manrope']) {
   test(`a failed font keeps the static heading during service navigation (${font})`, async ({page,baseURL}) => {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.addInitScript(()=>{

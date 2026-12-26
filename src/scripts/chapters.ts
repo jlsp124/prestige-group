@@ -1,9 +1,7 @@
 import { motionEnabled } from './motion';
+import { followFrames } from './frames';
 
-// The document owns scrolling. Snap the contents of the frame, never wheel
-// or touch input. Browsers can coast past either end and restore positions.
 for (const section of document.querySelectorAll<HTMLElement>('.after-hours')) {
-  const frame = section.querySelector<HTMLElement>('.after-frame')!;
   const controls = section.querySelector<HTMLElement>('.story-controls')!;
   const chapters = Array.from(section.querySelectorAll<HTMLElement>('[data-journey] li'));
   // Avoid downloading both alternate scenes while visitors compare services.
@@ -22,9 +20,6 @@ for (const section of document.querySelectorAll<HTMLElement>('.after-hours')) {
   const arrows = section.querySelectorAll<HTMLButtonElement>('[data-move]');
   const last = chapters.length - 1;
   let current = -1;
-  let travel = 0;
-  let inset = 0;
-  let request = 0;
   const select = (index: number) => {
     if (current === index) return;
     if (index && template.isConnected) load();
@@ -40,36 +35,10 @@ for (const section of document.querySelectorAll<HTMLElement>('.after-hours')) {
     arrows[0].setAttribute('aria-disabled', String(index === 0));
     arrows[1].setAttribute('aria-disabled', String(index === last));
   };
-  const read = () => {
-    request = 0;
-    if (!travel) return;
-    const distance = inset - section.getBoundingClientRect().top;
-    const position = Math.max(0, Math.min(last, last * distance / travel));
-    // A little tolerance at each midpoint filters trackpad bounce.
-    if (Math.abs(position - current) > .54) select(Math.round(position));
-  };
-  const queue = () => { if (!request) request = requestAnimationFrame(read); };
-  const measure = () => {
-    inset = parseFloat(getComputedStyle(frame).top);
-    const fits = frame.offsetHeight + inset <= innerHeight + 1;
-    const pin = fits && motionEnabled() && matchMedia('(height > 31rem)').matches;
-    section.toggleAttribute('data-pinned', pin);
-    travel = pin ? section.offsetHeight - frame.offsetHeight : 0;
-    if (travel) addEventListener('scroll', queue, { passive: true });
-    else removeEventListener('scroll', queue);
-    read();
-  };
-  const go = (index: number) => {
-    if (index < 0 || index > last) return;
-    if (!travel) return select(index);
-    const start = scrollY + section.getBoundingClientRect().top - inset;
-    // The image and indicator carry the motion while the frame is pinned.
-    // Completing that invisible scroll immediately lets the next gesture
-    // leave the frame, even on a rapid click followed by a wheel event.
-    const pinned = scrollY >= start - 1 && scrollY <= start + travel + 1;
-    if (pinned) select(index);
-    window.scrollTo({ top: start + travel * index / last, behavior: pinned ? 'instant' : 'smooth' });
-  };
+  select(0);
+  controls.hidden = false;
+  section.dataset.ready = '';
+  const go = followFrames(section, chapters.length, select);
   for (const button of arrows) button.onclick = () => go(current + Number(button.dataset.move));
   markers.forEach((marker, i) => marker.onclick = () => go(i));
   controls.addEventListener('keydown', event => {
@@ -77,14 +46,6 @@ for (const section of document.querySelectorAll<HTMLElement>('.after-hours')) {
     event.preventDefault();
     go(current + (event.key === 'ArrowRight' ? 1 : -1));
   });
-  select(0);
-  controls.hidden = false;
-  section.dataset.ready = '';
-  measure();
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(frame);
-  addEventListener('resize', measure);
-  addEventListener('pageshow', measure);
-  addEventListener('prestige:motion', measure);
 }
 
 // The page starts readable. Set a short exposure only at the leading edge

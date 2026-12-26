@@ -11,7 +11,7 @@ const types = {
   '.svg':'image/svg+xml', '.woff2':'font/woff2'
 };
 const host = '127.0.0.1:4322';
-const publicFiles = ['/public/fonts/geist.woff2','/public/wordmark.svg'];
+const publicFiles = ['/public/fonts/geist.woff2','/public/fonts/manrope.woff2','/public/wordmark.svg'];
 const files = /^\/docs\/optical\/(?:(?:index|motion)\.html|(?:motion|review)\.css|(?:motion|review|review-data|studies)\.js|(?:screens|openings)\/(?:desktop|phone)\/[a-z0-9-]+\.webp|(?:before|actions)\/(?:desktop|phone)\/[a-z0-9-]+\.jpg|sheets\/[a-z0-9-]+\.jpg|(?:gestures|films)\/[a-z0-9-]+\.mp4|revisions\/[a-z0-9-]+\.webp)$/;
 const reference = /^\/references\/captures\/encore\/clips\/[a-z0-9-]+\.mp4$/;
 const server = createServer((req,res)=>{

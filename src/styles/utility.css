@@ -8,10 +8,10 @@
   --utility-edge-light: var(--outline);
 }
 .utility-page .utility-title {
-  font-size:clamp(2.4rem,5.9vw,6.84rem);
-  font-weight:445;
-  line-height:1.075;
-  letter-spacing:-.046em;
+  font-size:var(--title-size);
+  font-weight:400;
+  line-height:1.125;
+  letter-spacing:-.012em;
   margin-inline-start:-.033em;
 }
 .utility-page .utility-heading-title {

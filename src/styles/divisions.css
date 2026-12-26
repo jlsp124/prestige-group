@@ -77,7 +77,7 @@
   padding-block:var(--space) clamp(4rem, 7vw, 8rem);
   max-width:62%;
 }
-.monitoring-hero h1 { max-width:15ch; font-size:clamp(3rem,5.7vw,6.2rem); }
+.monitoring-hero h1 { max-width:15ch; }
 .monitoring-hero .service-intro { max-width:min(45vw,36rem); }
 .monitoring-hero .interior-lead { color:#d0d2d6; }
 .monitoring-options__links { margin-top:var(--space); border-top:1px solid var(--line); }

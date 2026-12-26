@@ -2,6 +2,13 @@
 @import './motion.css';
 
 @font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
   font-family: Geist;
   src: url('/fonts/geist.woff2') format('woff2');
   font-weight: 100 900;
@@ -24,12 +31,14 @@
   --signal: #e9424b;
   --accent: #ff858b;
   --focus: #9bccff;
-  --body: Geist, Arial, sans-serif;
-  --display: Geist, Arial, sans-serif;
-  --edge: max(clamp(20px, 6vw, 9rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --body: Manrope, Arial, sans-serif;
+  --display: var(--body);
+  /* Short laptop windows get a type scale that accounts for their height. */
+  --title-size:clamp(2.75rem,min(7.85svh, 4.4svh + 1.68vw, 5.85vw),5.65rem);
+  --edge: max(clamp(1.25rem, min(7.1svh, 6vw), 8rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --max-wrap: 102rem;
   --gutter: max(var(--edge), (100vw - var(--max-wrap)) / 2);
-  --nav-height: clamp(5rem, 6.4vw, 6.375rem);
+  --nav-height: clamp(4.375rem, 9.65svh, 6.375rem);
   --safe-top: env(safe-area-inset-top, 0px);
   --header-box: calc(var(--nav-height) + var(--safe-top));
   --scroll-offset: var(--header-box);
@@ -37,9 +46,9 @@
   --space: clamp(2.8rem, 4.9vw, 5.85rem);
   --gap: clamp(1.85rem, 4.45vw, 5.25rem);
   --five-columns: calc((100% - var(--gap)) * 5 / 12);
-  --lead: clamp(1.15rem, 1rem + .42vw, 1.54rem);
+  --lead: clamp(1.08rem, .94rem + .45svh, 1.36rem);
   --small: clamp(.94rem, .86rem + .18vw, 1.09rem);
-  --control: clamp(1rem, .94rem + .22vw, 1.23rem);
+  --control: clamp(1rem, .89rem + .22svh, 1.2rem);
   --ease: cubic-bezier(.2,.68,.22,1);
   --settle: cubic-bezier(.28,.02,.16,1);
   --feedback: 120ms;
@@ -95,16 +104,16 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--surface);
-  font: 400 clamp(1.0625rem, .96rem + .22vw, 1.24rem)/1.59 var(--body);
-  letter-spacing: -.01em;
+  font: 420 clamp(1rem, .92rem + .2vw, 1.2rem)/1.55 var(--body);
+  letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
 }
 h1,h2,h3,h4,h5,h6,p,figure,blockquote { margin: 0; }
 h1,h2,h3,h4,h5,h6 { font-family: var(--display); text-wrap: balance; }
-h1 { font-size: clamp(2.25rem, 6.05vw, 6.95rem); font-weight: 445; line-height: 1.065; letter-spacing: -.048em; }
-h2 { font-size: clamp(1.94rem, 4.35vw, 5rem); font-weight: 445; line-height: 1.11; letter-spacing: -.045em; }
-h3 { font-size: clamp(1.5rem, 2.35vw, 2.65rem); font-weight: 470; line-height: 1.16; letter-spacing: -.036em; }
+h1 { font-size:var(--title-size); font-weight:400; line-height:1.125; letter-spacing:-.012em; }
+h2 { font-size:clamp(1.94rem,min(4.15vw,5.65svh),4.3rem); font-weight:420; line-height:1.16; letter-spacing:-.024em; }
+h3 { font-size:clamp(1.45rem,min(2.35vw,3.75svh),2.55rem); font-weight:470; line-height:1.2; letter-spacing:-.02em; }
 h4 { font-size: clamp(1.32rem, 1.68vw, 1.875rem); font-weight: 510; line-height: 1.21; letter-spacing: -.026em; }
 h5 { font-size: clamp(1.125rem, 1.39vw, 1.44rem); font-weight: 560; line-height: 1.3; letter-spacing: -.016em; }
 h6 { font-size: clamp(1rem, 1.21vw, 1.25rem); font-weight: 590; line-height: 1.38; letter-spacing: -.008em; }

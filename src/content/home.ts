@@ -8,10 +8,10 @@ export const opening = {
 };
 
 export const serviceIndex: { division: Division; summary: string; image: ImageKey }[] = [
-  { division: 'security', summary: 'Install an alarm, see who’s at the door or give staff access to a building.', image: 'equipment' },
-  { division: 'monitoring', summary: 'Have an operator check alarm signals and review video from connected cameras.', image: 'station' },
-  { division: 'answering', summary: 'Give callers a person to speak to after hours or when your line is busy.', image: 'operator' },
-  { division: 'safety', summary: 'Schedule check-ins and decide who gets a call if a worker misses one.', image: 'worksite' },
+  { division: 'security', summary: 'Install alarms, cameras and door controls.', image: 'equipment' },
+  { division: 'monitoring', summary: 'Operators check alarms and review live video.', image: 'station' },
+  { division: 'answering', summary: 'Have someone take your calls after hours.', image: 'operator' },
+  { division: 'safety', summary: 'Set up check-ins for people working alone.', image: 'worksite' },
 ];
 
 export const afterHours = [

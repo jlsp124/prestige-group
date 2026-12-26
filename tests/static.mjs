@@ -47,6 +47,7 @@ test("the concept export has no client brief, source bundle or reference-capture
 test("the artwork, station, type, property film and installation photos stay within budget", () => {
   const photographs = [
     ["fonts/geist.woff2", 32],
+    ["fonts/manrope.woff2", 25],
     ["images/valley-portrait.avif", 105],
     ["images/valley-portrait.webp", 165],
     ["images/valley-640.avif", 30],
