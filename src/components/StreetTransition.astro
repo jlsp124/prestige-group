@@ -33,7 +33,7 @@
       // snapshot from the directory covers it during the transition.
       const image = plate || (!departing && images[0]);
       if (!image) return transition.skipTransition();
-      image.style.viewTransitionName = 'city-glass';
+      image.style.viewTransitionName = 'city-map';
       const clear = () => image.style.removeProperty('view-transition-name');
       transition.finished.then(clear,clear);
     };
@@ -44,14 +44,14 @@
 <style is:global>
 /* On a directory-to-location visit, a decoded street illustration can
    change scale and position between ordinary, fully navigable documents. */
-:root::view-transition-group(city-glass) {
+:root::view-transition-group(city-map) {
   animation-duration:610ms;
   animation-timing-function:cubic-bezier(.48,.02,.23,1);
   z-index:1;
 }
-:root::view-transition-image-pair(city-glass) { isolation:isolate; }
-:root::view-transition-old(city-glass) { animation:trade-out 520ms var(--ease) forwards; mix-blend-mode:normal; }
-:root::view-transition-new(city-glass) { animation:trade-in 520ms var(--ease) both; mix-blend-mode:normal; }
+:root::view-transition-image-pair(city-map) { isolation:isolate; }
+:root::view-transition-old(city-map) { animation:trade-out 520ms var(--ease) forwards; mix-blend-mode:normal; }
+:root::view-transition-new(city-map) { animation:trade-in 520ms var(--ease) both; mix-blend-mode:normal; }
 :root::view-transition-group(root) { animation-duration:365ms; }
 :root::view-transition-new(root) { animation:arrive-city 415ms cubic-bezier(.4,0,.12,1) both; mix-blend-mode:normal; }
 :root::view-transition-old(root) { animation:none; mix-blend-mode:normal; }

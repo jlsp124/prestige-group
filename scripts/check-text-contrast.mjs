@@ -18,11 +18,6 @@ function textBoxes() {
   while (walker.nextNode()) {
     const node = walker.currentNode;
     const el = node.parentElement;
-    // The decorative glass "404" has image fill. The adjacent H1 names the error.
-    if (el.matches('.missing-art .four[aria-hidden="true"]')) continue;
-    // This link uses a picture clipped to type, so the CSS colour alone
-    // cannot measure it. check-surface-contrast samples the rendered ink.
-    if (el.closest('.signature .brand__text')) continue;
     if (!node.textContent.trim() || el.closest('script,style,svg,template,.skip,.sr-only,.utility-sr,[hidden],details:not([open]) > :not(summary)')) continue;
     if (!el.getClientRects().length) continue;
     const css = getComputedStyle(el);
@@ -45,7 +40,7 @@ async function inspect(page,path,width,height,time) {
     await page.waitForSelector('.opening[data-entrance="lit"]',{timeout:4500});
     await page.evaluate(time=>{
       const active=document.getAnimations().filter(a=>a.effect?.target?.closest('.opening'));
-      if (!active.some(a=>a.animationName==='develop-glass')) throw Error('No light exposure');
+      if (!active.some(a=>a.animationName==='develop-scene')) throw Error('Missing opening movement');
       for (const animation of active) {
         animation.pause();
         animation.currentTime=time;

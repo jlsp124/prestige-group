@@ -1,6 +1,6 @@
 @font-face {
-  font-family:Onest; font-weight:100 900; font-display:swap;
-  src:url(../../public/fonts/onest.woff2) format("woff2");
+  font-family:Geist; font-weight:100 900; font-display:swap;
+  src:url(../../public/fonts/geist.woff2) format("woff2");
 }
 :root {
   --paper:#f7f6f3; --night:#070a10; --navy:#101621; --tint:#ff858b;
@@ -8,7 +8,7 @@
   --gutter:clamp(1.18rem,6.5vw,8.5rem);
   --block:clamp(3.8rem,7.3vw,8.5rem);
   color-scheme:dark;
-  font:100%/1.48 Onest,Arial,sans-serif;
+  font:100%/1.48 Geist,Arial,sans-serif;
   font-synthesis:none;
   color:var(--paper);
   background:var(--night);

@@ -28,7 +28,7 @@ const [elevator,site,shift] = page.sections;
         <figcaption>Illustration of an elevator call button</figcaption>
       </figure>
       <section id="topic-1" class="lift-topic" tabindex="-1" data-topic>
-        <h2 data-reveal="right">{elevator.heading}</h2>
+        <h2>{elevator.heading}</h2>
         <p>{elevator.body}</p>
       </section>
     </div>
@@ -42,13 +42,13 @@ const [elevator,site,shift] = page.sections;
       sizes="(max-width:49rem) 100vw, 80vw" />
   </div>
   <div class="wrap">
-    <h2 data-reveal="left">{site.heading.replace('well-site','well‑site')}</h2>
+    <h2>{site.heading.replace('well-site','well‑site')}</h2>
     <p>{site.body}</p>
   </div>
 </section>
 <section id="topic-3" class="handover paper lift-topic" tabindex="-1" data-topic>
   <div class="wrap">
-    <h2 data-reveal="left">{shift.heading}</h2>
+    <h2>{shift.heading}</h2>
     <p>{shift.body}</p>
   </div>
 </section>

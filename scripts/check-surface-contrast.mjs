@@ -25,7 +25,7 @@ function sample({ink,empty,white,black},threshold) {
     threshold,failures:ratios.filter(r=>r<threshold).length};
 }
 
-async function inspect(page,selector,view,width,threshold,times=[null]) {
+async function inspect(page,selector,view,width,threshold) {
   const target=page.locator(selector);
   await target.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
   const box=await target.boundingBox();
@@ -35,34 +35,17 @@ async function inspect(page,selector,view,width,threshold,times=[null]) {
     await document.fonts.ready;
     await new Promise(ready=>requestAnimationFrame(()=>requestAnimationFrame(ready)));
   });
-  const signature=view==='signature';
-  if(signature) await target.evaluate(async el=>{
-    const url = getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)?.[1];
-    if(!url) throw Error('The signature has no active film');
-    const image=new Image();
-    image.src=url;
-    await image.decode();
-  });
   const image=async()=>sharp(await target.screenshot()).removeAlpha().raw().toBuffer();
-  const paints=[];
-  for(const ms of times) {
-    if(ms!==null) {
-      const seen=await target.evaluate((el,ms)=>{
-        const list=el.getAnimations();
-        for(const animation of list) { animation.pause(); animation.currentTime=ms; }
-        return list.map(a=>a.animationName);
-      },ms);
-      if(!seen.includes('project-frames')) throw Error('Missing footer exposure');
-    }
-    paints.push({ms,ink:await image()});
-  }
+  const ink=await image();
+  if (view==='signature' && await target.evaluate(el=>getComputedStyle(el).backgroundImage!=='none' ||
+    el.getAnimations({subtree:true}).some(a=>a instanceof CSSAnimation))) throw Error('Unexpected decorative footer animation');
   const masks={};
   for(const [name,colour] of [['empty','transparent'],['white','#fff'],['black','#000']]) {
     const style=await page.addStyleTag({content:selector+', '+selector+' * { background-image:none!important; background-color:transparent!important; -webkit-text-fill-color:'+colour+'!important; }'});
     masks[name]=await image();
     await style.evaluate(el=>el.remove());
   }
-  return paints.map(({ms,ink})=>({view,width,ms,...sample({ink,...masks},threshold)}));
+  return [{view,width,...sample({ink,...masks},threshold)}];
 }
 
 const browser=await launch();
@@ -77,7 +60,7 @@ try {
     await page.addStyleTag({content:'body * { transition:none!important }'});
     rows.push(...await inspect(page,'.teams li:nth-child(2)>p','operator line',width,4.5));
     rows.push(...await inspect(page,'#setting-0 + span','home choice',width,4.5));
-    rows.push(...await inspect(page,'.signature .brand__text','signature',width,3,[0,290,410,620,800,925,1225]));
+    rows.push(...await inspect(page,'.signature .brand__text','signature',width,3));
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.locator('html[data-effects=off]').waitFor();
     rows.push(...await inspect(page,'.signature .brand__text','signature still',width,3));
@@ -86,6 +69,6 @@ try {
 } finally { await browser.close(); }
 await save(lab+'/surfaces.json',rows);
 for(const r of rows) {
-  console.log(r.width,r.view,r.ms??'active',r.pixels,r.worst.toFixed(2),r.decile.toFixed(2),r.failures);
+  console.log(r.width,r.view,r.pixels,r.worst.toFixed(2),r.decile.toFixed(2),r.failures);
   if (r.failures) process.exitCode=1;
 }

@@ -40,8 +40,6 @@ interface Frame {
   arrival?: number;
   plate?: CanvasImageSource;
   baseOnly?: boolean;
-  lens?: CanvasImageSource;
-  lensOpacity?: number;
 }
 
 export function paintStation(
@@ -67,7 +65,7 @@ export function paintStation(
 
   pen.clearRect(0, 0, width, height);
   // The camera is fixed on coarse pointers. Cache the same hemisphere at
-  // build time and only redraw the moving lens, arc and its endpoint there.
+  // build time and only redraw the moving arc and its endpoint there.
   if (frame.plate) {
     pen.drawImage(frame.plate, 0, 0, width, height);
   } else {
@@ -144,7 +142,7 @@ export function paintStation(
     });
     pen.restore();
 
-    // Light on the top and lower right arcs gives the front hemisphere a glass rim.
+    // Light on the top and lower right arcs gives the front hemisphere a fine outline.
     const edge = pen.createLinearGradient(x - radius * .7, y - radius, x + radius * .64, y + radius);
     edge.addColorStop(0, "rgba(220,229,251,.77)");
     edge.addColorStop(.35, "rgba(108,123,154,.21)");
@@ -160,18 +158,6 @@ export function paintStation(
     pen.strokeStyle = "rgba(222,233,252,.13)";
     pen.lineWidth = .85;
     pen.stroke();
-  }
-
-  // Match the circumference of the macro glass to the globe so the dots read
-  // like the same surface coming into focus on the scroll.
-  if (frame.lens && (frame.lensOpacity ?? 0) > .012) {
-    pen.save();
-    pen.beginPath();
-    pen.arc(x, y, radius - .2, 0, 2 * Math.PI);
-    pen.clip();
-    pen.globalAlpha = frame.lensOpacity ?? 0;
-    pen.drawImage(frame.lens, x - radius, y - radius, radius * 2, radius * 2);
-    pen.restore();
   }
 
   const [longitudeOnScreen, latitudeOnScreen] = project(...kamloops);

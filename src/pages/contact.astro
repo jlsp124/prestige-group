@@ -92,7 +92,8 @@ const callReasons = [
     width:min(100%,28rem);
     aspect-ratio:1.78;
     margin-top:clamp(2rem,4vw,5rem);
-    border-radius:.72rem;
+    border-top-right-radius:22% 39%;
+    overflow:clip;
     background:var(--panel);
   }
   .views figure { position:absolute; inset:0; overflow:hidden; background:var(--panel); }
@@ -126,7 +127,7 @@ const callReasons = [
   }
   .contact-lines li[data-current]::after,
   .contact-lines__list:not(:has([data-current])) li:is(:target,:focus-within)::after { transform:scaleX(1); }
-  .contact-lines h3 { font-size:clamp(1.35rem,2.07vw,2.34rem); letter-spacing:-.026em; transition:color var(--quick); }
+  .contact-lines h3 { font-size:clamp(1.35rem,2.02vw,2.34rem); letter-spacing:-.034em; transition:color var(--quick); }
   .team p { color:var(--muted); font-size:var(--control); line-height:1.42; margin-top:.48rem; }
   .team p span { color:var(--subtle); display:inline-block; }
   .team p span::before { content:'·'; margin-inline:.24em .45em; }

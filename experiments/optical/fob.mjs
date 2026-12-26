@@ -1,7 +1,8 @@
-// Start the local Astro dev server first. The two static fallback poses
+// Start a local Astro preview first. The two static fallback poses
 // come from the same WebGL mesh, lights and surface print as the live page.
 import {chromium} from 'playwright'
 import sharp from 'sharp'
+import {build} from 'vite'
 import {mkdir} from 'node:fs/promises'
 
 const base=new URL(process.argv[2] ?? 'http://127.0.0.1:4321/')
@@ -10,11 +11,16 @@ const browser=await chromium.launch(process.platform==='win32'?{channel:'chrome'
 try {
   const page=await browser.newPage({reducedMotion:'reduce'})
   await page.route('**/*',route=>new URL(route.request().url()).origin===base.origin?route.continue():route.abort())
-  // Wait for Vite to finish its first dependency pass.
+  const result=await build({
+    configFile:false, logLevel:'error',
+    build:{write:false,lib:{entry:'src/scripts/fob-render.ts',name:'PrestigeFob',formats:['iife']}}
+  })
+  const bundle=[result].flat()[0].output.find(file=>file.type==='chunk')
   await page.goto(base.href,{waitUntil:'networkidle'})
+  await page.addScriptTag({content:bundle.code})
   const captures=await page.evaluate(async()=>{
-    const {createFob}=await import('/src/scripts/fob-render.ts')
-    await document.fonts.load('490 107px Onest')
+    const {createFob}=window.PrestigeFob
+    await document.fonts.load('490 107px Geist')
     const canvas=document.createElement('canvas')
     canvas.width=canvas.height=1320
     const draw=createFob(canvas)

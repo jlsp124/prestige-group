@@ -161,10 +161,10 @@ const provinces = [
 </script>
 
 <style>
-  .directory-intro__copy { display:grid; grid-template-columns:1.1fr 1fr; align-items:end; gap:1.7rem 7%; padding-block: clamp(1.2rem,2vw,2.5rem) var(--space); }
+  .directory-intro__copy { display:grid; grid-template-columns:1.1fr 1fr; align-items:end; gap:2.25rem 7%; padding-block: clamp(1.6rem,2.65vw,3.1rem) var(--space); }
   .directory-back { grid-column:1/-1; display:flex; align-items:center; gap:.65rem; width:fit-content; min-height:44px; font-size:1rem; color:var(--muted); text-decoration-color:transparent; }
   .directory-back:hover { text-decoration-color:currentColor; }
-  h1 { font-size:clamp(2.35rem,5.4vw,5.75rem); }
+  h1 { font-size:clamp(2.35rem,5.85vw,6.35rem); }
   .directory-intro .lead { max-width:36ch; margin-bottom:.4rem; }
   .directory-body { display:grid; align-items:start; gap:var(--space) 9%; grid-template-columns:minmax(0,.8fr) minmax(0,1.32fr); padding-block:var(--space) var(--section-space); }
   .directory-tools { position:sticky; top:calc(var(--scroll-offset) + 2rem); }
@@ -179,8 +179,8 @@ const provinces = [
   .directory-province__head span { font-size:var(--small); color:var(--muted); }
   ul { list-style:none; margin:0; padding:0; }
   li { border-bottom:1px solid var(--line); }
-  li a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto; gap:.45rem 1.1rem; align-items:center; padding-block:1.32rem; min-height:52px; text-decoration:none; }
-  .directory-city { font-size:clamp(1.14rem,1.54vw,1.6rem); font-weight:495; letter-spacing:-.019em; line-height:1.27; }
+  li a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto; gap:.45rem 1.1rem; align-items:center; padding-block:1.6rem; min-height:52px; text-decoration:none; }
+  .directory-city { font:470 clamp(1.14rem,1.54vw,1.6rem)/1.27 var(--display); letter-spacing:-.024em; }
   .directory-provider { font-size:var(--control); color:var(--muted); line-height:1.4; }
   li a:is(:hover,:focus-visible,:active) .directory-city { text-decoration:underline 1px; }
   li a:is(:hover,:focus-visible,:active) :global(svg) { color:var(--accent); }
@@ -195,18 +195,18 @@ const provinces = [
     .directory-provider { grid-area:2/1; }
   }
   @media(max-width:48rem) {
-    .directory-intro__copy { grid-template-columns:1fr; gap:1.1rem; padding-block:.65rem 2rem; }
+    .directory-intro__copy { grid-template-columns:1fr; gap:1.6rem; padding-block:1.25rem 2.7rem; }
     h1 { font-size:clamp(2.28rem,10.5vw,3.4rem); }
-    .directory-body { grid-template-columns:1fr; gap:1.25rem; padding-top:2rem; }
+    .directory-body { grid-template-columns:1fr; gap:2rem; padding-top:2.75rem; }
     .directory-tools { display:contents; }
     .directory-help { margin-top:1.85rem; }
     .directory-search { margin-bottom:.5rem; }
-    li a { padding-block:1rem; }
+    li a { padding-block:1.3rem; }
   }
-  .street-preview { margin:1rem auto 0; width:min(100%,41svh); text-align:center; }
-  .street-frame { position:relative; aspect-ratio:5/4; }
+  .street-preview { margin:2rem 0 0; width:min(100%,41svh); text-align:center; }
+  .street-frame { position:relative; aspect-ratio:5/4; overflow:clip; border-top-right-radius:24% 30%; }
   .street-frame :global(img) { position:absolute; inset:0; width:100%; height:auto; }
-  .street-preview figcaption { margin-top:.15rem; text-wrap:balance; }
+  .street-preview figcaption { margin-top:.75rem; text-wrap:balance; }
   .street-thumb { display:none; }
   .directory-tools:has([data-expanded]) .street-preview { visibility:hidden; }
   li a { position:relative; }
@@ -228,7 +228,7 @@ const provinces = [
     li a { grid-template-columns:minmax(0,1fr) clamp(3.8rem,16vw,5.7rem) auto; column-gap:.75rem; }
     li a :global(svg) { grid-area:1/3/3/4; }
     .street-thumb { display:block; grid-area:1/2/3/3; }
-    .street-thumb img { width:100%; height:auto; display:block; }
+    .street-thumb img { border-radius:50%; aspect-ratio:1; object-fit:cover; width:100%; height:auto; display:block; }
   }
   @media (max-width:22rem) {
     li a { grid-template-columns:minmax(0,1fr) auto; column-gap:.75rem; }

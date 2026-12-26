@@ -25,7 +25,7 @@ const links = page.related?.filter(({ href }) => href.startsWith(page.path)) ?? 
 
 <section class="monitoring-options paper" aria-labelledby="monitoring-options-title">
   <div class="wrap">
-    <h2 id="monitoring-options-title" data-reveal="left">What to monitor</h2>
+    <h2 id="monitoring-options-title">What to monitor</h2>
     <nav class="monitoring-options__links" aria-label="Monitoring services">
       {links.map(({ label, href },i) => (
         <><a href={href}>

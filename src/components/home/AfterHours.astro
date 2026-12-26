@@ -4,25 +4,35 @@ import Arrow from '../Arrow.astro';
 import { afterHours } from '../../content/home';
 ---
 <section class="after-hours" aria-labelledby="after-title">
-  <div class="wrap after-layout">
-    <header>
-      <p class="kicker">An example of live answering</p>
-      <h2 data-reveal="left" id="after-title">A leak after hours</h2>
-    </header>
-    <figure class="after-scene">
-      <Photo image="apartment" />
-      <figcaption>AI illustration of a fictional building</figcaption>
-    </figure>
-    <div class="after-steps">
-      <ol role="list" data-journey>
-        {afterHours.map(({title,body},i) => (
-          <li>
-            <span aria-hidden="true">{i+1}</span>
-            <div><h3>{title}</h3><p>{body}</p></div>
-          </li>
-        ))}
-      </ol>
-      <a class="text-link" href="/answering/live-answering/">Live answering and dispatch <Arrow /></a>
+  <div class="after-frame">
+    <div class="wrap after-layout">
+      <header>
+        <p class="kicker">Live answering in action</p>
+        <h2 id="after-title">A leak after hours</h2>
+      </header>
+      <div class="after-scene" aria-hidden="true">
+        <Photo image={afterHours[0].image} alt="" preview />
+        <template>
+          {afterHours.slice(1).map(({image}) => <Photo image={image} alt="" preview priority="low" />)}
+        </template>
+      </div>
+      <div class="after-steps">
+        <ol id="call-story" role="list" data-journey aria-live="polite" aria-atomic="true">
+          {afterHours.map(({title,body}) => (
+            <li><h3>{title}</h3><p>{body}</p></li>
+          ))}
+        </ol>
+        <div class="story-controls" role="group" aria-label="Follow the call" hidden>
+          <button type="button" aria-controls="call-story" aria-label="Previous stage" data-move="-1"><Arrow direction="left" size={24} /></button>
+          <div class="story-stages">
+            {afterHours.map(({title},i) => (
+              <button type="button" aria-controls="call-story" aria-label={title} data-stage={i} />
+            ))}
+          </div>
+          <button type="button" aria-controls="call-story" aria-label="Next stage" data-move="1"><Arrow size={24} /></button>
+        </div>
+        <a class="text-link" href="/answering/live-answering/">Live answering and dispatch <Arrow /></a>
+      </div>
     </div>
   </div>
 </section>

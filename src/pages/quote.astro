@@ -335,28 +335,12 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     align-items:start;
     gap:3.4rem 7%;
   }
-  /* Attach the glass to the top of the paper so validation and long
-     entries never slide bright reflections under the service choices. */
   .quote-example { position:relative; min-width:0; }
-  .quote-example::before {
-    content:"";
-    position:absolute;
-    top:calc(-1 * clamp(2.75rem,4.9vw,5.25rem));
-    right:calc(-1 * var(--gutter));
-    width:min(80rem, 70vw);
-    height:min(62rem,100% + 9rem);
-    z-index:-1;
-    pointer-events:none;
-    background:url('/glass/worksheet-1520.webp') center top/cover no-repeat;
-    mask-image:linear-gradient(to right,transparent 0,#0002 28%,#000 46%),
-      linear-gradient(transparent 0,#000 15%,#000 78%,transparent);
-    mask-composite:intersect;
-  }
   .quote-paper {
     container-type:inline-size;
     padding:clamp(1.8rem,3.18vw,4.55rem);
-    border-radius:1.15rem;
-    box-shadow:0 1.8rem 4rem #01040a66;
+    border-radius:.45rem;
+    box-shadow:0 1.6rem 3.5rem #01040a52;
   }
 
   .worksheet-info { padding-block:var(--space); }
@@ -375,7 +359,7 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   .alternate-contact a { font-size:var(--control); }
   .quote-team-links { display:flow-root; margin-top:1rem; }
   .quote-options:enabled + .quote-team-links { display:none; }
-  .quote-team-links a { text-decoration:none; border-radius:6rem; box-shadow:inset 0 0 0 1px var(--outline); }
+  .quote-team-links a { text-decoration:none; border-radius:.35rem; }
   .quote-team-links a:is(:hover,:focus-visible) { background:var(--line); box-shadow:inset 0 0 0 1px var(--ink); }
   .quote-team-links a:active { background:#3a4354; }
   .quote-team-links a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
@@ -412,9 +396,11 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   .quote-options legend, #quote-team-links-heading { padding:0; font-weight:535; font-size:var(--control); }
   .quote-choices {
     display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:.65rem .55rem;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.35rem .75rem;
     margin-block:.75rem;
+    padding-block:.55rem;
+    border-block:1px solid var(--line);
   }
   .quote-option, .quote-team-links a { position:relative; display:grid; cursor:pointer; max-width:100%; }
   .quote-option input {
@@ -425,8 +411,8 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     width:100%;
     height:100%;
     cursor:pointer;
-    border-radius:6rem;
-    border:1px solid var(--outline);
+    border-radius:.35rem;
+    border:1px solid transparent;
     background:transparent;
     transition:border-color var(--feedback), background-color var(--quick) var(--invert);
   }
@@ -435,16 +421,29 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     position:relative;
     min-height:46px;
     align-items:center;
-    justify-content:center;
-    padding:.73em .44em;
+    gap:.68em;
+    padding:.72em .56em;
     color:var(--ink);
     font-size:clamp(.97rem,3.27cqw,1.08rem);
     line-height:1.26;
-    font-weight:465;
-    text-align:center;
+    font-weight:420;
     pointer-events:none;
     transition:color var(--quick) var(--invert);
   }
+  .quote-option span::before {
+    content:"";
+    flex:none;
+    width:.98em;
+    aspect-ratio:1;
+    border:1px solid var(--outline);
+    border-radius:50%;
+  }
+  .quote-option input:checked + span::before {
+    border-color:currentColor;
+    background:radial-gradient(circle,currentColor 39%,transparent 44%);
+  }
+  .quote-team-links span { text-decoration:underline 1px var(--outline); text-underline-offset:.24em; }
+  .quote-team-links span::before { content:"↗" / ""; flex:none; width:.98em; }
   .quote-option input:is(:hover,:focus-visible) { border-color:var(--ink); background:var(--line); }
   .quote-option input:checked { border-color:var(--ink); background:var(--ink); }
   .quote-option input:checked + span { color:var(--night); }
@@ -453,7 +452,8 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   .quote-option input:focus { outline:3px solid var(--focus); outline-offset:3px; }
   .quote-options[aria-invalid] input { border-color:var(--accent); }
   [data-quote-fields] .utility-field {
-    background:var(--surface);
+    background:#fffefa;
+    border-radius:.24rem;
     transition:border-color var(--quick),background-color 50ms,box-shadow var(--quick) var(--ease);
   }
   [data-quote-fields] .utility-field:hover { border-color:var(--ink); }
@@ -471,10 +471,10 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
   }
   [data-quote-fields] .utility-field[aria-invalid="true"]:focus { outline-offset:3px; }
   [data-quote-fields] .quote-field:focus-within label { color:var(--ink); }
-  .quote-field label { color:var(--muted); transition:color var(--quick); }
+  .quote-field label { color:var(--muted); font-weight:465; transition:color var(--quick); }
   @container choices (max-width:30.1rem) {
-    .quote-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .quote-option span, .quote-team-links span { font-size:1rem; padding:.66em .4em; min-height:48px; }
+    .quote-choices { column-gap:.35rem; }
+    .quote-option span, .quote-team-links span { font-size:1rem; gap:.48em; padding:.66em .36em; min-height:48px; }
   }
   @container choices (max-width:18.85rem) {
     .quote-choices { grid-template-columns:1fr; }
@@ -567,14 +567,6 @@ const areas = marketContacts.map(({city,slug,legacyName,legacyUrl,phone})=>({
     .quote-request__layout, .worksheet-info .wrap { grid-template-columns:minmax(0,1fr); }
     .quote-request__intro h1 { max-inline-size:none; }
     .quote-paper { padding:clamp(min(1.2rem,6.5vw),5.8vw,3.15rem); }
-    .quote-example::before {
-      width:100vw;
-      top:-3.38rem;
-      max-height:50rem;
-      right:calc(-1 * var(--edge));
-      background-image:url('/glass/worksheet-740.webp');
-      mask-image:linear-gradient(transparent,#000 7rem,#000 80%,transparent);
-    }
   }
   @container (max-width:24.75rem) {
     [data-quote-fields], .quote-preview dl div:not([hidden]) { grid-template-columns:minmax(0,1fr); }

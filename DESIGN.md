@@ -1,6 +1,19 @@
-# Light on glass
+# Prestige Group
 
-Private creative direction · 20 December 2026
+## Current direction · 25 December 2026
+
+The opening pairs the four direct service links with a night photograph and a large two-line heading. The header, menus and footer use the same two-weight wordmark. The photographic sequence follows a tenant’s call from the building exterior, to a person answering, then back to the lit window. See the [asset register](assets/production-manifest.md) for image and font sources.
+
+- Use Geist Variable at 435–445 for prominent headings, 400 for reading and 655/390 for the wordmark. The desktop heading scales to 7.6 rem. The display face and body share the same metrics. Default body type starts at 17 px.
+- Keep warm paper, dark navy and white as the principal surfaces. Reserve red for response, selection and diagram routes. The page uses 6% outer margins on typical desktops and a 102 rem limit. Reading paragraphs have a shorter measure than surrounding artwork.
+- Keep type stationary on hover and during section entry. Let an arrow, photograph or the selected part of a demonstration carry a change of state. On the answering example the photograph and active rule share one 560 ms curve. The short pinned interval only applies when the frame fits. Short windows and reduced motion use direct selection. All three stages remain available without JavaScript.
+- Use the actual street network on the city pages. Retain the signal globe, camera comparison, access cards, installation model, call paths, intercom, water and key fob. Each explains or illustrates a specific task.
+
+---
+
+## Archived study · Light on glass, 20 December 2026
+
+The following is the original design record. The direction above supersedes the earlier material, identity and type recommendations.
 
 ## Decision
 

@@ -9,17 +9,18 @@ function print() {
   const ctx=sheet.getContext('2d');
   if(!ctx) return;
   ctx.save();
-  ctx.translate(256,260);
-  ctx.scale(6.8,6.8);
-  ctx.translate(-21,-23);
-  for (const path of document.querySelectorAll('.masthead .brand__shield svg path')){
-    ctx.fillStyle=path.getAttribute('fill') || '#fff';
-    ctx.fill(new Path2D(path.getAttribute('d') || ''));
+  ctx.strokeStyle='#e2e7f2';
+  ctx.lineWidth=21;
+  ctx.lineCap='round';
+  for (const r of [55,106,157,208]) {
+    ctx.beginPath();
+    ctx.arc(143,256,r,-.65,.65);
+    ctx.stroke();
   }
   ctx.restore();
   ctx.textAlign='center';
   ctx.fillStyle='#e2e7f2';
-  ctx.font='490 107px Onest, sans-serif';
+  ctx.font='490 107px Geist, sans-serif';
   ctx.fillText('404',256,833);
   ctx.lineWidth=9;
   ctx.strokeStyle='#f73945';

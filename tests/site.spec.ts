@@ -141,7 +141,7 @@ test("every primary choice is a first-screen tap target even with motion disable
       expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
     expect((await measureLayout(page)).documentWidth).toBeLessThanOrEqual(width+1);
-    await expect(page.locator('[data-glass] canvas')).toBeHidden();
+    await expect(page.locator('.opening__art canvas,[data-glass]')).toBeHidden();
   }
 });
 
@@ -262,7 +262,8 @@ test("desktop menu and shared brand preserve service and quote navigation", asyn
   await expect(page).toHaveURL(/\/quote\/$/);
   const brand=head.getByRole('link',{name:"Prestige Group",exact:true});
   await expect(brand).toHaveAttribute('href','/');
-  await expect(brand.locator('.brand__shield svg')).toHaveAttribute('aria-hidden','true');
+  await expect(brand.locator('.brand__text')).toHaveText('Prestige Group');
+  await expect(brand.locator('img,svg,.brand__shield')).toHaveCount(0);
   await brand.click();
   await expect(page).toHaveURL(/\/$/);
 });
@@ -291,15 +292,15 @@ test("call dialog has four named numbers, closes on Escape and restores history"
   await expect(page).toHaveURL(/\/support\/$/);
 });
 
-test("the badge and name remain stationary on a fresh reduced-motion visit",async({page})=>{
+test("the text wordmark remains stationary on a fresh reduced-motion visit",async({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
-  const badge=page.locator('header .brand__shield svg');
-  await expect(badge).toHaveAttribute('viewBox','0 0 42 46');
-  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','/shield.svg');
+  const brand=page.locator('header .brand');
+  await expect(brand).toHaveText('Prestige Group');
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute('href','/wordmark.svg');
   await expect(page.locator('h1')).toHaveCSS('opacity','1');
   await expect(page.locator('[data-entrance]')).toHaveCount(0);
-  await badge.hover();
+  await brand.hover();
   await page.locator('[data-service=answering]').focus();
   await expect(page.locator('header .brand__text')).toHaveCSS('opacity','1');
   expect(await page.evaluate(()=>document.getAnimations().filter(animation=>animation.playState==="running").length)).toBe(0);
@@ -529,7 +530,7 @@ test("slow startup keeps the service choices and the Call link in place",async (
       await expect(links).toHaveCount(6);
       await expect(links.first()).toBeVisible();
       // WebKit can defer FontFaceSet.ready until the page load finishes.
-      await page.evaluate(async()=>{await document.fonts.load("500 16px Onest")});
+      await page.evaluate(async()=>{await document.fonts.load("500 16px Geist")});
       await links.nth(3).focus();
       await expect(links.nth(3)).toBeFocused();
       const before=await positions();
@@ -655,14 +656,14 @@ test("the entrance resolves once and reverse navigation preserves the home choic
   await expect(page.locator('[data-service=monitoring]')).toBeInViewport();
 });
 
-test("without WebGL, the optical still remains visible and the directory works",async ({page})=>{
+test("without WebGL, the night photograph remains visible and the directory works",async ({page})=>{
   await page.addInitScript(()=>{
     Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:()=>null});
   });
   await page.goto('/#services');
-  await expect(page.locator('.glass-piece img')).toBeVisible();
-  expect(await page.locator('.glass-piece img').evaluate((el: HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator('[data-glass] canvas')).toBeHidden();
+  await expect(page.locator('.opening__art img')).toBeVisible();
+  expect(await page.locator('.opening__art img').evaluate((el: HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('.opening__art canvas,[data-glass]')).toBeHidden();
   await page.locator('[data-choice=operator]').click();
   await expect(page).toHaveURL(/\/answering\/$/);
 });
@@ -670,7 +671,7 @@ test("without WebGL, the optical still remains visible and the directory works",
 test("a loading or blocked image never gates support, skip or service links",async({page})=>{
   let release!:()=>void;
   const delayed=new Promise<void>(resolve=>{release=resolve});
-  await page.route('**/glass/arches-*',async r=>{await delayed;await r.abort().catch(()=>{})});
+  await page.route('**/images/valley-*',async r=>{await delayed;await r.abort().catch(()=>{})});
   try{
     await page.goto('/',{waitUntil:'domcontentloaded'});
     await expect(page.locator('header a[href="/support/"]')).toBeInViewport();
@@ -691,7 +692,7 @@ test("navigation stays open when the image finishes loading after a tap", async 
   try {
     await blockOffSite(context,baseURL);
     const page=await context.newPage();
-    await page.route("**/glass/arches-*",async route=>{await delayed;await route.continue().catch(()=>{})});
+    await page.route("**/images/valley-*",async route=>{await delayed;await route.continue().catch(()=>{})});
     await page.goto("/",{waitUntil:"domcontentloaded"});
     await page.evaluate(()=>window.addEventListener("pageshow",()=>document.body.setAttribute("data-shown",""),{once:true}));
     const menu=page.locator(".mobile-menu");
@@ -710,7 +711,7 @@ test("reduced motion skips studio lighting resources and reveals all words",asyn
   const requests:string[]=[];
   page.on('request',r=>{if(/\/glass\/(glint|infrared|arches-reflect|turn-reflect)/.test(r.url()))requests.push(r.url())});
   await page.goto('/');
-  await expect(page.locator('[data-glass] canvas')).toBeHidden();
+  await expect(page.locator('.opening__art canvas,[data-glass]')).toBeHidden();
   await expect(page.locator('header .brand__text')).toHaveCSS('opacity','1');
   expect(requests).toEqual([]);
 });
@@ -778,19 +779,19 @@ test("sticky controls preserve the reading position through keyboard focus and h
   }
 });
 
-test("the studio skips extra lighting on a constrained device", async ({page})=>{
+test("the opening skips its camera move on a constrained device", async ({page})=>{
   await page.addInitScript(()=>{Object.defineProperty(navigator,'hardwareConcurrency',{value:2})});
   await page.goto('/');
-  await expect(page.locator('[data-responsive]')).toHaveCount(0);
+  await expect(page.locator('.opening[data-entrance]')).toHaveCount(0);
   expect(await page.evaluate(()=>performance.getEntriesByType('resource').some(x=>/glass\/(infrared|glint|arches-reflect|turn-reflect)/.test(x.name)))).toBe(false);
-  await expect(page.locator('.glass-piece img')).toHaveCSS('opacity','1');
+  await expect(page.locator('.opening__art img')).toHaveCSS('opacity','1');
 });
 
 test("an interrupted entrance and repeated disclosure changes leave their final state usable", async ({page})=>{
   await page.goto('/');
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
-  await expect(page.locator('.glass-piece img')).toHaveCSS('opacity','1');
+  await expect(page.locator('.opening__art img')).toHaveCSS('opacity','1');
   await page.emulateMedia({reducedMotion:'no-preference'});
   await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
   await page.locator('#questions').evaluate(el=>el.scrollIntoView());
@@ -876,8 +877,8 @@ test("service photographs change size without losing the chosen subject",async (
   await expect(page.locator('.home-services .choice-photo:visible')).toHaveCount(4);
   expect(frames).toEqual([]);
   await page.locator('.signature .brand').focus();
-  await expect.poll(()=>frames.length).toBeGreaterThan(0);
-  expect([...new Set(frames)]).toEqual(['/glass/signature-small.avif']);
+  await expect(page.locator('.signature .brand')).toHaveCSS('color','rgb(198, 208, 221)');
+  expect(frames).toEqual([]);
 });
 
 test("the data-saving station keeps the poster and the links without drawing a map", async ({page})=>{
@@ -973,7 +974,7 @@ test("people can focus a phone number or city before search loads without losing
         await expect(links).toHaveCount(minimum);
         await expect(field).toBeDisabled();
         await expect(field).toBeHidden();
-        await page.evaluate(async()=>{await document.fonts.load('500 16px Onest')});
+        await page.evaluate(async()=>{await document.fonts.load('500 16px Geist')});
         await links.first().focus();
         const before=await positions();
         resume();
@@ -1189,10 +1190,10 @@ test("the opening finishes when a browser withholds paint timing", async ({page}
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto("/");
   await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem("prestige:light"))).toBe("1");
-  await expect(page.locator('.masthead .brand__shield')).toHaveAttribute('data-arrived','');
+  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('prestige:light'))).toBe('1');
   await expect(page.locator(".opening")).not.toHaveAttribute("data-entrance",/.+/);
-  await expect(page.locator(".glass-piece img")).toHaveCSS("opacity","1");
-  await expect(page.locator(".glass-piece")).toHaveCSS("will-change","auto");
+  await expect(page.locator(".opening__art img")).toHaveCSS("opacity","1");
+  await expect(page.locator(".opening__art picture")).toHaveCSS("will-change","auto");
 });
 
 test("motion is an explicit tab choice and a system change cancels it", async ({page})=>{
@@ -1223,7 +1224,7 @@ test("motion is an explicit tab choice and a system change cancels it", async ({
   await expect.poll(()=>page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
 });
 
-test("rolling letters keep a single accessible name and a fixed hit target", async({page})=>{
+test("only the arrow travels and the action keeps one name and a fixed hit target", async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/');
   await page.evaluate(()=>document.fonts.ready.then(()=>true));
@@ -1232,7 +1233,8 @@ test("rolling letters keep a single accessible name and a fixed hit target", asy
   await page.keyboard.press('Tab');
   await control.focus();
   const wave=control.locator('.letter-roll');
-  await expect(wave).toHaveAttribute('aria-hidden','true');
+  await expect(wave).toHaveCount(0);
+  await expect(control.locator('.arrow path')).toHaveCSS('animation-name','carry-arrow');
   await expect(control).toHaveAccessibleName('Explore services');
   const after=await control.boundingBox();
   expect(after).toEqual(before);
@@ -1249,51 +1251,85 @@ test("rolling letters keep a single accessible name and a fixed hit target", asy
   await expect(page.locator('[data-rolling]')).toHaveCount(0);
 });
 
-test("reflection data waits for interaction and the studio stops when it leaves the screen",async({page})=>{
+test('the call snaps in both directions without intercepting native scrolling', async ({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
-  const requests:string[]=[];
-  page.on('request', r=>{ if (r.url().includes('arches-reflect.')) requests.push(r.url()); });
-  await page.goto('/');
-  const piece=page.locator('.glass-piece');
-  await expect(page.locator('.opening')).not.toHaveAttribute('data-entrance',/.+/);
-  await expect(piece).toHaveAttribute("style",/opacity/);
-  expect(requests).toHaveLength(0);
-  await page.keyboard.press('Tab');
-  await page.locator('.service-index a').nth(1).focus();
-  await expect(page.locator('.glass-piece:is([data-lit],[data-sweep])')).toHaveCount(1);
-  const canvas=piece.locator('.reflected-light');
-  if (await canvas.count()) expect(requests).toHaveLength(1);
-  await expect(page.locator('.glass-piece:is([data-lit],[data-sweep])')).toHaveCount(0);
-  if (await canvas.count()) {
-    await canvas.dispatchEvent('webglcontextlost');
-    await expect(canvas).toHaveCount(0);
-    await page.locator('.service-index a').nth(2).focus();
-    await expect(piece).toHaveAttribute('data-sweep','');
-    await expect(piece.locator('img')).toBeVisible();
-    expect(requests).toHaveLength(1);
+  await page.goto('/#services');
+  const story=page.locator('.after-hours');
+  await expect(story).toHaveAttribute('data-pinned','');
+  const start=await story.evaluate(el=>el.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(el.firstElementChild!).top));
+  const travel=await story.evaluate(el=>el.clientHeight-el.firstElementChild!.clientHeight);
+  expect(travel).toBeGreaterThan(0);
+  const active=story.locator('[data-journey] [data-current] h3');
+  const titles=['A tenant calls','An operator answers','Maintenance takes the call'];
+  const photos=['residence','operator','window'];
+  for (const step of [0,1,2,1,0]) {
+    await page.evaluate(y=>scrollTo(0,y),start+step*travel/2);
+    await expect(active).toHaveText(titles[step]);
+    await expect(active).toHaveCSS('animation-name','none');
+    await expect(story.locator('[aria-current=true]')).toHaveAccessibleName(titles[step]);
+    await expect(story.locator('li:visible')).toHaveCount(1);
+    await expect(story.locator('picture[data-current] img')).toHaveAttribute('src',new RegExp(photos[step]));
+    await expect(story.locator('.story-controls')).toBeInViewport({ratio:1});
   }
-  await page.locator('footer').evaluate(el=>el.scrollIntoView());
-  await expect(piece.locator('canvas')).toHaveCount(0);
-  await expect(piece).not.toHaveAttribute("style",/opacity/);
+  const at=async (ratio:number)=>page.evaluate(y=>scrollTo(0,y),start+ratio*travel);
+  await at(.26);
+  await expect(active).toHaveText(titles[0]);
+  await at(.28);
+  await expect(active).toHaveText(titles[1]);
+  await at(.24);
+  await expect(active).toHaveText(titles[1]);
+  await at(.21);
+  await expect(active).toHaveText(titles[0]);
+  await story.getByRole('button',{name:'Next stage'}).click();
+  await expect(active).toHaveText(titles[1]);
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(Math.round(start+travel/2));
+  await story.getByRole('button',{name:titles[2]}).click();
+  await expect(active).toHaveText(titles[2]);
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(Math.round(start+travel));
+  await page.mouse.wheel(0,420);
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(start+travel+100);
+  await expect(page.locator('.applications')).toBeInViewport();
+  await at(0);
+  await page.mouse.wheel(0,-420);
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(start-100);
 });
 
-test("no WebGL still gives the reflection on demand, and reduced motion cancels it",async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  const maps:string[]=[];
-  page.on('request', r=>{ if (r.url().includes('arches-reflect.')) maps.push(r.url()); });
-  await page.addInitScript(()=>{
-    Object.defineProperty(HTMLCanvasElement.prototype,'getContext',{value:()=>null});
-  });
-  await page.goto('/');
-  const piece=page.locator('.glass-piece');
-  await expect(piece).toHaveAttribute('style',/opacity/);
-  await page.mouse.click(1040,343);
-  await expect(piece).toHaveAttribute('data-sweep','');
-  await expect(piece.locator('canvas')).toHaveCount(0);
-  expect(maps).toHaveLength(0);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(piece).not.toHaveAttribute('data-sweep','');
-  await expect(piece.locator('img')).toBeVisible();
+test('short screens and reduced motion have unpinned touch and keyboard controls',async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+  try {
+    await blockOffSite(ctx,baseURL);
+    const page=await ctx.newPage();
+    await page.goto('/');
+    const story=page.locator('.after-hours');
+    await expect(story).not.toHaveAttribute('data-pinned','');
+    const next=story.getByRole('button',{name:'Next stage'});
+    const active=story.locator('[data-journey] [data-current] h3');
+    await next.tap();
+    await expect(active).toHaveText('An operator answers');
+    await next.press('ArrowRight');
+    await expect(active).toHaveText('Maintenance takes the call');
+    await expect(next).toHaveAttribute('aria-disabled','true');
+    await next.press('ArrowLeft');
+    await expect(active).toHaveText('An operator answers');
+    expect(await story.evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);
+    await page.setViewportSize({width:844,height:390});
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await expect(story).not.toHaveAttribute('data-pinned','');
+    await story.getByRole('button',{name:'Previous stage'}).tap();
+    await expect(active).toHaveText('A tenant calls');
+  } finally {await ctx.close()}
+});
+
+test('the whole call remains readable when scripts are unavailable',async({browser,baseURL})=>{
+  const ctx=await browser.newContext({baseURL,javaScriptEnabled:false});
+  try {
+    await blockOffSite(ctx,baseURL);
+    const page=await ctx.newPage();
+    await page.goto('/');
+    await expect(page.locator('[data-journey] li:visible')).toHaveCount(3);
+    await expect(page.locator('.story-controls')).toBeHidden();
+    await expect(page.locator('.after-steps a')).toHaveAttribute('href','/answering/live-answering/');
+  } finally {await ctx.close()}
 });
 
 test('one service link covers both the photograph and its unbroken menu title',async({page})=>{
@@ -1865,26 +1901,18 @@ test("contact numbers remain usable without clipboard support", async({page})=>{
   await expect(page.locator("main a[href^='tel:']:visible")).toHaveCount(4);
 });
 
-test("company glass follows native scroll without running a player",async({page})=>{
+test("the companies photo replaces the shield and keeps the team links usable",async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/our-companies/');
-  const art=page.locator('[data-shield] video');
-  await expect(art).not.toHaveAttribute('src',/.+/);
-  const view=()=>art.evaluate((v:HTMLVideoElement)=>v.seeking || v.readyState<2 ? NaN : v.currentTime/v.duration);
-  await page.evaluate(()=>window.scrollTo(0,231));
-  await expect(art).toBeVisible({timeout:9000});
-  await expect.poll(view).toBeGreaterThan(.78);
-  expect(await art.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
-  await page.evaluate(()=>window.scrollTo(0,79));
-  await expect.poll(view).toBeLessThan(.38);
-  await page.evaluate(()=>window.scrollTo(0,0));
-  await expect(art).toBeHidden();
-  await expect(page.locator('[data-shield] img')).toBeVisible();
+  await expect(page.locator('[data-shield], .company-studio video')).toHaveCount(0);
+  const photo=page.locator('.company-studio img');
+  await expect(photo).toBeVisible();
+  await expect.poll(()=>photo.evaluate((i:HTMLImageElement)=>i.naturalWidth)).toBeGreaterThan(0);
+  await page.evaluate(()=>scrollTo(0,231));
+  await expect(page.locator('.company-list .utility-phone').first()).toBeInViewport();
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.reload();
-  await page.evaluate(()=>window.scrollTo(0,189));
-  await expect(art).not.toHaveAttribute('src',/.+/);
   await page.locator('[data-year]').last().scrollIntoViewIfNeeded();
   await expect(page.locator('[data-year][data-count]')).toHaveCount(0);
   await expect(page.locator('[data-year]')).toHaveText(['1981','2012']);
@@ -1897,7 +1925,7 @@ test("company line drawings and dates keep their words through the short reveals
   await expect(page.locator('main [data-reveal=team] .equipment')).toHaveCount(4);
   const date=page.locator('[data-year]').first();
   await date.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top - innerHeight*.72));
-  await expect(date).toHaveAttribute('data-count',/^[0-9]{2}$/);
+  await expect(date).toHaveCSS('animation-name','none');
   await expect(date).toHaveText('1981');
   await expect(page.locator('.company-history p').first()).toContainText('1981');
   await expect(date).not.toHaveAttribute('data-count',/.+/);
@@ -1974,8 +2002,10 @@ test("footer keeps each number paired with its team and has a finite keyboard re
   const start=await plate.evaluate(el=>el.getBoundingClientRect().width);
   await signature.focus();
   await expect(signature).toBeFocused();
-  await expect.poll(()=>plate.evaluate(el=>el.getAnimations()
-    .filter(a=>a instanceof CSSAnimation && a.animationName==='project-frames').length)).toBe(1);
+  await expect(signature).toHaveCSS('color','rgb(198, 208, 221)');
+  await signature.hover();
+  await expect(plate).toHaveCSS('background-image','none');
+  expect(await plate.evaluate(el=>el.getAnimations({subtree:true}).some(a=>a instanceof CSSAnimation))).toBe(false);
   expect(await plate.evaluate(el=>el.getBoundingClientRect().width)).toBeCloseTo(start,1);
   await page.keyboard.press('Tab');
   await expect(top).toBeFocused();
@@ -1997,12 +2027,12 @@ test("reduced motion leaves a readable footer with no sequence request",async({p
   page.on('request',r=>{if(/\/glass\/signature(?:-small)?\.avif/.test(r.url()))frames.push(r.url());});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:390,height:844});
-  await page.route('**/glass/shield*.webp',route=>route.abort());
   await page.goto('/contact/');
   const name=page.locator('.signature .brand');
   await name.focus();
   await expect(name).toHaveAccessibleName("Prestige Group");
-  await expect(name.locator('svg')).toBeVisible();
+  await expect(name.locator('.brand__text')).toBeVisible();
+  await expect(name.locator('svg,img')).toHaveCount(0);
   await page.locator('.back-top').focus();
   expect(await page.locator('.signature').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);
   await page.keyboard.press('Enter');
@@ -2052,7 +2082,7 @@ test("reopening a menu during its exit and tabbing after Escape skip hidden link
   }
 });
 
-test("entering a service keeps a single readable title and releases its visual letters on input", async ({ page }) => {
+test("entering a service keeps a single readable title without animating the letters", async ({ page }) => {
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.addInitScript(()=>{
     new MutationObserver(records=>{
@@ -2077,9 +2107,8 @@ test("entering a service keeps a single readable title and releases its visual l
   await page.waitForURL('**/security/');
   await expect(title).toHaveAccessibleName('Security systems');
   await expect(title).toHaveText('Security systems');
-  const ink=await arrived();
-  // No visual layer is also a valid result for cold fonts or slow rendering.
-  if (ink) expect(ink).toBe('true|Security systems|Securitysystems');
+  expect(await arrived()).toBeNull();
+  await expect(title).toHaveCSS('animation-name','none');
   await page.keyboard.press('Tab');
   await expect(title.locator('.title-wave')).toHaveCount(0);
   await expect(title).toHaveAccessibleName('Security systems');
@@ -2092,23 +2121,25 @@ test("entering a service keeps a single readable title and releases its visual l
   expect(await arrived()).toBeNull();
 });
 
-test("a failed font keeps the static heading during service navigation", async ({page,baseURL}) => {
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.addInitScript(()=>{
-    new MutationObserver(records=>{
-      if (records.some(record=>Array.from(record.addedNodes).some(
-        node=>node instanceof Element && node.matches('.title-wave'))))
-        document.documentElement.dataset.wave='added';
-    }).observe(document,{childList:true,subtree:true});
+for (const font of ['geist']) {
+  test(`a failed font keeps the static heading during service navigation (${font})`, async ({page,baseURL}) => {
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.addInitScript(()=>{
+      new MutationObserver(records=>{
+        if (records.some(record=>Array.from(record.addedNodes).some(
+          node=>node instanceof Element && node.matches('.title-wave'))))
+          document.documentElement.dataset.wave='added';
+      }).observe(document,{childList:true,subtree:true});
+    });
+    let blocked = false;
+    await page.route(`**/fonts/${font}.woff2`, route=>{ blocked=true; return route.abort(); });
+    await page.goto('/worker-safety/', {referer:baseURL+'/'});
+    await expect(page.locator('h1')).toHaveAccessibleName('Workforce safety');
+    await page.evaluate(()=>document.fonts.ready);
+    expect(blocked).toBe(true);
+    expect(await page.locator('html').getAttribute('data-wave')).toBeNull();
   });
-  let blocked = false;
-  await page.route('**/fonts/onest.woff2', route=>{ blocked=true; return route.abort(); });
-  await page.goto('/worker-safety/', {referer:baseURL+'/'});
-  await expect(page.locator('h1')).toHaveAccessibleName('Workforce safety');
-  await page.evaluate(()=>document.fonts.ready);
-  expect(blocked).toBe(true);
-  expect(await page.locator('html').getAttribute('data-wave')).toBeNull();
-});
+}
 
 test("three door passes keep their names and tap targets in view at every stop",async ({page})=>{
   await page.emulateMedia({reducedMotion:"reduce"});

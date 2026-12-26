@@ -4,7 +4,7 @@ import type { Division, ImageKey } from './schema';
 // An illustration describes a possible plan. It never reports a customer's event.
 export const opening = {
   title: 'Security systems & live answering',
-  description: 'Find an installer for alarms and cameras. Arrange 24-hour monitoring, after-hours answering or worker check-ins.',
+  description: 'Arrange alarm installation, 24-hour monitoring, after-hours answering and worker check-ins.',
 };
 
 export const serviceIndex: { division: Division; summary: string; image: ImageKey }[] = [
@@ -15,10 +15,10 @@ export const serviceIndex: { division: Division; summary: string; image: ImageKe
 ];
 
 export const afterHours = [
-  { title: 'A tenant calls', body: 'The office is closed. A tenant calls the building manager’s usual number to report water coming through the ceiling.' },
-  { title: 'An operator answers', body: 'The manager has forwarded the line to an answering service. The operator asks for the building, suite number and a way to reach the tenant.' },
-  { title: 'The call goes to maintenance', body: 'Following the manager’s instructions, the operator puts the tenant through to the person on duty. Routine repair requests go to the office by email.' },
-];
+  { title: 'A tenant calls', image: 'residence', body: 'Water is coming through the ceiling. The office is closed, so the tenant calls the building manager’s usual number.' },
+  { title: 'An operator answers', image: 'operator', body: 'The line forwards to an answering service. The operator asks for the address, suite number and a way to reach the tenant.' },
+  { title: 'Maintenance takes the call', image: 'window', body: 'The operator follows the manager’s instructions and connects the tenant with the person on duty. Routine requests go to the office by email.' },
+] as const;
 
 export const settings = [
   { label: 'Home', image: 'property', heading: 'The heat goes out while you’re away', body: 'A sensor can alert the monitoring station when the temperature drops. Let the operator know who has a key and can check the house.', href: '/monitoring/fire-flood/', action: 'Temperature alarms' },

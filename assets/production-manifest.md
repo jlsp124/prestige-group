@@ -1,23 +1,28 @@
-# Private optical build · asset register
+# Prestige preview · Asset register
 
-Checked 20 December 2026. These are **review assets**. Confirm identity, releases, applicable terms and intended placement with the client before any public export. No person, building, client event, monitoring room, installed unit or customer project in these pictures is evidence of work by an operating company. Do not use the illustrations as staff portraits, project case studies or reviews. Prefer cleared company material when available.
+Updated 25 December 2026. The stock photographs and illustrative scenarios show service examples. They do not document a regional office, actual incident, installation, customer or employee. The existing site is a non-indexed preview. Keep the asset credits and applicable terms with any handoff.
 
 ## Identity and typography
 
-- The [signage study](../experiments/infrared/retired/review-mark.svg) retains the client's navy shield, both arcs and the small point intact. Keep it for comparison with the physical sign. The owner requested an original web mark during review. The new [open P](identity/optical/README.md) has a [Blender source](../experiments/optical/identity.py), two digital light exposures and an inline [vector](../public/shield.svg) for the tab and blocked images. No stock or third-party model, font outlines or borrowed path geometry in the new symbol. Confirm the approved vector and digital use with the end client. Earlier variations are in the [previous manifest](infrared-manifest.md).
-- [Onest](../public/fonts/onest.woff2) by the Onest Project Authors. [Fontsource Variable 5.3.2](https://www.npmjs.com/package/@fontsource-variable/onest/v/5.3.2), normal Latin weight axis 100–900, 33,760 bytes, no local changes. SHA-256 `052df74533250c2e0ca0c4bdd32de594e107d99c1648e63820ef9c6142067828`. Distribute the [SIL OFL 1.1 and attribution](../public/font-licenses/onest-OFL.txt) alongside the font. The [other type proofs](../DESIGN.md) are screenshots. Trial package versions and handling are listed in [the studio README](../experiments/optical/README.md).
+- The site uses the live [Prestige Group wordmark](../src/components/Brand.astro) and a compact two-letter [tab icon](../public/wordmark.svg). The [physical-signage study](../experiments/infrared/retired/review-mark.svg) remains on file. No authoritative production logo file was supplied. The proposed P and its derivatives have been retired.
+- [Geist](../public/fonts/geist.woff2), copyright 2024 The Geist Project Authors. [Fontsource Variable 5.3.1](https://www.npmjs.com/package/@fontsource-variable/geist/v/5.3.1), unmodified Latin variable normal, weights 100–900, 29,400 bytes. SHA-256 `19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1`. Include the [SIL Open Font License 1.1](../public/font-licenses/geist-OFL.txt). No remote font requests.
+
+## Photographs added for the opening and call example
+
+I checked the photographer, subject, camera details and free licence designation on each image page. The [Unsplash License](https://unsplash.com/license) permits download, modification and commercial illustration. The city view is atmospheric and carries no location or service-area claim. The apartment is an illustrative exterior without depicted residents, endorsements or brand claims. No separate property releases are asserted. Source downloads stay outside the export. See the [crop script](../experiments/optical/photography.mjs) for input hashes and exact framing.
+
+| Local images | Photographer and source | Use |
+| --- | --- | --- |
+| `valley-*` | Ravi Sangar, [city lights below mountains at dusk](https://unsplash.com/photos/city-lights-twinkle-below-mountains-at-dusk-sZXjKxZ2Diw), Sony ILCE-7M4 | Opening and social previews. Five landscape widths from 640 to 2400 pixels plus an 884 × 1326 portrait crop. |
+| `residence-*`, `window-*` | Stiven Triana, [apartment building at night](https://unsplash.com/photos/modern-apartment-building-at-night--ms0AAvyOS4), iPhone 15 Pro | Exterior and detail from the same camera frame. Wide crops at 1200 × 1480 and 1200 × 1280, mobile crops at 800 × 610 and 800 × 540. They replace the generated apartment. |
 
 ## Original work and generated material
 
 | File or family | Origin and appropriate use |
 | --- | --- |
-| `public/glass/arches-*`, `infrared.webp`, `glint.webp` and `return-*` | Project-specific, computer-generated optical sculpture and studio illumination in [Blender Python](../experiments/optical/studio.py). No external model, HDRI, texture or reference image. The homepage also embeds a soft 144 px, 2,724 byte WebP copy of the same render for image failure. Its closing exposure has five sizes from 720 to 2400 px in both AVIF and WebP, with a 112 px, 988-byte preview on home for fast scrolls. Decorative on the group site. Never describe the sculpture as a product. [Process and tool review](../research/optical-production.md). |
-| `public/images/apartment-{wide,compact}.{avif,webp}` | Original AI-generated scene. [Prompt, source hash and applicable OpenAI terms](illustration.md). Label it as an illustration of an invented after-hours call beside the example. The 1536 × 1024 AVIF and WebP weigh 130,052 and 247,950 bytes, the 852 × 568 pair 44,108 and 84,378 bytes. |
-| `public/glass/arches-reflect.avif`, `turn-reflect.avif` | Original per-surface Blender vector plates [from the same two cameras](../experiments/optical/reflect.py), 1080 px wide, encoded with 4:4:4 chroma. The [opening fragment shader](../src/scripts/specular.glsl) uses the first to project moving light and separate the four arches. The second isolates the last bend above the footer. The wave equation and all GLSL are project code. No live camera, external services or third-party shader library. |
-| `public/glass/engraving.svg` | Thin linework directly derived from the original proposed P shield. A decorative mark set into the menu. The four menu photographs are the same licensed crops recorded below. |
-| `public/station/*`, `images/glass-800.webp` | [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [project builder](../scripts/build-station-assets.mjs) samples the polygons. Approximate point, diagrammatic path and a fictional property. This demonstrates an example signal to Kamloops. It cannot establish territorial coverage. Original reflected-glass study. |
+| `public/station/*` | [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [project builder](../scripts/build-station-assets.mjs) samples the polygons. Approximate point, diagrammatic path and a fictional property. This demonstrates an example signal to Kamloops. It cannot establish territorial coverage. |
 | `public/images/intercom-{wide,compact}.{avif,webp}` | Computer-generated macro illustration of a generic elevator call button. Original [Blender model and lighting](../experiments/optical/intercom.py), with a drawn telephone glyph. No models, textures or branding from third parties. Captioned in the industrial guide. At 1584 × 1656 the AVIF and WebP files weigh 32,545 and 70,826 bytes. At 792 × 828 they weigh 14,624 and 30,370 bytes. The same original scene supplies all 47 frames of the silent 538,479 byte `public/optics/intercom.mp4` rotation. |
-| Call traces, arrows and interface symbols | Drawn in the project. [Sample call paths](../src/components/divisions/CallWave.astro) illustrate routing choices and contain no voice data. |
+| Call traces, arrows and interface symbols | Original inline vectors. The four [service drawings](../src/components/DivisionIndex.astro) and the layered [sample call paths](../src/components/divisions/CallWave.astro) were drawn for this pass. The paths illustrate routing choices and contain no voice data. |
 | Direction and test evidence | Browser captures of this private build and its authored design studies. The third-party pages and videos reviewed to inform decisions are excluded. |
 
 ## Video and photography
@@ -72,7 +77,7 @@ Astro and its checker use MIT. TypeScript, Playwright, sharp and the [web-vitals
 
 ## Social cards
 
-The seven JPEGs in `public/share/` use only the original studio views, Onest and the new glass P. Each is 1200 × 630 px. The transparent 420 × 460 PNG is a raster copy of the proposed glass P for organization metadata. [Render script](../experiments/optical/share.mjs) and [title lines](../src/content/shares.ts). No network calls or stock imagery. The proposed mark and operating name still need release approval.
+The seven JPEGs in `public/share/` use the licensed Ravi Sangar photograph and the Geist wordmark. Each is 1200 × 630 px. The [exporter](../experiments/optical/share.mjs) uses [these titles](../src/content/shares.ts). Organization metadata uses the name without a proposed logo.
 
 ## Security installation example
 
@@ -80,7 +85,7 @@ The seven JPEGs in `public/share/` use only the original studio views, Onest and
 
 ## Street engravings
 
-`public/streets/*.webp`. Twelve original Blender studies rendered in four sizes on 20 December 2026. Street linework derived from the Government of Canada [National Road Network](https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada/). Source credit appears on the directory and each local page. [Procedure and modifications](../experiments/optical/README.md#engraved-streets). The designs are decorative. The red roads carry no claims about service areas, branch addresses or customers. There are no pins, third-party tiles or logos.
+`public/streets/*.webp`. Twelve north-up street drawings printed in four sizes on 25 December 2026 via the [road renderer](../experiments/optical/roadplate.mjs). The flat drawings replace the sloped optical windows. Street linework derived from the Government of Canada [National Road Network](https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada/). Source credit appears on the directory and each local page. [Source preparation](../experiments/optical/README.md#engraved-streets). The designs are decorative. The red roads carry no claims about service areas, branch addresses or customers. There are no pins, third-party tiles or logos.
 
 | Statistics Canada GeoPackage ZIP | Edition | SHA-256 of source archive |
 | --- | --- | --- |
@@ -130,20 +135,8 @@ Four stock landscape and street views under the [Unsplash License](https://unspl
 
 ## Our companies
 
-The large shield uses the same original vector paths, larger rounded rim, clear optical material and lens as the current header and social previews. [Material studies](identity/optical/material.webp) and [Blender plus export commands](../experiments/optical/README.md#digital-identity). `public/optics/shield-{588,840,1260}.webp` and `shield.mp4` show a turn through 41 angles, encoded from original rendered frames at 672 × 736. The turn has no audio. No use of provider logos or footage. The [four equipment illustrations](../src/components/utility/ProviderDrawing.astro) are original hand-authored inline paths. They illustrate types of work, without describing a specific model offered for sale.
+The hero reuses the licensed station photograph in the table above. The [four equipment illustrations](../src/components/utility/ProviderDrawing.astro) are original hand-authored inline paths. They illustrate types of work, without describing a specific model offered for sale.
 
 ## Missing key
 
-Original decorative access fob modelled in [parametric geometry](../src/scripts/fob-geometry.ts) on 20 December 2026. The front uses the site’s proposed shield paths. The reverse carries the error code in Onest and three hand-drawn arcs. The side strip, two steel rings and material lighting are calculated in [the renderer](../src/scripts/fob-render.ts). The model and shaders use no external textures, libraries or product assets. The commissioned services do not imply supply of this model. Both 880 px transparent WebP stills in `public/optics/key*.webp` come from the same two resting poses.
-
-## Worksheet glass
-
-The bevel behind the worksheet is an original Blender render from 20 December 2026. Eight framings of three solids were tested. The chosen clear vault has one red thread and a soft blue reflection. See the [render settings](../experiments/optical/README.md#worksheet). Decorative background at 740 × 644 (36 KiB) and 1520 × 1322 (87 KiB) in `public/glass/worksheet-*.webp`. No borrowed scene, lighting map, product or third-party assets.
-
-## Footer
-
-[Signature exporter](../experiments/optical/signature.mjs), 20 December 2026. `public/glass/signature.avif` stores five 1176 × 216 detail crops in a vertical strip. `signature-small.avif` uses five 480 × 88 crops on small displays. In order they are the arch, its reverse, the water plate, worksheet glass and the shield. Each is original to this redesign. Only the sequence with motion enabled requests a strip. Larger versions of both shield exposures at 336 × 368 are `shield-large.webp` and `shield-lit-large.webp` in the same folder. The fallback remains the three-path inline mark. The two chevrons are new stroke geometry.
-
-## Menu
-
-The 425 × 189 WebP `public/glass/menu-arc.webp` comes from the top of original Blender direction A2. It is a separate camera study, with a thin red reflection along the circular rim. The four photographs are the same licensed menu thumbnails registered above. Corners, fine keylines and the fold are local CSS.
+Original decorative access fob modelled in [parametric geometry](../src/scripts/fob-geometry.ts) on 20 December 2026. The front uses four hand-drawn contactless arcs. The reverse carries the error code in Geist and three hand-drawn arcs. The side strip, two steel rings and material lighting are calculated in [the renderer](../src/scripts/fob-render.ts). The model and shaders use no external textures, libraries or product assets. The commissioned services do not imply supply of this model. Both 880 px transparent WebP stills in `public/optics/key*.webp` come from the same two resting poses.

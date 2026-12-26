@@ -29,7 +29,6 @@ function installStationStory(root: HTMLElement) {
     || (device.deviceMemory ?? Infinity) <= 2 || device.hardwareConcurrency <= 2;
   let pen: CanvasRenderingContext2D | null = null;
   let plate: HTMLImageElement | undefined;
-  let lens: HTMLImageElement | undefined;
 
   let active = 0;
   let route = 0;
@@ -93,14 +92,6 @@ function installStationStory(root: HTMLElement) {
     requested = true;
     pen = canvas.getContext("2d",fixed ? {willReadFrequently:true} : {});
     if (!pen) return;
-    const opticalGlass = new Image();
-    opticalGlass.decoding = "async";
-    opticalGlass.src = "/images/glass-800.webp";
-    void opticalGlass.decode().then(() => {
-      lens = opticalGlass;
-      needsFrame = true;
-      queue();
-    }).catch(() => {});
     if (fixed) {
       const base = new Image();
       base.src = "/station/sphere-800.webp";
@@ -171,8 +162,7 @@ function installStationStory(root: HTMLElement) {
 
     if (!motionEnabled() || contextLost || !pen || !dots || stage.dataset.stationScene !== "alert" || !frameScale) return;
     const mapRect = canvas.getBoundingClientRect();
-    // Uncover the lens first. The old timing spent most of the signal
-    // underneath the bottom of the viewport, before the shop was visible.
+    // Start tracing once the illustrative property is in view.
     const start = screen - Math.min(screen * .43, mapRect.height * .68);
     const distance = Math.max(92, Math.min(screen * .36, mapRect.height * .54));
     const arrival = clamp((start - mapRect.top) / distance);
@@ -198,8 +188,6 @@ function installStationStory(root: HTMLElement) {
         route,
         arrival: Math.max(0, 1 - Math.abs(route - .94) * 36),
         plate,
-        lens,
-        lensOpacity: clamp(1 - (route - .10) * 2.2),
       });
       map.style.setProperty("--station-pin-x", percent(city.x, stationPlot.width));
       map.style.setProperty("--station-pin-y", percent(city.y, stationPlot.height));

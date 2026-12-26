@@ -65,7 +65,7 @@ const Illustration = examples[art];
             </div>
           )}
           <section id={'topic-'+(i+1)} data-topic tabindex="-1">
-            <h2 data-reveal={access || isVideo || (alarm && i!==1) || (sensors && i===1) || (wiring && i!==2) ? 'left' : 'right'}>{part.heading}</h2>
+            <h2>{part.heading}</h2>
             <p>{part.body}</p>
             {part.points && <ul>{part.points.map(point => <li>{point}</li>)}</ul>}
             {part.link && <a class="text-link" href={part.link.href}>{part.link.label} <Arrow /></a>}

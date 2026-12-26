@@ -36,6 +36,7 @@ test("the concept export has no client brief, source bundle or reference-capture
 
   for (const file of files) {
     assert.doesNotMatch(file, forbidden);
+    assert.doesNotMatch(file, /^(glass\/|images\/(?:apartment-|glass-800)|(?:optics\/|share\/)?shield[.-])/);
     if (file.endsWith(".html")) {
       const html = readOutput(file);
       assert.doesNotMatch(html, /Prestige-Group-Website-REVIEW\.html|client-brief\/(?:original|extracted|internal)\//i, file);
@@ -45,31 +46,27 @@ test("the concept export has no client brief, source bundle or reference-capture
 
 test("the artwork, station, type, property film and installation photos stay within budget", () => {
   const photographs = [
-    ["fonts/onest.woff2", 35],
-    ["glass/arches-640.avif", 35],
-    ["glass/arches-960.avif", 56],
-    ["glass/arches-1440.avif", 90],
-    ["glass/arches-1920.avif", 120],
-    ["glass/arches-2400.avif", 160],
-    ["glass/arches-640.webp", 68],
-    ["glass/arches-960.webp", 115],
-    ["glass/arches-1440.webp", 190],
-    ["glass/arches-1920.webp", 270],
-    ["glass/arches-2400.webp", 350],
-    ["glass/infrared.webp", 27],
-    ["glass/glint.webp", 34],
-    ["glass/return-720.webp", 30],
-    ["glass/return-1080.webp", 46],
-    ["glass/return-1440.webp", 60],
-    ["glass/return-1920.webp", 90],
-    ["glass/return-2400.webp", 115],
-    ["glass/return-720.avif", 23],
-    ["glass/return-1080.avif", 35],
-    ["glass/return-1440.avif", 47],
-    ["glass/return-1920.avif", 65],
-    ["glass/return-2400.avif", 84],
-    ["images/apartment-compact.avif", 50],
-    ["images/apartment-wide.avif", 135],
+    ["fonts/geist.woff2", 32],
+    ["images/valley-portrait.avif", 105],
+    ["images/valley-portrait.webp", 165],
+    ["images/valley-640.avif", 30],
+    ["images/valley-960.avif", 50],
+    ["images/valley-1440.avif", 90],
+    ["images/valley-1920.avif", 135],
+    ["images/valley-2400.avif", 200],
+    ["images/valley-640.webp", 40],
+    ["images/valley-960.webp", 70],
+    ["images/valley-1440.webp", 130],
+    ["images/valley-1920.webp", 205],
+    ["images/valley-2400.webp", 300],
+    ["images/residence-compact.avif", 50],
+    ["images/residence-wide.avif", 130],
+    ["images/residence-compact.webp", 72],
+    ["images/residence-wide.webp", 205],
+    ["images/window-compact.avif", 30],
+    ["images/window-wide.avif", 90],
+    ["images/window-compact.webp", 40],
+    ["images/window-wide.webp", 120],
     ["images/intercom-compact.avif", 28],
     ["images/intercom-wide.avif", 60],
     ["images/intercom-compact.webp", 56],
@@ -77,7 +74,6 @@ test("the artwork, station, type, property film and installation photos stay wit
     ["station/signal-480.webp", 45],
     ["station/signal-800.webp", 95],
     ["station/signal-1200.webp", 180],
-    ["images/glass-800.webp", 70],
     ["station/sphere-800.webp", 105],
     ["station/land-points.bin", 28],
     ["optics/property.mp4", 510],

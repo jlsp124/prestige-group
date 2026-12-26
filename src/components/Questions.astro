@@ -9,7 +9,7 @@ const { questions, light = false, title = 'Common questions' } = Astro.props;
 ---
 <section id="questions" aria-labelledby="questions-title" class:list={['questions', {paper: light}]} data-topic tabindex="-1">
   <div class="wrap question-layout">
-    <h2 id="questions-title" data-reveal="left">{title}</h2>
+    <h2 id="questions-title">{title}</h2>
     <div class="question-list">
       {questions.map(({question,answer,href,label}) => (
         <details data-disclosure>
@@ -29,7 +29,7 @@ const { questions, light = false, title = 'Common questions' } = Astro.props;
   h2 { max-width: 14ch; text-wrap:balance; }
   .question-list { border-top:1px solid var(--line); }
   details { border-bottom: 1px solid var(--line); }
-  summary { display: flex; align-items: center; gap: 1rem; justify-content: space-between; padding-block: 1.1em; letter-spacing:-.018em; font-size: clamp(1.125rem,1.57vw,1.65rem); line-height: 1.35; font-weight: 485; text-wrap: pretty; }
+  summary { display:flex; align-items:center; gap:1rem; justify-content:space-between; padding-block:1.16em; letter-spacing:-.024em; font:445 clamp(1.125rem,1.56vw,1.65rem)/1.36 var(--display); text-wrap:pretty; }
   .answer { padding:0 min(10%, 3.5rem) 1.6rem 0; }
   .answer p { color: var(--muted); max-width: 60ch; }
   .answer a { margin-top:.75rem; }

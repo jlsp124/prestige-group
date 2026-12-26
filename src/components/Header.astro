@@ -66,7 +66,7 @@ const callTeams = [
         </svg>
         <span>Call</span>
       </a>
-      <a tabindex="0" class="action action--secondary quote-direct" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote <Arrow direction={worksheet ? 'down' : 'diagonal'} size={17}/></a>
+      <a tabindex="0" class="action quote-direct" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote{worksheet && <Arrow direction="down" size={17}/>}</a>
       <details class="mobile-menu" data-menu>
         <summary aria-label="Menu" aria-controls="site-menu"><span class="menu-icon" aria-hidden="true"></span></summary>
         <div class="menu-panel" id="site-menu">
@@ -122,6 +122,5 @@ const callTeams = [
 
 <script>
   import '../scripts/navigation';
-  import '../scripts/letter-roll';
   import '../scripts/chapters';
 </script>

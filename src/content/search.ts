@@ -39,7 +39,7 @@ export function searchPage(site:URL, path:string, title:string, description:stri
   const fullTitle = path === '/' ? topicTitles['/'] : (topic ?? title) + ' | ' + name;
   const card = shareFor(path);
   const image = absolute('/share/' + card + '.jpg');
-  const alt = name + ' — ' + shareLines[card].join(' ') + ' beside curved glass with a red reflection.';
+  const alt = name + ' — ' + shareLines[card].join(' ') + ' against a city at dusk.';
   if (!address) return {fullTitle, image, alt};
 
   const provider = (contact:LegacyContact) => ({
@@ -59,7 +59,6 @@ export function searchPage(site:URL, path:string, title:string, description:stri
       '@id':absolute('/#organization'),
       name,
       url:address,
-      logo:absolute('/share/shield.png'),
     }, {
       '@type':'WebSite',
       '@id':absolute('/#website'),

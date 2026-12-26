@@ -172,20 +172,14 @@ button[type="reset"]:disabled { opacity:.56; }
   @keyframes resolve { from { opacity:.86; } to { opacity:1; } }
   @keyframes settle-image { from { scale:1.045; } to { scale:1; } }
   @keyframes catch-light { from { opacity:.64; scale:1.035; } to { opacity:1; scale:1; } }
-  @keyframes return-light { from { opacity:.6; } to { opacity:1; } }
   @supports (animation-timeline:view()) {
     /* Scale changes on the leading part of the photograph. Reversing the
        scroll reverses the movement. Reading stays in ordinary flow. */
-    :is(.planning-body,.safety-hero__photo,.after-scene) .photo img,
+    :is(.planning-body,.safety-hero__photo) .photo img,
     .safety-hero__photo > img {
       animation:settle-image var(--section) var(--ease) both;
       animation-timeline:view();
       animation-range:entry 0% entry 96%;
-    }
-    .closing .return-glass, .signature .brand__shield {
-      animation:return-light var(--section) linear both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 100%;
     }
   }
 }
@@ -196,15 +190,15 @@ button[type="reset"]:disabled { opacity:.56; }
   display: none;
   align-items:center;
   justify-content:center;
-  gap:.66rem;
+  gap:.35rem;
   min-height:44px;
   min-width:44px;
   border:0;
   background:none;
   border-radius:3rem;
   color:var(--muted);
-  font-size:.935rem;
-  font-weight:470;
+  font-size:var(--small);
+  font-weight:425;
   line-height:1.32;
   padding:0;
 }
@@ -212,10 +206,9 @@ button[type="reset"]:disabled { opacity:.56; }
 .motion-glyph {
   display:grid;
   place-items:center;
-  width:2.25rem;
+  width:1.64rem;
   aspect-ratio:1;
   border-radius:50%;
-  border:1px solid var(--outline);
   color:var(--white);
   transition:color var(--quick) var(--invert), background-color var(--quick) var(--invert);
 }
@@ -234,44 +227,13 @@ button[type="reset"]:disabled { opacity:.56; }
   *::details-content { transition:none !important; }
 }
 
-/* Continuous, unfragmented text remains in the link while a second, purely
-   visual line replaces each letter. The two lines meet at the same baseline. */
-:where(.nav-link,.action,.service-index a,.menu-services a,.menu-second a,.text-link,.foot-link,[data-label]) {
-  position:relative;
-}
-[data-rolling] { -webkit-text-fill-color:transparent; }
-.letter-roll {
-  -webkit-text-fill-color:currentColor;
-  position:absolute;
-  inset:50% 0 auto;
-  translate:0 -50%;
-  height:1.22em;
-  line-height:1.22;
-  overflow:clip;
-  pointer-events:none;
-  user-select:none;
-  white-space:nowrap;
-  text-align:left;
-}
-.letter-roll > span {
-  position:absolute;
-  top:0;
-  height:1.22em;
-  animation:roll-ink 470ms cubic-bezier(.22,.9,.35,1) both;
-}
-.letter-roll--short > span { animation-duration:245ms; animation-timing-function:cubic-bezier(.2,1.4,.42,1); }
-.letter-roll > span::before {
-  content:attr(data-glyph);
-  text-shadow:0 1.22em currentColor;
-}
-@keyframes roll-ink { from { transform:translateY(0); } to { transform:translateY(-100%); } }
 
 .arrow { --arrow-x:110%; --arrow-y:0%; overflow:hidden; }
 .arrow--up { --arrow-x:0%; --arrow-y:-110%; }
 .arrow--down { --arrow-x:0%; --arrow-y:110%; }
 .arrow--left { --arrow-x:-110%; }
 .arrow--diagonal { --arrow-x:90%; --arrow-y:-90%; }
-[data-effects=on] :is(a,button):is(:hover,:focus-visible) .arrow path {
+[data-effects=on] :is(a,button:not([aria-disabled=true])):is(:hover,:focus-visible) .arrow path {
   animation:carry-arrow 435ms cubic-bezier(.32,0,.15,1) both;
 }
 @keyframes carry-arrow {
@@ -280,86 +242,6 @@ button[type="reset"]:disabled { opacity:.56; }
   41.01% { transform:translate(calc(-1 * var(--arrow-x)),calc(-1 * var(--arrow-y))); }
   100% { transform:none; }
 }
-.brand__shield::after { transition:opacity var(--change) var(--ease); }
-[data-effects=on] .brand:is(:hover,:focus-visible) .brand__shield::after {
-  animation:seal-light 665ms var(--ease) both;
-}
-@keyframes seal-light {
-  from { clip-path:polygon(-75% 0,-70% 0,-110% 100%,-115% 100%); }
-  to { clip-path:polygon(-5% 0,154% 0,114% 100%,-45% 100%); }
-}
-
-/* A lens ripple passes through the mark once and leaves the name legible. */
-[data-effects=on] .brand {
-  position:relative;
-  isolation:isolate;
-}
-[data-effects=on] .masthead .brand:is(:hover,:focus-visible)::after {
-  content:"";
-  pointer-events:none;
-  position:absolute;
-  z-index:-1;
-  inset:-.38em -.78em;
-  border-radius:50%;
-  background:radial-gradient(ellipse 50% 70% at 38% 50%,transparent 34%,#9bb3e338 43%,#a9caff4f 49%,#eff8ff56 52%,#fc575d45 55%,#8daeff32 59%,transparent 67%);
-  mask-image:radial-gradient(ellipse closest-side,#000 20%,transparent);
-  transform-origin:38% 50%;
-  animation:seal-wave 875ms var(--ease) both;
-}
-@keyframes seal-wave {
-  0% { opacity:0; transform:scale(.16,.38); }
-  32% { opacity:1; }
-  100% { opacity:0; transform:scale(2,1.58); }
-}
-@media (forced-colors:active) {
-  [data-effects=on] .brand::after { display:none; }
-}
-
-/* Hold the letterforms still. The five panels are separate exposures,
-   with a constant light layer between the darks and the paper letters. */
-@property --signature-light {
-  syntax:"<color>";
-  inherits:false;
-  initial-value:#c4cfdf;
-}
-@supports (background-clip:text) {
-  @media screen and (forced-colors:none) {
-    .signature .brand__text {
-      color:transparent;
-      background:linear-gradient(119deg,#f6f6f3 0%,#c4cfdf 66%,#eef0f2);
-      background-clip:text;
-    }
-    [data-effects=on] .signature .brand__text {
-      --signature-frames:url('/glass/signature.avif');
-      background-image:linear-gradient(118deg,#fff9,transparent 66%,#fff4),linear-gradient(var(--signature-light,#c4cfdf),var(--signature-light,#c4cfdf));
-    }
-    [data-effects=on] :is(.signature[data-exposed] .brand,.signature .brand:is(:hover,:focus-visible)) .brand__text {
-      background-image:linear-gradient(118deg,#fff9,transparent 66%,#fff4),
-        linear-gradient(var(--signature-light,#dce8fb99),var(--signature-light,#dce8fb99)),
-        var(--signature-frames);
-      background-size:100% 100%,100% 100%,100% 500%;
-      background-color:var(--ink);
-      animation:project-frames 1190ms step-end both, project-light 1250ms var(--ease) both;
-    }
-  }
-}
-@media (max-width: 32rem) and (max-resolution: 2.1dppx) {
-  [data-effects=on] .signature .brand__text { --signature-frames:url('/glass/signature-small.avif'); }
-}
-@keyframes project-frames {
-  0% { background-position:0 0,0 0,0 0; }
-  28% { background-position:0 0,0 0,0 25%; }
-  44% { background-position:0 0,0 0,0 50%; }
-  60% { background-position:0 0,0 0,0 75%; }
-  76%,100% { background-position:0 0,0 0,0 100%; }
-}
-@keyframes project-light {
-  0%,100% { --signature-light:#c4cfdf; }
-  21%,76% { --signature-light:#dce8fb99; }
-}
-
-/* Headings reveal from the side where the preceding composition ends.
-   Links and text are already in flow. An immediate focus clears the mask. */
 @media screen {
   [data-effects=on] [data-exposed][data-reveal=right]:not(:focus-within) {
     animation:read-right var(--reveal) var(--ease);
@@ -374,15 +256,5 @@ button[type="reset"]:disabled { opacity:.56; }
   @keyframes read-right {
     from { clip-path:inset(-.35em -.35em -.35em 78%); translate:.3em 0; }
     to { clip-path:inset(-.35em); translate:0 0; }
-  }
-  [data-effects=on] [data-exposed][data-reveal=table]:not(:focus-within) > li {
-    animation:print-row var(--reveal) cubic-bezier(.38,.01,.1,1) calc(var(--rank,0) * 92ms) backwards;
-  }
-  [data-reveal=table] > li:nth-child(2) { --rank:1; }
-  [data-reveal=table] > li:nth-child(3) { --rank:2; }
-  [data-reveal=table] > li:nth-child(4) { --rank:3; }
-  @keyframes print-row {
-    from { clip-path:inset(-.5rem 99% -.5rem -.5rem); }
-    to { clip-path:inset(-.5rem); }
   }
 }

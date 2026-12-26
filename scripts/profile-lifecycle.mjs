@@ -62,9 +62,8 @@ async function switchTabs(ctx,page,label) {
   const state=await page.evaluate(()=>({
     hidden:document.hidden,
     video:document.querySelector('video')?.paused,
-    glass:document.querySelector('.glass-piece')?.style.cssText,
-    canvas:document.querySelectorAll('.reflected-light').length,
-    drawing:!!document.querySelector('[data-lit],[data-sweep]'),
+    exposing:!!document.querySelector('.opening[data-entrance]'),
+    drawing:!!document.querySelector('.opening canvas'),
   }));
   report.tabs.push({label,...state});
   await page.bringToFront();
@@ -73,7 +72,7 @@ async function switchTabs(ctx,page,label) {
   assert('Browser actually hid '+label,state.hidden);
   if (state.hidden) {
     if (label==='video' || label==='water') assert('Paused hidden '+label,state.video);
-    if (label==='home') assert('Released hidden effects',state.glass==='' && !state.canvas && !state.drawing);
+    if (label==='home') assert('Released hidden effects',!state.exposing && !state.drawing);
   }
 }
 try {
@@ -85,27 +84,16 @@ try {
   const cdp=await ctx.newCDPSession(page);
   await visit(page,base+'/');
   await page.waitForFunction(()=>!document.querySelector('[data-entrance]'));
-  const light = async()=>{
-    await page.mouse.move(1020,440);
-    await page.waitForSelector('.glass-piece[data-lit],.glass-piece[data-sweep]');
-  };
-  await light();
-  await frames(page,20);
-  assert('Started glass effect',!!(await page.locator('.glass-piece').getAttribute('style')));
-  report.glass=await page.evaluate(()=>{
-    const c=document.querySelector('.reflected-light');
-    return {renderer:c?'WebGL2':'image sweep',side:c?.width,source:document.querySelector('.glass-piece img')?.currentSrc.split('/').pop()};
-  });
+  const scene = page.locator('.opening__art img');
+  report.scene=await scene.evaluate(img=>({source:img.currentSrc.split('/').pop(),width:img.naturalWidth}));
+  assert('Opening has a photograph',report.scene.width>0);
   await switchTabs(ctx,page,'home');
-  const active=await page.locator('.glass-piece').getAttribute('style');
-  assert('Restored the opening on return',!!active);
+  assert('Restored the opening on return',await scene.isVisible());
   await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));
   await frames(page);
-  assert('No glass effect at page end',!(await page.locator('.glass-piece').getAttribute('style')));
+  assert('No entrance at page end',!await page.locator('.opening[data-entrance]').count());
   await page.evaluate(()=>scrollTo(0,0));
   await frames(page);
-  await page.mouse.move(950,430);
-  await light();
   const before=await processes();
   const start=performance.now();
   for (let n=1;n<=100;n++) {
@@ -117,8 +105,8 @@ try {
   await frames(page,100);
   const after=await processes();
   report.processes={before,middle,after,movementMs:motion-start,settleAndIdleMs:performance.now()-motion};
-  await page.waitForFunction(()=>!document.querySelector('[data-lit],[data-sweep]'),null,{timeout:2500});
-  assert('Reflection settled after pointer release',await page.locator('.reflected-light:visible').count()===0);
+  assert('No compositing layer left after pointer release',await page.locator('.opening__art').evaluate(el=>
+    !el.getAnimations({subtree:true}).length && !el.querySelector('canvas')));
   for (let i=0;i<=30;i++) {
     if ([0,5,15,30].includes(i)) {
       await frames(page,23);
@@ -187,15 +175,10 @@ try {
     await visit(p,'/');
     await frames(p,4);
     await p.mouse.move(1020,440);
-    if(mode==='default'||mode==='loss') {
-      await p.waitForSelector('.glass-piece[data-lit],.glass-piece[data-sweep]',{timeout:5500});
-      if(mode==='loss') assert('No context uses light plate',await p.locator('.glass-piece[data-sweep]').count()===1);
-    } else {
-      await frames(p,6);
-      assert(mode+' no glass renderer',await p.locator('[data-lit],[data-sweep],.reflected-light').count()===0);
-    }
-    const glassFiles=files.splice(0);
-    if (mode==='loss') assert('No context skips reflection map',glassFiles.length===0);
+    assert(mode+' opening photo',await p.locator('.opening__art img').evaluate(img=>img.naturalWidth>0));
+    assert(mode+' no glass renderer',await p.locator('.opening canvas').count()===0);
+    const openingFiles=files.splice(0);
+    assert('Opening skips reflection maps and film',openingFiles.length===0);
     await visit(p,'/monitoring/#response');
     if (mode==='default') await p.waitForSelector('[data-station-live]');
     await frames(p,6);
@@ -211,7 +194,7 @@ try {
       assert(mode+' no movie',await p.locator('video').evaluate(v=>v.paused && !v.currentSrc));
     }
     assert('Static and live '+mode,stage.poster>0 && (mode==='default' ? stage.live : !stage.live && files.length===0));
-    report.devices.push({mode,stage,files,glassFiles});
+    report.devices.push({mode,stage,files,openingFiles});
     await ctx.close();
   }
 } finally {

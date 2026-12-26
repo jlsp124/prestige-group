@@ -4,7 +4,8 @@ type ImageSize = readonly [number, number];
 interface SiteImage { wide: ImageSize; compact: ImageSize; alt: string; compactAvif?: boolean; wideAvif?: boolean; widePath?: string; }
 
 export const images: Record<ImageKey, SiteImage> = {
-  apartment: { wide: [1536, 1024], compact: [852, 568], alt: 'A warm kitchen light behind rain-flecked windows at night', compactAvif: true, wideAvif: true },
+  residence: { wide: [1200, 1480], compact: [800, 610], alt: 'Lit windows in an apartment building at dusk', compactAvif: true, wideAvif: true },
+  window: { wide: [1200, 1280], compact: [800, 540], alt: 'A closer look at the lights in the apartment windows', compactAvif: true, wideAvif: true },
   property: { wide: [1400, 788], compact: [800, 450], alt: 'The roofline and entrance of a house at dusk', widePath: '/optics/property.webp' },
   day: { wide: [1440, 612], compact: [720, 900], alt: 'Afternoon light across the loading doors of a warehouse' },
   operator: { wide: [1440, 940], compact: [720, 820], alt: 'A person listening to a call on a headset' },

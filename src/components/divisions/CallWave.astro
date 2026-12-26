@@ -1,12 +1,23 @@
 ---
-// Two illustrative calls. The lines are drawn curves, never recorded speech.
-const calls = [
-  { name: 'routine', line: 'M20 135C180 135 197 134 235 119S289 30 317 134S359 200 387 133S437 24 470 131S530 232 566 133S624 108 662 130S773 135 880 135' },
-  { name: 'urgent', line: 'M20 135C172 135 186 135 234 101S286 232 308 128S351 15 371 135S422 248 448 127S491 5 508 125S551 239 576 134S625 43 651 110S773 135 880 135' },
-];
-// Emit the paths directly. A <use> per stroke adds a shadow tree for the
-// browser to restyle on each frame while a reader taps the header.
+// Draw the surface at build time. Each strand meets the same endpoints.
+// Its phase shifts across the ribbon, while the centre carries the moving light.
+const calls = ['routine', 'urgent'] as const;
+function strand(call: typeof calls[number], index: number) {
+  const t = index / 10;
+  const falloff = t * t;
+  const x = (centre: number, shift: number) => Math.round(centre + t * shift);
+  if (call === 'urgent') {
+    return `M20 122 C130 122 173 ${x(125,20)} ${x(215,50)} 117
+      S${x(288,30)} ${Math.round(216 - falloff*48)} ${x(340,34)} 115
+      S${x(425,18)} ${Math.round(-40 + falloff*48)} ${x(480,27)} 113
+      S${x(552,19)} ${Math.round(229 - falloff*40)} ${x(604,40)} 114 S750 122 880 122`;
+  }
+  return `M20 122 C160 122 ${x(156,44)} ${x(113,35)} ${x(255,54)} 120
+    S${x(370,36)} ${Math.round(-28 + falloff*30)} ${x(450,58)} 120
+    S${x(576,34)} ${Math.round(221 - falloff*23)} ${x(650,42)} 120 S778 122 880 122`;
+}
 const ribs = Array.from({length:21},(_,i)=>i-10);
+const curves = calls.map(name => ({name, line: strand(name, 0)}));
 ---
 <div class="call-wave" aria-hidden="true">
   <svg viewBox="0 0 900 298" fill="none" focusable="false">
@@ -26,19 +37,16 @@ const ribs = Array.from({length:21},(_,i)=>i-10);
         <stop offset="1" stop-color="#f94550" stop-opacity=".5" />
       </linearGradient>
     </defs>
-    {calls.map(({name,line})=>(
+    {curves.map(({name, line})=>(
       <g class={'call-wave__mode call-wave__mode--'+name}>
         <g class="voice-fan">
           {ribs.map((i)=>{
-            const scale = 1 - Math.abs(i)*.031;
-            const skew = i*.105;
-            const ref = name==='urgent' && i > -6 && i < 4 ? 'ruby' : 'steel';
+            const ref = Math.abs(i) <= (name==='urgent' ? 5 : 0) ? 'ruby' : 'steel';
             return <path
-              d={line} pathLength="1"
-              transform={`matrix(${(1+i*.002).toFixed(3)} 0 ${skew.toFixed(3)} ${scale.toFixed(3)} ${(-i*15.075).toFixed(3)} ${(135*(1-scale)).toFixed(2)})`}
+              d={strand(name,i)} pathLength="1"
               stroke={'url(#voice-'+ref+')'}
-              stroke-width={i===0?2.8:1.4}
-              stroke-opacity={i===0?1:(.85-Math.abs(i)*.062).toFixed(2)}
+              stroke-width={i===0?2.5:1.37}
+              stroke-opacity={i===0?1:(.97-Math.abs(i)*.057).toFixed(2)}
             />;
           })}
         </g>

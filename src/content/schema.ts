@@ -4,7 +4,7 @@ export type ImageKey =
   | 'station' | 'equipment' | 'night' | 'answering' | 'field'
   | 'worksite' | 'setup' | 'verification'
   | 'access' | 'wiring' | 'fire' | 'intercom'
-  | 'apartment' | 'property' | 'day' | 'operator';
+  | 'residence' | 'window' | 'property' | 'day' | 'operator';
 
 export interface SiteLink {
   label: string;

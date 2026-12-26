@@ -1,5 +1,5 @@
 // Sample the actual transition curves on either side of the ink switch.
-// The pictures behind the large footer lettering need a separate pixel probe.
+// A separate pixel probe checks the footer wordmark at rest and on hover.
 import {context,lab,launch,local,save,visit} from './preview-audit.mjs';
 const base=local(process.argv[2]);
 const browser=await launch();
@@ -47,7 +47,7 @@ try {
           animations.forEach(a=>a.currentTime=ms);
           const [r,g,b,a=1]=channels(getComputedStyle(plate).backgroundColor);
           const fg=channels(getComputedStyle(ink).color);
-          for (const under of [[7,10,16],[16,22,33]]) {
+          for (const under of [[7,9,13],[16,20,27]]) {
             const bg=[r,g,b].map((n,i)=>n*a+under[i]*(1-a));
             const first=luminance(fg)+.05,second=luminance(bg)+.05;
             const ratio=Math.max(first,second)/Math.min(first,second);

@@ -5,33 +5,32 @@ import Arrow from '../Arrow.astro';
 import MotionSwitch from '../MotionSwitch.astro';
 import sharp from 'sharp';
 // Embedded only on this page. Even a broken image request leaves the composition intact.
-const preview = await sharp('public/glass/arches-640.webp').resize(144).webp({quality:54}).toBuffer();
+const preview = await sharp('public/images/valley-640.webp').resize(144).webp({quality:54}).toBuffer();
 const [line1, line2] = opening.title.split(' & ');
-const srcset = (format: string) => [640,960,1440,1920,2400].map(w => '/glass/arches-'+ w + '.' + format + ' ' + w + 'w').join(', ');
-const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32rem) 122vw, (max-width: 41rem) and (height > 31rem) 122vw, (min-width: 135rem) 98rem, 73vw';
+const srcset = (format: string) => [640,960,1440,1920,2400].map(w => '/images/valley-'+ w + '.' + format + ' ' + w + 'w').join(', ');
+const sizes = '(orientation: portrait) 166svh, 100vw';
 ---
 <section class="hero opening" aria-labelledby="opening-title">
-  <div class="opening__art" aria-hidden="true" data-glass>
-    <div class="glass-piece">
-      <span class="glass-fallback" style={'background-image:url(data:image/webp;base64,' + preview.toString('base64') + ')'}></span>
-      <picture>
-        <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
-        <img src="/glass/arches-1440.webp" srcset={srcset('webp')} sizes={sizes} width="1440" height="1440" fetchpriority="high" alt="" />
-      </picture>
-    </div>
+  <div class="opening__art" aria-hidden="true">
+    <span class="landscape-preview" style={'background-image:url(data:image/webp;base64,' + preview.toString('base64') + ')'}></span>
+    <picture>
+      <source media="(max-width: 48rem) and (orientation: portrait)" type="image/avif" srcset="/images/valley-portrait.avif" width="884" height="1326" />
+      <source media="(max-width: 48rem) and (orientation: portrait)" srcset="/images/valley-portrait.webp" width="884" height="1326" />
+      <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
+      <img src="/images/valley-1440.webp" srcset={srcset('webp')} sizes={sizes} width="1440" height="810" fetchpriority="high" alt="" />
+    </picture>
     <script is:inline>
       // Set the initial exposure during parsing. Even if the deferred module fails,
       // this plate develops on its own. Without scripts it starts at full brightness.
       (() => {
         const art = document.currentScript.parentElement;
         const image = art.querySelector('img');
-        const discardPreview = () => art.querySelector('.glass-fallback')?.remove();
+        const discardPreview = () => art.querySelector('.landscape-preview')?.remove();
         if (image.complete && image.naturalWidth) discardPreview();
         else image.addEventListener('load', discardPreview, { once: true });
         const connection = navigator.connection;
         if (connection?.saveData || /2g|3g/.test(connection?.effectiveType)
           || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2) return;
-        art.dataset.responsive = '';
         const enabled = () => document.documentElement.dataset.effects === 'on';
         const key = 'prestige:light';
         const opening = art.parentElement;
@@ -42,7 +41,7 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32
           art.removeEventListener('animationend', settle);
         };
         const settle = event => {
-          if (event.animationName === 'develop-glass') finish();
+          if (event.animationName === 'develop-scene') finish();
         };
         const present = manual => {
           if (!enabled() || document.hidden || !image.decode || scrollY > 16) return;
@@ -82,14 +81,10 @@ const sizes = '(max-width: 52rem) and (orientation: portrait) 122vw, (width < 32
       <h1 id="opening-title">{line1} <br/>&amp; {line2}</h1>
       <p>{opening.description.split(/(\w+-\w+)/).map(part => part.includes('-') ? <span>{part}</span> : part)}</p>
       <div class="opening__commands">
-        <a tabindex="0" href="#services" class="action">Explore services <Arrow direction="down" size={22} /></a>
+        <a tabindex="0" href="#services" class="action">Explore services <Arrow direction="down" size={19} /></a>
         <MotionSwitch />
       </div>
     </div>
     <DivisionIndex />
   </div>
 </section>
-
-<script>
-  import '../../scripts/glass';
-</script>

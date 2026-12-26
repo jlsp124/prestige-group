@@ -118,7 +118,7 @@ if (art && button && canvas && image && status) {
     const justEntered=event.detail && performance.now()-over<560;
     launch(justEntered?direction:side?-1:1,!justEntered);
     over=-Infinity;
-    status.textContent=side?'The back reads 404.':'The front shows the Prestige shield.';
+    status.textContent=side?'The back reads 404.':'The front shows a contactless symbol.';
   });
   canvas.addEventListener('webglcontextlost',()=>{
     unsupported=true;
