@@ -158,8 +158,8 @@
 }
 @media (max-width: 49rem) {
   .security-opening,.answering-hero__grid,.safety-hero__intro,.safety-checks__grid,.planning-header,.planning-body,.equipment-route__inner { grid-template-columns:1fr; }
-  .safety-hero__intro,.answering-hero__grid,.security-opening { padding-top: clamp(1.6rem,6.5vw,3.2rem); }
-  .security-opening { padding-bottom:1.75rem; gap:1.75rem; }
+  .safety-hero__intro,.answering-hero__grid,.security-opening { padding-top:clamp(2.5rem,6.8svh,4.25rem); }
+  .security-opening { padding-bottom:2.25rem; gap:2.65rem; }
   .security-opening__copy { padding:0; }
   .security-opening h1,.safety-hero h1,.answering-hero h1 { max-width:none; }
   .security-view { min-height:0; aspect-ratio:1.72; }
@@ -186,7 +186,7 @@
   .call-option span { padding-inline:1.12em; }
   .call-example__options { margin-bottom:1.4rem; }
   .call-wave__labels { padding-inline:.6rem; }
-  .safety-hero__intro { gap:1.25rem; padding-bottom:1.7rem; }
+  .safety-hero__intro { gap:1.25rem; padding-bottom:2.65rem; }
   .safety-hero__intro .service-intro { padding-top:0; }
   .safety-hero__photo { height:auto; aspect-ratio:1.37; }
   .safety-hero__photo img { object-position:60% 4%; }

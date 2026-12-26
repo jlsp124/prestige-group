@@ -1,5 +1,6 @@
 ---
 import Brand from './Brand.astro';
+import MotionSwitch from './MotionSwitch.astro';
 import Arrow from './Arrow.astro';
 import { divisions, quoteFor, serviceFor } from '../content/site';
 import { marketContacts } from '../content/market-contacts';
@@ -81,7 +82,10 @@ const callTeams = [
               <ul class="menu-second" role="list">
                 {secondary.map(([label,href]) => <li><a tabindex="0" href={href} aria-current={current(href)}>{label}</a></li>)}
               </ul>
-              <a tabindex="0" class="action menu-quote" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote <Arrow direction={worksheet ? 'down' : 'diagonal'} size={17}/></a>
+              <div class="menu-tools">
+                <MotionSwitch />
+                <a tabindex="0" class="action menu-quote" href={quote} aria-current={worksheet ? 'page' : undefined}>Get a quote <Arrow direction={worksheet ? 'down' : 'diagonal'} size={17}/></a>
+              </div>
             </div>
           </div>
         </div>

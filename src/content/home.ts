@@ -4,26 +4,26 @@ import type { Division, ImageKey } from './schema';
 // An illustration describes a possible plan. It never reports a customer's event.
 export const opening = {
   title: 'Security systems & live answering',
-  description: 'Arrange alarm installation, 24-hour monitoring, after-hours answering and worker check-ins.',
+  description: 'Alarm installation, 24-hour monitoring and check-ins for lone workers.',
 };
 
 export const serviceIndex: { division: Division; summary: string; image: ImageKey }[] = [
-  { division: 'security', summary: 'Install alarms, cameras and door controls.', image: 'equipment' },
-  { division: 'monitoring', summary: 'Operators check alarms and review live video.', image: 'station' },
-  { division: 'answering', summary: 'Have someone take your calls after hours.', image: 'operator' },
-  { division: 'safety', summary: 'Set up check-ins for people working alone.', image: 'worksite' },
+  { division: 'security', summary: 'Alarms, cameras, door access', image: 'equipment' },
+  { division: 'monitoring', summary: 'Alarm signals and live video', image: 'station' },
+  { division: 'answering', summary: 'Calls, messages and dispatch', image: 'operator' },
+  { division: 'safety', summary: 'Check-ins for lone workers', image: 'worksite' },
 ];
 
 export const afterHours = [
-  { title: 'A tenant calls', image: 'residence', body: 'Water is coming through the ceiling. The office is closed, so the tenant calls the building manager’s usual number.' },
-  { title: 'An operator answers', image: 'operator', body: 'The line forwards to an answering service. The operator asks for the address, suite number and a way to reach the tenant.' },
-  { title: 'Maintenance takes the call', image: 'window', body: 'The operator follows the manager’s instructions and connects the tenant with the person on duty. Routine requests go to the office by email.' },
+  { title: 'A tenant calls', image: 'residence', body: 'Water is dripping through the ceiling. The office is closed, so the tenant calls the building manager’s usual number.' },
+  { title: 'An operator answers', image: 'operator', body: 'The call goes to an answering service. The operator asks for the address, suite number and a callback number.' },
+  { title: 'Maintenance takes the call', image: 'window', body: 'Following the manager’s instructions, the operator connects the tenant to the person on duty. Routine requests go by email.' },
 ] as const;
 
 export const settings = [
-  { label: 'Home', image: 'property', heading: 'The heat goes out while you’re away', body: 'A sensor can alert the monitoring station when the temperature drops. Let the operator know who has a key and can check the house.', href: '/monitoring/fire-flood/', action: 'Temperature alarms' },
-  { label: 'Business', image: 'day', heading: 'A delivery after closing', body: 'A wide view shows a truck arriving. A closer view helps you see who came through the door. Plan each camera around the question it needs to answer.', href: '/security/video-surveillance/', action: 'Security cameras' },
-  { label: 'Job site', image: 'field', heading: 'A technician out on a call', body: 'If a technician visits a site alone, agree on when they’ll check in and who should hear from the operator if they miss a call.', href: '/worker-safety/', action: 'Worker check-ins' },
+  { label: 'Home', image: 'property', heading: 'The heat goes out while you’re away', body: 'A sensor can alert the station when the temperature drops. Tell the operator who has a key and can check the house.', href: '/monitoring/fire-flood/', action: 'Temperature alarms' },
+  { label: 'Business', image: 'day', heading: 'A delivery after closing', body: 'One camera shows the truck arriving. A closer view of the door helps you see who came inside.', href: '/security/video-surveillance/', action: 'Security cameras' },
+  { label: 'Job site', image: 'field', heading: 'A technician out on a call', body: 'Before a technician goes out alone, agree on a check-in time and who to call if they miss it.', href: '/worker-safety/', action: 'Worker check-ins' },
 ] as const;
 
 export const commonQuestions = [

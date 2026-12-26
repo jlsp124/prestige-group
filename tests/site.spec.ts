@@ -412,6 +412,53 @@ test("the mobile menu opens by touch and closes on an outside press", async ({ b
   }
 });
 
+test("phone menu shares the motion setting with the footer and wide opening", async ({ page }) => {
+  await page.setViewportSize({ width:390, height:844 });
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await page.goto("/");
+  const menu = page.locator(".mobile-menu");
+  const opener = menu.locator("summary");
+  const opening = page.locator(".opening [data-motion-toggle]");
+  await expect(opening).toBeHidden();
+  await expect(page.locator(".opening__commands .action")).toBeInViewport();
+  await opener.click();
+  const toggle = menu.locator("[data-motion-toggle]");
+  await expect(toggle).toHaveAccessibleName("Motion on. Disable animations");
+  await toggle.focus();
+  await page.keyboard.press("Space");
+  await expect(page.locator("html")).toHaveAttribute("data-effects","off");
+  await expect(page.locator("footer [data-motion-toggle]")).toHaveAccessibleName("Motion off. Enable animations");
+  await page.keyboard.press("Escape");
+  await expect(opener).toBeFocused();
+  await page.setViewportSize({ width:1440, height:900 });
+  await expect(opening).toBeVisible();
+  await expect(opening).toHaveAccessibleName("Motion off. Enable animations");
+});
+
+test("phone footer keeps each team reachable and protects focus on rotation", async ({ page }) => {
+  const phone = { width:390, height:844 };
+  const landscape = { width:844, height:390 };
+  await page.setViewportSize(phone);
+  await page.goto("/support/");
+  const footer = page.locator("footer");
+  const phones = footer.locator(".footer-phones");
+  const numbers = phones.locator('a[href^="tel:"]');
+  await expect(footer.locator("summary:visible")).toHaveCount(3);
+  await expect(footer.locator("details[open]")).toHaveCount(0);
+  await phones.locator("summary").press("Enter");
+  await expect(phones.locator('a[href^="tel:"]:visible')).toHaveCount(4);
+  await page.keyboard.press("Tab");
+  await expect(numbers.first()).toBeFocused();
+  await page.setViewportSize(landscape);
+  await expect(footer.locator("summary:visible")).toHaveCount(0);
+  await expect(footer.locator("details[open]")).toHaveCount(3);
+  await page.setViewportSize(phone);
+  await expect(footer.locator("details[open]")).toHaveCount(1);
+  await expect(numbers.first()).toBeFocused();
+  await phones.locator("summary").press("Space");
+  await expect(numbers.first()).toBeHidden();
+});
+
 test("desktop menu and shared brand preserve service and quote navigation", async ({page})=>{
   await page.goto("/");
   const head=page.getByRole('banner');
@@ -480,6 +527,10 @@ test("the homepage gives direct access to all four divisions without client scri
       const link = page.getByRole("main").locator(`a[href="${path}"]`).first();
       await expect(link, path).toBeVisible();
     }
+    await page.setViewportSize({width:390,height:844});
+    await page.locator(".mobile-menu summary").click();
+    await expect(page.locator(".mobile-menu [data-motion-toggle]")).toBeHidden();
+    await expect(page.locator('footer .footer-phones a[href^="tel:"]:visible')).toHaveCount(4);
   } finally {
     await context.close();
   }

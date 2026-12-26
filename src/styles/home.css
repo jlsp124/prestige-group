@@ -123,15 +123,36 @@
   }
   .service-index a { font-size:clamp(.815rem,3.58vw,1rem); }
 }
+@media (max-width:40rem) and (orientation:portrait) {
+  /* Keep the text in open sky, with the town framed between the action
+     and the shortcuts. The image can recrop when the words need more room. */
+  .opening__copy {
+    margin:0 0 auto;
+    padding-block:clamp(1.75rem, 17svh - var(--header-box), 7rem) 1rem;
+  }
+  .opening__copy h1 { font-size:clamp(1.9rem,10.65vw,4rem); line-height:1.09; letter-spacing:-.025em; }
+  .opening__copy p { margin-top:1.32rem; max-width:23em; color:#c7ccd4; line-height:1.48; }
+  .opening__copy .opening__commands { margin-top:1.6rem; }
+  .opening__commands .action { min-height:48px; font-size:1rem; }
+  .opening__art picture, .opening__art .landscape-preview {
+    inset:auto 0 0; height:78%; mask-image:linear-gradient(transparent,black 42%);
+  }
+  .opening__art::after {
+    background:linear-gradient(#060d1a 10%,#060d1abb 36%,transparent 57%,#050a1366 71%,#060a12f5 86%,#060a12);
+  }
+  .service-index { width:100%; grid-template-columns:1.08fr 1fr; gap:.1rem 5vw; }
+  .service-index a { font-weight:480; color:#bbc0c8; }
+  .service-index svg { width:1.42em; }
+}
 @media (max-width:24rem) {
-  .service-index { gap:.25rem 1rem; }
+  .service-index { grid-template-columns:1fr 1fr; gap:.25rem 3.5vw; }
   .service-index svg { width:1.3em; }
   .opening__commands .action { gap:.7em; padding-inline:1em; }
 }
 @media (max-height:43rem) {
   .opening__copy { padding-block:clamp(1.4rem,4.25svh,2rem) clamp(1.75rem,5.35svh,3rem); }
   .opening__copy p { margin-top:1.1rem; }
-  .opening__commands { margin-top:1.4rem; }
+  .opening__copy .opening__commands { margin-top:1.25rem; }
   .opening__commands .action { min-height:48px; }
   .service-index { padding-block:.6rem; }
 }
@@ -273,7 +294,6 @@
   align-items:start;
 }
 .after-layout header { align-self:end; }
-.after-layout .kicker { margin-bottom:1.3rem; }
 .after-layout h2 { font-size:clamp(2.35rem,min(4.7vw,6.2svh),4.95rem); line-height:1.12; max-width:11ch; }
 .after-scene { grid-area:1/2/3/3; position:relative; align-self:stretch; min-height:min(43vw,65svh,54rem); overflow:clip; }
 .after-scene .photo { position:absolute; inset:0; background:var(--wide) center/cover; }
@@ -335,7 +355,6 @@
 @media (width < 52rem) {
   .after-frame { padding-block:clamp(1.75rem,4.55svh,4rem); }
   .after-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:clamp(1.4rem,3.35svh,2.25rem); }
-  .after-layout .kicker { margin-bottom:.7rem; }
   .after-layout h2 { max-width:none; font-size:clamp(2rem,9.4vw,4rem); }
   .after-scene { grid-area:2/1; min-height:clamp(10rem,26svh,24rem); }
   .after-scene .photo { background-image:var(--compact); }
@@ -428,6 +447,7 @@
 }
 
 .teams .lead { max-width:38ch; text-wrap:pretty; }
+.team-service { display:none; }
 @media (width > 54rem) {
   .teams .intro-pair { grid-template-columns:var(--five-columns) 1fr; column-gap:var(--gap); align-items:center; }
   .teams .action-row { justify-content:flex-end; }
@@ -513,31 +533,59 @@
   .closing .photo { width:61vw; mask-image:linear-gradient(90deg,transparent 17%,#000 53%), linear-gradient(#000 68%, transparent); }
 }
 @media(max-width: 40rem) {
-  .service-choice { grid-template-columns:min(21%,5.6rem) 1fr 1.16rem; align-items:start; gap:.85rem; padding-block:clamp(.95rem,2.1svh,1.65rem); }
-  .service-choice .choice-photo { min-height:4.85rem; max-height:7.4rem; overflow:clip; border-top-right-radius:32% 25%; }
-  .service-choice .arrow { width:1.18rem; height:1.45rem; margin-top:0; }
-  .choice-text strong { font-size:clamp(1.1rem,4.7vw,1.36rem); letter-spacing:-.017em; }
-  .choice-text { gap:.45rem; }
-  .choice-text > span { font-size:.95rem; margin-right:-1.55rem; }
+  .home .opening__commands .motion-toggle { display:none; }
+  .home :is(.home-services,.applications,.after-layout,.teams,.questions,.closing) h2 {
+    font-size:clamp(1.8rem,8.25vw,2.6rem);
+    line-height:1.13; letter-spacing:-.026em; font-weight:430;
+  }
+  .service-choice {
+    grid-template-columns:clamp(3.35rem,16vw,4.6rem) 1fr 1.1rem;
+    align-items:center; gap:clamp(.72rem,4vw,1.15rem);
+    padding-block:clamp(1.08rem,2.45svh,1.85rem);
+  }
+  .service-choice .choice-photo {
+    min-height:0; height:auto; aspect-ratio:.95; overflow:clip; border-top-right-radius:29% 27%;
+  }
+  .service-choice .arrow { width:1.1rem; height:1.4rem; margin-top:0; align-self:center; }
+  .choice-text strong { font-size:clamp(1.05rem,4.6vw,1.38rem); letter-spacing:-.017em; font-weight:505; }
+  .choice-text { gap:.36rem; }
+  .choice-text > span { font-size:clamp(.91rem,3.76vw,1.05rem); color:var(--subtle); }
+  .service-help { margin-top:2rem; }
+  .after-layout { gap:clamp(1.6rem,3.65svh,2.6rem); }
+  .after-steps h3,.application h3 { font-size:clamp(1.32rem,5.7vw,1.8rem); line-height:1.23; }
+  .after-steps p,.application p { line-height:1.55; }
+  .story-controls:not([hidden]) { margin-top:1.3rem; }
+  .after-steps .text-link { margin-top:1rem; }
   .applications { overflow:clip; }
-  .applications-frame { padding-block:clamp(2rem,4.25svh,3rem); }
-  .application-heading { margin-bottom:1.5rem; gap:1.2rem; }
-  .home .applications h2 { font-size:clamp(1.65rem,7.42vw,2.25rem); }
+  .applications-frame { padding-block:clamp(3.4rem,6.8svh,5rem); min-height:0; }
+  .application-heading { margin-bottom:1.65rem; gap:1.6rem; }
   .applications label span { font-size:clamp(.96rem,3.95vw,1.05rem); padding:.65em 1.02em; }
-  .application .photo { aspect-ratio:1.65; margin-inline:calc(-1 * var(--edge)); max-width:none; }
-  .teams li { grid-template-columns:1fr; padding-block:1.6rem 1.35rem; gap:.45rem; }
-  .teams li > p { grid-area:auto; max-width:100%; text-wrap:pretty; }
-  .teams .action-row { gap:.15rem 1.4rem; margin-top:1rem; }
+  .application .photo { aspect-ratio:1.56; }
+  .application .photo img { object-position:center 38%; }
+  .home :is(.teams,.questions,.closing .wrap) { min-height:0; }
+  .home .teams { padding-block:var(--section-space) 0; }
+  .home .questions { padding-block:var(--section-space); }
+  .teams .intro-pair { gap:.95rem; margin-bottom:1.5rem; }
+  .teams .lead { font-size:1.03rem; line-height:1.5; }
+  .teams li { grid-template-columns:1fr; padding-block:.75rem .65rem; gap:.2rem; }
+  .teams .team-service { display:inline; }
+  .teams li div p { font-size:.94rem; color:var(--subtle); }
+  .teams li > p { display:none; }
+  .teams li h3 { font-size:clamp(1.14rem,4.95vw,1.35rem); }
+  .teams .direct { justify-content:space-between; width:100%; }
+  .team-phone { font-size:1.03rem; font-weight:500; }
+  .teams .action-row { gap:.1rem 1.4rem; margin-top:1.5rem; }
   .closing .photo {
     position:relative;
     right:auto;
     width:100vw;
-    height:clamp(15rem,66vw,27rem);
+    height:clamp(16rem,76vw,27rem);
     margin-left:calc(-1 * var(--edge));
     mask-image:linear-gradient(black 49%,transparent);
   }
+  .closing .photo img { object-position:center 28%; }
   .closing h2 { max-width:none; }
-  .closing-copy { padding-top:.25rem; max-width:none; }
+  .closing-copy { padding-block:1.4rem 2.85rem; max-width:none; }
   .closing-copy .lead { margin-top:1.15rem; }
   .closing-copy .action-row { margin-block:1.75rem 1.1rem; gap:.7rem; }
   .closing-copy .action { gap:.55rem; padding-inline:1.1em; }
@@ -547,7 +595,7 @@
   .services-frame { padding-block:1rem; }
   .service-list, .service-help { margin-top:.65rem; }
   .service-choice { padding-block:clamp(.55rem,1.85svh,1rem); align-items:center; }
-  .service-choice .choice-photo { min-height:3.85rem; max-height:4.75rem; }
+  .service-choice .choice-photo { max-height:3.85rem; }
   .service-help { font-size:.91rem; }
 }
 @media (max-width:23rem) and (max-height:40rem) {
@@ -564,13 +612,6 @@
 
 @media (max-width: 52rem) and (orientation: portrait), (max-width: 41rem) and (height > 31rem), (width < 32rem) {
   .opening__commands { gap:.4rem 1.1rem; }
-}
-@media (max-width:27rem) {
-  .opening__commands .motion-status { font-size:.85rem; }
-  .opening__commands .motion-toggle { gap:.45rem; }
-}
-@media (max-width:24rem) {
-  .opening__commands .motion-status { display:none; }
 }
 
 @media (43rem <= width <= 54rem) {

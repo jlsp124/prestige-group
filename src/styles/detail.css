@@ -80,12 +80,12 @@
   .guide-topics { padding-right:.5rem; }
 }
 @media (max-width:49rem) {
-  .guide { padding-block: .7rem 0; }
+  .guide { padding-block: 1rem 0; }
   .guide-grid,.guide-wide .guide-grid { display:flex; flex-direction:column; gap:1.25rem; }
-  .guide .breadcrumb { margin-bottom:1.1rem; }
+  .guide .breadcrumb { margin-bottom:clamp(1.5rem,4svh,2.5rem); }
   .guide .service-intro { padding-top:0; }
   .guide h1 { align-self:auto; font-size:clamp(2.22rem,10vw,4rem); }
-  .guide-visual,.guide-wide .guide-visual { margin-top:.7rem; margin-left:calc(-1 * var(--edge)); width:100vw; min-height:0; aspect-ratio:1.56; }
+  .guide-visual,.guide-wide .guide-visual { margin-top:1.5rem; margin-left:calc(-1 * var(--edge)); width:100vw; min-height:0; aspect-ratio:1.56; }
 
   .guide-visual--wiring img { object-position:50% 10%; }
 

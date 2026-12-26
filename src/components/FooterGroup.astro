@@ -1,0 +1,23 @@
+---
+interface Props { title: string; label: string; phones?: boolean }
+const { title, label, phones } = Astro.props;
+---
+<nav class:list={{'footer-phones': phones}} aria-label={label}>
+  <p class="footer-title">{title}</p>
+  <details class="footer-group" open>
+    <summary>{title}<span class="fold-sign" aria-hidden="true"></span></summary>
+    <div class="footer-links"><slot /></div>
+  </details>
+</nav>
+
+<script>
+  // Wide layouts keep the original columns. Without JS the links start open.
+  const phone = matchMedia('(max-width: 40rem)');
+  for (const group of document.querySelectorAll<HTMLDetailsElement>('.footer-group')) {
+    const sync = () => {
+      group.open = !phone.matches || group.contains(document.activeElement);
+    };
+    sync();
+    phone.addEventListener('change', sync);
+  }
+</script>
