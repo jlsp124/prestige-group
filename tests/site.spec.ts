@@ -200,14 +200,20 @@ test('the desktop service photographs and situations follow the document in both
   await expect(page.locator('main [data-pinned]')).toHaveCount(0);
 });
 
-test('only a fast vertical pixel burst gets a shorter tail on the motion-enabled home page', async ({page})=>{
+test('a fast wheel burst crosses sections gradually and still respects native input', async ({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/');
   await page.evaluate(()=>document.fonts.ready);
-  const sample = () => page.evaluate(()=>{
+  const sample = (delayAt = 0) => page.evaluate(async delayAt=>{
     const area = document.querySelector('main')!;
-    const wheel = (deltaY:number, extra:WheelEventInit = {}) =>
-      area.dispatchEvent(new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true,...extra}));
+    let time = performance.now();
+    const wheel = (deltaY:number, extra:WheelEventInit = {}) => {
+      const event = new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true,...extra});
+      // Model a slow paint on either side of the peak without blocking the test host.
+      time += deltaY === delayAt ? 380 : 12;
+      Object.defineProperty(event,'timeStamp',{value:time});
+      return area.dispatchEvent(event);
+    };
     const native = [
       wheel(800,{ctrlKey:true}), wheel(800,{metaKey:true}), wheel(800,{deltaX:1000}),
       wheel(3,{deltaMode:WheelEvent.DOM_DELTA_LINE}), wheel(1,{deltaMode:WheelEvent.DOM_DELTA_PAGE}),
@@ -219,30 +225,86 @@ test('only a fast vertical pixel burst gets a shorter tail on the motion-enabled
     for (const delta of [38,125,226,345,450,480,432,391,340,277,195,132,80,60,42,20,9,4]) {
       if (wheel(delta)) scrollBy(0,delta);
     }
-    return {native,reverse:wheel(-55),position:scrollY/innerHeight};
-  });
+    const first = scrollY;
+    const positions = [first];
+    const start = performance.now();
+    do {
+      await new Promise(requestAnimationFrame);
+      positions.push(scrollY);
+    } while (positions.length < 6 || (positions.at(-6)! !== scrollY && performance.now()-start < 2500));
+    const peak = Math.max(...positions.slice(1).map((y,i)=>y-positions[i]));
+    return {native,reverse:wheel(-55),position:scrollY/innerHeight,first,peak,elapsed:performance.now()-start};
+  },delayAt);
   const on=await sample();
   expect(on.native.every(Boolean) && on.reverse).toBe(true);
+  expect(on.first).toBeLessThanOrEqual(120);
+  expect(on.peak).toBeLessThan(90);
+  expect(on.elapsed).toBeGreaterThan(350);
   expect(on.position).toBeGreaterThan(.72);
   expect(on.position).toBeLessThan(1.2);
-  // An expensive paint just before the peak must not turn one gesture into
-  // two. Set event times explicitly so this doesn't depend on the test host.
-  const delayed = await page.evaluate(()=>{
-    scrollTo(0,0);
-    let time = performance.now();
-    const area = document.querySelector('main')!;
-    for (const deltaY of [38,125,226,345,450,480,432,391,340,277,195,132,80,60,42,20,9,4]) {
-      const event = new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true});
-      time += deltaY === 480 ? 250 : 12;
-      Object.defineProperty(event,'timeStamp',{value:time});
-      if (area.dispatchEvent(event)) scrollBy(0,deltaY);
-    }
-    return scrollY/innerHeight;
-  });
-  expect(delayed).toBeCloseTo(on.position, 2);
+  for(const delta of [480,432]) expect((await sample(delta)).position).toBeCloseTo(on.position, 2);
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('html')).toHaveAttribute('data-effects','off');
   expect((await sample()).position).toBeGreaterThan(3);
+});
+
+test('small scrolls advance the pinned cards sooner and a large flick keeps the next card',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  await page.mouse.move(5,5);
+  for (const [selector,count] of [['.home-services',4],['.after-hours',3],['.applications',3]] as const) {
+    const section=page.locator(selector);
+    await expect(section).toHaveAttribute('data-pinned','');
+    const {start,step,screen}=await section.evaluate((el,count)=>{
+      const frame=el.firstElementChild!;
+      const start=scrollY+el.getBoundingClientRect().top-parseFloat(getComputedStyle(frame).top);
+      return {start,step:(el.clientHeight-frame.clientHeight)/(count-1),screen:frame.clientHeight};
+    },count);
+    expect(step).toBeLessThan(screen*.5);
+    await page.evaluate(y=>scrollTo(0,y),start);
+    // The next choice should appear after a short gesture. A full flick
+    // should reach the third one without going straight past the panel.
+    const index=()=>section.evaluate(el=>{
+      const options=[...el.querySelectorAll('[data-picture],[data-stage],input[name=setting]')];
+      return options.findIndex(n=>n.matches('[data-selected],[aria-current=true],:checked'));
+    });
+    await expect.poll(index).toBe(0);
+    await page.mouse.wheel(0,220);
+    await expect.poll(index).toBe(1);
+    await page.waitForTimeout(260);
+    await page.mouse.wheel(0,3600);
+    await expect.poll(index).toBe(2);
+    await page.waitForTimeout(600);
+    expect(await index()).toBe(2);
+    expect(await page.evaluate(()=>scrollY)).toBeLessThan(start+2.4*step);
+  }
+});
+
+test('reversing, grabbing the page and disabling motion cancel a pending glide',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  for (const action of ['reverse','pointer','preference']) {
+    await page.evaluate(()=>scrollTo(0,0));
+    await page.mouse.wheel(0,3200);
+    await page.waitForFunction(()=>scrollY>100);
+    const during=await page.evaluate(()=>scrollY);
+    if(action==='reverse') {
+      await page.mouse.wheel(0,-120);
+      await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(during);
+    } else if(action==='pointer') {
+      await page.mouse.down();
+      await page.mouse.up();
+    } else {
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await expect(page.locator('html')).toHaveAttribute('data-effects','off');
+    }
+    const stopped=await page.evaluate(()=>scrollY);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(()=>scrollY)).toBe(stopped);
+    expect(stopped).toBeLessThan(450);
+  }
 });
 
 test("the entrance keeps core headings and actions available during early paint", async ({ page }) => {

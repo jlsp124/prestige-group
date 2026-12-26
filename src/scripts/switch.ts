@@ -74,7 +74,7 @@ for (const group of document.querySelectorAll<HTMLElement>('[data-switch]')) {
     current.parentElement.append(layer);
     outgoing = layer;
     const sign = Math.sign(to-from);
-    const slide = {duration:590, easing:'cubic-bezier(.56,.03,.13,1)'};
+    const slide = {duration:490, easing:'cubic-bezier(.32,.08,.24,1)'};
     const exit = layer.animate([
       { transform:'translateX(0%)' },
       { transform:'translateX('+-104*sign+'%)' },

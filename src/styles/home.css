@@ -247,7 +247,7 @@
     .service-list[data-preview] .service-choice:not(:has([data-selected])) .choice-text > span { opacity:0; }
   }
   [data-effects=on] [data-direction] .choice-photo[data-selected] .photo {
-    animation:print-frame 615ms cubic-bezier(.49,.01,.13,1) both;
+    animation:print-frame 490ms cubic-bezier(.32,.08,.24,1) both;
   }
   [data-direction=back] { --cut:inset(0 0 100%); }
   @keyframes print-frame {
@@ -255,11 +255,16 @@
     to { clip-path:inset(0); }
   }
 }
-/* One call, three photographs. With no script the entire story is in flow. */
+/* A change within the same composition takes less travel than a page change.
+   Keep the screen-sized artwork and shorten only the stationary interval. */
+.home { --card-step:clamp(15rem, var(--view) / 2, 29rem); }
+@media (width > 54rem) and (hover: hover) {
+  .home { --card-step:clamp(14rem, .4 * var(--view), 20rem); }
+}
 .home [data-pinned]::after { content:''; display:block; height:var(--travel); }
 .home [data-pinned] > :first-child { position:sticky; }
-.home-services { --travel:calc(3 * var(--view)); }
-.after-hours, .applications { --travel:calc(2 * var(--view)); }
+.home-services { --travel:calc(3 * var(--card-step)); }
+.after-hours, .applications { --travel:calc(2 * var(--card-step)); }
 .after-layout {
   display:grid;
   grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
@@ -284,7 +289,7 @@
 [data-ready] .after-steps li:not([data-current]) { visibility:hidden; }
 /* The photograph and the active rule share one timing curve. A reverse
    scroll uncovers the previous image without dissolving two subjects. */
-.after-hours { --turn:560ms cubic-bezier(.52,.01,.16,1); }
+.after-hours { --turn:490ms cubic-bezier(.32,.08,.24,1); }
 [data-ready] .after-scene picture {
   clip-path:inset(0 100% 0 0);
   transition:clip-path var(--turn);

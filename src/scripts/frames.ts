@@ -1,7 +1,18 @@
 import { motionEnabled } from './motion';
 
-// One complete view per subject. If the view grows beyond the window
-// (zoom, large text or a small screen), leave it in ordinary document flow.
+const panels = new Map<HTMLElement, { inset: number; travel: number; step: number }>();
+
+// Read the measured spacing once per gesture. A hard flick should still
+// show the next subject after shortening the distance between cards.
+export function cardStep(y: number, direction: number) {
+  for (const [section, {inset, travel, step}] of panels) {
+    const offset = y - (scrollY + section.getBoundingClientRect().top - inset);
+    const progress = direction > 0 ? offset : travel - offset;
+    if (progress >= -step / 3 && progress < travel - step / 2) return step;
+  }
+}
+
+// If the view grows beyond the window, leave it in ordinary document flow.
 export function followFrames(section: HTMLElement, count: number, select: (i: number) => void, desktopOnly = false) {
   const frame = section.firstElementChild as HTMLElement;
   const media = matchMedia(desktopOnly
@@ -29,8 +40,13 @@ export function followFrames(section: HTMLElement, count: number, select: (i: nu
     const pin = media.matches && motionEnabled() && frame.offsetHeight + inset <= innerHeight + 1;
     section.toggleAttribute('data-pinned', pin);
     travel = pin ? section.offsetHeight - frame.offsetHeight : 0;
-    if (travel) addEventListener('scroll', queue, { passive: true });
-    else removeEventListener('scroll', queue);
+    if (travel) {
+      panels.set(section, {inset, travel, step: travel / last});
+      addEventListener('scroll', queue, { passive: true });
+    } else {
+      panels.delete(section);
+      removeEventListener('scroll', queue);
+    }
     read();
   };
   measure();
