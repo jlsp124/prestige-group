@@ -22,9 +22,9 @@ I checked the photographer, subject, camera details and free licence designation
 
 | File or family | Origin and appropriate use |
 | --- | --- |
-| `public/station/*` | [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [project builder](../scripts/build-station-assets.mjs) samples the polygons. Approximate point, diagrammatic path and a fictional property. This demonstrates an example signal to Kamloops. It cannot establish territorial coverage. |
+| Retired alarm globe | The earlier review footage used [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The static site no longer includes the projection, data or posters. |
 | `public/images/intercom-{wide,compact}.{avif,webp}` | Computer-generated macro illustration of a generic elevator call button. Original [Blender model and lighting](../experiments/optical/intercom.py), with a drawn telephone glyph. No models, textures or branding from third parties. Captioned in the industrial guide. At 1584 × 1656 the AVIF and WebP files weigh 32,545 and 70,826 bytes. At 792 × 828 they weigh 14,624 and 30,370 bytes. The same original scene supplies all 47 frames of the silent 538,479 byte `public/optics/intercom.mp4` rotation. |
-| Call traces, arrows and interface symbols | Original inline vectors. The four [service drawings](../src/components/DivisionIndex.astro) and the layered [sample call paths](../src/components/divisions/CallWave.astro) were drawn for this pass. The paths illustrate routing choices and contain no voice data. |
+| Arrows and interface symbols | Original inline vectors, including the four [service drawings](../src/components/DivisionIndex.astro). The previous call traces remain in historical review captures only. |
 | Direction and test evidence | Browser captures of this private build and its authored design studies. The third-party pages and videos reviewed to inform decisions are excluded. |
 
 ## Video and photography

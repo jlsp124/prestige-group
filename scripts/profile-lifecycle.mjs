@@ -171,7 +171,7 @@ try {
     if (mode==='save') await p.addInitScript(()=>Object.defineProperty(navigator,'connection',{value:{saveData:true}}));
     if (mode==='loss') await p.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null;});
     const files=[];
-    p.on('request',r=>{const path=new URL(r.url()).pathname; if (path.endsWith('.bin')||path.includes('/glass-')||path.endsWith('arches-reflect.avif')||path.endsWith('.mp4')) files.push(path);});
+    p.on('request',r=>{const path=new URL(r.url()).pathname; if (path.startsWith('/station/')||path.endsWith('.bin')||path.includes('/glass-')||path.endsWith('arches-reflect.avif')||path.endsWith('.mp4')) files.push(path);});
     await visit(p,'/');
     await frames(p,4);
     await p.mouse.move(1020,440);
@@ -180,21 +180,16 @@ try {
     const openingFiles=files.splice(0);
     assert('Opening skips reflection maps and film',openingFiles.length===0);
     await visit(p,'/monitoring/#response');
-    if (mode==='default') await p.waitForSelector('[data-station-live]');
-    await frames(p,6);
-    const stage=await p.locator('[data-station-map]').evaluate(map=>{
-      const canvas=map.querySelector('canvas');
-      return {live:map.hasAttribute('data-station-live'),width:canvas.width,height:canvas.height,poster:map.querySelector('img').naturalWidth};
-    });
-    await p.locator('a[href="#alarm-review"]').click();
-    await p.waitForSelector('[data-station-active=review]');
+    const response=p.locator('#response');
+    assert(mode+' static alarm response',await response.isVisible() && await response.locator('canvas, img, nav').count()===0);
+    assert(mode+' alarm links',await response.locator('a').count()===3);
+    assert(mode+' no alarm media',files.length===0);
     if (mode==='reduce'||mode==='save') {
       await visit(p,'/monitoring/remote-video-monitoring/');
       await frames(p,6);
       assert(mode+' no movie',await p.locator('video').evaluate(v=>v.paused && !v.currentSrc));
     }
-    assert('Static and live '+mode,stage.poster>0 && (mode==='default' ? stage.live : !stage.live && files.length===0));
-    report.devices.push({mode,stage,files,openingFiles});
+    report.devices.push({mode,files,openingFiles});
     await ctx.close();
   }
 } finally {

@@ -208,7 +208,7 @@ main:focus-visible,section:focus-visible { outline-offset: -3px; }
 @media screen and (forced-colors:none) {
   [data-switch] .option-input { border-color:transparent; }
   [data-switch] .option-input:not(:checked) { background:#e0edff0f; }
-  [data-switch]:is(.call-example__options,fieldset) {
+  .applications fieldset[data-switch] {
     padding:.25rem;
     gap:.25rem;
     border-radius:3rem;

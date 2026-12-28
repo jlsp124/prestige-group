@@ -2,7 +2,6 @@
 import Arrow from '../Arrow.astro';
 import Photo from '../Photo.astro';
 import ServiceIntro from '../ServiceIntro.astro';
-import StationStory from '../StationStory.astro';
 import type { DetailPage } from '../../content/schema';
 
 interface Props { page: DetailPage }
@@ -21,7 +20,19 @@ const links = page.related?.filter(({ href }) => href.startsWith(page.path)) ?? 
   </div>
 </section>
 
-<StationStory />
+<section class="alarm-response" id="response" aria-labelledby="response-heading">
+  <div class="wrap service-explanation">
+    <h2 id="response-heading">What happens after an alarm?</h2>
+    <div>
+      <p class="lead">
+        <span id="alarm-alert">When a shop’s back door opens after hours, the panel sends an <a href="/monitoring/alarm-monitoring/">alarm signal</a> to Prestige Monitoring Station in Kamloops.</span>{' '}
+        <span id="alarm-review">If the shop has <a href="/monitoring/remote-video-monitoring/">video verification</a>, the operator checks the camera above the door.</span>
+      </p>
+      <p class="lead" id="alarm-plan">The owner decides who gets the first call. In this example, it’s the keyholder.</p>
+      <a class="text-link" href="/support/#prestige-monitoring">Help changing contacts <Arrow size={18} /></a>
+    </div>
+  </div>
+</section>
 
 <section class="monitoring-options paper" aria-labelledby="monitoring-options-title">
   <div class="wrap">

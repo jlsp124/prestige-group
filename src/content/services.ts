@@ -368,7 +368,7 @@ export const servicePages: DetailPage[] = [
     sections: [
       {
         heading: 'Scheduled worker check-ins',
-        body: 'A maintenance worker might be the last person in a building. Agree on how they’ll check in, when to expect them and who is on duty to take a call.',
+        body: 'The operator records each check-in and tries to reach the worker if they miss one. If the worker doesn’t answer, the operator calls your shift contacts in the order you’ve set.',
       },
       {
         heading: 'Crews away from cell service',

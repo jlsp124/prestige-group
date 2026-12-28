@@ -45,7 +45,7 @@ try {
       const row=await page.evaluate((t0)=>{
         window.running=false;
         const ms=window.samples.slice(1).map(([t],i)=>t-window.samples[i][0]).sort((a,b)=>a-b);
-        return {t0,scroll:scrollY,scene:document.querySelector('[data-station-story]').dataset.stationActive,live:document.querySelector('[data-station-map]').hasAttribute('data-station-live'),count:ms.length,p50:ms[Math.floor(ms.length*.5)],p95:ms[Math.floor(ms.length*.95)],max:ms.at(-1),slowFrames:window.slowFrames,frames:window.samples};
+        return {t0,scroll:scrollY,responseTop:document.querySelector('#response').getBoundingClientRect().top,count:ms.length,p50:ms[Math.floor(ms.length*.5)],p95:ms[Math.floor(ms.length*.95)],max:ms.at(-1),slowFrames:window.slowFrames,frames:window.samples};
       },t0);
       const {frames,slowFrames,...summary}=row;
       console.log(JSON.stringify({rate,run,...summary,slow:slowFrames.length}));

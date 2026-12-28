@@ -59,16 +59,10 @@ try {
         }
       }
       if(id==='monitoring') {
-        await press(page.locator('a[href="#response"]').first());
-        await page.waitForTimeout(640);
+        // Preserve the three original deep links for before/after comparisons.
         for(const key of ['alert','review','plan']) {
-          const step=page.locator('[data-station-nav] a[href="#alarm-'+key+'"]');
-          const rect=await step.boundingBox();
-          if (!rect || rect.y<0 || rect.y+rect.height>height) throw Error('Alarm step not visible');
-          const x=rect.x+rect.width/2, y=rect.y+rect.height/2;
-          if (width<600) await page.touchscreen.tap(x,y); else await page.mouse.click(x,y);
-          await page.waitForURL(base.origin+'/monitoring/#alarm-'+key);
-          await page.waitForTimeout(990);
+          await page.goto(new URL('/monitoring/#alarm-'+key,base).href);
+          await page.locator('#alarm-'+key).waitFor();
           await shot('station-'+key);
         }
       }
@@ -77,15 +71,12 @@ try {
       }
       if(id==='answering'){
         await press(page.locator('input[name="call-example"][value="urgent"]'));
-        await page.waitForTimeout(1480);await shot('urgent');
+        await page.locator('#example-urgent').waitFor();
+        await shot('urgent');
       }
       if(id==='safety'){
-        await press(page.locator('.shift-example summary'));
-        await page.waitForTimeout(940);
-        await page.locator(width===390?'.shift-example':'#safety-checks-title').evaluate(el=>{
-          const top=document.querySelector('.masthead').getBoundingClientRect().height;
-          scrollBy({top:el.getBoundingClientRect().top-top-28,behavior:'instant'});
-        });
+        await press(page.locator('a[href="#check-ins"]'));
+        await page.waitForURL('**/worker-safety/#check-ins');
         await shot('missed');
       }
       if(id==='quote'){

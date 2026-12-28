@@ -36,7 +36,7 @@ test("the concept export has no client brief, source bundle or reference-capture
 
   for (const file of files) {
     assert.doesNotMatch(file, forbidden);
-    assert.doesNotMatch(file, /^(glass\/|images\/(?:apartment-|glass-800)|(?:optics\/|share\/)?shield[.-])/);
+    assert.doesNotMatch(file, /^(station\/|glass\/|images\/(?:apartment-|glass-800)|(?:optics\/|share\/)?shield[.-])/);
     if (file.endsWith(".html")) {
       const html = readOutput(file);
       assert.doesNotMatch(html, /Prestige-Group-Website-REVIEW\.html|client-brief\/(?:original|extracted|internal)\//i, file);
@@ -44,7 +44,7 @@ test("the concept export has no client brief, source bundle or reference-capture
   }
 });
 
-test("the artwork, station, type, property film and installation photos stay within budget", () => {
+test("the artwork, type, property film and installation photos stay within budget", () => {
   const photographs = [
     ["fonts/geist.woff2", 32],
     ["fonts/manrope.woff2", 25],
@@ -72,11 +72,6 @@ test("the artwork, station, type, property film and installation photos stay wit
     ["images/intercom-wide.avif", 60],
     ["images/intercom-compact.webp", 56],
     ["images/intercom-wide.webp", 140],
-    ["station/signal-480.webp", 45],
-    ["station/signal-800.webp", 95],
-    ["station/signal-1200.webp", 180],
-    ["station/sphere-800.webp", 105],
-    ["station/land-points.bin", 28],
     ["optics/property.mp4", 510],
     ["images/equipment-wide.webp", 180],
     ["images/equipment-compact.webp", 100],

@@ -1,6 +1,6 @@
 /* Service openings share a baseline and contact treatment. The picture or example
    is specific to the decision made on each page. */
-.security-opening, .answering-hero__grid, .safety-hero__intro, .safety-checks__grid,
+.security-opening, .answering-hero__grid, .safety-hero__intro, .service-explanation,
 .planning-header, .planning-body, .equipment-route__inner {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
@@ -11,6 +11,9 @@
 :is(.security-hero,.answering-hero,.monitoring-hero,.safety-hero) h1 { margin-inline-start: -.043em; }
 .planning, .monitoring-options, .safety-checks, .equipment-route { padding-block:var(--section-space); }
 .planning, .monitoring-options { padding-bottom:0; }
+.alarm-response, .safety-checks { scroll-margin-top:var(--scroll-offset); }
+.service-explanation { align-items:baseline; }
+.service-explanation h2 { max-width:16ch; }
 .planning-header { align-items:baseline; margin-bottom:var(--space); }
 .planning-header .lead { max-width: 46ch; }
 .planning-body { align-items:stretch; }
@@ -80,6 +83,11 @@
 .monitoring-hero h1 { max-width:15ch; }
 .monitoring-hero .service-intro { max-width:min(45vw,36rem); }
 .monitoring-hero .interior-lead { color:#d0d2d6; }
+.alarm-response { padding-block:var(--space) var(--section-space); }
+.alarm-response .lead + .lead { margin-top:1em; }
+.alarm-response .lead a { color:var(--ink); }
+.alarm-response .lead a:is(:hover,:focus-visible) { color:var(--accent); }
+.alarm-response .text-link { margin-top:1.2rem; }
 .monitoring-options__links { margin-top:var(--space); border-top:1px solid var(--line); }
 .monitoring-options__links a {
   display:grid;
@@ -95,26 +103,9 @@
 .monitoring-options__links svg { color:var(--subtle); }
 
 /* Answering */
-.answering-hero__grid { padding-block:clamp(2rem,5vw,6rem) clamp(4.5rem,8vw,9rem); min-height:min(100svh - var(--header-box),58rem); }
+.answering-hero__grid { padding-block:clamp(2rem,5vw,6rem) clamp(4.5rem,8vw,9rem); }
 .answering-hero h1 { max-width:11ch; }
-.call-example { max-width:48rem; }
-.call-wave { margin: 0 -.6rem; position:relative; }
-.call-wave svg { display:block; width:100%; overflow:visible; }
-.call-wave__mode--urgent { opacity:0; }
-.call-wave__trace { stroke-width:1.6; stroke-dasharray:1; stroke-dashoffset:0; }
-.call-example:has([value="urgent"]:checked) .call-wave__mode--urgent { opacity:1; }
-.call-example:has([value="urgent"]:checked) .call-wave__mode--routine { opacity:0; }
-.call-wave__labels {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  color:var(--muted);
-  font-size:var(--small);
-  padding-inline:2%;
-  margin-top:-2.1%;
-}
-.call-wave__labels > span:nth-child(2) { text-align:center; }
-
-.call-example__choices { min-width:0; border:0; margin:var(--space) 0 0; padding:0; }
+.call-example { min-width:0; max-width:48rem; margin:0; padding:0; border:0; }
 .call-example legend { font-size:var(--control); font-weight:510; padding:0; }
 .call-example__options { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.82rem 1.7rem; }
 .call-example__story p + p { color:var(--muted); margin-top:1rem; max-width:49ch; }
@@ -122,8 +113,8 @@
 @supports selector(.a:has(p)) {
   .call-example__stories { display:grid; }
   .call-example__story { grid-area:1/1; visibility:hidden; }
-  .call-example:has([value="routine"]:checked) .call-example__story--routine,
-  .call-example:has([value="urgent"]:checked) .call-example__story--urgent { visibility:visible; }
+  .call-example:has([value="routine"]:checked) #example-routine,
+  .call-example:has([value="urgent"]:checked) #example-urgent { visibility:visible; }
 }
 @supports not selector(.a:has(p)) {
   .call-example__options { display:none; }
@@ -137,17 +128,14 @@
 .safety-hero__intro .service-intro { padding-top:.55rem; }
 .safety-hero__photo { width:min(100%,144rem); margin-inline:auto; height:clamp(18rem,32vw,42rem); }
 .safety-hero__photo img { width:100%; height:100%; object-position:center 19%; filter:saturate(.57) contrast(.97); }
-.safety-checks__grid { align-items:start; }
-.safety-checks__copy h2 { max-width:15ch; margin-bottom:1.4rem; }
 .safety-checks__copy h3 { margin-top:var(--space); }
 .equipment-route { background:var(--navy); }
 .equipment-route__inner h2 { max-width:18ch; }
 .equipment-route .text-link { margin-top:1.2rem; }
 
 @media (max-width:64rem) {
-  .safety-hero__intro, .safety-checks__grid, .equipment-route__inner,
+  .safety-hero__intro, .service-explanation, .equipment-route__inner,
   .security-opening, .answering-hero__grid, .planning-header, .planning-body { column-gap:4%; }
-  .answering-hero__grid { min-height:0; }
   .security-view { min-height:22rem; }
   .installation-types { column-gap:3%; }
   .installation-types a { align-items:flex-start; }
@@ -157,7 +145,7 @@
   .monitoring-hero__photo::after { background:linear-gradient(90deg,#070a10ee,#070a10b8 50%,transparent),linear-gradient(transparent 50%,var(--night)); }
 }
 @media (max-width: 49rem) {
-  .security-opening,.answering-hero__grid,.safety-hero__intro,.safety-checks__grid,.planning-header,.planning-body,.equipment-route__inner { grid-template-columns:1fr; }
+  .security-opening,.answering-hero__grid,.safety-hero__intro,.service-explanation,.planning-header,.planning-body,.equipment-route__inner { grid-template-columns:1fr; }
   .safety-hero__intro,.answering-hero__grid,.security-opening { padding-top:clamp(2.5rem,6.8svh,4.25rem); }
   .security-opening { padding-bottom:2.25rem; gap:2.65rem; }
   .security-opening__copy { padding:0; }
@@ -182,70 +170,16 @@
   .monitoring-options__links a > span { grid-column:1/-1; }
   .monitoring-options__links svg { grid-area:1/2; }
   .answering-hero__grid { gap:1.5rem; padding-bottom:var(--space); }
-  .call-example__choices { margin-top:2rem; }
+  .call-example legend { width:100%; border-top:1px solid var(--line); padding-top:1.5rem; }
   .call-option span { padding-inline:1.12em; }
   .call-example__options { margin-bottom:1.4rem; }
-  .call-wave__labels { padding-inline:.6rem; }
   .safety-hero__intro { gap:1.25rem; padding-bottom:2.65rem; }
   .safety-hero__intro .service-intro { padding-top:0; }
   .safety-hero__photo { height:auto; aspect-ratio:1.37; }
   .safety-hero__photo img { object-position:60% 4%; }
-  .safety-checks__copy h2 { max-width:none; }
-  .equipment-route__inner { gap:1.45rem; }
+  .service-explanation, .equipment-route__inner { gap:1.45rem; }
+  .service-explanation h2 { max-width:none; }
 }
 @media(max-width:22rem) {
   .call-option span { padding-inline:.83em; }
-}
-
-/* A bright segment follows the drawn waveform. The quieter straight line
-   below it links the named stops without making text wait for the light. */
-.voice-light { opacity:0; }
-.call-wave__mode { color:#d1dce8; }
-.call-wave__mode--urgent { color:var(--accent); }
-.call-stop.stop-1 { color:var(--accent); }
-.call-destination { display:grid; justify-items:end; text-align:right; }
-.call-destination span { grid-area:1/1; }
-.call-destination span + span { visibility:hidden; }
-.call-example:has([value="urgent"]:checked) .call-destination span:first-child { visibility:hidden; }
-.call-example:has([value="urgent"]:checked) .call-destination span:last-child { visibility:visible; color:var(--accent); }
-@media screen {
-  .call-wave__mode { transition:opacity var(--change); }
-  .call-example:has([value="routine"]:checked) .call-example__story--routine,
-  .call-example:has([value="urgent"]:checked) .call-example__story--urgent {
-    animation:resolve var(--navigation) var(--ease);
-  }
-  .call-example:has([value=routine]:checked) .call-wave__mode--routine,
-  .call-example:has([value=urgent]:checked) .call-wave__mode--urgent {
-    & .voice-fan { animation:voice-open 920ms cubic-bezier(.22,.09,.31,1); }
-    & .voice-light { animation:voice-pass 1180ms cubic-bezier(.24,.06,.47,1) 76ms; }
-    & .call-wave__trace { animation:voice-route 1100ms cubic-bezier(.32,.15,.38,1) 106ms backwards; }
-    & .call-stop circle:first-child {
-      transform-origin:center;
-      transform-box:fill-box;
-      animation:voice-stop 430ms var(--ease);
-    }
-    & .stop-1 circle:first-child { animation-delay:450ms; }
-    & .stop-2 circle:first-child { animation-delay:957ms; }
-  }
-  /* On touch, draw the wave on arrival. Save the separate trip to the
-     operator and destination for the visitor's first deliberate choice. */
-  @media (hover:none) {
-    .call-example:not([data-routing]) .call-wave .call-wave__mode {
-      & .voice-light, & .call-wave__trace, & .call-stop circle:first-child { animation:none; }
-    }
-  }
-  @keyframes voice-open {
-    from { stroke-dasharray:1; stroke-dashoffset:1; }
-    to { stroke-dasharray:1; stroke-dashoffset:0; }
-  }
-  @keyframes voice-pass {
-    0% { opacity:0; stroke-dashoffset:.04; }
-    9%,84% { opacity:1; }
-    100% { opacity:0; stroke-dashoffset:-1; }
-  }
-  @keyframes voice-stop {
-    0%,100% { transform:scale(1); }
-    36% { transform:scale(1.62); }
-  }
-  @keyframes voice-route { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 }

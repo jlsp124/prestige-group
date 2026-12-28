@@ -55,7 +55,7 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
     const view=async q=>one(q).evaluate(el=>{
       const rect=el.getBoundingClientRect();
       const header=document.querySelector('.masthead').getBoundingClientRect();
-      return {top:rect.top,bottom:rect.bottom,edge:Math.max(0,header.bottom),inMenu:!!el.closest('header.masthead,dialog,[data-station-nav]')};
+      return {top:rect.top,bottom:rect.bottom,edge:Math.max(0,header.bottom),inMenu:!!el.closest('header.masthead,dialog')};
     });
     async function roll(y,ms) {
       await p.evaluate(({y,ms})=>new Promise(done=>{
@@ -81,14 +81,13 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       const el=one(q);
       const {top,edge,bottom,inMenu}=await view(q);
       if(!inMenu && (top<edge+8 || bottom>height-10)) await show(q,.32);
-      const direct=await el.evaluate(e=>e.matches('input[type=radio]')?'radio':e.closest('[data-station-nav]')?'step':'');
-      if(direct) {
+      const radio=await el.evaluate(e=>e.matches('input[type=radio]'));
+      if(radio) {
         const box=await el.boundingBox();
         const x=box.x+box.width/2,y=box.y+box.height/2;
         if(phone) await p.touchscreen.tap(x,y);
         else { await p.mouse.move(x,y); await hold(135); await p.mouse.click(x,y,{delay:90}); }
-        if(direct==='radio' && !(await el.isChecked())) throw Error('Choice did not change '+q);
-        if(direct==='step') await p.waitForURL(base+'/monitoring/'+await el.getAttribute('href'));
+        if(!(await el.isChecked())) throw Error('Choice did not change '+q);
       } else if(phone)await el.tap();else{
         await el.hover(); await hold(228);
         await el.click({delay:90});
@@ -222,9 +221,7 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       mark('Alarm and video monitoring');
       await hit('.breadcrumb a[href="/monitoring/"]',1100);
       await waitFor('/monitoring/');
-      await hit('main a[href="#response"]',1280);
-      await hit('[data-station-nav] a[href="#alarm-review"]',1470);
-      await hit('[data-station-nav] a[href="#alarm-plan"]',1460);
+      await hit('main a[href="#response"]',2740);
       await next('.monitoring-options','Monitoring choices',1160);
       await guide('/monitoring/fire-flood/','Water detection','.monitoring-options');
       if (phone) await hit('[data-impact]',2160);
@@ -235,8 +232,7 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
 
       mark('Workforce safety');
       await service('/worker-safety/');
-      await hit('a[href="#check-ins"]',1190);
-      await hit('.shift-example summary',1450);
+      await hit('a[href="#check-ins"]',2640);
       await guide('/worker-safety/industrial-monitoring/','The elevator phone');
       if(phone) await show('.building',.09);
       await roll((await p.evaluate(()=>scrollY))+(phone?300:367),2030);
