@@ -70,8 +70,7 @@ try {
         await page.locator('[data-provider-input]').fill('Replay');await page.waitForTimeout(460);await shot('provider-result');
       }
       if(id==='answering'){
-        await press(page.locator('input[name="call-example"][value="urgent"]'));
-        await page.locator('#example-urgent').waitFor();
+        // Compare the simplified opening with the archived urgent-call frame.
         await shot('urgent');
       }
       if(id==='safety'){

@@ -102,13 +102,13 @@ try {
   const fc = await forced.newPage();
   for (const [path,target,label] of [
     ['/','.mobile-menu summary','menu'],['/','input[name="setting"]:checked','choices'],
-    ['/answering/','input[name="call-example"]:checked','urgent'],['/quote/','#quote-city','field'],
+    ['/answering/','#locations','locations'],['/quote/','#quote-city','field'],
   ]) {
     await visit(fc,path);
     await fc.keyboard.press('Tab');
     await fc.locator(target).focus();
     if (label==='menu') await fc.keyboard.press('Enter');
-    if (['urgent','choices'].includes(label)) await fc.keyboard.press('ArrowRight');
+    if (label==='choices') await fc.keyboard.press('ArrowRight');
     await shot(fc,'forced-'+label);
     test('High contrast '+label,await fits(fc) && await fc.evaluate(()=>document.activeElement.matches(':focus-visible')));
   }

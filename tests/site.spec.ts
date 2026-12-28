@@ -626,8 +626,6 @@ test("ordinary links and examples work with touch and no scripting", async ({bro
   await page.locator('header [data-call]').tap();
   await expect(page).toHaveURL(/\/contact\/$/);
   await page.goto('/answering/');
-  await page.getByRole('radio',{name:'Urgent call',exact:true}).tap();
-  await expect(page.locator('#example-urgent')).toBeVisible();
   await page.locator('#locations').tap();
   await expect(page).toHaveURL(/\/answering\/locations\/$/);
   await page.locator('main a[href="/answering/locations/regina/"]').first().tap();
@@ -1230,26 +1228,24 @@ test("without scripts an open menu cannot cover the next focus target or login f
 test("the visible radio keeps its focus ring and size when the arrow keys change examples", async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
-  for (const [path,group] of [['/', '.applications'], ['/answering/', '.call-example__options']]) {
-    await page.goto(path);
-    await page.evaluate(() => document.fonts.ready);
-    const options = page.locator(group).getByRole('radio');
-    const controls = async () => options.evaluateAll(items => items.map(item => {
-      const {x, width, height} = item.getBoundingClientRect();
-      return [x,width,height].map(Math.round);
-    }));
-    const first = await controls();
-    expect(first.length).toBeGreaterThan(1);
-    await options.first().focus();
-    for (const [index,key] of [[1,'ArrowRight'],[0,'ArrowLeft']] as const) {
-      await page.keyboard.press(key);
-      const current = options.nth(index);
-      await expect(current).toBeFocused();
-      await expect(current).toBeChecked();
-      await expect(current).toHaveCSS('outline-style','solid');
-      await expect(current).toHaveCSS('opacity','1');
-      expect(await controls()).toEqual(first);
-    }
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const options = page.locator('.applications').getByRole('radio');
+  const controls = async () => options.evaluateAll(items => items.map(item => {
+    const {x, width, height} = item.getBoundingClientRect();
+    return [x,width,height].map(Math.round);
+  }));
+  const first = await controls();
+  expect(first.length).toBeGreaterThan(1);
+  await options.first().focus();
+  for (const [index,key] of [[1,'ArrowRight'],[0,'ArrowLeft']] as const) {
+    await page.keyboard.press(key);
+    const current = options.nth(index);
+    await expect(current).toBeFocused();
+    await expect(current).toBeChecked();
+    await expect(current).toHaveCSS('outline-style','solid');
+    await expect(current).toHaveCSS('opacity','1');
+    expect(await controls()).toEqual(first);
   }
 });
 
@@ -1561,28 +1557,16 @@ test("installation questions keep the shop and its caption in sync", async ({ pa
   }
 });
 
-test("a tap switches the written call example without shifting the page",async ({browser,baseURL})=>{
-  const ctx=await browser.newContext({baseURL,viewport:{width:390,height:844},deviceScaleFactor:2,
-    reducedMotion:'no-preference',hasTouch:true,isMobile:browser.browserType().name()!=='firefox'});
-  try {
-    await blockOffSite(ctx,baseURL);
-    const page=await ctx.newPage();
-    await page.goto('/answering/');
-    await page.evaluate(()=>document.fonts.ready);
-    const example=page.getByRole('group',{name:'Example calls'});
-    await expect(example.locator('svg, canvas, [data-switch]')).toHaveCount(0);
-    const height=()=>example.evaluate(el=>el.offsetHeight);
-    const before=await height();
-    for(const [type,detail] of [['Urgent','technician on duty'],['Routine','emails your office']]){
-      const radio=example.getByRole('radio',{name:type+' call'});
-      await radio.tap();
-      await expect(radio).toBeChecked();
-      await expect(radio).toHaveAccessibleDescription(new RegExp(detail));
-      await expect(example.locator('.call-example__story:visible')).toHaveCount(1);
-      await expect(example.locator('.call-example__story:visible')).toContainText(detail);
-      expect(await height()).toBe(before);
-    }
-  } finally { await ctx.close(); }
+test("telephone answering leads straight to contact options without a call selector", async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/answering/');
+  const intro=page.locator('.answering-hero');
+  await expect(intro.getByRole('heading',{name:'Telephone answering'})).toBeVisible();
+  await expect(intro.locator('a[href^="tel:"]')).toBeInViewport();
+  await expect(intro.getByRole('link',{name:'Find your city'})).toHaveAttribute('href','/answering/locations/');
+  await expect(page.locator('main input[type="radio"]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('Example calls');
+  await expect(page.getByRole('heading',{name:'After hours or all day'})).toBeInViewport();
 });
 
 test("worker check-ins and missed calls are explained without opening a diagram",async({page})=>{

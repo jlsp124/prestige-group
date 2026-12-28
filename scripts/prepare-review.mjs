@@ -48,7 +48,7 @@ const actions = [
   ['phones','Call sheet','/','call'],
   ['provider-result','Look up Replay','/support/','support'],
   ['quote-errors','Empty worksheet','/quote/','fields'],
-  ['urgent','Urgent call','/answering/','voice'],
+  ['urgent','Answering introduction','/answering/','voice'],
   ['missed','Missed check-in','/worker-safety/#check-ins','shift'],
   ['station-alert','Alarm signal','/monitoring/#alarm-alert','earth'],
   ['station-review','Video check','/monitoring/#alarm-review','earth'],

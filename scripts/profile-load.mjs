@@ -8,7 +8,6 @@ if (!paths.every(path=>routes.includes(path))) throw Error('Use only private pre
 const controls = {
   '/':'#setting-1',
   '/security/':'.plan-camera summary',
-  '/answering/':'input[name=call-example][value=urgent]',
   '/worker-safety/':'a[href="#check-ins"]',
   '/monitoring/':'a[href="#response"]',
   '/security/access-control/':'#pass-contractor',

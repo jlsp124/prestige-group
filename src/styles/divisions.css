@@ -7,7 +7,7 @@
   align-items:center;
   gap: var(--space) 7%;
 }
-:is(.security-hero, .answering-hero, .monitoring-hero) h1 { margin-bottom: clamp(1.3rem,2.1vw,2.45rem); }
+:is(.security-hero, .monitoring-hero) h1 { margin-bottom: clamp(1.3rem,2.1vw,2.45rem); }
 :is(.security-hero,.answering-hero,.monitoring-hero,.safety-hero) h1 { margin-inline-start: -.043em; }
 .planning, .monitoring-options, .safety-checks, .equipment-route { padding-block:var(--section-space); }
 .planning, .monitoring-options { padding-bottom:0; }
@@ -103,23 +103,8 @@
 .monitoring-options__links svg { color:var(--subtle); }
 
 /* Answering */
-.answering-hero__grid { padding-block:clamp(2rem,5vw,6rem) clamp(4.5rem,8vw,9rem); }
+.answering-hero__grid { align-items:start; padding-block:clamp(2rem,5vw,6rem) clamp(4.5rem,8vw,9rem); }
 .answering-hero h1 { max-width:11ch; }
-.call-example { min-width:0; max-width:48rem; margin:0; padding:0; border:0; }
-.call-example legend { font-size:var(--control); font-weight:510; padding:0; }
-.call-example__options { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.82rem 1.7rem; }
-.call-example__story p + p { color:var(--muted); margin-top:1rem; max-width:49ch; }
-.call-example__voice { color:var(--ink); font:445 clamp(1.5rem,2.2vw,2.5rem)/1.23 var(--display); letter-spacing:-.034em; text-wrap:balance; }
-@supports selector(.a:has(p)) {
-  .call-example__stories { display:grid; }
-  .call-example__story { grid-area:1/1; visibility:hidden; }
-  .call-example:has([value="routine"]:checked) #example-routine,
-  .call-example:has([value="urgent"]:checked) #example-urgent { visibility:visible; }
-}
-@supports not selector(.a:has(p)) {
-  .call-example__options { display:none; }
-  .call-example__story { margin-top:1.5rem; }
-}
 .division-answering .planning img { object-position:38% center; }
 
 /* Working alone */
@@ -169,17 +154,11 @@
   .monitoring-options__links a { grid-template-columns:1fr auto; gap:.55rem .75rem; }
   .monitoring-options__links a > span { grid-column:1/-1; }
   .monitoring-options__links svg { grid-area:1/2; }
-  .answering-hero__grid { gap:1.5rem; padding-bottom:var(--space); }
-  .call-example legend { width:100%; border-top:1px solid var(--line); padding-top:1.5rem; }
-  .call-option span { padding-inline:1.12em; }
-  .call-example__options { margin-bottom:1.4rem; }
+  .answering-hero__grid { gap:1.3rem; padding-bottom:var(--space); }
   .safety-hero__intro { gap:1.25rem; padding-bottom:2.65rem; }
   .safety-hero__intro .service-intro { padding-top:0; }
   .safety-hero__photo { height:auto; aspect-ratio:1.37; }
   .safety-hero__photo img { object-position:60% 4%; }
   .service-explanation, .equipment-route__inner { gap:1.45rem; }
   .service-explanation h2 { max-width:none; }
-}
-@media(max-width:22rem) {
-  .call-option span { padding-inline:.83em; }
 }

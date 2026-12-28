@@ -242,7 +242,6 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
 
       mark('Answering after hours');
       await service('/answering/');
-      await hit('input[name="call-example"][value="urgent"]',1490);
       await guide('/answering/live-answering/','Booking and dispatch');
       await hit('[data-conversation] button',1690);
       await guide('/answering/locations/','Find a local provider');

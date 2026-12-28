@@ -37,7 +37,7 @@ The [motion library](http://127.0.0.1:4322/docs/optical/motion.html) gives the p
 | --- | --- |
 | Open Services and move from a name to its photograph. Close it before the last row settles. | [The cross and curved edge](http://127.0.0.1:4322/docs/optical/motion.html#menu) · [Paired names and photographs](http://127.0.0.1:4322/docs/optical/motion.html#pair) · [Reversing the motion](http://127.0.0.1:4322/docs/optical/motion.html#close) |
 | Move down through the four services, follow a call and open a question. | [Photo list](http://127.0.0.1:4322/docs/optical/motion.html#compare) · [After hours](http://127.0.0.1:4322/docs/optical/motion.html#path) · [Question and answer](http://127.0.0.1:4322/docs/optical/motion.html#question) |
-| Change an access card, open a city and choose an urgent call. | [Access cards](http://127.0.0.1:4322/docs/optical/motion.html#passes) · [Street engraving](http://127.0.0.1:4322/docs/optical/motion.html#city) · [Two call paths](http://127.0.0.1:4322/docs/optical/motion.html#voice) |
+| Change an access card or open a city. | [Access cards](http://127.0.0.1:4322/docs/optical/motion.html#passes) · [Street engraving](http://127.0.0.1:4322/docs/optical/motion.html#city) |
 
 Use `npm run dev` for changes. The production assets, self-hosted type and licence notices are checked in. The original client file, third-party research captures and render workspaces are excluded. Blender is only needed to re-render artwork.
 
