@@ -137,14 +137,4 @@ if (sheet && typeof sheet.showModal === 'function') {
   addEventListener('pageshow',restore);
 }
 
-// Keep history, focus and interruption native. Only these two explicit
-// direction controls get a smooth jump, and only with motion enabled.
-for (const link of document.querySelectorAll('.opening__copy a[href="#services"], .back-top')) {
-  link.addEventListener('click', () => {
-    const root = document.documentElement;
-    root.dataset.explore = '';
-    requestAnimationFrame(() => { delete root.dataset.explore; });
-  });
-}
-
 export {};

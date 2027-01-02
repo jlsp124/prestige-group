@@ -189,78 +189,23 @@ test('the service list stays text-only and the dropdown pairs each link with a p
   }
 });
 
-test('a fast wheel burst crosses sections gradually and still respects native input', async ({page})=>{
+test('large wheel gestures and anchor links keep native scrolling with motion enabled', async ({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/');
-  await page.evaluate(()=>document.fonts.ready);
-  const sample = (delayAt = 0) => page.evaluate(async delayAt=>{
-    const area = document.querySelector('main')!;
-    let time = performance.now();
-    const wheel = (deltaY:number, extra:WheelEventInit = {}) => {
-      const event = new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true,...extra});
-      // Model a slow paint on either side of the peak without blocking the test host.
-      time += deltaY === delayAt ? 380 : 12;
-      Object.defineProperty(event,'timeStamp',{value:time});
-      return area.dispatchEvent(event);
-    };
-    const native = [
-      wheel(800,{ctrlKey:true}), wheel(800,{metaKey:true}), wheel(800,{deltaX:1000}),
-      wheel(3,{deltaMode:WheelEvent.DOM_DELTA_LINE}), wheel(1,{deltaMode:WheelEvent.DOM_DELTA_PAGE}),
-      wheel(120), wheel(-120),
-    ];
-    scrollTo(0,0);
-    // Synthetic input does not have a default browser scroll. Apply only
-    // deltas that the page explicitly left for the browser to consume.
-    for (const delta of [38,125,226,345,450,480,432,391,340,277,195,132,80,60,42,20,9,4]) {
-      if (wheel(delta)) scrollBy(0,delta);
-    }
-    const first = scrollY;
-    const positions = [first];
-    const start = performance.now();
-    do {
-      await new Promise(requestAnimationFrame);
-      positions.push(scrollY);
-    } while (positions.length < 6 || (positions.at(-6)! !== scrollY && performance.now()-start < 2500));
-    const peak = Math.max(...positions.slice(1).map((y,i)=>y-positions[i]));
-    return {native,reverse:wheel(-55),position:scrollY/innerHeight,first,peak,elapsed:performance.now()-start};
-  },delayAt);
-  const on=await sample();
-  expect(on.native.every(Boolean) && on.reverse).toBe(true);
-  expect(on.first).toBeLessThanOrEqual(120);
-  expect(on.peak).toBeLessThan(90);
-  expect(on.elapsed).toBeGreaterThan(350);
-  expect(on.position).toBeGreaterThan(.72);
-  expect(on.position).toBeLessThan(1.2);
-  for(const delta of [480,432]) expect((await sample(delta)).position).toBeCloseTo(on.position, 2);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.locator('html')).toHaveAttribute('data-effects','off');
-  expect((await sample()).position).toBeGreaterThan(3);
-});
-
-test('reversing, grabbing the page and disabling motion cancel a pending glide',async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/');
-  await page.evaluate(()=>document.fonts.ready);
-  for (const action of ['reverse','pointer','preference']) {
-    await page.evaluate(()=>scrollTo(0,0));
-    await page.mouse.wheel(0,3200);
-    await page.waitForFunction(()=>scrollY>100);
-    const during=await page.evaluate(()=>scrollY);
-    if(action==='reverse') {
-      await page.mouse.wheel(0,-120);
-      await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(during);
-    } else if(action==='pointer') {
-      await page.mouse.down();
-      await page.mouse.up();
-    } else {
-      await page.emulateMedia({reducedMotion:'reduce'});
-      await expect(page.locator('html')).toHaveAttribute('data-effects','off');
-    }
-    const stopped=await page.evaluate(()=>scrollY);
-    await page.waitForTimeout(400);
-    expect(await page.evaluate(()=>scrollY)).toBe(stopped);
-    expect(stopped).toBeLessThan(450);
+  await expect(page.locator('html')).toHaveAttribute('data-effects','on');
+  const native = await page.locator('main').evaluate(el =>
+    [120, 800, 3200, -1800].map(deltaY =>
+      el.dispatchEvent(new WheelEvent('wheel', {deltaY, bubbles:true, cancelable:true}))));
+  expect(native).toEqual([true, true, true, true]);
+  for (const selector of ['.opening a[href="#services"]', '.back-top']) {
+    const behavior = await page.locator(selector).evaluate((link: HTMLAnchorElement) => {
+      link.click();
+      return getComputedStyle(document.documentElement).scrollBehavior;
+    });
+    expect(behavior).toBe('auto');
   }
+  await expect(page).toHaveURL(/#top$/);
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
 });
 
 test('wheel input on a menu, a nested scroller or a native control never drives the page', async ({page})=>{

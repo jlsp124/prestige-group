@@ -51,7 +51,6 @@ button[type="reset"]:disabled { opacity:.56; }
 }
 .menu-services a .arrow { transition:transform var(--change) var(--ease), color var(--quick); }
 @media screen {
-  html[data-effects="on"][data-explore] { scroll-behavior:smooth; }
   [data-effects=on] :where(.mobile-menu summary,.call-close,button[type="reset"]):active:not(:disabled),
   [data-effects=on] .option:active { transform:scale(.965); }
   [data-effects=on] [data-switch] .option:active { transform:none; }
