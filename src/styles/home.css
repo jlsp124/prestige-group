@@ -173,8 +173,14 @@
   .opening__copy .action svg { display:none; }
 }
 
+.home { --view:calc(100svh - var(--scroll-offset)); }
 .home-services, .home .questions { scroll-margin-top:var(--scroll-offset); }
-.services-frame, .applications-frame, .after-frame { padding-block:var(--space); }
+.services-frame, .applications-frame, .after-frame {
+  display:grid;
+  align-items:center;
+  min-height:var(--view);
+  padding-block:clamp(2.3rem,7svh,6rem);
+}
 .intro-pair {
   display: grid;
   grid-template-columns: 1fr 1.07fr;
@@ -203,8 +209,8 @@
   gap:.42rem var(--gap);
 }
 .choice-text strong {
-  font:445 clamp(1.35rem,2.3vw,2.5rem)/1.2 var(--display);
-  letter-spacing:-.025em;
+  font:445 clamp(1.35rem,min(2.3vw,3.32svh),2.5rem)/1.18 var(--display);
+  letter-spacing:-.02em;
 }
 .choice-text > span { color:var(--muted); font-size:var(--control); line-height:1.42; }
 .service-choice .arrow { color:var(--muted); }
@@ -305,6 +311,12 @@
 
 .home :is(.services-frame .wrap,.after-layout,.applications-frame .wrap,.teams .wrap,.question-layout) { max-width: min(84vw,156svh,90rem); }
 .home :is(.applications,.questions,.teams,.closing) h2 { font-weight:400; }
+.home :is(.teams,.questions,.closing .wrap) {
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(0,1fr);
+  min-height:var(--view);
+}
 .home :is(.teams,.questions) { padding-block:clamp(2rem,6svh,8rem); }
 .teams .intro-pair { margin-bottom:clamp(1.5rem,4svh,4rem); }
 .applications { background:var(--navy); }
@@ -406,7 +418,7 @@
 .teams .action-row { margin-top:1.55rem; }
 .closing { overflow:clip; }
 .closing .photo img { height:100%; object-position:55% center; }
-.closing .wrap { display:grid; position:relative; isolation:isolate; }
+.closing .wrap { position:relative; isolation:isolate; }
 .closing-copy { padding-block:clamp(3rem,10svh,9rem); max-width:48%; }
 .closing h2 { max-width:12ch; }
 .closing-copy .lead { max-width:32ch; margin-top:1.62rem; text-wrap:balance; }
@@ -433,9 +445,10 @@
   .application .photo { aspect-ratio:1.56; }
 }
 @media (max-width: 54rem) {
+  .services-frame, .after-frame, .applications-frame, .home :is(.teams,.questions,.closing .wrap) { min-height:0; }
   .home :is(.services-frame .wrap,.after-layout,.applications-frame .wrap,.teams .wrap,.question-layout) { max-width:none; }
   .home-services h2 { font-size:clamp(1.65rem,6.85vw,2.65rem); letter-spacing:-.02em; font-weight:430; }
-  .services-frame { padding-block:clamp(2rem,5svh,4rem); }
+  .services-frame, .after-frame { padding-block:clamp(2.8rem,7svh,5rem); }
   .intro-pair { grid-template-columns:1fr; }
   .application { grid-template-columns:1fr; gap:1.85rem; align-items:start; grid-template-rows:auto 1fr; }
   .application .photo { aspect-ratio:1.95; }
@@ -454,7 +467,7 @@
     font-size:clamp(1.8rem,8.25vw,2.6rem);
     line-height:1.13; letter-spacing:-.026em; font-weight:430;
   }
-  .service-choice { gap:1rem; }
+  .service-choice { gap:1rem; padding-block:clamp(1.08rem,2.45svh,1.85rem); }
   .service-choice .arrow { width:1.1rem; height:1.4rem; margin-top:0; align-self:center; }
   .choice-text strong { font-size:clamp(1.05rem,4.6vw,1.38rem); letter-spacing:-.017em; font-weight:505; }
   .choice-text { gap:.36rem; }
@@ -466,7 +479,7 @@
   .story-controls:not([hidden]) { margin-top:1.3rem; }
   .after-steps .text-link { margin-top:1rem; }
   .applications { overflow:clip; }
-  .applications-frame { padding-block:clamp(3.4rem,6.8svh,5rem); min-height:0; }
+  .applications-frame { padding-block:clamp(3.4rem,6.8svh,5rem); }
   .application-heading { margin-bottom:1.65rem; gap:1.6rem; }
   .applications label span { font-size:clamp(.96rem,3.95vw,1.05rem); padding:.65em 1.02em; }
   .application .photo { aspect-ratio:1.56; }

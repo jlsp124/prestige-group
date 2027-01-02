@@ -9,7 +9,7 @@
 }
 :is(.security-hero, .monitoring-hero) h1 { margin-bottom: clamp(1.3rem,2.1vw,2.45rem); }
 :is(.security-hero,.answering-hero,.monitoring-hero,.safety-hero) h1 { margin-inline-start: -.043em; }
-.planning, .monitoring-options, .safety-checks, .equipment-route { padding-block:var(--space); }
+.planning, .monitoring-options, .safety-checks, .equipment-route { padding-block:var(--section-space); }
 .planning, .monitoring-options { padding-bottom:0; }
 .alarm-response, .safety-checks { scroll-margin-top:var(--scroll-offset); }
 .service-explanation { align-items:baseline; }
@@ -38,10 +38,12 @@
   overflow:clip;
   border-top-left-radius:22% 26%;
 }
-.security-view img { position:absolute; inset:0; width:100%; height:100%; filter:saturate(.84) contrast(1.05) brightness(1.07); }
-.installation-advice { padding-top:var(--space); }
-.installation-advice .lead { margin-top:1.35rem; max-width:39ch; }
-.installation-advice .planning-text { align-self:start; }
+.security-view__frame { position:absolute; inset:0; opacity:0; transition:opacity var(--change); }
+.security-view__frame:is([data-selected],[data-previous]) { opacity:1; }
+.security-view__frame[data-selected] { z-index:1; }
+.security-view :is(.photo,img) { width:100%; height:100%; }
+.security-view img { filter:saturate(.84) contrast(1.05) brightness(1.07); }
+.security-view [data-picture="wiring"] img { object-position:61% center; }
 .installation-types { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:5%; border-top:1px solid var(--line); }
 .installation-types a {
   display:flex;
@@ -57,6 +59,10 @@
 .installation-types a:is(:hover,:focus-visible) svg,
 .monitoring-options__links a:is(:hover,:focus-visible) svg { color:var(--accent); }
 :is(.installation-types,.monitoring-options__links) a:is(:hover,:focus-visible) strong { text-decoration:underline 1px; text-underline-offset:.18em; }
+
+.installation-advice { padding-top:var(--section-space); }
+.installation-advice .lead { margin-top:1.35rem; max-width:39ch; }
+.installation-advice .planning-text { align-self:start; }
 
 /* Alarm and video */
 .monitoring-hero { position:relative; isolation:isolate; overflow:clip; }
@@ -81,7 +87,7 @@
 .monitoring-hero h1 { max-width:15ch; }
 .monitoring-hero .service-intro { max-width:min(45vw,36rem); }
 .monitoring-hero .interior-lead { color:#d0d2d6; }
-.alarm-response { padding-block:var(--space); }
+.alarm-response { padding-block:var(--space) var(--section-space); }
 .alarm-response .lead + .lead { margin-top:1em; }
 .alarm-response .lead a { color:var(--ink); }
 .alarm-response .lead a:is(:hover,:focus-visible) { color:var(--accent); }

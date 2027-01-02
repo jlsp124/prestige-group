@@ -10,6 +10,7 @@ const path = Astro.url.pathname;
 const current = (href: string) => path === href ? 'page' : undefined;
 const serviceCurrent = (href: string) => current(href) || (path.startsWith(href) ? 'location' : undefined);
 const service = serviceFor(path);
+const previews = ['equipment','station','operator','worksite'];
 const secondary = [
   ['Our companies','/our-companies/'], ['Contact','/contact/'],
   ['Client login help','/support/#client-login'], ['Answering locations','/answering/locations/'],
@@ -40,9 +41,10 @@ const callTeams = [
           <div class="menu-list">
             <div class="wrap service-directory">
               <ul class="menu-services" role="list">
-                {Object.values(divisions).map(({href,label}) =>
+                {Object.values(divisions).map(({href,label},i) =>
                   <li>
                     <a tabindex="0" href={href} aria-current={serviceCurrent(href)}>
+                      <span class="menu-photo" aria-hidden="true" style={'--image:url(/images/'+previews[i]+'-thumb.webp)'}></span>
                       <span data-label>{label}</span><Arrow size={28} />
                     </a>
                   </li>

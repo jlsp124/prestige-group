@@ -84,7 +84,7 @@ const reasons: Record<string,string> = {
     isolation:isolate;
     display:grid;
     align-items:center;
-
+    min-height:min(36vw,42rem);
   }
   .company-intro__text { padding-block:var(--utility-space); max-width:47%; }
   .company-intro__text p { margin-block:1.55rem 1.4rem; }
@@ -98,7 +98,7 @@ const reasons: Record<string,string> = {
   .company-list { padding-block:clamp(1.35rem,3.5vw,4rem); }
   .company-list__rows { container:companies / inline-size; margin:0; padding:0; list-style:none; }
   .company-list li {
-    padding-block:clamp(1.95rem,3vw,3.6rem);
+    padding-block:clamp(2.25rem,4.15vw,5rem);
     display:grid;
     align-items:baseline;
     grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) minmax(15rem,.8fr);
@@ -115,7 +115,7 @@ const reasons: Record<string,string> = {
     align-items:baseline;
     grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);
     gap:var(--space);
-    padding-block:var(--space);
+    padding-block:var(--section-space);
   }
   .company-history header { max-width:25rem; }
   .company-history header a { margin-top:1.25rem; }

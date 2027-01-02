@@ -50,10 +50,14 @@ All entries below are **illustrative stock**. The retained WebP originals use `p
 
 ### Responsive copies
 
-The security camera and the industrial building retain WebP fallbacks. The service list and navigation use text links and no image thumbnails.
+The security camera and the industrial building retain WebP fallbacks. The four WebP thumbnails are used only in the desktop Services dropdown. The homepage list is text only.
 
 | Derivative in public/images | Dimensions | Bytes |
 | --- | --- | ---: |
+| equipment-thumb.webp | 366 × 396 | 5,254 |
+| station-thumb.webp | 366 × 366 | 11,450 |
+| operator-thumb.webp | 366 × 417 | 12,982 |
+| worksite-thumb.webp | 366 × 407 | 15,372 |
 | equipment-wide.avif | 1440 × 980 | 111,182 |
 | night-wide.avif | 1440 × 840 | 87,237 |
 | night-compact.avif | 720 × 750 | 40,641 |
@@ -104,6 +108,10 @@ Four stock landscape and street views under the [Unsplash License](https://unspl
 
 The opening reuses the licensed station photograph in the table above. The provider list is text only.
 
+## Missing key
+
+Original decorative access fob modelled in [parametric geometry](../src/scripts/fob-geometry.ts) on 20 December 2026. The front uses four hand-drawn contactless arcs. The reverse carries the error code in Geist and three hand-drawn arcs. The side strip, two steel rings and material lighting are calculated in [the renderer](../src/scripts/fob-render.ts). The model and shaders use no external textures, libraries or product assets. The commissioned services do not imply supply of this model. Both 880 px transparent WebP stills in `public/optics/key*.webp` come from the same two resting poses.
+
 ## Retired work
 
-The access cards, equipment drawings, shop models, floor plan, water effect, key and wrench, elevator button and key fob are absent from the site export. Earlier recordings in the review archive still show these studies. The [earlier asset register](https://github.com/jlsp124/prestige-group/blob/ef467df12c34c7b284e1cc805a4ae98bd14ee879/assets/production-manifest.md) covers their provenance and the unused verification photo.
+The access cards, equipment drawings, shop models, floor plan, water effect, key and wrench illustrations and elevator button are absent from the site export. Earlier recordings in the review archive still show these studies. The [earlier asset register](https://github.com/jlsp124/prestige-group/blob/ef467df12c34c7b284e1cc805a4ae98bd14ee879/assets/production-manifest.md) covers their provenance and the unused verification photo.

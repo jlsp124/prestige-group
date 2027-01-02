@@ -281,6 +281,7 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       const missing=await p.goto('/lost/');
       if(missing?.status()!==404) throw Error('Unknown address must return 404');
       await hold(841);
+      await hit('[data-fob] button',2505);
       await hit('main a[href="/#services"]',1210);
       await waitFor('/#services');
       await hit('header .brand',1410);

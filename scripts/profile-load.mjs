@@ -11,6 +11,7 @@ const controls = {
   '/monitoring/':'a[href="#response"]',
   '/security/video-surveillance/':'[data-exposure] button[value="0"]',
   '/monitoring/remote-video-monitoring/':'[data-video-control]',
+  [missing]:'[data-fob] button',
 };
 const tests = process.env.PERF_MODES?.split(',') || ['desktop','mobile','repeat'];
 if(!Number.isSafeInteger(runs)||runs<1||!tests.every(t=>['desktop','mobile','repeat'].includes(t))) throw Error('Check runs and modes');

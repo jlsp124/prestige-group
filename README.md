@@ -33,7 +33,7 @@ The [motion library](http://127.0.0.1:4322/docs/optical/motion.html) gives the p
 
 ### Current interactions
 
-The opening keeps its cinematic city view. The service list and menu use text links. Scrolling leaves the header in place and all page content moves normally. The call example and situation choices respond to explicit selections. The camera guide retains its day and night comparison. Locations are searchable by city or provider.
+The opening keeps its cinematic city view. The desktop Services dropdown pairs links with photographs. The homepage list and mobile menu use text links. Security installation links preview the appropriate photo on hover or keyboard focus. Scrolling leaves the header in place and all page content moves normally. The call example and situation choices respond to explicit selections. The camera guide retains its day and night comparison. Locations are searchable by city or provider.
 
 The gallery and films document an earlier version, including illustrations and demonstrations that have since been removed.
 

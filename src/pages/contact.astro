@@ -65,7 +65,7 @@ const callReasons = [
 </script>
 
 <style>
-  .contact-lines { padding-block:var(--space); }
+  .contact-lines { padding-block:var(--utility-space) var(--section-space); }
   .contact-intro {
     display:grid;
     grid-template-columns:minmax(0,1.65fr) minmax(20rem,1fr);
@@ -82,7 +82,7 @@ const callReasons = [
     align-items:center;
     gap:.65rem var(--gap);
     border-bottom:1px solid var(--line);
-    padding-block:clamp(1.4rem,1.85vw,2.25rem);
+    padding-block:clamp(1.3rem,1.95vw,2.65rem);
   }
   .contact-lines li:is(:target,:focus-within) { border-color:var(--signal); }
   .contact-lines h3 { font-size:clamp(1.35rem,2.02vw,2.34rem); letter-spacing:-.034em; }
@@ -112,6 +112,13 @@ const callReasons = [
   .dial button:not([data-copied]) g,.dial button[data-copied] svg > path { transition:transform 185ms var(--ease) 132ms; }
   .copy-result:not(.utility-sr) { grid-column:1/-1; color:var(--accent); }
   .contact-lines__options { margin-top:1.28rem; }
+  @media(min-width:57rem) {
+    .contact-intro h1.utility-title { font-size:clamp(2.62rem,4.62vw,5.4rem); }
+  }
+  @media(min-width:57rem) and (max-height:52rem) {
+    .contact-lines { padding-top:clamp(2.4rem,6vh,3.4rem); }
+    .contact-lines li { padding-block:1.08rem; }
+  }
   @media(max-width:56rem) {
     .contact-intro,.contact-lines li { grid-template-columns:minmax(0,1fr); }
     .contact-intro { margin-bottom:1.85rem; }

@@ -172,7 +172,7 @@ test('the borderless shortcuts and full service chooser fit below the header', a
   }
 });
 
-test('the service list and menu expose four plain links without hover previews', async ({page})=>{
+test('the service list stays text-only and the dropdown pairs each link with a photograph', async ({page})=>{
   await page.goto('/#services');
   for (const selector of ['.home-services', '.service-menu']) {
     const container = page.locator(selector);
@@ -184,8 +184,99 @@ test('the service list and menu expose four plain links without hover previews',
       await expect(link).toBeVisible();
       await expect(link).toHaveAccessibleName(/\w/);
     }
-    await expect(container.locator('picture,img,canvas,.menu-photo')).toHaveCount(0);
+    await expect(container.locator('picture,img,canvas')).toHaveCount(0);
+    await expect(container.locator('.menu-photo')).toHaveCount(selector === '.service-menu' ? 4 : 0);
   }
+});
+
+test('a fast wheel burst crosses sections gradually and still respects native input', async ({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  const sample = (delayAt = 0) => page.evaluate(async delayAt=>{
+    const area = document.querySelector('main')!;
+    let time = performance.now();
+    const wheel = (deltaY:number, extra:WheelEventInit = {}) => {
+      const event = new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true,...extra});
+      // Model a slow paint on either side of the peak without blocking the test host.
+      time += deltaY === delayAt ? 380 : 12;
+      Object.defineProperty(event,'timeStamp',{value:time});
+      return area.dispatchEvent(event);
+    };
+    const native = [
+      wheel(800,{ctrlKey:true}), wheel(800,{metaKey:true}), wheel(800,{deltaX:1000}),
+      wheel(3,{deltaMode:WheelEvent.DOM_DELTA_LINE}), wheel(1,{deltaMode:WheelEvent.DOM_DELTA_PAGE}),
+      wheel(120), wheel(-120),
+    ];
+    scrollTo(0,0);
+    // Synthetic input does not have a default browser scroll. Apply only
+    // deltas that the page explicitly left for the browser to consume.
+    for (const delta of [38,125,226,345,450,480,432,391,340,277,195,132,80,60,42,20,9,4]) {
+      if (wheel(delta)) scrollBy(0,delta);
+    }
+    const first = scrollY;
+    const positions = [first];
+    const start = performance.now();
+    do {
+      await new Promise(requestAnimationFrame);
+      positions.push(scrollY);
+    } while (positions.length < 6 || (positions.at(-6)! !== scrollY && performance.now()-start < 2500));
+    const peak = Math.max(...positions.slice(1).map((y,i)=>y-positions[i]));
+    return {native,reverse:wheel(-55),position:scrollY/innerHeight,first,peak,elapsed:performance.now()-start};
+  },delayAt);
+  const on=await sample();
+  expect(on.native.every(Boolean) && on.reverse).toBe(true);
+  expect(on.first).toBeLessThanOrEqual(120);
+  expect(on.peak).toBeLessThan(90);
+  expect(on.elapsed).toBeGreaterThan(350);
+  expect(on.position).toBeGreaterThan(.72);
+  expect(on.position).toBeLessThan(1.2);
+  for(const delta of [480,432]) expect((await sample(delta)).position).toBeCloseTo(on.position, 2);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('html')).toHaveAttribute('data-effects','off');
+  expect((await sample()).position).toBeGreaterThan(3);
+});
+
+test('reversing, grabbing the page and disabling motion cancel a pending glide',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  for (const action of ['reverse','pointer','preference']) {
+    await page.evaluate(()=>scrollTo(0,0));
+    await page.mouse.wheel(0,3200);
+    await page.waitForFunction(()=>scrollY>100);
+    const during=await page.evaluate(()=>scrollY);
+    if(action==='reverse') {
+      await page.mouse.wheel(0,-120);
+      await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(during);
+    } else if(action==='pointer') {
+      await page.mouse.down();
+      await page.mouse.up();
+    } else {
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await expect(page.locator('html')).toHaveAttribute('data-effects','off');
+    }
+    const stopped=await page.evaluate(()=>scrollY);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(()=>scrollY)).toBe(stopped);
+    expect(stopped).toBeLessThan(450);
+  }
+});
+
+test('wheel input on a menu, a nested scroller or a native control never drives the page', async ({page})=>{
+  await page.goto('/');
+  await page.locator('.service-menu summary').click();
+  const native = await page.evaluate(()=>{
+    const box = document.createElement('div');
+    box.style.cssText = 'overflow-y:auto;height:60px';
+    box.innerHTML = '<div style="height:200px"></div>';
+    document.body.append(box);
+    const targets=[box.firstElementChild!,document.querySelector('.menu-list')!,document.querySelector('main input')!];
+    const results=targets.map(el=>el.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:700})));
+    box.remove();
+    return results;
+  });
+  expect(native).toEqual([true,true,true]);
 });
 
 test('scrolling leaves only the masthead sticky and never changes a selection',async({page})=>{
@@ -1306,6 +1397,71 @@ test('the whole call remains readable when scripts are unavailable',async({brows
   } finally {await ctx.close()}
 });
 
+test("a stale preview cannot replace the most recent service choice",async({page})=>{
+  let release!:()=>void;
+  const gate=new Promise<void>(go=>{release=go;});
+  const requested = page.waitForRequest('**/images/wiring-wide.webp');
+  await page.route("**/images/wiring-wide.webp",async r=>{await gate;await r.continue().catch(()=>{})});
+  // Firefox may speculatively fetch template images before window.load.
+  // The controls are ready when the module executes.
+  await page.goto('/security/', { waitUntil:'domcontentloaded' });
+  const selected=page.locator('[data-picture][data-selected]');
+  try {
+    await page.locator('[data-choice=wiring]').focus();
+    await requested;
+    await page.locator('[data-choice=equipment]').focus();
+    await expect(selected).toHaveAttribute('data-picture','equipment');
+  } finally {release()}
+  await expect(page.locator('[data-picture=wiring]')).toHaveAttribute('data-state','ready');
+  await expect(selected).toHaveAttribute('data-picture','equipment');
+});
+
+test('one service link covers both the photograph and its unbroken menu title',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto('/');
+  const menu=page.locator('.service-menu');
+  const button=menu.locator('summary');
+  for(const w of [1024,1152,1440]) {
+    await page.setViewportSize({width:w,height:850});
+    await button.click();
+    await expect(button).toHaveAccessibleName('Services');
+    expect(await button.evaluate(el=>{
+      const label=el.querySelector('[data-label]')!;
+      return label.clientHeight/parseFloat(getComputedStyle(label).lineHeight);
+    })).toBeLessThan(1.1);
+    const item=menu.getByRole('link',{name:'Alarm and video monitoring'});
+    const photo=item.locator('.menu-photo');
+    await photo.hover();
+    await expect(item).toHaveAccessibleName('Alarm and video monitoring');
+    await expect.poll(()=>photo.evaluate(el=>getComputedStyle(el,'::before').opacity)).toBe("1");
+    if(w===1440) {
+      await photo.click();
+      await expect(page).toHaveURL(/\/monitoring\/$/);
+    } else await page.keyboard.press('Escape');
+  }
+});
+
+test('security previews follow hover and focus without changing touch navigation', async ({page,browser,baseURL})=>{
+  await page.goto('/security/');
+  const selected = page.locator('.security-view [data-selected]');
+  await expect(selected).toHaveAttribute('data-picture','access');
+  for (const image of ['wiring','equipment','access']) {
+    await page.locator('[data-choice='+image+']').hover();
+    await expect(selected).toHaveAttribute('data-picture',image);
+    await expect(selected.locator('img')).toBeVisible();
+  }
+  await page.locator('[data-choice=equipment]').focus();
+  await expect(selected).toHaveAttribute('data-picture','equipment');
+  const phone=await browser.newContext({baseURL,hasTouch:true,viewport:{width:393,height:852}});
+  try {
+    await blockOffSite(phone,baseURL);
+    const mobile=await phone.newPage();
+    await mobile.goto('/security/');
+    await mobile.locator('[data-choice=wiring]').tap();
+    await expect(mobile).toHaveURL(/\/security\/alarm-systems\/$/);
+  } finally { await phone.close(); }
+});
+
 test("the installation guide exposes all advice alongside the service links",async({page})=>{
   await page.goto('/security/');
   const advice=page.locator('.installation-advice');
@@ -1608,6 +1764,60 @@ test("company names, direct contacts and service links are readable without illu
   }
 });
 
+test("the lost key fob has a keyboard reverse and rests without a GPU",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>{
+    const old=HTMLCanvasElement.prototype.getContext;
+    Object.defineProperty(HTMLCanvasElement.prototype,"getContext",{value:function(id:string,...args:unknown[]){
+      if (id==="webgl2") return null;
+      return Reflect.apply(old,this,[id,...args]);
+    }});
+  });
+  const res=await page.goto('/lost/');
+  expect(res?.status()).toBe(404);
+  const turn=page.getByRole("button",{name:"Turn the key fob over"});
+  const key=page.locator('[data-fob] img');
+  await turn.focus();
+  await turn.press('Enter');
+  await expect(key).toHaveAttribute('src',/key-back\.webp$/);
+  await expect(page.locator('[data-fob] canvas')).toBeHidden();
+  await expect(page.locator('[data-fob] [role=status]')).toContainText('404');
+  await turn.press('Space');
+  await expect(key).toHaveAttribute('src',/key\.webp$/);
+  await expect(turn).toBeFocused();
+  await page.locator('main [href="/support/"]').click();
+  await expect(page).toHaveURL(/\/support\/$/);
+});
+
+test("the key fob gives motion an end and switches to its still under reduced motion",async({page})=>{
+  await page.setViewportSize({width:1280,height:780});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto('/lost/');
+  const turn=page.locator('[data-fob] button');
+  const key=page.locator('[data-fob] img');
+  await turn.focus();
+  await turn.press('Enter');
+  const ready=page.locator('[data-fob] canvas:visible,[data-fob] img[src$="key-back.webp"]:visible');
+  await expect(ready).toHaveCount(1);
+  await expect(key).toHaveAttribute('src',/key-back\.webp$/,{timeout:5500});
+  await expect(key).toBeVisible();
+  await turn.press('Space');
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator('[data-fob] canvas')).toBeHidden();
+  await expect(key).toHaveAttribute('src',/key\.webp$/);
+  await turn.click();
+  await expect(key).toHaveAttribute('src',/key-back\.webp$/);
+  await expect(page.locator('[data-fob] canvas')).toBeHidden();
+});
+
+test("failed token art leaves the full error code and both routes",async({page})=>{
+  await page.route('**/optics/key*.webp',route=>route.abort());
+  await page.goto('/lost/');
+  await expect(page.locator('[data-fob] button')).toBeHidden();
+  await expect(page.locator('[data-fob] .digit-zero')).toBeVisible();
+  await expect(page.locator('.missing-page__copy nav a:visible')).toHaveCount(2);
+});
+
 test("footer keeps each number paired with its team and has a finite keyboard return",async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/quote/');
@@ -1679,6 +1889,14 @@ test("reopening a menu during its exit and tabbing after Escape skip hidden link
     await expect(disclosure.locator('a').first()).toBeFocused();
     await expect(disclosure.locator('.menu-list')).toHaveCSS('clip-path','none');
     await expect(disclosure.locator('.menu-services a:visible')).toHaveCount(4);
+    if (width===1440) {
+      // Focus releases every picture, including the last delayed one.
+      const revealed=await disclosure.locator('.menu-photo').evaluateAll(photos=>photos.map(photo=>{
+        const style=getComputedStyle(photo);
+        return style.visibility==='visible' && style.clipPath==='none';
+      }));
+      expect(revealed).toEqual([true,true,true,true]);
+    }
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();
     await expect(disclosure.locator('.menu-panel')).toHaveJSProperty('inert',true);
@@ -1763,6 +1981,7 @@ test("phone controls respond within their own edges",async ({browser,baseURL})=>
       ["/security/video-surveillance/","[data-exposure] button"],
       ["/answering/locations/","[data-market] a"],
       ["/contact/",".dial button"],
+      ["/lost/","[data-fob] button"],
       ["/quote/",".quote-option,.quote-option input"],
     ]) {
       await p.goto(path);

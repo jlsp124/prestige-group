@@ -75,6 +75,10 @@ test("the artwork, type, property film and installation photos stay within budge
     ["images/equipment-wide.avif", 115],
     ["images/night-compact.avif", 43],
     ["images/night-wide.avif", 90],
+    ["images/equipment-thumb.webp", 7],
+    ["images/operator-thumb.webp", 15],
+    ["images/station-thumb.webp", 14],
+    ["images/worksite-thumb.webp", 17],
   ];
 
   for (const [path, budgetKiB] of photographs) {
@@ -86,9 +90,14 @@ test("the artwork, type, property film and installation photos stay within budge
 
 test("removed artwork, demos and content pinning stay out of the export", () => {
   for (const file of listOutputFiles()) {
-    assert.doesNotMatch(file, /^(?:streets|places|passes|water|dials|plan)\/|^optics\/(?:key|intercom)|^images\/(?:intercom-|.*-(?:224|288|thumb)\.webp|equipment-window)/);
+    assert.doesNotMatch(file, /^(?:streets|places|passes|water|dials|plan)\/|^optics\/intercom|^images\/(?:intercom-|.*-(?:224|288)\.webp|equipment-window)/);
     if (!/\.(?:html|css|js)$/.test(file)) continue;
-    assert.doesNotMatch(readOutput(file),
-      /data-(?:pinned|street|city-lens|city-preview|fob|call-order|conversation)|choice-photo|menu-photo|shop-plan|side-plan|pass-fan|plan-switch|street-thumb|equipment-view|Show the side door|>Door opens<|>Heat fails</i, file);
+    const source = readOutput(file);
+    if (file.endsWith(".html")) {
+      assert.equal(source.includes("data-fob"), file === "404.html", file);
+      assert.equal((source.match(/class="menu-photo"/g) ?? []).length, 4, file);
+    }
+    assert.doesNotMatch(source,
+      /data-(?:pinned|street|city-lens|city-preview|call-order|conversation)|choice-photo|followFrames|shop-plan|side-plan|pass-fan|plan-switch|street-thumb|equipment-view|Show the side door|>Door opens<|>Heat fails</i, file);
   }
 });

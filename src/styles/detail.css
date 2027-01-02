@@ -32,7 +32,7 @@
   flex-wrap:wrap;
   justify-content:space-between;
   gap:.25rem 1.5rem;
-  padding-block:1.15rem;
+  padding-block:1.5rem;
   border-bottom:1px solid var(--line);
 }
 .guide-topics a {
@@ -62,7 +62,7 @@
   grid-template-columns:var(--five-columns) minmax(0,1fr);
   gap:1.5rem var(--gap);
   align-items:baseline;
-  padding-block:clamp(2rem,3.45vw,4rem);
+  padding-block:var(--space);
   border-bottom:1px solid var(--line);
 }
 .guide-answers section:focus-visible { outline-offset:7px; }
@@ -72,7 +72,25 @@
 .guide-answers ul { padding-inline-start:1.25em; margin:1rem 0 0; }
 .guide-answers li { padding-block:.22rem; }
 .guide-answers li::marker { color:var(--accent); }
-.installation-photo { grid-column:2; }
+.guide-views { padding-top:var(--section-space); }
+.guide-views .guide-answers section { display:block; padding:0; border:0; }
+.guide-views .guide-answers h2 { margin-bottom:1.2rem; }
+@media (min-width:49.01rem) {
+  .guide-wide + .guide-steps #topic-1 h2 { font-size:clamp(2rem,3.9vw,4.35rem); }
+  .guide-views .wrap {
+    display:grid;
+    grid-template-columns:var(--five-columns) minmax(0,1fr);
+    gap:var(--space) var(--gap);
+  }
+  .guide-views .guide-topics { display:block; padding:0 12% 0 0; border:0; }
+  .guide-views .guide-topics p { font-size:var(--control); font-weight:560; margin-bottom:1rem; }
+  .guide-views .guide-topics a { width:fit-content; font-size:clamp(1rem,1.23vw,1.35rem); padding:.5rem 0; }
+  .guide-views .guide-topics a::after { display:none; }
+  .guide-views .guide-answers { display:contents; }
+  .guide-views .guide-answers section { grid-column:2; }
+  .installation-photo { grid-area:2/1/4; width:92%; }
+  .installation-photo img { aspect-ratio:1.65; object-fit:cover; }
+}
 .installation-photo img { width:100%; height:auto; }
 @media (max-width:72rem) {
   .guide-topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -88,12 +106,14 @@
   .guide .breadcrumb { margin-bottom:clamp(1.5rem,4svh,2.5rem); }
   .guide .service-intro { padding-top:0; }
   .guide h1 { align-self:auto; font-size:clamp(2.22rem,10vw,4rem); }
-  .guide-visual,.guide-wide .guide-visual { margin-top:1rem; margin-left:calc(-1 * var(--edge)); width:100vw; min-height:0; aspect-ratio:1.56; }
+  .guide-visual,.guide-wide .guide-visual { margin-top:1.5rem; margin-left:calc(-1 * var(--edge)); width:100vw; min-height:0; aspect-ratio:1.56; }
   .guide-visual--wiring img { object-position:50% 10%; }
+  .guide-steps .wrap { max-width:39rem; }
   .guide-topics { display:none; }
   .guide-answers section { display:block; }
   .guide-answers h2 { max-width:none; margin-bottom:1rem; }
-  .installation-photo { margin-top:1.5rem; }
+  .guide-views .guide-answers section + section { margin-top:var(--space); }
+  .installation-photo { margin:var(--space) 0 2rem; }
 }
 
 @media (max-width:767px) {
