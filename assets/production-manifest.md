@@ -1,6 +1,6 @@
 # Prestige preview · Asset register
 
-Updated 25 December 2026. The stock photographs and illustrative scenarios show service examples. They do not document a regional office, actual incident, installation, customer or employee. The existing site is a non-indexed preview. Keep the asset credits and applicable terms with any handoff.
+Updated 2 January 2027. The stock photographs and illustrative scenarios show service examples. They do not document a regional office, actual incident, installation, customer or employee. The existing site is a non-indexed preview. Keep the asset credits and applicable terms with any handoff.
 
 ## Identity and typography
 
@@ -23,7 +23,6 @@ I checked the photographer, subject, camera details and free licence designation
 | File or family | Origin and appropriate use |
 | --- | --- |
 | Retired alarm globe | The earlier review footage used [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The static site no longer includes the projection, data or posters. |
-| `public/images/intercom-{wide,compact}.{avif,webp}` | Computer-generated macro illustration of a generic elevator call button. Original [Blender model and lighting](../experiments/optical/intercom.py), with a drawn telephone glyph. No models, textures or branding from third parties. Captioned in the industrial guide. At 1584 × 1656 the AVIF and WebP files weigh 32,545 and 70,826 bytes. At 792 × 828 they weigh 14,624 and 30,370 bytes. The same original scene supplies all 47 frames of the silent 538,479 byte `public/optics/intercom.mp4` rotation. |
 | Arrows and interface symbols | Original inline vectors, including the four [service drawings](../src/components/DivisionIndex.astro). The previous call traces remain in historical review captures only. |
 | Direction and test evidence | Browser captures of this private build and its authored design studies. The third-party pages and videos reviewed to inform decisions are excluded. |
 
@@ -31,7 +30,7 @@ I checked the photographer, subject, camera details and free licence designation
 
 A silent, 4.33-second local H.264 view of a home and the [poster](../public/optics/property.webp) come from Alef Morais, [Luxurious modern home exterior at sunset](https://www.pexels.com/video/luxurious-modern-home-exterior-at-sunset-40807486/), via the earlier local library. The 800 × 450 compact still uses the same source. See [the archived register](infrared-manifest.md) for the earlier door crop.
 
-All entries below are **illustrative stock**. The retained WebP originals use `public/images/{key}-{wide,compact}.webp`. The equipment photo had a compact AVIF as well. Additional review derivatives are listed below. Setup, verification and fire are standard [Unsplash](https://unsplash.com/license) images. Others use the [Pexels licence](https://www.pexels.com/license/). Both permit commercial illustration and modification without mandatory photographer credit. [Pexels explains commercial use](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project). Other rights in depicted people, marks and property require separate consideration. No licence to imply endorsement.
+All entries below are **illustrative stock**. The retained WebP originals use `public/images/{key}-{wide,compact}.webp`. The equipment photo also has a compact AVIF. Setup and fire are standard [Unsplash](https://unsplash.com/license) images. Others use the [Pexels licence](https://www.pexels.com/license/). Both permit commercial illustration and modification without mandatory photographer credit. [Pexels explains commercial use](https://help.pexels.com/hc/en-us/articles/360042295214-Can-I-use-the-photos-and-videos-for-a-commercial-project). Other rights in depicted people, marks and property require separate consideration. No licence to imply endorsement.
 
 | Image key | Wide / compact size | Wide / compact weight | Crop and subject | Photographer and original |
 | --- | --- | --- | --- | --- |
@@ -44,7 +43,6 @@ All entries below are **illustrative stock**. The retained WebP originals use `p
 | `worksite` | 1440 × 875 / 720 × 800 | 109 / 47 KiB | A worker looking into an industrial building, photographed from behind. | Bence Szemerey. [A Man in Green Collared Shirt Wearing Hard Hat](https://www.pexels.com/photo/a-man-in-green-collared-shirt-wearing-hard-hat-6804255/) |
 | `operator` | 1440 × 940 / 720 × 820 | 76 / 42 KiB | A person wearing a telephone headset, seen in profile. The wide crop isolates the headset and microphone. | Ron Lach. [A Call Center Agent Wearing a Headset](https://www.pexels.com/photo/a-call-center-agent-wearing-a-headset-8681878/) |
 | `setup` | 1440 × 640 / 720 × 560 | 40 / 19 KiB | A technician working on a surveillance camera with a screwdriver. Both crops show the visible unit and hands. | Bermix Studio. [Technician working with a surveillance camera](https://unsplash.com/photos/a-man-working-on-a-wall-with-a-screwdriver-bAGo7O4prtY) |
-| `verification` | 1440 × 640 / 720 × 560 | 66 / 34 KiB | The tighter crop keeps the operators’ silhouettes and monitoring screens while reducing the foreground partition. This stands in for the work of reviewing camera images. | Adhitya Sibikumar. [People working at desks behind a wooden partition](https://unsplash.com/photos/people-working-at-desks-behind-a-wooden-partition-ShqcKtEveZQ) |
 | `access` | 1440 × 980 / 720 × 780 | 38 / 20 KiB | A hand pressing a keypad attached to a wooden door. The frame directly supports the access-control service. | Andrei Kotovikov. [A Person Holding Brown Door](https://www.pexels.com/photo/a-person-holding-brown-door-9593267/) |
 | `wiring` | 1440 × 980 / 720 × 780 | 166 / 86 KiB | A helmeted electrician working on an open cabinet. The subject illustrates installation planning generally. | Shameer Vayalakkad Hydrose. [Electrician Working with Cables](https://www.pexels.com/photo/electrician-working-with-cables-21812143/) |
 | `fire` | 1440 × 980 / 720 × 780 | 30 / 19 KiB | A red manual fire alarm on grey concrete. The image shows the fire side of the page's combined detection scope. | Jakub Żerdzicki. [Fire alarm system, ready to be triggered](https://unsplash.com/photos/fire-alarm-system-ready-to-be-triggered-v2WdGv6n_mc) |
@@ -52,23 +50,10 @@ All entries below are **illustrative stock**. The retained WebP originals use `p
 
 ### Responsive copies
 
-[Build the service sizes](../experiments/optical/service-sizes.mjs) from the licensed crops above. The 366 px WebP copies serve the menu and dense screens. The two smaller sizes keep the same crop and credit for phones. The camera window removes 180 px from each side of the wide image, preserving the complete vertical resolution in a tall panel. A desktop alternate loads on selection. Both equipment and the warehouse retain WebP fallbacks.
+The security camera and the industrial building retain WebP fallbacks. The service list and navigation use text links and no image thumbnails.
 
 | Derivative in public/images | Dimensions | Bytes |
 | --- | --- | ---: |
-| equipment-thumb.webp | 366 × 396 | 5,254 |
-| station-thumb.webp | 366 × 366 | 11,450 |
-| operator-thumb.webp | 366 × 417 | 12,982 |
-| worksite-thumb.webp | 366 × 407 | 15,372 |
-| equipment-224.webp | 224 × 243 | 1,922 |
-| equipment-288.webp | 288 × 312 | 4,388 |
-| station-224.webp | 224 × 224 | 6,282 |
-| station-288.webp | 288 × 288 | 9,952 |
-| operator-224.webp | 224 × 255 | 6,528 |
-| operator-288.webp | 288 × 328 | 10,954 |
-| worksite-224.webp | 224 × 249 | 7,998 |
-| worksite-288.webp | 288 × 320 | 13,046 |
-| equipment-window.avif | 1080 × 980 | 85,425 |
 | equipment-wide.avif | 1440 × 980 | 111,182 |
 | night-wide.avif | 1440 × 840 | 87,237 |
 | night-compact.avif | 720 × 750 | 40,641 |
@@ -81,13 +66,9 @@ Astro and its checker use MIT. TypeScript, Playwright, sharp and the [web-vitals
 
 The seven JPEGs in `public/share/` use the licensed Ravi Sangar photograph and the Geist wordmark. Each is 1200 × 630 px. The [exporter](../experiments/optical/share.mjs) uses [these titles](../src/content/shares.ts). Organization metadata uses the name without a proposed logo.
 
-## Security installation example
+## Archived street studies
 
-`public/plan/{cable,camera,door,base}-{750,1400}.webp`. Original computer-generated studio illustration, 20 December 2026. The [model](../experiments/optical/plan.py), materials and lighting are procedural Blender work created for this project. No stock, vendor product or third-party texture. [Reproduction](../experiments/optical/README.md#shop-cutaway). The example shop is fictional. It illustrates points to discuss with the installer and makes no representation about camera coverage, cable specifications or an actual installation.
-
-## Street engravings
-
-`public/streets/*.webp`. Twelve north-up street drawings printed in four sizes on 25 December 2026 via the [road renderer](../experiments/optical/roadplate.mjs). The flat drawings replace the sloped optical windows. Street linework derived from the Government of Canada [National Road Network](https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada/). Source credit appears on the directory and each local page. [Source preparation](../experiments/optical/README.md#engraved-streets). The designs are decorative. The red roads carry no claims about service areas, branch addresses or customers. There are no pins, third-party tiles or logos.
+Historical review captures only. The live site no longer uses these images or geographic data. Twelve north-up street drawings printed in four sizes on 25 December 2026 via the [road renderer](../experiments/optical/roadplate.mjs). The flat drawings replace the sloped optical windows. Street linework derived from the Government of Canada [National Road Network](https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f). Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada/). [Source preparation](../experiments/optical/README.md#engraved-streets). The designs are decorative. The red roads carry no claims about service areas, branch addresses or customers. There are no pins, third-party tiles or logos.
 
 | Statistics Canada GeoPackage ZIP | Edition | SHA-256 of source archive |
 | --- | --- | --- |
@@ -100,33 +81,17 @@ The seven JPEGs in `public/share/` use the licensed Ravi Sangar photograph and t
 
 `public/entrance/{day,night}-{560,1000,1760}.webp`. Two original computer-generated illustrations of a fictional building, 20 December 2026. Both exposures have the same geometry and composition. A procedural tree casts the daytime shadow. The night exposure uses a wall lamp, porch light and cool sky. No brand names, identifiable people, camera output, third-party models or third-party textures. These are examples of changing light. They do not demonstrate a product specification or an installation. The separate technician image in the guide uses the `setup` stock credit above. [Model](../experiments/optical/entrance.py) and [procedure](../experiments/optical/README.md#day-and-night).
 
-## Access cards
-
-`public/passes/*.webp`. Three blank studio models, original Blender geometry, 20 December 2026. Anodised blue, light aluminium and charcoal studies with a hanging slot, clear coat and foil curves. Each blade of the curve is a different bevelled spline. No vendor device, personal data, identifier or encoded access information. The schedules are fictional examples and the lettering is HTML. [Reproduction](../experiments/optical/README.md#access-cards).
-
-## Shop plan
-
-The [original line drawing](../src/components/guides/SidePlan.astro) uses inline SVG geometry and a CSS hinge. The layout is fictional. It contains no property plan, security specification, customer or manufacturer information.
-
-## Water
-
-`public/water/impact-*.webp` and `impact.mp4`. Original Blender illustration for Fire and water detection made on 20 December 2026. Analytical surface of revolution with one periodic impact, a glass interface, red and blue studio lights. [Scene and reproducible settings](../experiments/optical/README.md#water). No camera footage, brand, stock textures, audio or third-party animation frames. The wall-mounted fire alarm below uses the separate credited photograph above.
-
-## Alarm call list
-
-`public/dials/*.webp`. Original illustrations of a key and wrench, each in two lighting conditions, created on 20 December 2026 for this design using the local [Blender scene](../experiments/optical/README.md#the-call-list). No third-party artwork or real key pattern. Fictional roles demonstrate an example order. The guidance text and actual monitoring team remain separate.
-
 ## Outdoor equipment
 
 `public/images/well-{compact,wide}.webp` are licensed stock views of a pumpjack in silhouette. Zbynek Burival, [oil pump jack silhouette against red sunset](https://unsplash.com/photos/oil-pump-jack-silhouette-against-red-sunset-GrmwVnVSSdU), 17 January 2018. The photographer’s page identifies a standard image, [free under the Unsplash License](https://unsplash.com/license), checked on 20 December 2026. The licence allows commercial illustration, distribution and modification. No endorsement, installation or location is implied. No identifiable people. The viewpoint was chosen for its red horizon and space on the left of the machinery.
 
-The [1900 px source](https://images.unsplash.com/photo-1516199423456-1f1e91b06f25?auto=format&fit=max&w=1900&q=90) remains ignored, with SHA-256 `43d24689ac5a0c5ef41ce06f0d3fa9d28c2a920f7bede09c7cd6271ebb523eb2`. [WebP export](../experiments/optical/well.mjs) at 820 and 1900 px, 15,582 and 46,368 bytes. Darkening at the text boundary is in CSS.
+The [1900 px source](https://images.unsplash.com/photo-1516199423456-1f1e91b06f25?auto=format&fit=max&w=1900&q=90) remains ignored, with SHA-256 `43d24689ac5a0c5ef41ce06f0d3fa9d28c2a920f7bede09c7cd6271ebb523eb2`. [WebP export](../experiments/optical/well.mjs) at 820 and 1900 px, 15,582 and 46,368 bytes. The photograph appears in the industrial monitoring guide.
 
-## Contact directory
+## Archived contact photographs
 
 Four stock landscape and street views under the [Unsplash License](https://unsplash.com/license). Photo pages checked for a standard free download and photographer location on 20 December 2026. The licence allows modification, commercial use and distribution. Photographer locations inform the captions only. The first view has its own lake caption because the office is listed in Vernon. No photo identifies a Prestige building, customer property or worker, or implies a service area or endorsement.
 
-| Name in `public/places/` | Photo page and photographer | Location from page | Publication and original image |
+| Former name in `public/places/` | Photo page and photographer | Location from page | Publication and original image |
 |---|---|---|---|
 | `kalamalka` | [Gurdaas Malik](https://unsplash.com/photos/streetlights-illuminate-a-snowy-road-at-night-EsMcpaPLDNE) | Kalamalka Lake, B.C. | [12 March 2026](https://images.unsplash.com/photo-1773334517789-833d032c8217?auto=format&fit=max&w=1200&q=90) |
 | `river` | [Adam Patterson](https://unsplash.com/photos/a-river-running-through-a-lush-green-hillside-fVGUfTbOOGM) | Kamloops, B.C. | [23 January 2022](https://images.unsplash.com/photo-1642975476472-cb8f5e1fd404?auto=format&fit=max&w=1200&q=90) |
@@ -137,8 +102,8 @@ Four stock landscape and street views under the [Unsplash License](https://unspl
 
 ## Our companies
 
-The hero reuses the licensed station photograph in the table above. The [four equipment illustrations](../src/components/utility/ProviderDrawing.astro) are original hand-authored inline paths. They illustrate types of work, without describing a specific model offered for sale.
+The opening reuses the licensed station photograph in the table above. The provider list is text only.
 
-## Missing key
+## Retired work
 
-Original decorative access fob modelled in [parametric geometry](../src/scripts/fob-geometry.ts) on 20 December 2026. The front uses four hand-drawn contactless arcs. The reverse carries the error code in Geist and three hand-drawn arcs. The side strip, two steel rings and material lighting are calculated in [the renderer](../src/scripts/fob-render.ts). The model and shaders use no external textures, libraries or product assets. The commissioned services do not imply supply of this model. Both 880 px transparent WebP stills in `public/optics/key*.webp` come from the same two resting poses.
+The access cards, equipment drawings, shop models, floor plan, water effect, key and wrench, elevator button and key fob are absent from the site export. Earlier recordings in the review archive still show these studies. The [earlier asset register](https://github.com/jlsp124/prestige-group/blob/ef467df12c34c7b284e1cc805a4ae98bd14ee879/assets/production-manifest.md) covers their provenance and the unused verification photo.

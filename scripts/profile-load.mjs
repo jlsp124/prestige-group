@@ -7,17 +7,10 @@ const paths = process.env.PERF_ROUTES?.split(',') || routes;
 if (!paths.every(path=>routes.includes(path))) throw Error('Use only private preview paths');
 const controls = {
   '/':'#setting-1',
-  '/security/':'.plan-camera summary',
   '/worker-safety/':'a[href="#check-ins"]',
   '/monitoring/':'a[href="#response"]',
-  '/security/access-control/':'#pass-contractor',
-  '/security/alarm-systems/':'.plan-switch input',
   '/security/video-surveillance/':'[data-exposure] button[value="0"]',
-  '/monitoring/alarm-monitoring/':'input[value=wrench]',
   '/monitoring/remote-video-monitoring/':'[data-video-control]',
-  '/monitoring/fire-flood/':'[data-impact]',
-  '/answering/live-answering/':'[data-conversation] button',
-  [missing]:'[data-fob] button',
 };
 const tests = process.env.PERF_MODES?.split(',') || ['desktop','mobile','repeat'];
 if(!Number.isSafeInteger(runs)||runs<1||!tests.every(t=>['desktop','mobile','repeat'].includes(t))) throw Error('Check runs and modes');

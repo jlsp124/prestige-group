@@ -2,8 +2,8 @@ export type Division = 'security' | 'monitoring' | 'answering' | 'safety';
 
 export type ImageKey =
   | 'station' | 'equipment' | 'night' | 'answering' | 'field'
-  | 'worksite' | 'setup' | 'verification'
-  | 'access' | 'wiring' | 'fire' | 'intercom'
+  | 'worksite' | 'setup'
+  | 'access' | 'wiring' | 'fire' | 'well'
   | 'residence' | 'window' | 'property' | 'day' | 'operator';
 
 export interface SiteLink {

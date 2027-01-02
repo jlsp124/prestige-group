@@ -1,5 +1,4 @@
 import { motionEnabled } from './motion';
-import { followFrames } from './frames';
 
 // Native radios are the real controls. This temporary plate crosses the
 // space between them only when the next choice sits on the same line.
@@ -101,21 +100,20 @@ for (const group of document.querySelectorAll<HTMLElement>('[data-switch]')) {
     movePlate(previous,radios[index].getBoundingClientRect());
     movePhotograph(from,index);
   };
-  const section = group.closest<HTMLElement>('.applications');
-  const follow = section && followFrames(section, radios.length, i => {
-    // Never scroll a focused link out of the accessibility tree.
-    if (section.querySelector('.application:focus-within') || radios[i].checked) return;
-    radios[i].checked = true;
-    change();
-  }, true);
-  group.addEventListener('change', () => {
-    change();
-    if (section?.hasAttribute('data-pinned')) follow?.(index);
-  });
+  group.addEventListener('change', change);
   addEventListener('pageshow', () => { index=read(); });
   addEventListener('pagehide',clear);
   addEventListener('resize',clear,{passive:true});
   addEventListener('prestige:motion',clear);
   document.addEventListener('visibilitychange',clear);
   forced.addEventListener('change',clear);
+}
+
+// Keep the matching preview beneath a failed picture. The original alt text
+// stays available, and a successful source change on resize clears this state.
+for (const image of document.querySelectorAll<HTMLImageElement>('.application img')) {
+  const check = () => image.toggleAttribute('data-unavailable', image.complete && !image.naturalWidth);
+  image.addEventListener('error', check);
+  image.addEventListener('load', check);
+  check();
 }

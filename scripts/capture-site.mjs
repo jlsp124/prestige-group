@@ -41,13 +41,7 @@ try {
           if(width===1440) {
             await page.mouse.move(848,225,{steps:16});
             await page.locator('#services').evaluate(el=>el.scrollIntoView());
-            for(const key of ['equipment','station','operator','worksite']){
-              await page.locator('[data-choice='+key+']').hover();
-              await page.waitForTimeout(760);
-              await shot('over-'+key);
-            }
-            await page.mouse.move(670,115);
-            await page.waitForTimeout(470);
+            await shot('services');
           }
           await page.evaluate(()=>window.scrollTo(0,0));
           await press(page.locator('[data-menu] summary:visible').first());

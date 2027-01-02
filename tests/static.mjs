@@ -68,10 +68,6 @@ test("the artwork, type, property film and installation photos stay within budge
     ["images/window-wide.avif", 90],
     ["images/window-compact.webp", 40],
     ["images/window-wide.webp", 120],
-    ["images/intercom-compact.avif", 28],
-    ["images/intercom-wide.avif", 60],
-    ["images/intercom-compact.webp", 56],
-    ["images/intercom-wide.webp", 140],
     ["optics/property.mp4", 510],
     ["images/equipment-wide.webp", 180],
     ["images/equipment-compact.webp", 100],
@@ -79,15 +75,20 @@ test("the artwork, type, property film and installation photos stay within budge
     ["images/equipment-wide.avif", 115],
     ["images/night-compact.avif", 43],
     ["images/night-wide.avif", 90],
-    ["images/equipment-thumb.webp", 7],
-    ["images/operator-thumb.webp", 15],
-    ["images/station-thumb.webp", 14],
-    ["images/worksite-thumb.webp", 17],
   ];
 
   for (const [path, budgetKiB] of photographs) {
     const size = statSync(join(dist, path)).size;
     assert.ok(size > 2048, `${path} is missing image data`);
     assert.ok(size <= budgetKiB * 1024, `${path} weighs ${Math.round(size / 1024)} KiB, budget ${budgetKiB} KiB`);
+  }
+});
+
+test("removed artwork, demos and content pinning stay out of the export", () => {
+  for (const file of listOutputFiles()) {
+    assert.doesNotMatch(file, /^(?:streets|places|passes|water|dials|plan)\/|^optics\/(?:key|intercom)|^images\/(?:intercom-|.*-(?:224|288|thumb)\.webp|equipment-window)/);
+    if (!/\.(?:html|css|js)$/.test(file)) continue;
+    assert.doesNotMatch(readOutput(file),
+      /data-(?:pinned|street|city-lens|city-preview|fob|call-order|conversation)|choice-photo|menu-photo|shop-plan|side-plan|pass-fan|plan-switch|street-thumb|equipment-view|Show the side door|>Door opens<|>Heat fails</i, file);
   }
 });

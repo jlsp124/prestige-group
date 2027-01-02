@@ -7,7 +7,7 @@ interface Props {
 }
 const { questions, light = false, title = 'Common questions' } = Astro.props;
 ---
-<section id="questions" aria-labelledby="questions-title" class:list={['questions', {paper: light}]} data-topic tabindex="-1">
+<section id="questions" aria-labelledby="questions-title" class:list={['questions', {paper: light}]} tabindex="-1">
   <div class="wrap question-layout">
     <h2 id="questions-title">{title}</h2>
     <div class="question-list">
@@ -24,7 +24,7 @@ const { questions, light = false, title = 'Common questions' } = Astro.props;
   </div>
 </section>
 <style>
-  .questions { padding-block: var(--section-space); }
+  .questions { padding-block: var(--space); }
   .question-layout { display:grid; grid-template-columns: var(--five-columns) 1fr; gap: var(--gap); }
   h2 { max-width: 14ch; text-wrap:balance; }
   .question-list { border-top:1px solid var(--line); }

@@ -1,5 +1,4 @@
 ---
-import CityLens from './CityLens.astro';
 import Arrow from './Arrow.astro';
 import AnsweringDirectory from './AnsweringDirectory.astro';
 import { marketContacts } from '../content/market-contacts';
@@ -29,7 +28,6 @@ const related = page.related?.filter(({ href }) => href !== directory && href !=
           </h1>
           <p class="market-province">{market.province}</p>
         </div>
-        <CityLens slug={market.slug} />
       </div>
     </section>
 
@@ -86,56 +84,26 @@ const related = page.related?.filter(({ href }) => href !== directory && href !=
 ) : <AnsweringDirectory title="Answering locations" />}
 
 <style>
-  .market-head {
-    position:relative;
-    padding-block:clamp(1.5rem,2.5vw,3.2rem) clamp(2rem,4.15vw,5.2rem);
-    overflow:clip;
-    isolation:isolate;
-  }
-  .market-head > .wrap {
-    display:grid;
-    grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
-    grid-template-rows:auto 1fr;
-    min-height:clamp(22rem,31vw,36rem);
-    align-items:center;
-    gap:clamp(1.35rem,1.8vw,2.4rem) 2%;
-  }
-  .market-head .breadcrumb { align-self:start; }
-  .market-head__copy { grid-column:1; align-self:center; padding-bottom:clamp(1rem,3vw,3rem); }
-  .market-head :global(.city-lens) {
-    position:absolute;
-    z-index:-1;
-    inset:0 0 0 auto;
-    width:62%;
-    mask-image:linear-gradient(90deg, transparent 4%, #0000000a 22%, #000c 64%);
-  }
+  .market-head { padding-block:clamp(1.25rem,2.25vw,2.6rem) var(--space); }
   .breadcrumb a { gap:.65rem; text-decoration:underline 1px transparent; transition:text-decoration-color var(--quick); }
   .breadcrumb a:hover { text-decoration-color:currentColor; }
-  .market-service { display:block; font:420 var(--control)/1.3 var(--body); color:var(--muted); letter-spacing:-.01em; margin-bottom:1.1rem; }
-  .market-province { font-size:var(--lead); margin-top:1.1rem; color:var(--muted); }
+  .market-head__copy {
+    margin-top:clamp(1.4rem,2.5vw,2.85rem);
+    display:flex;
+    align-items:end;
+    flex-wrap:wrap;
+    gap:.6rem 1.75rem;
+  }
+  .market-service { display:block; font:420 var(--control)/1.3 var(--body); color:var(--muted); letter-spacing:-.01em; margin-bottom:.65rem; }
+  .market-province { font-size:var(--lead); color:var(--muted); padding-bottom:.23em; }
   @media(max-width:40rem) {
-    .market-head { padding-bottom:0; }
-    .market-head > .wrap { grid-template-columns:minmax(0,1fr); row-gap:1.3rem; }
-    .market-head__copy { padding:0; }
-    .market-head :global(.city-lens) {
-      position:relative;
-      grid-area:3/1;
-      margin-inline:calc(-1 * var(--edge));
-      width:100vw;
-      height:clamp(11rem,54vw,16rem);
-      mask-image:linear-gradient(transparent,black 42%);
-    }
     h1 { font-size:clamp(2.21rem,10.1vw,3.28rem); }
-    .market-province { margin-top:.5rem; }
-    .market-service { margin-bottom:.6rem; }
+    .market-head__copy { display:grid; }
+    .market-head { padding-bottom:2rem; }
+    .market-province { padding:0; }
   }
-  @media(max-width:40rem) and (max-height:42rem) {
-    .market-head > .wrap { row-gap:1.3rem; }
-    .market-head { padding-block:1.2rem 0; }
-    .market-head :global(.city-lens) { height:8rem; }
-  }
-  .market-coverage { padding-block:var(--space) clamp(3.8rem,5.7vw,6.5rem); }
-  .market-coverage > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space) 9%; }
+  .market-coverage { padding-block:var(--space); }
+  .market-coverage > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space) 7%; }
   .market-coverage h2 { font-size:clamp(1.85rem,3vw,3.5rem); letter-spacing:-.035em; line-height:1.15; }
   .provider-name { font-size:var(--lead); font-weight:460; line-height:1.3; letter-spacing:-.02em; margin-top:1.2rem; }
   .market-context { color:var(--muted); margin-block:1.55rem .9rem; max-width:45ch; }

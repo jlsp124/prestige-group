@@ -4,7 +4,7 @@ import { expectedRoutes, sourceRoutes } from "./route-inventory.ts";
 
 const directory = "/answering/locations/";
 const divisions = ["/security/", "/monitoring/", "/answering/", "/worker-safety/"];
-const viewportWidths = [320, 375, 390, 402, 430, 768, 1024, 1280, 1440, 1920, 2560];
+const viewportWidths = [320, 375, 390, 393, 402, 430, 768, 1024, 1280, 1440, 1920, 2560];
 
 function localPath(pathname: string) {
   return pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -172,139 +172,35 @@ test('the borderless shortcuts and full service chooser fit below the header', a
   }
 });
 
-test('the desktop service photographs and situations follow the document in both directions',async({page})=>{
+test('the service list and menu expose four plain links without hover previews', async ({page})=>{
+  await page.goto('/#services');
+  for (const selector of ['.home-services', '.service-menu']) {
+    const container = page.locator(selector);
+    if (selector === '.service-menu') await container.locator('summary').click();
+    for (const path of divisions) {
+      const link = container.locator('a[href="'+path+'"]');
+      await link.hover();
+      await link.focus();
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAccessibleName(/\w/);
+    }
+    await expect(container.locator('picture,img,canvas,.menu-photo')).toHaveCount(0);
+  }
+});
+
+test('scrolling leaves only the masthead sticky and never changes a selection',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/');
-  await page.evaluate(()=>document.fonts.ready);
-  await page.mouse.move(5,5);
-  for (const [selector,items] of [
-    ['.home-services',['equipment','station','operator','worksite']],
-    ['.applications',['setting-0','setting-1','setting-2']],
-  ] as const) {
-    const section=page.locator(selector);
-    await expect(section).toHaveAttribute('data-pinned','');
-    const stops=await section.evaluate((el, count)=>{
-      const frame=el.firstElementChild!;
-      const start=scrollY+el.getBoundingClientRect().top-parseFloat(getComputedStyle(frame).top);
-      return Array.from({length:count},(_,i)=>start+i*(el.clientHeight-frame.clientHeight)/(count-1));
-    },items.length);
-    for (const i of [...items.keys(),...Array.from(items.keys()).reverse().slice(1)]) {
-      await page.evaluate(y=>scrollTo(0,y),stops[i]);
-      if (selector==='.home-services') {
-        await expect(section.locator('[data-selected]')).toHaveAttribute('data-picture',items[i]);
-        await expect(section.locator('.service-help')).toBeInViewport({ratio:.99});
-      } else await expect(section.locator('input:checked')).toHaveId(items[i]);
-    }
-  }
-  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('#setting-1').check();
+  await page.mouse.move(10,420);
+  await page.mouse.wheel(0,-1000);
+  await page.locator('#services').scrollIntoViewIfNeeded();
+  await page.locator('#questions').scrollIntoViewIfNeeded();
+  await expect(page.locator('#setting-1')).toBeChecked();
+  await expect(page.locator('.masthead')).toHaveCSS('position','sticky');
   await expect(page.locator('main [data-pinned]')).toHaveCount(0);
-});
-
-test('a fast wheel burst crosses sections gradually and still respects native input', async ({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/');
-  await page.evaluate(()=>document.fonts.ready);
-  const sample = (delayAt = 0) => page.evaluate(async delayAt=>{
-    const area = document.querySelector('main')!;
-    let time = performance.now();
-    const wheel = (deltaY:number, extra:WheelEventInit = {}) => {
-      const event = new WheelEvent('wheel',{deltaY,bubbles:true,cancelable:true,...extra});
-      // Model a slow paint on either side of the peak without blocking the test host.
-      time += deltaY === delayAt ? 380 : 12;
-      Object.defineProperty(event,'timeStamp',{value:time});
-      return area.dispatchEvent(event);
-    };
-    const native = [
-      wheel(800,{ctrlKey:true}), wheel(800,{metaKey:true}), wheel(800,{deltaX:1000}),
-      wheel(3,{deltaMode:WheelEvent.DOM_DELTA_LINE}), wheel(1,{deltaMode:WheelEvent.DOM_DELTA_PAGE}),
-      wheel(120), wheel(-120),
-    ];
-    scrollTo(0,0);
-    // Synthetic input does not have a default browser scroll. Apply only
-    // deltas that the page explicitly left for the browser to consume.
-    for (const delta of [38,125,226,345,450,480,432,391,340,277,195,132,80,60,42,20,9,4]) {
-      if (wheel(delta)) scrollBy(0,delta);
-    }
-    const first = scrollY;
-    const positions = [first];
-    const start = performance.now();
-    do {
-      await new Promise(requestAnimationFrame);
-      positions.push(scrollY);
-    } while (positions.length < 6 || (positions.at(-6)! !== scrollY && performance.now()-start < 2500));
-    const peak = Math.max(...positions.slice(1).map((y,i)=>y-positions[i]));
-    return {native,reverse:wheel(-55),position:scrollY/innerHeight,first,peak,elapsed:performance.now()-start};
-  },delayAt);
-  const on=await sample();
-  expect(on.native.every(Boolean) && on.reverse).toBe(true);
-  expect(on.first).toBeLessThanOrEqual(120);
-  expect(on.peak).toBeLessThan(90);
-  expect(on.elapsed).toBeGreaterThan(350);
-  expect(on.position).toBeGreaterThan(.72);
-  expect(on.position).toBeLessThan(1.2);
-  for(const delta of [480,432]) expect((await sample(delta)).position).toBeCloseTo(on.position, 2);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.locator('html')).toHaveAttribute('data-effects','off');
-  expect((await sample()).position).toBeGreaterThan(3);
-});
-
-test('small scrolls advance the pinned cards sooner and a large flick keeps the next card',async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/');
-  await page.evaluate(()=>document.fonts.ready);
-  await page.mouse.move(5,5);
-  for (const [selector,count] of [['.home-services',4],['.after-hours',3],['.applications',3]] as const) {
-    const section=page.locator(selector);
-    await expect(section).toHaveAttribute('data-pinned','');
-    const {start,step,screen}=await section.evaluate((el,count)=>{
-      const frame=el.firstElementChild!;
-      const start=scrollY+el.getBoundingClientRect().top-parseFloat(getComputedStyle(frame).top);
-      return {start,step:(el.clientHeight-frame.clientHeight)/(count-1),screen:frame.clientHeight};
-    },count);
-    expect(step).toBeLessThan(screen*.5);
-    await page.evaluate(y=>scrollTo(0,y),start);
-    // The next choice should appear after a short gesture. A full flick
-    // should reach the third one without going straight past the panel.
-    const index=()=>section.evaluate(el=>{
-      const options=[...el.querySelectorAll('[data-picture],[data-stage],input[name=setting]')];
-      return options.findIndex(n=>n.matches('[data-selected],[aria-current=true],:checked'));
-    });
-    await expect.poll(index).toBe(0);
-    await page.mouse.wheel(0,220);
-    await expect.poll(index).toBe(1);
-    await page.waitForTimeout(260);
-    await page.mouse.wheel(0,3600);
-    await expect.poll(index).toBe(2);
-    await page.waitForTimeout(600);
-    expect(await index()).toBe(2);
-    expect(await page.evaluate(()=>scrollY)).toBeLessThan(start+2.4*step);
-  }
-});
-
-test('reversing, grabbing the page and disabling motion cancel a pending glide',async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/');
-  await page.evaluate(()=>document.fonts.ready);
-  for (const action of ['reverse','pointer','preference']) {
-    await page.evaluate(()=>scrollTo(0,0));
-    await page.mouse.wheel(0,3200);
-    await page.waitForFunction(()=>scrollY>100);
-    const during=await page.evaluate(()=>scrollY);
-    if(action==='reverse') {
-      await page.mouse.wheel(0,-120);
-      await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(during);
-    } else if(action==='pointer') {
-      await page.mouse.down();
-      await page.mouse.up();
-    } else {
-      await page.emulateMedia({reducedMotion:'reduce'});
-      await expect(page.locator('html')).toHaveAttribute('data-effects','off');
-    }
-    const stopped=await page.evaluate(()=>scrollY);
-    await page.waitForTimeout(400);
-    expect(await page.evaluate(()=>scrollY)).toBe(stopped);
-    expect(stopped).toBeLessThan(450);
-  }
+  expect(await page.locator('main *').evaluateAll(nodes=>nodes.some(node=>
+    ['sticky','fixed'].includes(getComputedStyle(node).position)))).toBe(false);
 });
 
 test("the entrance keeps core headings and actions available during early paint", async ({ page }) => {
@@ -586,37 +482,6 @@ test("the alarm response is readable without a map, scroll controls or media", a
   await expect(response).toBeInViewport();
 });
 
-test("a stale preview cannot replace the most recent service choice",async({page})=>{
-  let release!:()=>void;
-  const gate=new Promise<void>(go=>{release=go;});
-  const requested = page.waitForRequest('**/images/wiring-wide.webp');
-  await page.route("**/images/wiring-wide.webp",async r=>{await gate;await r.continue().catch(()=>{})});
-  // Firefox may speculatively fetch template images before window.load.
-  // The controls are ready when the module executes.
-  await page.goto('/security/', { waitUntil:'domcontentloaded' });
-  const selected=page.locator('[data-picture][data-selected]');
-  try {
-    await page.locator('[data-choice=wiring]').focus();
-    await requested;
-    await page.locator('[data-choice=equipment]').focus();
-    await expect(selected).toHaveAttribute('data-picture','equipment');
-  } finally {release()}
-  await expect(page.locator('[data-picture=wiring]')).toHaveAttribute('data-state','ready');
-  await expect(selected).toHaveAttribute('data-picture','equipment');
-});
-
-test("the latest input wins when a keyboard user switches back to the mouse", async ({page})=>{
-  await page.goto('/#services');
-  const hit = page.locator('[data-choice=operator]');
-  await hit.hover();
-  const selected = page.locator('[data-picture][data-selected]');
-  await expect(selected).toHaveAttribute('data-picture','operator');
-  await page.locator('[data-choice=station]').focus();
-  await expect(selected).toHaveAttribute('data-picture','station');
-  await hit.hover({position:{x:50,y:50}});
-  await expect(selected).toHaveAttribute('data-picture','operator');
-});
-
 test("ordinary links and examples work with touch and no scripting", async ({browser,baseURL})=>{
  const c=await browser.newContext({baseURL,viewport:{width:390,height:844},isMobile: browser.browserType().name() !== "firefox",hasTouch:true,javaScriptEnabled:false});
  try{
@@ -711,11 +576,20 @@ test("slow startup keeps the service choices and the Call link in place",async (
   test.setTimeout(50_000);
   for (const [width,height] of [[320,568],[390,844],[768,1024],[1024,768],[1440,900]] as const) {
     await page.setViewportSize({width,height});
-    // Block the header module that precedes the worksheet. The browser
-    // can paint the page and visitors can follow a service link meanwhile.
+    // Astro can inline every module on this page. Queue a pending module
+    // before them so the real worksheet enhances the focused fallback link.
     let release!:()=>void;
-    const ready=new Promise<void>(resolve=>{release=resolve});
-    await page.route("**/_astro/*.js",async route=>{await ready;await route.continue()},{times:1});
+    const ready = new Promise<void>(resolve=>{release=resolve});
+    await page.route('**/quote/', async route=>{
+      const response = await route.fetch();
+      const body = (await response.text()).replace('</head>',
+        '<script type="module" src="/slow-start.js"></script></head>');
+      await route.fulfill({response,body});
+    }, {times:1});
+    await page.route('**/slow-start.js', async route=>{
+      await ready;
+      await route.fulfill({contentType:'application/javascript', body:'export {}'});
+    }, {times:1});
     const positions=async()=>page.evaluate(()=>{
       const selectors=['.quote-team-links a','#quote-service label','.quote-call','.quote-request__support'];
       return Array.from(document.querySelectorAll(selectors.join(','))).filter(el=>el.getClientRects().length).map(el=>{
@@ -863,7 +737,7 @@ test("without WebGL, the night photograph remains visible and the directory work
   await expect(page.locator('.opening__art img')).toBeVisible();
   expect(await page.locator('.opening__art img').evaluate((el: HTMLImageElement)=>el.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.opening__art canvas,[data-glass]')).toBeHidden();
-  await page.locator('[data-choice=operator]').click();
+  await page.locator('.service-list a[href="/answering/"]').click();
   await expect(page).toHaveURL(/\/answering\/$/);
 });
 
@@ -1034,50 +908,6 @@ test("reverse keyboard focus clears the full height of the sticky banner", async
   await expect(details).toBeFocused();
   await expect.poll(()=>details.evaluate(el => el.getBoundingClientRect().top -
     document.querySelector('.masthead')!.getBoundingClientRect().bottom)).toBeGreaterThan(0);
-});
-
-test("only the chosen desktop service fetches its large alternate photo", async ({page})=>{
-  const requests:string[]=[];
-  page.on('request',request=>{
-    if (/\/(operator|station|worksite)-wide\./.test(request.url())) requests.push(request.url());
-  });
-  await page.goto('/#services');
-  await expect(page.locator('[data-picture=equipment] img')).toBeVisible();
-  expect(requests).toHaveLength(0);
-  const target=page.locator('[data-choice=operator]');
-  await target.focus();
-  await expect(page.locator('[data-picture=operator]')).toHaveAttribute('data-selected','');
-  await expect.poll(()=>target.locator('img').evaluate(el=>el.currentSrc)).toContain('operator-wide');
-  expect(requests).toHaveLength(1);
-});
-
-test("service photographs change size without losing the chosen subject",async ({page})=>{
-  const frames:string[]=[];
-  page.on('request',r=>{if(/\/glass\/signature(?:-small)?\.avif/.test(r.url()))frames.push(new URL(r.url()).pathname);});
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.setViewportSize({width:390,height:844});
-  await page.goto('/#services');
-  const row=page.locator('.home-services .choice-photo img');
-  await expect(row).toHaveCount(4);
-  await page.locator('.service-list').scrollIntoViewIfNeeded();
-  await expect.poll(()=>row.evaluateAll(list=>list.filter(item=>{
-    const image=item as HTMLImageElement;
-    return image.complete && image.naturalWidth && /-(224|288)\.webp$/.test(image.currentSrc);
-  }).length)).toBe(4);
-  await page.locator('.home-services [data-choice=station]').focus();
-  const station=page.locator('.home-services [data-picture=station]');
-  await expect(station).toHaveAttribute('data-selected','');
-  await page.setViewportSize({width:1440,height:900});
-  await expect(station).toBeVisible();
-  await expect.poll(()=>station.locator('img').evaluate(el=>el.currentSrc)).toContain('station-wide');
-  await page.locator('.home-services [data-choice=equipment]').focus();
-  await expect(page.locator('.home-services [data-picture=equipment]')).toHaveAttribute('data-selected','');
-  await page.setViewportSize({width:390,height:844});
-  await expect(page.locator('.home-services .choice-photo:visible')).toHaveCount(4);
-  expect(frames).toEqual([]);
-  await page.locator('.signature .brand').focus();
-  await expect(page.locator('.signature .brand')).toHaveCSS('color','rgb(198, 208, 221)');
-  expect(frames).toEqual([]);
 });
 
 test("all regional quote and phone paths retain the named market contact",async ({page})=>{
@@ -1421,47 +1251,21 @@ test("only the arrow travels and the action keeps one name and a fixed hit targe
   await expect(page.locator('[data-rolling]')).toHaveCount(0);
 });
 
-test('the call snaps in both directions without intercepting native scrolling', async ({page})=>{
+test('call steps respond to controls and keep the selected step while scrolling', async ({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/#services');
+  await page.goto('/');
   const story=page.locator('.after-hours');
-  await expect(story).toHaveAttribute('data-pinned','');
-  const start=await story.evaluate(el=>el.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(el.firstElementChild!).top));
-  const travel=await story.evaluate(el=>el.clientHeight-el.firstElementChild!.clientHeight);
-  expect(travel).toBeGreaterThan(0);
-  const active=story.locator('[data-journey] [data-current] h3');
+  await story.scrollIntoViewIfNeeded();
   const titles=['A tenant calls','An operator answers','Maintenance takes the call'];
   const photos=['residence','operator','window'];
   for (const step of [0,1,2,1,0]) {
-    await page.evaluate(y=>scrollTo(0,y),start+step*travel/2);
-    await expect(active).toHaveText(titles[step]);
-    await expect(active).toHaveCSS('animation-name','none');
-    await expect(story.locator('[aria-current=true]')).toHaveAccessibleName(titles[step]);
-    await expect(story.locator('li:visible')).toHaveCount(1);
+    await story.getByRole('button',{name:titles[step]}).click();
+    await expect(story.locator('li:visible h3')).toHaveText(titles[step]);
     await expect(story.locator('picture[data-current] img')).toHaveAttribute('src',new RegExp(photos[step]));
-    await expect(story.locator('.story-controls')).toBeInViewport({ratio:1});
+    await page.locator('.teams').scrollIntoViewIfNeeded();
+    await story.scrollIntoViewIfNeeded();
+    await expect(story.locator('[aria-current=true]')).toHaveAccessibleName(titles[step]);
   }
-  const at=async (ratio:number)=>page.evaluate(y=>scrollTo(0,y),start+ratio*travel);
-  await at(.26);
-  await expect(active).toHaveText(titles[0]);
-  await at(.28);
-  await expect(active).toHaveText(titles[1]);
-  await at(.24);
-  await expect(active).toHaveText(titles[1]);
-  await at(.21);
-  await expect(active).toHaveText(titles[0]);
-  await story.getByRole('button',{name:'Next stage'}).click();
-  await expect(active).toHaveText(titles[1]);
-  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(Math.round(start+travel/2));
-  await story.getByRole('button',{name:titles[2]}).click();
-  await expect(active).toHaveText(titles[2]);
-  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(Math.round(start+travel));
-  await page.mouse.wheel(0,420);
-  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(start+travel+100);
-  await expect(page.locator('.applications')).toBeInViewport();
-  await at(0);
-  await page.mouse.wheel(0,-420);
-  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(start-100);
 });
 
 test('short screens and reduced motion have unpinned touch and keyboard controls',async({browser,baseURL})=>{
@@ -1502,59 +1306,14 @@ test('the whole call remains readable when scripts are unavailable',async({brows
   } finally {await ctx.close()}
 });
 
-test('one service link covers both the photograph and its unbroken menu title',async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/');
-  const menu=page.locator('.service-menu');
-  const button=menu.locator('summary');
-  for(const w of [1024,1152,1440]) {
-    await page.setViewportSize({width:w,height:850});
-    await button.click();
-    await expect(button).toHaveAccessibleName('Services');
-    expect(await button.evaluate(el=>{
-      const label=el.querySelector('[data-label]')!;
-      return label.clientHeight/parseFloat(getComputedStyle(label).lineHeight);
-    })).toBeLessThan(1.1);
-    const item=menu.getByRole('link',{name:'Alarm and video monitoring'});
-    const photo=item.locator('.menu-photo');
-    await photo.hover();
-    await expect(item).toHaveAccessibleName('Alarm and video monitoring');
-    await expect.poll(()=>photo.evaluate(el=>getComputedStyle(el,'::before').opacity)).toBe("1");
-    if(w===1440) {
-      await photo.click();
-      await expect(page).toHaveURL(/\/monitoring\/$/);
-    } else await page.keyboard.press('Escape');
-  }
-});
-
-test("installation questions keep the shop and its caption in sync", async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({width, height: 844});
-    await page.emulateMedia({reducedMotion: width === 390 ? 'reduce' : 'no-preference'});
-    await page.goto('/security/');
-    const plan = page.locator('.shop-plan');
-    const camera = plan.locator('.plan-camera summary');
-    const door = plan.locator('.plan-door summary');
-    await camera.scrollIntoViewIfNeeded();
-    const check = async (key: string) => {
-      await expect(plan.locator('details[open]')).toHaveCount(key === 'base' ? 0 : 1);
-      await expect(plan.locator('figcaption .plan-caption:visible')).toHaveCount(1);
-      await expect(plan.locator('figcaption .model--'+key)).toBeVisible();
-      const model = plan.locator('img.model--'+key);
-      await expect(model).toHaveCSS('opacity','1');
-      await expect.poll(()=>model.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-    };
-    await check('cable');
-    await camera.focus();
-    await page.keyboard.press('Enter');
-    await check('camera');
-    await door.click();
-    await check('door');
-    await door.focus();
-    await page.keyboard.press('Space');
-    await check('base');
-    await expect(door).toBeFocused();
-  }
+test("the installation guide exposes all advice alongside the service links",async({page})=>{
+  await page.goto('/security/');
+  const advice=page.locator('.installation-advice');
+  await expect(advice.locator('h3')).toHaveText(['Before the walls close','After dark','Who needs a key?']);
+  await expect(advice.locator('p:visible')).toHaveCount(4);
+  await expect(advice.locator('figure,img,details')).toHaveCount(0);
+  await expect(advice.getByRole('link')).toHaveAttribute('href','/support/#hewberry');
+  await expect(page.locator('.installation-types a')).toHaveCount(3);
 });
 
 test("telephone answering leads straight to contact options without a call selector", async ({page})=>{
@@ -1625,47 +1384,18 @@ test("quick searches accept keyboard and touch choices and clear without reopeni
   }finally {await touch.close();}
 });
 
-test("a late engraving cannot replace the selected city or appear over an empty list", async ({page}) => {
-  await page.setViewportSize({width:1440,height:900});
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  let unblock!: () => void;
-  const blocked = new Promise<void>(resolve=>{unblock=resolve;});
-  await page.route("**/vernon-480.webp",async route => {await blocked; await route.continue();});
-  await page.goto(directory);
-  const art = page.locator('[data-city-frame] img');
-  const label = page.locator('[data-city-preview] figcaption');
-  await expect(label).toHaveText("Kamloops");
-  const pending=page.waitForRequest("**/vernon-480.webp");
-  await page.locator("a[data-street=vernon]").hover();
-  await pending;
-  const filter = page.locator("#answering-city-search");
-  await filter.fill("Alberta");
-  await expect(label).toHaveText("Edmonton");
-  const complete=page.waitForResponse("**/vernon-480.webp");
-  unblock();
-  await complete;
-  await expect(art).toHaveCount(1);
-  await expect(art).toHaveAttribute("data-engraving","edmonton");
-  await page.locator("a[data-street=lloydminster]").focus();
-  await expect(label).toHaveText("Lloydminster");
-  await filter.fill("No matching location");
-  await expect(art).toHaveCount(0);
-  await expect(label).toBeHidden();
-  await filter.fill("CPH");
-  await expect(label).toHaveText("Cobourg and Port Hope");
-  await page.locator("a[data-street=cobourg]").click();
-  await expect(page.locator('[data-city-lens=cobourg] img')).toBeVisible();
-  await expect(page.locator('footer')).toContainText('Open Government Licence');
-  await expect(page.locator('a.primary-contact')).toHaveAttribute('href',/^tel:/);
-});
-
-test("the street link works when its illustration fails", async ({page})=>{
-  await page.route("**/streets/*.webp",route=>route.abort());
-  await page.goto(directory);
-  await page.locator('a[data-street="vernon"]').click();
-  await expect(page).toHaveURL(new RegExp(directory+"vernon/$"));
-  await expect(page.locator("h1")).toContainText("Vernon");
-  await expect(page.locator('a.primary-contact')).toHaveAttribute('href',/^tel:/);
+test("city search and city headings stay text-only at every breakpoint",async ({page})=>{
+  for (const width of [375,393,430,768,1440,1920]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto(directory);
+    await page.getByRole('searchbox').fill('Vernon');
+    await expect(page.locator('[data-location-count]')).toHaveText('1 location');
+    await expect(page.locator('main :is(img,canvas,figure)')).toHaveCount(0);
+    await page.locator('[data-market]:visible a').click();
+    await expect(page.locator('main h1')).toContainText('Vernon');
+    await expect(page.locator('main :is(img,canvas,figure)')).toHaveCount(0);
+    await expect(page.locator('.primary-contact')).toBeInViewport();
+  }
 });
 
 test("entrance comparison supports dragging, keys and two non-drag alternatives",async({page,browser,baseURL})=>{
@@ -1724,64 +1454,21 @@ test("the camera guide keeps one exposure and the reading text after an image er
   await expect(page.locator('[data-exposure] button').first()).toBeDisabled();
 });
 
-test("access cards and the fixed role selector update one illustrative schedule", async ({page,browser,baseURL})=>{
-  const path='/security/access-control/';
-  await page.goto(path);
-  const group=page.getByRole('group',{name:'Example door schedules'});
-  const role=(name:string)=>group.getByRole('radio',{name,exact:true});
-  // Several physical labels point to each native radio. The carousel has
-  // no separate tab targets or spoken copies of the visible role labels.
-  await expect(group.getByRole('radio')).toHaveCount(3);
-  for (const [name,schedule] of [['Staff','Staff entrance Weekdays'],['Tenant','Front door Every day'],['Contractor','Mechanical room Tuesdays']]) {
-    await expect(role(name)).toHaveAccessibleName(name);
-    await expect(role(name)).toHaveAccessibleDescription(schedule);
-  }
-  await expect(role('Tenant')).toBeChecked();
-  await expect(role('Tenant')).toHaveAccessibleDescription('Front door Every day');
-  await role('Tenant').press('ArrowRight');
-  await expect(role('Contractor')).toBeChecked();
-  await expect(role('Contractor')).toHaveAccessibleDescription('Mechanical room Tuesdays');
-  await expect(page.locator('#rule-contractor')).toContainText('Tuesdays');
-  await expect(page.locator('#rule-tenant')).toBeHidden();
-  // WebKit stops at the end of a radio group. Keep rapid changes inside it.
-  for (const key of ["ArrowLeft","ArrowLeft","ArrowRight","ArrowRight","ArrowLeft"]) await page.keyboard.press(key);
-  await expect(role('Tenant')).toBeChecked();
-  await expect(page.locator('#rule-tenant')).toBeVisible();
-  const touch=await browser.newContext({baseURL,hasTouch:true,javaScriptEnabled:false,viewport:{width:390,height:844}});
+test("alarm response, entry schedules and renovation advice work without JavaScript", async ({browser,baseURL})=>{
+  const context=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:375,height:812}});
   try {
-    await blockOffSite(touch,baseURL);
-    const p=await touch.newPage();
-    await p.goto(path);
-    await p.locator('.badge[data-seat="-1"]').tap();
-    await expect(p.getByRole('radio',{name:'Staff',exact:true})).toBeChecked();
-    await expect(p.locator('#pass-staff')).toHaveAccessibleDescription('Staff entrance Weekdays');
-    await expect(p.locator('#rule-staff')).toHaveText('Staff entrance Weekdays');
-    await p.locator('.badge[data-seat="-2"]').tap();
-    await expect(p.locator('#rule-contractor')).toBeVisible();
-    await expect(p.locator('#rule-staff')).toBeHidden();
-  }finally {await touch.close();}
-});
-
-test("the renovation switch redraws the side wall in place without a script",async ({browser,baseURL})=>{
-  const ctx=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:390,height:844},hasTouch:true});
-  try{
-    await blockOffSite(ctx,baseURL);
-    const p=await ctx.newPage();
-    await p.goto("/security/alarm-systems/");
-    const toggle=p.getByRole('checkbox',{name:'Show the side door'});
-    const wall=p.locator('.closed-wall'),door=p.locator('.new-door');
-    const y=()=>p.locator('#topic-2').evaluate(el=>Math.round(el.getBoundingClientRect().top+scrollY));
-    const position=await y();
-    await expect(door).toHaveCSS('opacity','0');
-    await toggle.tap();
-    await expect(toggle).toBeChecked();
-    await expect(door).toHaveCSS('opacity','1');
-    await expect(wall).toHaveCSS('opacity','0');
-    await toggle.press('Space');
-    await expect(wall).toHaveCSS('opacity','1');
-    await expect(door).toHaveCSS('opacity','0');
-    await expect.poll(y).toBe(position);
-  }finally { await ctx.close(); }
+    await blockOffSite(context,baseURL);
+    const page=await context.newPage();
+    for (const [path,terms] of [
+      ['/monitoring/alarm-monitoring/', ['keyholder first','caretaker','backup','no answer']],
+      ['/security/access-control/', ['Employees','tenants','contractors','scheduled visits']],
+      ['/security/alarm-systems/', ['side door','another sensor','wiring','panel']],
+    ] as const) {
+      await page.goto(path);
+      for (const term of terms) await expect(page.locator('main')).toContainText(term, {useInnerText:true});
+      await expect(page.locator('main :is(fieldset,input,canvas,video)')).toHaveCount(0);
+    }
+  } finally { await context.close(); }
 });
 
 test("the example film honours manual pause, plays once and can be replayed",async({page})=>{
@@ -1834,168 +1521,28 @@ test("reduced motion and data saving require deliberate play and preserve the st
   await expect(page.locator('.division-phone__link')).toBeVisible();
 });
 
-test("a single water ripple waits for a gesture and hands back to the still",async({page})=>{
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.goto("/monitoring/fire-flood/");
-  const pool=page.locator('[data-impact]');
-  const film=pool.locator('video');
-  await expect(pool.locator('img')).toBeVisible();
-  await expect(film).not.toHaveAttribute('src',/.+/);
-  await pool.hover();
-  await expect(film).toBeVisible();
-  await expect(film).toBeHidden({timeout:7000});
-  expect(await film.evaluate((el:HTMLVideoElement)=>el.ended && !el.loop)).toBe(true);
-  await page.mouse.move(1,1);
-  await page.locator('.service-intro a').first().focus();
-  await expect(film).toBeVisible();
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await expect(film).toBeHidden();
-  await expect(pool.locator('img')).toBeVisible();
+test("service guides retain photos, advice, FAQ and contact paths without animated examples",async ({page})=>{
+  for (const path of ['/monitoring/fire-flood/', '/monitoring/alarm-monitoring/', '/security/access-control/',
+    '/security/alarm-systems/', '/worker-safety/industrial-monitoring/', '/answering/live-answering/']) {
+    await page.goto(path);
+    await expect(page.locator('.guide img')).toBeVisible();
+    await expect(page.locator('.guide a[href^="tel:"]')).toBeVisible();
+    await expect(page.locator('.guide a[href*="/quote/"]')).toBeVisible();
+    await expect(page.locator('.guide :is(video, canvas, input, button), .guide-answers input')).toHaveCount(0);
+    const links = page.locator('.guide-topics a');
+    await expect(links.first()).toBeVisible();
+    await links.first().click();
+    await expect(page.locator('#topic-1 h2')).toBeInViewport();
+    expect(await page.locator('#topic-1 h2').evaluate(el=>el.getBoundingClientRect().top >=
+      document.querySelector('.masthead')!.getBoundingClientRect().bottom)).toBe(true);
+    await links.last().click();
+    const faq = page.locator('#questions details').first();
+    await faq.locator('summary').click();
+    await expect(faq.locator('p')).toBeVisible();
+  }
 });
 
-test("the water plate stays still for data saving and reduced motion",async({page})=>{
-  const route="/monitoring/fire-flood/";
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await page.goto(route);
-  const pool=page.locator('[data-impact]');
-  const film=pool.locator('video');
-  await pool.hover();
-  await expect(film).not.toHaveAttribute('src',/.+/);
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.addInitScript(()=>Object.defineProperty(navigator,"connection",{value:{saveData:true}}));
-  await page.reload();
-  await pool.click();
-  await expect(film).not.toHaveAttribute('src',/.+/);
-  await expect(pool.locator('img')).toBeVisible();
-});
-
-test("changing the signal changes both the spoken and visible call order",async({page})=>{
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.goto("/monitoring/alarm-monitoring/");
-  const door=page.getByRole('radio',{name:'Door opens'});
-  const heat=page.getByRole('radio',{name:'Heat fails'});
-  const names=page.locator('[data-call-order] ol:visible strong');
-  await expect(door).toHaveAccessibleDescription(/First call, Keyholder.*Backup, Caretaker/);
-  await expect(heat).toHaveAccessibleDescription(/First call, Caretaker.*Backup, Keyholder/);
-  await expect(names).toHaveText(['Keyholder','Caretaker']);
-  await door.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(heat).toBeChecked();
-  await expect(heat).toBeFocused();
-  await expect(names).toHaveText(['Caretaker','Keyholder']);
-  await door.click();
-  await heat.click();
-  await door.click();
-  await expect(names).toHaveText(['Keyholder','Caretaker']);
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await heat.click();
-  await expect(names).toHaveText(['Caretaker','Keyholder']);
-  expect(await page.locator('.relief').evaluateAll(arts=>arts.flatMap(el=>el.getAnimations()).filter(a=>a.playState==='running').length)).toBe(0);
-});
-
-test("the example signal needs no script and the order remains readable on a narrow phone",async({browser,baseURL})=>{
-  const ctx=await browser.newContext({baseURL,javaScriptEnabled:false,viewport:{width:320,height:640},hasTouch:true});
-  const p=await ctx.newPage();
-  await p.goto("/monitoring/alarm-monitoring/");
-  await p.getByRole('radio',{name:"Heat fails"}).tap();
-  await expect(p.locator('#calls-1')).toBeVisible();
-  await expect(p.locator('#calls-0')).toBeHidden();
-  await expect(p.locator('#calls-1 strong')).toHaveText(['Caretaker','Keyholder']);
-  await ctx.close();
-});
-
-test("sample conversations stay together, even when skipping the reply",async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto("/answering/live-answering/");
-  const figure=page.locator('[data-conversation]');
-  const next=figure.getByRole('button',{name:'Next example'});
-  const active=figure.locator('[data-call][aria-hidden=false]');
-  await expect(active).toHaveCount(1);
-  await expect(active).toContainText(/Monday/);
-  await next.focus();
-  await page.keyboard.press('Enter');
-  await expect(active).toContainText(/shop address/);
-  await expect(next).toBeFocused();
-  await next.click();
-  await expect(active).toContainText(/Monday/);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await page.setViewportSize({width:390,height:844});
-  await next.scrollIntoViewIfNeeded();
-  const position=await next.boundingBox();
-  await next.click();
-  await expect(active).toContainText(/walk-in cooler/);
-  await expect(active).toContainText(/technician/);
-  expect(await next.boundingBox()).toEqual(position);
-  expect(await active.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
-  await expect(figure.locator('a[href^="tel:"]')).toHaveCount(0);
-});
-
-test("the intercom changes perspective with the reader and rewinds on return",async({page})=>{
-  await page.setViewportSize({width:1440,height:900});
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/worker-safety/industrial-monitoring/');
-  const art=page.locator('[data-building] video');
-  await expect(art).not.toHaveAttribute('src',/.+/);
-  const fraction=()=>art.evaluate((v:HTMLVideoElement)=>v.seeking || v.readyState<2 ? NaN : v.currentTime/v.duration);
-  const read=async(y:number)=>page.evaluate(pos=>window.scrollTo(0,pos),y);
-  await read(345);
-  await expect(art).toBeVisible({timeout:9000});
-  await expect.poll(fraction).toBeGreaterThan(.78);
-  expect(await art.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
-  await read(126);
-  await expect.poll(fraction).toBeLessThan(.4);
-  await read(370);
-  await read(0);
-  await expect(art).toBeHidden();
-  await expect(page.locator('[data-building] img')).toBeVisible();
-  await read(435);
-  await expect(art).toBeVisible();
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(art).toBeHidden();
-  await expect(page.getByText('Illustration of an elevator call button')).toBeVisible();
-});
-
-test("data saving and reduced motion keep the elevator illustration on a phone",async({page})=>{
-  await page.setViewportSize({width:390,height:844});
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/worker-safety/industrial-monitoring/');
-  const still=page.locator('[data-building] img');
-  await still.scrollIntoViewIfNeeded();
-  const art=page.locator('[data-building] video');
-  await expect(art).not.toHaveAttribute('src',/.+/);
-  await page.addInitScript(()=>Object.defineProperty(navigator,"connection",{value:{saveData:true}}));
-  await page.reload();
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await still.scrollIntoViewIfNeeded();
-  await expect(art).not.toHaveAttribute('src',/.+/);
-  await expect(still).toBeVisible();
-  await expect(page.locator('[data-building] figure :is(button,a)')).toHaveCount(0);
-});
-
-test("a response with no byte ranges does not retry an intercom angle indefinitely",async({page})=>{
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  const response=await page.request.get('/optics/intercom.mp4');
-  await page.route('**/optics/intercom.mp4',async route=>route.fulfill({
-    status:200,body:await response.body(),contentType:'video/mp4',
-  }));
-  await page.goto('/worker-safety/industrial-monitoring/');
-  const art=page.locator('[data-building] video');
-  await art.evaluate((v:HTMLVideoElement)=>{
-    v.dataset.count="0";
-    v.addEventListener("seeked",()=>v.dataset.count=String(Number(v.dataset.count)+1));
-    scrollTo(0,335);
-  });
-  await expect(art).toHaveAttribute('src',/intercom\.mp4/);
-  await page.waitForFunction(()=>{
-    const v=document.querySelector('video')!;
-    return v.readyState>=2 || !!v.error;
-  });
-  await page.waitForTimeout(350);
-  expect(Number(await art.getAttribute('data-count'))).toBeLessThan(3);
-  await expect(page.locator('[data-building] img')).toBeVisible();
-});
-
-test("contact makes the active place visible and copies only a public phone number", async({page}) => {
+test("contact opens at the selected provider and copies only a public phone number", async({page}) => {
   await page.setViewportSize({width:1440, height:900});
   await page.addInitScript(()=>{
     Object.defineProperty(navigator,"clipboard",{configurable:true, value:{
@@ -2006,12 +1553,10 @@ test("contact makes the active place visible and copies only a public phone numb
     }});
   });
   await page.goto("/contact/#four-star");
-  await expect(page.locator("[data-view][data-active]")).toHaveAttribute("data-view","four-star");
-  await page.locator("#hewberry h3").hover();
-  await expect(page.locator("[data-view][data-active]")).toHaveAttribute("data-view","hewberry");
+  await expect(page.locator('#four-star')).toBeInViewport();
+  await expect(page.locator('main :is(figure,img,.thumb)')).toHaveCount(0);
   const success=page.getByRole("button",{name:"Copy Prestige Monitoring Station phone number"});
   await success.focus();
-  await expect(page.locator("[data-view][data-active]")).toHaveAttribute("data-view","prestige-monitoring");
   await success.press("Enter");
   await expect(page).toHaveTitle("250-374-0916");
   await expect(success).toHaveText("Copied");
@@ -2024,7 +1569,6 @@ test("contact makes the active place visible and copies only a public phone numb
   await expect(page.locator("#amtrak [role=status]")).toContainText("Select and copy");
   expect(await page.evaluate(()=>window.getSelection()?.toString())).toBe("306-781-7111");
   await page.setViewportSize({width:320,height:650});
-  await expect(page.locator(".views")).toBeHidden();
   await expect(page.locator("main a[href^='tel:']:visible")).toHaveCount(4);
 });
 
@@ -2052,75 +1596,16 @@ test("the companies photo replaces the shield and keeps the team links usable",a
   await expect(page.locator('[data-year]')).toHaveText(['1981','2012']);
 });
 
-test("company line drawings and dates keep their words through the short reveals",async({page})=>{
-  await page.setViewportSize({width:1280,height:800});
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.goto('/our-companies/#prestige-monitoring');
-  await expect(page.locator('main [data-reveal=team] .equipment')).toHaveCount(4);
-  const date=page.locator('[data-year]').first();
-  await date.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top - innerHeight*.72));
-  await expect(date).toHaveCSS('animation-name','none');
-  await expect(date).toHaveText('1981');
-  await expect(page.locator('.company-history p').first()).toContainText('1981');
-  await expect(date).not.toHaveAttribute('data-count',/.+/);
-  await page.setViewportSize({width:320,height:740});
-  await page.addStyleTag({content:'html{font-size:200% !important}'});
-  await expect(page.locator('#four-star .utility-phone')).toBeVisible();
-  expect(await page.locator('#four-star .utility-phone').evaluate(el=>el.clientHeight)).toBeLessThan(60);
-});
-
-test("the lost key fob has a keyboard reverse and rests without a GPU",async({page})=>{
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.addInitScript(()=>{
-    const old=HTMLCanvasElement.prototype.getContext;
-    Object.defineProperty(HTMLCanvasElement.prototype,"getContext",{value:function(id:string,...args:unknown[]){
-      if (id==="webgl2") return null;
-      return Reflect.apply(old,this,[id,...args]);
-    }});
-  });
-  const res=await page.goto('/lost/');
-  expect(res?.status()).toBe(404);
-  const turn=page.getByRole("button",{name:"Turn the key fob over"});
-  const key=page.locator('[data-fob] img');
-  await turn.focus();
-  await turn.press('Enter');
-  await expect(key).toHaveAttribute('src',/key-back\.webp$/);
-  await expect(page.locator('[data-fob] canvas')).toBeHidden();
-  await expect(page.locator('[data-fob] [role=status]')).toContainText('404');
-  await turn.press('Space');
-  await expect(key).toHaveAttribute('src',/key\.webp$/);
-  await expect(turn).toBeFocused();
-  await page.locator('main [href="/support/"]').click();
-  await expect(page).toHaveURL(/\/support\/$/);
-});
-
-test("the key fob gives motion an end and switches to its still under reduced motion",async({page})=>{
-  await page.setViewportSize({width:1280,height:780});
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.goto('/lost/');
-  const turn=page.locator('[data-fob] button');
-  const key=page.locator('[data-fob] img');
-  await turn.focus();
-  await turn.press('Enter');
-  const ready=page.locator('[data-fob] canvas:visible,[data-fob] img[src$="key-back.webp"]:visible');
-  await expect(ready).toHaveCount(1);
-  await expect(key).toHaveAttribute('src',/key-back\.webp$/,{timeout:5500});
-  await expect(key).toBeVisible();
-  await turn.press('Space');
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await expect(page.locator('[data-fob] canvas')).toBeHidden();
-  await expect(key).toHaveAttribute('src',/key\.webp$/);
-  await turn.click();
-  await expect(key).toHaveAttribute('src',/key-back\.webp$/);
-  await expect(page.locator('[data-fob] canvas')).toBeHidden();
-});
-
-test("failed token art leaves the full error code and both routes",async({page})=>{
-  await page.route('**/optics/key*.webp',route=>route.abort());
-  await page.goto('/lost/');
-  await expect(page.locator('[data-fob] button')).toBeHidden();
-  await expect(page.locator('[data-fob] .digit-zero')).toBeVisible();
-  await expect(page.locator('.missing-page__copy nav a:visible')).toHaveCount(2);
+test("company names, direct contacts and service links are readable without illustrations", async ({page}) => {
+  await page.goto('/our-companies/');
+  const rows = page.locator('.company-list li');
+  await expect(rows).toHaveCount(4);
+  await expect(rows.locator('img, svg:not(.arrow), canvas')).toHaveCount(0);
+  for (const row of await rows.all()) {
+    await expect(row.getByRole('heading')).toBeVisible();
+    await expect(row.locator('a[href^="tel:"]')).toBeVisible();
+    await expect(row.locator('.company-list__links a')).toHaveCount(2);
+  }
 });
 
 test("footer keeps each number paired with its team and has a finite keyboard return",async({page})=>{
@@ -2193,14 +1678,7 @@ test("reopening a menu during its exit and tabbing after Escape skip hidden link
     await page.keyboard.press('Tab');
     await expect(disclosure.locator('a').first()).toBeFocused();
     await expect(disclosure.locator('.menu-list')).toHaveCSS('clip-path','none');
-    if (width===1440) {
-      // Focus releases every picture, including the last delayed one.
-      const revealed=await disclosure.locator('.menu-photo').evaluateAll(photos=>photos.map(photo=>{
-        const style=getComputedStyle(photo);
-        return style.visibility==='visible' && style.clipPath==='none';
-      }));
-      expect(revealed).toEqual([true,true,true,true]);
-    }
+    await expect(disclosure.locator('.menu-services a:visible')).toHaveCount(4);
     await page.keyboard.press('Escape');
     await expect(button).toBeFocused();
     await expect(disclosure.locator('.menu-panel')).toHaveJSProperty('inert',true);
@@ -2275,30 +1753,6 @@ for (const font of ['geist','manrope']) {
   });
 }
 
-test("three door passes keep their names and tap targets in view at every stop",async ({page})=>{
-  await page.emulateMedia({reducedMotion:"reduce"});
-  await page.goto("/security/access-control/");
-  for (const width of [320,390,568,768,844,1024,1280,1440,1920,2560]) {
-    await page.setViewportSize({width,height:width<960?844:980});
-    for (const role of ["tenant","contractor","staff"]) {
-      await page.locator("#pass-"+role).check();
-      await page.locator(".pass-fan").evaluate(e=>e.scrollIntoView({block:"center"}));
-      const visible=await page.locator(".badge:visible").evaluateAll(els=>els.map(el=>{
-        const r=el.getBoundingClientRect();
-        const label=el.querySelector(".badge-name")!.getBoundingClientRect();
-        const inside=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-        return {
-          name:el.getAttribute("for"),
-          inView:r.left>=-1 && r.right<=innerWidth+1 && label.left>0 && label.right<innerWidth,
-          reachable:!!inside && el.contains(inside),
-        };
-      }));
-      expect(visible.map(it=>it.name).sort(),role+" at "+width).toEqual(["pass-contractor","pass-staff","pass-tenant"]);
-      expect(visible.filter(it=>!it.inView||!it.reachable),role+" at "+width).toEqual([]);
-    }
-  }
-});
-
 test("phone controls respond within their own edges",async ({browser,baseURL})=>{
   const ctx=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true});
   try {
@@ -2306,13 +1760,10 @@ test("phone controls respond within their own edges",async ({browser,baseURL})=>
     const p=await ctx.newPage();
     for (const [path,selector] of [
       ["/","[data-motion-toggle],.action,[data-disclosure] summary,.back-top"],
-      ["/security/alarm-systems/",".plan-switch,.plan-switch input"],
       ["/security/video-surveillance/","[data-exposure] button"],
-      ["/answering/live-answering/","[data-conversation] button"],
-      ["/answering/locations/","[data-street]"],
+      ["/answering/locations/","[data-market] a"],
       ["/contact/",".dial button"],
       ["/quote/",".quote-option,.quote-option input"],
-      ["/lost/","[data-fob] button"]
     ]) {
       await p.goto(path);
       const states=await p.locator(selector).evaluateAll(els=>els.map(el=>getComputedStyle(el).getPropertyValue("-webkit-tap-highlight-color")));

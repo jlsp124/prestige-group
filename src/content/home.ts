@@ -1,4 +1,4 @@
-import type { Division, ImageKey } from './schema';
+import type { Division } from './schema';
 
 // The evidence key in research/optical-business.md applies to these editorial examples.
 // An illustration describes a possible plan. It never reports a customer's event.
@@ -7,11 +7,11 @@ export const opening = {
   description: 'Alarm installation, 24-hour monitoring and check-ins for lone workers.',
 };
 
-export const serviceIndex: { division: Division; summary: string; image: ImageKey }[] = [
-  { division: 'security', summary: 'Alarms, cameras, door access', image: 'equipment' },
-  { division: 'monitoring', summary: 'Alarm signals and live video', image: 'station' },
-  { division: 'answering', summary: 'Calls, messages and dispatch', image: 'operator' },
-  { division: 'safety', summary: 'Check-ins for lone workers', image: 'worksite' },
+export const serviceIndex: { division: Division; summary: string }[] = [
+  { division: 'security', summary: 'Alarms, cameras, door access' },
+  { division: 'monitoring', summary: 'Alarm signals and live video' },
+  { division: 'answering', summary: 'Calls, messages and dispatch' },
+  { division: 'safety', summary: 'Check-ins for lone workers' },
 ];
 
 export const afterHours = [

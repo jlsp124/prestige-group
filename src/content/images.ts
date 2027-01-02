@@ -16,9 +16,8 @@ export const images: Record<ImageKey, SiteImage> = {
   field: { wide: [1440, 920], compact: [720, 800], alt: 'A worker with a hard hat speaking into a handheld radio' },
   worksite: { wide: [1440, 875], compact: [720, 800], alt: 'A hard-hatted worker seen from behind on an industrial site' },
   setup: { wide: [1440, 640], compact: [720, 560], alt: 'A technician connecting a surveillance camera with a screwdriver' },
-  verification: { wide: [1440, 640], compact: [720, 560], alt: 'Operators in silhouette behind wide security-monitoring screens' },
   access: { wide: [1440, 980], compact: [720, 780], alt: 'Hands using an access keypad on a wooden door' },
-  intercom: { wide: [1584, 1656], compact: [792, 828], alt: 'A receiver symbol and a red light ring below the speaker', compactAvif: true, wideAvif: true },
+  well: { wide: [1900, 1299], compact: [820, 561], alt: 'Silhouette of an oil pumpjack at sunset' },
   wiring: { wide: [1440, 980], compact: [720, 780], alt: 'A technician working with cables inside an open control cabinet' },
   fire: { wide: [1440, 980], compact: [720, 780], alt: 'A red manual fire alarm mounted on a concrete wall' },
 };

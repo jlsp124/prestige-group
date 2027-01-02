@@ -101,30 +101,12 @@ button[type="reset"]:disabled { opacity:.56; }
     --enter:445ms;
     --wait:calc(115ms + var(--index) * var(--stagger));
   }
-  [data-menu] .menu-photo {
-    clip-path:ellipse(102% 0% at 50% 0);
-    transition:clip-path 223ms cubic-bezier(.66,0,.32,1) calc(17ms * (3 - var(--index)));
-  }
-  /* Paint each image when its mask starts moving. A zero-height mask
-     alone still made the browser draw four filtered plates on the click. */
-  [data-menu][open] .menu-photo {
-    --photo-start:calc(92ms + var(--index) * 60ms);
-    clip-path:ellipse(102% 117% at 50% 0);
-    transition:clip-path 550ms var(--ease) var(--photo-start),visibility 0s linear var(--photo-start);
-  }
   /* A key can go straight to the final destination in the first frame.
      Expose targets and their outlines even during a fast traversal. */
   [data-menu][open] .menu-list:has(:focus-visible),
-  [data-menu][open] .menu-list:has(:focus-visible) :is([data-label],.arrow,.menu-photo,.text-link,.menu-second,.menu-quote) {
+  [data-menu][open] .menu-list:has(:focus-visible) :is([data-label],.arrow,.text-link,.menu-second,.menu-quote) {
     transition:none;
     clip-path:none;
-  }
-  [data-effects=on] [data-menu][open] :is(.mobile-directory,.service-directory)::after {
-    animation:menu-arc var(--section) var(--ease) 260ms backwards;
-  }
-  @keyframes menu-arc {
-    from { background-position-y:78px; opacity:.2; }
-    to { background-position-y:0; opacity:1; }
   }
   .call-sheet {
     opacity:0;
@@ -145,7 +127,6 @@ button[type="reset"]:disabled { opacity:.56; }
       clip-path:inset(0 0 100%);
       translate:0 .52em;
     }
-    [data-menu][open] .menu-photo { clip-path:ellipse(102% 0% at 50% 0); visibility:hidden; }
     [data-menu][open] .menu-shade { opacity:0; }
     [data-menu][open] .menu-list { clip-path:ellipse(125% 0% at 50% 0%); }
   }
@@ -170,18 +151,6 @@ button[type="reset"]:disabled { opacity:.56; }
     animation:resolve var(--navigation) var(--ease) both;
   }
   @keyframes resolve { from { opacity:.86; } to { opacity:1; } }
-  @keyframes settle-image { from { scale:1.045; } to { scale:1; } }
-  @keyframes catch-light { from { opacity:.64; scale:1.035; } to { opacity:1; scale:1; } }
-  @supports (animation-timeline:view()) {
-    /* Scale changes on the leading part of the photograph. Reversing the
-       scroll reverses the movement. Reading stays in ordinary flow. */
-    :is(.planning-body,.safety-hero__photo) .photo img,
-    .safety-hero__photo > img {
-      animation:settle-image var(--section) var(--ease) both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 96%;
-    }
-  }
 }
 
 /* The same control appears in the opening and the footer. It deliberately
@@ -241,20 +210,4 @@ button[type="reset"]:disabled { opacity:.56; }
   41% { transform:translate(var(--arrow-x),var(--arrow-y)); }
   41.01% { transform:translate(calc(-1 * var(--arrow-x)),calc(-1 * var(--arrow-y))); }
   100% { transform:none; }
-}
-@media screen {
-  [data-effects=on] [data-exposed][data-reveal=right]:not(:focus-within) {
-    animation:read-right var(--reveal) var(--ease);
-  }
-  [data-effects=on] [data-exposed][data-reveal=left]:not(:focus-within) {
-    animation:read-left var(--reveal) var(--ease);
-  }
-  @keyframes read-left {
-    from { clip-path:inset(-.35em 78% -.35em -.35em); translate:-.3em 0; }
-    to { clip-path:inset(-.35em); translate:0 0; }
-  }
-  @keyframes read-right {
-    from { clip-path:inset(-.35em -.35em -.35em 78%); translate:.3em 0; }
-    to { clip-path:inset(-.35em); translate:0 0; }
-  }
 }

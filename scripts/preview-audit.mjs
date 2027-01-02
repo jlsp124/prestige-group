@@ -7,7 +7,7 @@ import { expectedRoutes } from '../tests/route-inventory.ts';
 export const missing = '/invalid-location/';
 export const routes = [...expectedRoutes, missing];
 export const sizes = [
-  [320,568],[375,812],[390,844],[430,932],[768,1024],[1024,768],[1280,720],
+  [320,568],[375,812],[390,844],[393,852],[430,932],[768,1024],[1024,768],[1280,720],
   [1440,900],[1920,1080],[2560,1440],[568,320],[844,390],[1366,600],
 ];
 export const engines = (process.env.AUDIT_BROWSERS || 'chromium,webkit,firefox').split(',');

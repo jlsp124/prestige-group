@@ -1,20 +1,5 @@
 const rows = document.querySelectorAll<HTMLElement>('[data-call-row]');
-const views = document.querySelectorAll<HTMLElement>('[data-view]');
-// The first hover should cut directly to a decoded frame, even with AVIF.
-for (const view of views) {
-  if (view.offsetWidth) void view.querySelector('img')?.decode?.().catch(() => {});
-}
-
-const show = (id: string) => {
-  for (const view of views) view.toggleAttribute('data-active', view.dataset.view === id);
-  for (const row of rows) row.toggleAttribute('data-current', row.id === id);
-};
-
 for (const row of rows) {
-  row.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') show(row.id);
-  });
-  row.addEventListener('focusin', () => show(row.id));
   const button = row.querySelector<HTMLButtonElement>('button[data-copy]');
   const label = button?.querySelector('[data-copy-label]');
   const status = row.querySelector('.copy-result');
@@ -58,10 +43,3 @@ for (const row of rows) {
     }
   });
 }
-
-function openFromLink() {
-  const row = document.getElementById(location.hash.slice(1));
-  if (row?.hasAttribute('data-call-row')) show(row.id);
-}
-openFromLink();
-window.addEventListener('hashchange', openFromLink);

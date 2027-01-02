@@ -62,7 +62,7 @@ export const servicePages: DetailPage[] = [
       },
       {
         heading: 'Keeping parts of an old system',
-        body: 'An existing panel, sensors and wiring may still be useful. Tell the installer what works, what’s changed and which areas you want to add. Have the model handy if you know it.',
+        body: 'An existing panel, sensors and wiring may still be useful. If you’re adding a side door, ask whether the panel can take another sensor and where the wiring should go. Have the model handy if you know it.',
       },
       {
         heading: 'Connecting to a station',
@@ -142,7 +142,7 @@ export const servicePages: DetailPage[] = [
     nextStep: 'Plan your first door',
     title: 'Access control',
     description: 'Plan electronic door access for staff, tenants and contractors with Hewberry Alarms in Vernon. Discuss cards, keypads, schedules and existing locks.',
-    lead: 'A tenant needs the front door every day. A contractor may only need the mechanical room on Tuesdays. Electronic access lets you plan for both.',
+    lead: 'Choose who can open each door and when. Employees might use the staff entrance on weekdays, tenants the front door every day and contractors the mechanical room only on scheduled visits.',
     division: 'security',
     image: 'access',
     sourceIds: ['prestige-access-control.html'],
@@ -241,11 +241,11 @@ export const servicePages: DetailPage[] = [
     sections: [
       {
         heading: 'The signal from your panel',
-        body: 'A door opening after closing and a low-temperature alarm in a vacant house call for different decisions. Agree on which signals to monitor and what you want the station to do for each one.',
+        body: 'Agree on which alarms the station should monitor. For each one, tell the operator who can get inside and what they should check.',
       },
       {
         heading: 'Your call list',
-        body: 'A keyholder might take the first call about a door. A heating problem might need someone else. Choose who to call first and what should happen if that person can’t be reached.',
+        body: 'For a door alarm, you might ask the operator to call the keyholder first. For a heating failure, the caretaker might be the first call. Name a backup for each alarm so the operator knows who to call next if there’s no answer.',
       },
       {
         heading: 'Switching an existing alarm',
@@ -280,7 +280,7 @@ export const servicePages: DetailPage[] = [
     description: 'See how Prestige Monitoring Station checks a camera when an alarm comes in. Ask about existing equipment and the view your operator needs.',
     lead: 'When an alarm comes in, an operator can check your cameras to see what’s happening.',
     division: 'monitoring',
-    image: 'verification',
+    image: 'property',
     sourceIds: ['prestige-remote-video-monitoring.html'],
     sections: [
       {
@@ -411,7 +411,7 @@ export const servicePages: DetailPage[] = [
     description: 'Amtrak Communications handles elevator emergency phones and equipment alarms, including building systems and oil and gas well sites.',
     lead: 'Operators answer elevator emergency calls and monitor equipment alarms. Tell them how to identify the right building and equipment.',
     division: 'safety',
-    image: 'intercom',
+    image: 'well',
     sourceIds: ['prestige-industrial-monitoring.html'],
     sections: [
       {

@@ -1,6 +1,5 @@
 ---
 import Arrow from '../Arrow.astro';
-import Photo from '../Photo.astro';
 import { serviceIndex } from '../../content/home';
 import { divisions } from '../../content/site';
 ---
@@ -8,12 +7,9 @@ import { divisions } from '../../content/site';
   <div class="services-frame">
     <div class="wrap">
       <h2 id="services-title">Our services</h2>
-      <nav class="service-list" data-choices aria-label="Compare services">
-        {serviceIndex.map(({division,image,summary}, i) => (
-          <a tabindex="0" class="service-choice" href={divisions[division].href} data-choice={image}>
-            <span class="choice-photo" aria-hidden="true" data-picture={image} data-selected={i===0 || undefined}>
-              <Photo image={image} alt="" choice={i===0 ? 'first' : 'alternate'} />
-            </span>
+      <nav class="service-list" aria-label="Compare services">
+        {serviceIndex.map(({division,summary}) => (
+          <a tabindex="0" class="service-choice" href={divisions[division].href}>
             <span class="choice-text">
               <strong data-label>{divisions[division].label}</strong>
               <span>{summary}</span>
@@ -26,6 +22,3 @@ import { divisions } from '../../content/site';
     </div>
   </div>
 </section>
-<script>
-  import '../../scripts/choices';
-</script>

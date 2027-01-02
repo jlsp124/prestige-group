@@ -1,5 +1,5 @@
 // Drive real Tab and Shift+Tab. Measure the styled native radio directly.
-// Test both motion preferences. A pinned illustration can obscure a control
+// Test both motion preferences. The sticky header can obscure a control
 // whose rectangle and outline otherwise look correct.
 import {context,lab,launch,local,save,visit} from './preview-audit.mjs';
 const base = local(process.argv[2]);

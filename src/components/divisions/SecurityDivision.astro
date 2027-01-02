@@ -1,39 +1,29 @@
 ---
 import Arrow from '../Arrow.astro';
 import Photo from '../Photo.astro';
-import ShopPlan from './ShopPlan.astro';
 import ServiceIntro from '../ServiceIntro.astro';
-import type { DetailPage, ImageKey } from '../../content/schema';
+import type { DetailPage } from '../../content/schema';
 
 interface Props { page: DetailPage }
 const { page } = Astro.props;
-const options: { image: ImageKey; href: string; name: string; text: string }[] = [
-  { image: 'wiring', href: '/security/alarm-systems/', name: 'Alarm systems', text: 'New panels, upgrades and prewiring' },
-  { image: 'equipment', href: '/security/video-surveillance/', name: 'Security cameras', text: 'Placement, lighting and recording' },
-  { image: 'access', href: '/security/access-control/', name: 'Door access', text: 'Keys, cards and entry schedules' },
+const options = [
+  { href: '/security/alarm-systems/', name: 'Alarm systems', text: 'New panels, upgrades and prewiring' },
+  { href: '/security/video-surveillance/', name: 'Security cameras', text: 'Placement, lighting and recording' },
+  { href: '/security/access-control/', name: 'Door access', text: 'Keys, cards and entry schedules' },
 ];
 ---
-<section class="hero security-hero" aria-labelledby="security-title" data-choices>
+<section class="hero security-hero" aria-labelledby="security-title">
   <div class="wrap">
     <div class="security-opening">
       <div class="security-opening__copy">
         <h1 id="security-title">Security systems</h1>
         <ServiceIntro page={page} />
       </div>
-      <div class="security-view" aria-hidden="true">
-        <div class="security-view__frame" data-picture="access" data-selected>
-          <Photo image="access" priority="high" alt="" />
-        </div>
-        {options.filter(({image}) => image!=='access').map(({image}) =>
-          <div class="security-view__frame" data-picture={image}>
-            <template><Photo image={image} priority="low" alt="" /></template>
-          </div>
-        )}
-      </div>
+      <Photo class="security-view" image="equipment" priority="high" />
     </div>
     <nav class="installation-types" aria-label="Installation services">
-      {options.map(({image,href,name,text}) => (
-        <><a href={href} data-choice={image}>
+      {options.map(({href,name,text}) => (
+        <><a href={href}>
           <span><strong data-label>{name}</strong>{' '}<span>{text}</span></span>
           <Arrow size={24} />
         </a>{' '}</>
@@ -41,7 +31,20 @@ const options: { image: ImageKey; href: string; name: string; text: string }[] =
     </nav>
   </div>
 </section>
-<ShopPlan page={page} />
-<script>
-  import '../../scripts/choices';
-</script>
+<section class="installation-advice paper" aria-labelledby="plan-title">
+  <div class="wrap service-explanation">
+    <header>
+      <h2 id="plan-title">Planning an installation</h2>
+      <p class="lead">Walk through the building with a floor plan. Mark the areas you want to cover, even if you plan to add equipment later.</p>
+    </header>
+    <div class="planning-text">
+      {page.sections.map(({heading,body}) => (
+        <div>
+          <h3>{heading}</h3>
+          <p>{body}</p>
+        </div>
+      ))}
+      <a class="text-link" href="/support/#hewberry">Help with an existing system <Arrow size={19} /></a>
+    </div>
+  </div>
+</section>

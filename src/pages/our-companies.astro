@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import Photo from '../components/Photo.astro';
-import ProviderDrawing from '../components/utility/ProviderDrawing.astro';
 import ProviderPhone from '../components/utility/ProviderPhone.astro';
 import { legacyContacts } from '../components/utility/legacyContacts';
 import '../styles/utility.css';
@@ -23,7 +22,7 @@ const reasons: Record<string,string> = {
   <section class="wrap company-intro" aria-labelledby="utility-title">
     <div class="company-intro__text">
       <h1 class="utility-title" id="utility-title">Our companies</h1>
-      <p class="utility-intro">You may know the installer by the name on your alarm panel. A different team may answer when the alarm goes off. Here’s how to reach each one.</p>
+      <p class="utility-intro">Find the team that installs your equipment, monitors your alarm or answers your calls.</p>
       <a class="text-link" href="/support/">Find customer support <Arrow size={17} /></a>
     </div>
     <div class="company-studio" aria-hidden="true">
@@ -36,8 +35,7 @@ const reasons: Record<string,string> = {
     <h2 class="utility-sr" id="teams-title">Service teams by location</h2>
     <ul class="company-list__rows" role="list">
       {legacyContacts.map(company => (
-        <li id={company.id} data-reveal="team">
-          <div class="equipment-view"><ProviderDrawing id={company.id}/></div>
+        <li id={company.id}>
           <div>
             <h3>{company.name}</h3>
             <p class="utility-note">{company.location}</p>
@@ -86,7 +84,7 @@ const reasons: Record<string,string> = {
     isolation:isolate;
     display:grid;
     align-items:center;
-    min-height:min(36vw,42rem);
+
   }
   .company-intro__text { padding-block:var(--utility-space); max-width:47%; }
   .company-intro__text p { margin-block:1.55rem 1.4rem; }
@@ -100,10 +98,10 @@ const reasons: Record<string,string> = {
   .company-list { padding-block:clamp(1.35rem,3.5vw,4rem); }
   .company-list__rows { container:companies / inline-size; margin:0; padding:0; list-style:none; }
   .company-list li {
-    padding-block:clamp(2.25rem,4.15vw,5rem);
+    padding-block:clamp(1.95rem,3vw,3.6rem);
     display:grid;
     align-items:baseline;
-    grid-template-columns:8.4% minmax(0,.94fr) minmax(0,1.15fr) minmax(15rem,.8fr);
+    grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) minmax(15rem,.8fr);
     gap:1rem 4.05%;
   }
   .company-list li + li { border-top:1px solid var(--line); }
@@ -112,19 +110,12 @@ const reasons: Record<string,string> = {
   .company-list :global(.utility-phone) { font-size:clamp(1.12rem,1.3vw,1.5rem); margin-top:.25rem; }
   .company-list__description { color:var(--muted); max-width:48ch; }
   .company-list__links { display:flex; flex-direction:column; align-items:start; }
-  .equipment-view { width:100%; align-self:center; }
-  :global([data-effects=on]) li[data-exposed]:not(:focus-within) > div:not(.equipment-view),
-  :global([data-effects=on]) li[data-exposed]:not(:focus-within) .company-list__description {
-    animation:print-row var(--reveal) cubic-bezier(.38,.01,.1,1) var(--column-delay,0ms) backwards;
-  }
-  .company-list__description { --column-delay:90ms; }
-  .company-list__links { --column-delay:180ms; }
   .company-history {
     display:grid;
     align-items:baseline;
     grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);
     gap:var(--space);
-    padding-block:var(--section-space);
+    padding-block:var(--space);
   }
   .company-history header { max-width:25rem; }
   .company-history header a { margin-top:1.25rem; }
@@ -151,12 +142,9 @@ const reasons: Record<string,string> = {
   .company-history__date::before { content:''; position:absolute; bottom:-.18em; left:.06em; width:.56em; height:2px; background:var(--signal); }
   .company-history h3 { font-size:clamp(1.4rem,1.86vw,2rem); }
   .company-history p { margin-block:.8rem; color:var(--muted); max-width:42ch; }
-  @media(min-width:62rem) and (min-height:35rem) {
-    .company-history header { align-self:start; position:sticky; top:calc(var(--header-box) + 3rem); }
-  }
   @container companies (max-width:63rem) {
-    .company-list li { grid-template-columns:9% minmax(0,1fr) minmax(0,1.3fr); gap:.25rem 5%; }
-    .company-list__links { grid-column:3; flex-direction:row; flex-wrap:wrap; gap:.25rem 1.4rem; }
+    .company-list li { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:.25rem 5%; }
+    .company-list__links { grid-column:2; flex-direction:row; flex-wrap:wrap; gap:.25rem 1.4rem; }
   }
   @media(max-width:61rem) {
     .company-history { grid-template-columns:minmax(0,1fr); }
@@ -164,24 +152,19 @@ const reasons: Record<string,string> = {
     .company-history header a { margin-top:.6rem; }
     .company-history__date { font-size:clamp(3.35rem,10.7vw,6.7rem); }
   }
-  @container companies (max-width:53rem) {
-    .company-list li { grid-template-columns:10% minmax(0,1fr) minmax(0,1.12fr); }
-  }
   @media(max-width:50rem) {
     .company-intro__text { max-width:none; padding-bottom:2.5rem; }
     .company-studio { position:relative; inset:auto; margin-inline:calc(-1 * var(--edge)); height:min(62vw,25rem); }
   }
   @media(max-width:45rem) { .company-list { padding-block:.8rem; } }
   @container companies (max-width:42rem) {
-    .company-list li { grid-template-columns:minmax(0,1fr) 18%; gap:.9rem 7%; }
+    .company-list li { grid-template-columns:minmax(0,1fr); gap:.9rem 7%; }
     .company-list__description,.company-list__links { grid-column:1/-1; }
     .company-list__links { gap:.25rem 1.3rem; }
-    .equipment-view { grid-area:1/2; align-self:start; }
   }
   @container companies (max-width:16rem) {
     .company-list li { grid-template-columns:minmax(0,1fr); }
     .company-list h3 { font-size:clamp(1.035rem,11.65cqi,1.42rem); }
-    .equipment-view { display:none; }
   }
   @container events (max-width:35rem) {
     .company-history article { grid-template-columns:1fr; gap:1.9rem; }

@@ -31,15 +31,13 @@ node scripts/serve-review.mjs
 
 The [motion library](http://127.0.0.1:4322/docs/optical/motion.html) gives the production URL, gesture, timing, award evidence and Prestige adaptation. In the original workspace, **Play together** compares both sides. Another checkout retains the Prestige footage, source links and observations. Reference footage stays in the original ignored research folder. No gallery files go into the site build.
 
-### Interactions retained from the studies
+### Current interactions
 
-| On the site | What to watch in the studies |
-| --- | --- |
-| Open Services and move from a name to its photograph. Close it before the last row settles. | [The cross and curved edge](http://127.0.0.1:4322/docs/optical/motion.html#menu) · [Paired names and photographs](http://127.0.0.1:4322/docs/optical/motion.html#pair) · [Reversing the motion](http://127.0.0.1:4322/docs/optical/motion.html#close) |
-| Move down through the four services, follow a call and open a question. | [Photo list](http://127.0.0.1:4322/docs/optical/motion.html#compare) · [After hours](http://127.0.0.1:4322/docs/optical/motion.html#path) · [Question and answer](http://127.0.0.1:4322/docs/optical/motion.html#question) |
-| Change an access card or open a city. | [Access cards](http://127.0.0.1:4322/docs/optical/motion.html#passes) · [Street engraving](http://127.0.0.1:4322/docs/optical/motion.html#city) |
+The opening keeps its cinematic city view. The service list and menu use text links. Scrolling leaves the header in place and all page content moves normally. The call example and situation choices respond to explicit selections. The camera guide retains its day and night comparison. Locations are searchable by city or provider.
 
-Use `npm run dev` for changes. The production assets, self-hosted type and licence notices are checked in. The original client file, third-party research captures and render workspaces are excluded. Blender is only needed to re-render artwork.
+The gallery and films document an earlier version, including illustrations and demonstrations that have since been removed.
+
+Use `npm run dev` for changes. The production assets, self-hosted type and licence notices are checked in. The original client file, third-party research captures and render workspaces are excluded. The camera comparison uses pre-rendered images.
 
 ## Verify
 

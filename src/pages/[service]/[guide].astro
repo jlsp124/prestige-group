@@ -1,7 +1,6 @@
 ---
 import DetailLayout from '../../layouts/DetailLayout.astro';
 import Guide from '../../components/guides/Guide.astro';
-import Industrial from '../../components/guides/Industrial.astro';
 import { guides } from '../../content/site';
 import type { DetailPage } from '../../content/schema';
 import '../../styles/detail.css';
@@ -17,5 +16,5 @@ interface Props { page: DetailPage }
 const { page } = Astro.props;
 ---
 <DetailLayout page={page}>
-  {page.image === 'intercom' ? <Industrial page={page} /> : <Guide page={page} />}
+  <Guide page={page} />
 </DetailLayout>

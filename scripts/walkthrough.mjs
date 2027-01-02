@@ -138,10 +138,11 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
         await hold(1050);
       }
       mark('Motion and navigation');
-      const motion='.opening [data-motion-toggle]';
+      if (phone) await hit(nav+' summary',950);
+      const motion=(phone?nav:'.opening')+' [data-motion-toggle]';
       await hit(motion,536);
       await hit(motion,1640);
-      await hit(nav+' summary',1180);
+      if (!phone) await hit(nav+' summary',1180);
       if (!phone) for(const i of [1,3,4]) {
         await one(nav+' li:nth-child('+i+') a').hover();
         await hold(740);
@@ -150,14 +151,7 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       mark('Compare the four services');
       await hit('.opening__copy a',1120);
       await show('.service-list',.105);
-      if(phone) await hold(1160);
-      else {
-        for (const id of ['station','operator','worksite','equipment']) {
-          await one('.home-services [data-choice='+id+']').hover();
-          await hold(730);
-        }
-        await p.mouse.move(85,115);
-      }
+      await hold(1160);
       await next('.after-hours','A leak after hours',1150);
       if(phone) {await show('.after-hours a',.67);await hold(730);}
       await next('.applications','Home, business and job site');
@@ -179,16 +173,7 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
 
       mark('Security installation');
       await service('/security/');
-      if(!phone){
-        for(const id of ['wiring','equipment']){
-          await one('.installation-types [data-choice='+id+']').hover();
-          await hold(816);
-        }
-      }
-      await next('.shop-plan__layout','Plan the shop',960);
-      if(phone) await show('.shop-plan__model',.028);
-      await hit('.plan-camera summary',1330);
-      await hit('.plan-door summary',1220);
+      await next('.installation-advice','Planning an installation',1400);
       await guide('/security/video-surveillance/','Compare day and night','.installation-types');
       if(phone) await show('.entrance',.13);
       if (!phone) {
@@ -206,15 +191,11 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       await next('main details','Questions about cameras',530);
       await hit('main details summary',1380);
       await guide('/security/access-control/','Different access hours');
-      await hit('#pass-contractor',1290);
-      await hit('#pass-tenant',1290);
+      await next('#topic-1','Planning access',1290);
       await guide('/security/alarm-systems/','Wiring and renovation');
-      await show('.side-plan',.06);
-      await hit('.plan-switch input',1320);
-
+      await next('#topic-2','Existing alarms',1320);
       await guide('/monitoring/alarm-monitoring/','Who receives the alarm');
-      await hit('input[value="wrench"]',1260);
-      await hit('input[value="key"]',900);
+      await next('#topic-2','Call order',1500);
       await guide('/monitoring/remote-video-monitoring/','Remote video');
       await hit('[data-video-control]',710);
       await hit('[data-video-control]',1720);
@@ -224,31 +205,20 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       await hit('main a[href="#response"]',2740);
       await next('.monitoring-options','Monitoring choices',1160);
       await guide('/monitoring/fire-flood/','Water detection','.monitoring-options');
-      if (phone) await hit('[data-impact]',2160);
-      else {
-        await one('[data-impact]').hover();
-        await hold(2160);
-      }
+      await next('#topic-2','Water sensors',1600);
 
       mark('Workforce safety');
       await service('/worker-safety/');
       await hit('a[href="#check-ins"]',2640);
       await guide('/worker-safety/industrial-monitoring/','The elevator phone');
-      if(phone) await show('.building',.09);
-      await roll((await p.evaluate(()=>scrollY))+(phone?300:367),2030);
-      await hold(660);
       await show('#topic-1',.14);
       await hold(910);
 
       mark('Answering after hours');
       await service('/answering/');
       await guide('/answering/live-answering/','Booking and dispatch');
-      await hit('[data-conversation] button',1690);
+      await next('#topic-1','Taking messages',1500);
       await guide('/answering/locations/','Find a local provider');
-      if(!phone) {
-        await one('a[data-street="vernon"]').hover();
-        await hold(1030);
-      }
       await type('#answering-city-search','Regina');
       await hold(870);
       await hit('#answering-city-results a:visible',1490);
@@ -279,10 +249,6 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       mark('Contact the teams');
       await secondary('/contact/');
       if(phone) await show('#four-star',.27);
-      else for (const row of ['prestige-monitoring','four-star','amtrak']) {
-        await one('#'+row+' h3').hover();
-        await hold(768);
-      }
       await hold(710);
       mark('Our companies');
       await secondary('/our-companies/');
@@ -315,7 +281,6 @@ for (const width of (process.env.FILM_WIDTHS||'1440,390').split(',').map(Number)
       const missing=await p.goto('/lost/');
       if(missing?.status()!==404) throw Error('Unknown address must return 404');
       await hold(841);
-      await hit('[data-fob] button',2505);
       await hit('main a[href="/#services"]',1210);
       await waitFor('/#services');
       await hit('header .brand',1410);

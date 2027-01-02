@@ -46,12 +46,6 @@ const links = [
         </svg>
       </a>
     </div>
-    {path.startsWith('/answering/locations/') && (
-      <p class="street-credit caption">
-        Street illustrations use the <a href="https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f">National Road Network</a>.
-        Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada/">Open Government Licence – Canada</a>.
-      </p>
-    )}
     <div class="footer-base caption">
       <span>© {new Date().getFullYear()} Prestige Group</span>
       <span>Images illustrate our services.</span>
@@ -63,6 +57,4 @@ const links = [
 
 <style>
   .worksheet-return { margin-bottom:1.5rem; }
-  .street-credit { max-width:85ch; color:var(--subtle); padding-block:1rem 1.6rem; }
-  .street-credit a:hover { color:var(--ink); }
 </style>

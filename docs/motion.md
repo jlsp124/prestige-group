@@ -1,6 +1,10 @@
 # Light, movement and input
 
-20 December 2026 · Optical direction · Private build
+The current site keeps the city opening, manual homepage examples, day and night comparison and short property video. Only the main navigation stays fixed during normal scrolling. See the [current implementation guide](architecture.md) for maintained behaviour.
+
+## Archived studies
+
+The notes below document the 20 December 2026 review. They include retired interactions and references to files that only exist in earlier revisions.
 
 The first movement comes from the object. The rest comes from a visitor's choice. Navigation, telephone numbers, copy and primary actions are available on the first paint. The service descriptions and support routes survive failed media and disabled scripts.
 

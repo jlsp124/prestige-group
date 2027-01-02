@@ -173,16 +173,8 @@
   .opening__copy .action svg { display:none; }
 }
 
-/* The spread has a single image on wide screens and an image for each link on touch layouts. */
-.home { --view:calc(100svh - var(--scroll-offset)); }
 .home-services, .home .questions { scroll-margin-top:var(--scroll-offset); }
-.services-frame, .applications-frame, .after-frame {
-  display:grid;
-  align-items:center;
-  min-height:var(--view);
-  top:var(--scroll-offset);
-  padding-block:clamp(2.3rem,7svh,6rem);
-}
+.services-frame, .applications-frame, .after-frame { padding-block:var(--space); }
 .intro-pair {
   display: grid;
   grid-template-columns: 1fr 1.07fr;
@@ -194,98 +186,33 @@
 .service-help { font-size:var(--small); color:var(--muted); margin-top:1.2rem; }
 .service-help a { color:var(--ink); text-decoration-color:var(--outline); display:inline-flex; align-items:center; min-height:44px; }
 .service-help a:is(:hover,:focus-visible) { color:var(--accent); text-decoration-color:currentColor; }
-.service-list { margin-top:clamp(1.25rem,3svh,2.75rem); }
+.service-list { margin-top:clamp(1.25rem,2.5vw,3rem); border-top:1px solid var(--line); }
 .service-choice {
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:1rem;
-  padding-block:clamp(.95rem,1.95svh,1.85rem);
+  gap:var(--gap);
+  padding-block:clamp(1.25rem,2vw,2.25rem);
+  border-bottom:1px solid var(--line);
   text-decoration:none;
 }
-.choice-text { display:grid; gap:.45rem; }
+.choice-text {
+  flex:1;
+  display:grid;
+  grid-template-columns:1.08fr 1fr;
+  align-items:baseline;
+  gap:.42rem var(--gap);
+}
 .choice-text strong {
-  font:445 clamp(1.35rem,min(2.3vw,3.32svh),2.5rem)/1.18 var(--display);
-  letter-spacing:-.02em;
+  font:445 clamp(1.35rem,2.3vw,2.5rem)/1.2 var(--display);
+  letter-spacing:-.025em;
 }
 .choice-text > span { color:var(--muted); font-size:var(--control); line-height:1.42; }
-.service-choice .arrow { color:var(--muted); align-self:flex-start; margin-top:.33em; }
-.service-choice:focus-visible :is(.arrow,strong),
-.service-choice:has([data-selected]):hover :is(.arrow,strong) { color:var(--accent); }
-.choice-photo {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 45.4%;
-  pointer-events: none;
-  opacity: 0;
-  background: #c8c5c1;
-  transition: opacity var(--change) ease;
+.service-choice .arrow { color:var(--muted); }
+.service-choice:is(:focus-visible,:hover) :is(.arrow,strong) { color:var(--accent); }
+@media(max-width:46rem) {
+  .choice-text { grid-template-columns:minmax(0,1fr); }
 }
-.choice-photo:is([data-selected],[data-previous]) { opacity: 1; }
-.choice-photo[data-selected] { z-index: 1; }
-.choice-photo .photo, .choice-photo img { width: 100%; height: 100%; }
-.choice-photo img { filter: saturate(.73) contrast(.97) brightness(1.05); }
-.choice-photo[data-picture="equipment"] img { filter:saturate(.62) brightness(1.1); }
-.choice-photo[data-picture="station"] img { object-position:56% 50%; }
-.choice-photo[data-picture="operator"] img { object-position:33% 50%; }
-.choice-photo[data-picture="worksite"] img { object-position:74% 50%; }
 
-/* The first comparison starts with the photograph on the left.
-   Its single editorial crop stays level with the choices in a short window. */
-@media (width > 54rem) {
-  .home-services .wrap {
-    position:relative;
-    width:min(81vw,146svh,88rem);
-    min-width:min(88vw,62rem);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    min-height:min(64svh,53vw,52rem);
-  }
-  .home-services .wrap > * { margin-left:53%; }
-  .home-services h2 { font-size:clamp(1.1rem,2.07svh,1.5rem); font-weight:480; letter-spacing:0; color:var(--muted); }
-  .service-help { margin-top:clamp(.65rem,2.6svh,2.25rem); }
-  .choice-photo { width:44%; }
-  .choice-photo .photo {
-    position:sticky;
-    top:calc(var(--scroll-offset) + 1.45rem);
-    max-height:calc(100svh - var(--scroll-offset) - 3rem);
-    border-top-right-radius:27% 23%;
-    display:block;
-  }
-  /* The desktop view needs one picture until a link is picked. Narrow
-     layouts keep all four thumbnails visible, even with scripts off. */
-  .choice-photo:not([data-selected],[data-previous],[data-state="loading"]) { display:none; }
-  .choice-photo { background:none; transition:none; }
-  .choice-photo .photo { background:#c8c5c1; }
-  .service-choice .arrow { opacity:0; }
-  .service-choice:is(:focus-visible,:has([data-selected])) .arrow { opacity:1; color:var(--accent); }
-  @media (hover:hover) {
-    /* Each name keeps its place when a different preview is selected. */
-    .service-list[data-preview] .service-choice:not(:has([data-selected]),:focus-visible) {
-      color:#63656a;
-    }
-    .service-list[data-preview] .service-choice:not(:has([data-selected])) .choice-text > span { opacity:0; }
-  }
-  [data-effects=on] [data-direction] .choice-photo[data-selected] .photo {
-    animation:print-frame 490ms cubic-bezier(.32,.08,.24,1) both;
-  }
-  [data-direction=back] { --cut:inset(0 0 100%); }
-  @keyframes print-frame {
-    from { clip-path:var(--cut,inset(100% 0 0)); }
-    to { clip-path:inset(0); }
-  }
-}
-/* A change within the same composition takes less travel than a page change.
-   Keep the screen-sized artwork and shorten only the stationary interval. */
-.home { --card-step:clamp(15rem, var(--view) / 2, 29rem); }
-@media (width > 54rem) and (hover: hover) {
-  .home { --card-step:clamp(14rem, .4 * var(--view), 20rem); }
-}
-.home [data-pinned]::after { content:''; display:block; height:var(--travel); }
-.home [data-pinned] > :first-child { position:sticky; }
-.home-services { --travel:calc(3 * var(--card-step)); }
-.after-hours, .applications { --travel:calc(2 * var(--card-step)); }
 .after-layout {
   display:grid;
   grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
@@ -371,20 +298,13 @@
   .story-controls:not([hidden]) { margin-top:1.25rem; }
 }
 @media print {
-  .home [data-pinned] > :first-child { position:static; }
-  .home [data-pinned]::after, .story-controls:not([hidden]) { display:none; }
+  .story-controls:not([hidden]) { display:none; }
   [data-ready] .after-steps li:not([data-current]) { visibility:visible; }
   [data-ready] .after-steps li { grid-area:auto; }
 }
 
-.home :is(.after-layout,.applications-frame .wrap,.teams .wrap,.question-layout) { max-width: min(84vw,156svh,90rem); }
+.home :is(.services-frame .wrap,.after-layout,.applications-frame .wrap,.teams .wrap,.question-layout) { max-width: min(84vw,156svh,90rem); }
 .home :is(.applications,.questions,.teams,.closing) h2 { font-weight:400; }
-.home :is(.teams,.questions,.closing .wrap) {
-  display:grid;
-  align-items:center;
-  grid-template-columns:minmax(0,1fr);
-  min-height:var(--view);
-}
 .home :is(.teams,.questions) { padding-block:clamp(2rem,6svh,8rem); }
 .teams .intro-pair { margin-bottom:clamp(1.5rem,4svh,4rem); }
 .applications { background:var(--navy); }
@@ -486,7 +406,7 @@
 .teams .action-row { margin-top:1.55rem; }
 .closing { overflow:clip; }
 .closing .photo img { height:100%; object-position:55% center; }
-.closing .wrap { position:relative; isolation:isolate; }
+.closing .wrap { display:grid; position:relative; isolation:isolate; }
 .closing-copy { padding-block:clamp(3rem,10svh,9rem); max-width:48%; }
 .closing h2 { max-width:12ch; }
 .closing-copy .lead { max-width:32ch; margin-top:1.62rem; text-wrap:balance; }
@@ -513,14 +433,10 @@
   .application .photo { aspect-ratio:1.56; }
 }
 @media (max-width: 54rem) {
-  .home :is(.after-layout,.applications-frame .wrap,.teams .wrap,.question-layout) { max-width:none; }
+  .home :is(.services-frame .wrap,.after-layout,.applications-frame .wrap,.teams .wrap,.question-layout) { max-width:none; }
   .home-services h2 { font-size:clamp(1.65rem,6.85vw,2.65rem); letter-spacing:-.02em; font-weight:430; }
   .services-frame { padding-block:clamp(2rem,5svh,4rem); }
   .intro-pair { grid-template-columns:1fr; }
-  .service-choice { display:grid; grid-template-columns:21% 1fr auto; gap:var(--gap); }
-  .service-choice .choice-photo { position:static; width:100%; height:100%; min-height:7rem; max-height:10rem; opacity:1; }
-  .service-choice .photo { height:100%; position:relative; }
-  .service-choice img { position:absolute; inset:0; }
   .application { grid-template-columns:1fr; gap:1.85rem; align-items:start; grid-template-rows:auto 1fr; }
   .application .photo { aspect-ratio:1.95; }
   .application h3, .application p { max-width:49ch; }
@@ -538,14 +454,7 @@
     font-size:clamp(1.8rem,8.25vw,2.6rem);
     line-height:1.13; letter-spacing:-.026em; font-weight:430;
   }
-  .service-choice {
-    grid-template-columns:clamp(3.35rem,16vw,4.6rem) 1fr 1.1rem;
-    align-items:center; gap:clamp(.72rem,4vw,1.15rem);
-    padding-block:clamp(1.08rem,2.45svh,1.85rem);
-  }
-  .service-choice .choice-photo {
-    min-height:0; height:auto; aspect-ratio:.95; overflow:clip; border-top-right-radius:29% 27%;
-  }
+  .service-choice { gap:1rem; }
   .service-choice .arrow { width:1.1rem; height:1.4rem; margin-top:0; align-self:center; }
   .choice-text strong { font-size:clamp(1.05rem,4.6vw,1.38rem); letter-spacing:-.017em; font-weight:505; }
   .choice-text { gap:.36rem; }
@@ -562,7 +471,6 @@
   .applications label span { font-size:clamp(.96rem,3.95vw,1.05rem); padding:.65em 1.02em; }
   .application .photo { aspect-ratio:1.56; }
   .application .photo img { object-position:center 38%; }
-  .home :is(.teams,.questions,.closing .wrap) { min-height:0; }
   .home .teams { padding-block:var(--section-space) 0; }
   .home .questions { padding-block:var(--section-space); }
   .teams .intro-pair { gap:.95rem; margin-bottom:1.5rem; }
@@ -595,12 +503,10 @@
   .services-frame { padding-block:1rem; }
   .service-list, .service-help { margin-top:.65rem; }
   .service-choice { padding-block:clamp(.55rem,1.85svh,1rem); align-items:center; }
-  .service-choice .choice-photo { max-height:3.85rem; }
   .service-help { font-size:.91rem; }
 }
 @media (max-width:23rem) and (max-height:40rem) {
   .service-choice { padding-block:.625rem; }
-  .choice-text > span { display:none; }
   .service-choice .arrow { align-self:center; }
 }
 
@@ -617,8 +523,6 @@
 @media (43rem <= width <= 54rem) {
   .intro-pair { grid-template-columns:minmax(0,1fr) 1.48fr; column-gap:6%; margin-bottom:2.1rem; align-items:start; }
   .intro-pair p { text-wrap:pretty; }
-  .service-choice { grid-template-columns:18% 1fr auto; gap:1.8rem; padding-block:clamp(.75rem,2svh,1.5rem); }
-  .service-choice .choice-photo { min-height:5.1rem; max-height:6rem; }
   .choice-text { gap:.55rem; }
   .choice-text strong { font-size:1.33rem; }
   .application-heading { gap:1rem; }

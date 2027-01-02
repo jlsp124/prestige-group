@@ -71,7 +71,7 @@ async function switchTabs(ctx,page,label) {
   await frames(page);
   assert('Browser actually hid '+label,state.hidden);
   if (state.hidden) {
-    if (label==='video' || label==='water') assert('Paused hidden '+label,state.video);
+    if (label==='video') assert('Paused hidden '+label,state.video);
     if (label==='home') assert('Released hidden effects',!state.exposing && !state.drawing);
   }
 }
@@ -140,29 +140,9 @@ try {
     duration:v.duration,width:v.videoWidth,height:v.videoHeight,
     dropped:v.getVideoPlaybackQuality()?.droppedVideoFrames,frames:v.getVideoPlaybackQuality()?.totalVideoFrames,
   }));
-  await visit(page,base+'/monitoring/fire-flood/');
-  await page.locator('[data-impact]').hover();
-  await page.waitForFunction(()=>document.querySelector('[data-impact] video')?.paused===false);
-  await switchTabs(ctx,page,'water');
-  await page.locator('[data-impact]').click();
-  await page.waitForFunction(()=>document.querySelector('[data-impact] video')?.paused===false);
-  await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));
-  await frames(page,5);
-  assert('Water stops out of view',await page.locator('[data-impact] video').evaluate(v=>v.paused&&v.hidden));
-  report.turns=[];
-  for (const path of ['/our-companies/','/worker-safety/industrial-monitoring/']) {
+  for (const path of ['/monitoring/fire-flood/','/our-companies/','/worker-safety/industrial-monitoring/']) {
     await visit(page,base+path);
-    await frames(page,4);
-    await page.evaluate(()=>scrollTo(0,160));
-    const turn=page.locator('main video').first();
-    await turn.waitFor({state:'visible',timeout:7000});
-    const state=await turn.evaluate(v=>({paused:v.paused,stamp:v.currentTime,length:v.duration,w:v.videoWidth,h:v.videoHeight}));
-    report.turns.push({path,...state});
-    assert('Manual seeks only '+path,state.paused && state.stamp>0);
-    await page.evaluate(()=>scrollTo(0,0));
-    await turn.waitFor({state:'hidden'});
-    await frames(page);
-    assert('Return to first still '+path,await turn.evaluate(v=>v.paused && v.hidden));
+    assert('Static guide media '+path,await page.locator('main video, main canvas').count()===0);
   }
   await page.goto('about:blank');
   for (const mode of ['default','reduce','save','loss']) {

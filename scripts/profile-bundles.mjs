@@ -24,7 +24,7 @@ for (const path of [...expectedRoutes,'/404.html']) {
   const html=await readFile(join('dist',path,path.endsWith('/')?'index.html':''),'utf8');
   const css=[],js=[],onDemand=[];
   const urls=new Set(),lazy=new Set();
-  // Vite also emits import(`…`). Count the light and fob renderers separately
+  // Vite also emits import(`…`). Count deferred modules separately
   // and follow their own imports, even when a dependency is shared.
   function track(code,ref,deferred=false) {
     const root=ts.createSourceFile('page.js',code,ts.ScriptTarget.Latest,false,ts.ScriptKind.JS);

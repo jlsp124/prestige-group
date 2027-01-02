@@ -54,6 +54,9 @@ async function inspectPage(html){
     const json=Array.from(document.querySelectorAll('script[type="application/ld+json"]'),el=>JSON.parse(el.textContent));
     const main=document.querySelector('main');
     const copy=main.innerText;
+    const services=Array.from(main.querySelectorAll('.service-list a'), link=>[
+      link.getAttribute('href'), link.querySelector('strong')?.innerText.trim()
+    ]);
     const brand=document.querySelector('.masthead .brand')?.innerText.trim();
     const links=Array.from(document.querySelectorAll('a[href]'),a=>a.getAttribute('href'));
     const labels=Array.from(document.querySelectorAll('h1'),h=>h.textContent.trim().replace(/\s+/g,' '));
@@ -61,7 +64,7 @@ async function inspectPage(html){
     for(const d of main.querySelectorAll('details'))d.open=true;
     const expanded=main.innerText;
     for(const el of document.body.querySelectorAll('script,template,svg,style'))el.remove();
-    return {canonical,meta,json,links,brand,copy,expanded,labels,body:document.body.textContent,title:document.title};
+    return {canonical,meta,json,links,brand,services,copy,expanded,labels,body:document.body.textContent,title:document.title};
   });
 }
 
@@ -85,7 +88,7 @@ async function inspectBuild(root,site,visible){
     const missing = path==='/404.html';
     const filename=missing?'404.html':path.slice(1)+'index.html';
     const html=await read(join(root,filename));
-    const {canonical,meta,json,links,brand,copy,expanded,labels,body,title}=await inspectPage(html);
+    const {canonical,meta,json,links,brand,services:serviceLinks,copy,expanded,labels,body,title}=await inspectPage(html);
     assert.equal(labels.length,1,path);
     assert.ok(clean(copy).includes(labels[0]),'H1 missing in plain copy at '+path);
     assert.equal(titles.has(title),false,'Duplicate title at '+path);
@@ -133,7 +136,13 @@ async function inspectBuild(root,site,visible){
       assert.equal(org.logo,undefined);
       assert.match(html,/href="\/wordmark\.svg"/);
       assert.equal(graph.find(n=>n['@type']==='WebSite').publisher['@id'],org['@id']);
-      assert.ok(copy.includes('Security systems Alarm and video monitoring Telephone answering Workforce safety'));
+      assert.deepEqual(serviceLinks, [
+        ['/security/', 'Security systems'],
+        ['/monitoring/', 'Alarm and video monitoring'],
+        ['/answering/', 'Telephone answering'],
+        ['/worker-safety/', 'Workforce safety'],
+      ]);
+      for (const [,label] of serviceLinks) assert.ok(clean(copy).includes(label),label);
     }
     const service=graph.find(n=>n['@type']==='Service');
     if(service){

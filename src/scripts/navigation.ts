@@ -13,12 +13,6 @@ menus.forEach(menu => {
   const sync=()=>{ panel.inert=!menu.open; };
   new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['open']});
   sync();
-  // Request the photographic index on first intent. Keep the plates in
-  // place when <details> drops its open attribute at the start of closing.
-  const prepare = () => { menu.setAttribute('data-prepared',''); };
-  menu.addEventListener('pointerenter',prepare,{once:true});
-  menu.addEventListener('focusin',prepare,{once:true});
-  menu.addEventListener('toggle',prepare,{once:true});
   menu.addEventListener('click', event => {
     if (event.target instanceof Element && event.target.matches('.menu-shade')) dismiss(menu, true);
     else if (event.target instanceof Element) {
